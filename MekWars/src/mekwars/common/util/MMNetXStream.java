@@ -69,6 +69,12 @@ public class MMNetXStream extends XStream {
             aliasPackage(legacy[0], legacy[1]);
         }
         // Enables reference marshalling.
+        registerConverter(new PointConverter());
+        // XStream 1.4.18+ rejects types that are not allowed explicitly (security framework). Besides
+        // the defaults (primitives, strings, collections), MekWars reads its own and MegaMek types.
+        // Legacy package names are aliased to mekwars.* above, so they resolve to allowed classes.
+        allowTypesByWildcard(new String[] { "mekwars.**", "megamek.**" });
+        allowTypes(new Class[] { java.awt.Point.class });
         setMarshallingStrategy(new ReferenceByIdMarshallingStrategy());
     }
 }

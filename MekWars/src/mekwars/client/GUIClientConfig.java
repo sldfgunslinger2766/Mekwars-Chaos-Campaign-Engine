@@ -549,6 +549,13 @@ public class GUIClientConfig implements IClientConfig {
         if (imagename.equals("")) {
             return;
         }
+        if (!new java.io.File(imagename).isFile()) {
+            // A missing file would give a broken ImageIcon (for example the old default camo
+            // Flame.jpg, which is not in MegaMek's camo folder); use no image instead.
+            MWLogger.warnLog("Image not found: " + imagename);
+            images.remove(image);
+            return;
+        }
         try {
             images.put(image, new ImageIcon(new ImageIcon(imagename).getImage().getScaledInstance(width, height, Image.SCALE_DEFAULT)));
         } catch (Exception ex) {
