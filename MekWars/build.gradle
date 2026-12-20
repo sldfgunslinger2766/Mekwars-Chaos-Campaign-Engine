@@ -291,6 +291,10 @@ distributions {
                 // bin/ and MekWarsServer.exe.
                 exclude 'lib/**', 'MegaMek.jar', 'startserver.bat'
             }
+            // HPGNet configuration and page templates (HPGNet.jar runs from the same folder).
+            from('hpg-dist') {
+                exclude 'lib/**'
+            }
             duplicatesStrategy = 'exclude'
         }
     }

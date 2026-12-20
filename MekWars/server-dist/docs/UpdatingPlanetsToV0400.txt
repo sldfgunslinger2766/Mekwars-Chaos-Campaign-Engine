@@ -1,10 +1,10 @@
 How to convert an existing set of planet.dat files to the new 0.4.x.x format
 
 1) download newest code, change to the main directory
-2) from a command prompt run:ant clean
-3) from a command prompt run:ant PlanetDatConverter-jar
-4) from a command prompt run:ant server-jar
-5) copy PlanetDatConverter.jar to your servers running directory
+2) from a command prompt run: gradlew clean
+3) from a command prompt run: gradlew :MekWars:planetDatConverterJar
+4) from a command prompt run: gradlew :MekWars:serverJar
+5) copy MekWars/build/libs/PlanetDatConverter.jar to your servers running directory
 6) copy advTerr.xml and advTerr.dtd to the /data directory of your running server
 7) from your server working directory run: java -jar PlanetDatConverter.jar
 8) there should now be a new folder named "./campaign/newplanets/" where the new planet.dat files have been copied
