@@ -3179,16 +3179,11 @@ public class CHQPanel extends JPanel {
 
             int meknum;
 
-            MekTileset mt = new MekTileset(new File("data/images/units/"));
+            // Unit images come from MegaMek's shared, atlas-aware tileset (MekWarsImages).
             Color dcolor = new Color(220, 220, 220);
 
             public Renderer(MWClient client) {
                 super(client);
-                try {
-                    mt.loadFromFile("mechset.txt");
-                } catch (IOException ex) {
-                    MWLogger.errLog("Unable to read data/images/units/mechset.txt");
-                }
             }
 
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {

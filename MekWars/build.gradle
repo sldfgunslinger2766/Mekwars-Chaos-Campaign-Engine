@@ -282,19 +282,25 @@ programs.each { key, p ->
 // MegaMek ships). They are copied before the MekWars dist folders so that, with
 // duplicatesStrategy 'exclude', current MegaMek files win over stale copies of MegaMek data in
 // client-dist/server-dist; MekWars-only files are still added.
-def megamekStagedData = { CopySpec spec, List<String> dataExcludes ->
-    spec.from("${mmDir}/megamek/data") {
+//  - megamek/data           : loose data (stageDataFiles). Used by the server, which needs no images.
+//  - megamek/build/files    : MegaMek's distribution staging (deleteAtlasedImages): unit and hex images
+//                             packed into image atlases plus data/images/imgFileAtlasMap.yml, exactly
+//                             as MegaMek ships them. Used by the client.
+def megamekStagedData = { CopySpec spec, String root, List<String> dataExcludes ->
+    spec.from("${root}/data") {
         into 'data'
         exclude '**/*.cache'
         exclude dataExcludes
     }
-    spec.from("${mmDir}/megamek/mmconf") {
+    spec.from("${root}/mmconf") {
         into 'mmconf'
         // User settings that MegaMek creates at runtime.
         exclude 'clientsettings.xml', 'gameoptions.xml', '*.preferences', 'recent-advanced-searches.json',
                 'recent_boards.yml', 'searches/*.json'
     }
 }
+def megamekLooseData = "${mmDir}/megamek"
+def megamekAtlasedData = "${mmDir}/megamek/build/files"
 
 distributions {
     server {
@@ -311,7 +317,7 @@ distributions {
             from(tasks.named('serverExe')) { include '*.exe' }
             from(tasks.named('serverL4jIni'))
             // The server needs unit files, boards and the rest, but not MegaMek's art and sound.
-            megamekStagedData(delegate, ['images/**', 'sounds/**', 'fonts/**'])
+            megamekStagedData(delegate, megamekLooseData, ['images/**', 'sounds/**', 'fonts/**'])
             from('server-dist') {
                 // Libraries come from the build; the old launcher scripts are replaced by
                 // bin/ and MekWarsServer.exe.
@@ -337,9 +343,21 @@ distributions {
             from(tasks.named('clientStartScripts')) { into 'bin' }
             from(tasks.named('clientExe')) { include '*.exe' }
             from(tasks.named('clientL4jIni'))
-            megamekStagedData(delegate, [])
+            megamekStagedData(delegate, megamekAtlasedData, [])
             from('client-dist') {
                 exclude 'lib/**', 'startClient.bat'
+                // MegaMek 0.49 unit images, tileset (mechset.txt) and image atlases; MegaMek 0.51
+                // provides its own (mekset.txt, *_atlas.png and imgFileAtlasMap.yml).
+                exclude 'data/images/units/**', 'data/images/**/*_atlas.png'
+                // Hex images MegaMek also has are now inside its atlases; a loose copy from
+                // client-dist would bypass them. MekWars-only hexes (the snow theme) are kept.
+                eachFile { FileCopyDetails details ->
+                    String source = details.relativeSourcePath.pathString
+                    if (source.startsWith('data/images/hexes/')
+                            && file("${megamekLooseData}/${source}").exists()) {
+                        details.exclude()
+                    }
+                }
             }
             duplicatesStrategy = 'exclude'
         }
@@ -350,6 +368,10 @@ distributions {
 // dependency, so add it to every task that assembles a distribution.
 ['installServerDist', 'serverDistTar', 'installClientDist', 'clientDistTar'].each { name ->
     tasks.named(name) { dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles') }
+}
+// The client ships MegaMek's atlased images (createImageAtlases + deleteAtlasedImages).
+['installClientDist', 'clientDistTar'].each { name ->
+    tasks.named(name) { dependsOn gradle.includedBuild('megamek').task(':megamek:deleteAtlasedImages') }
 }
 
 tasks.named('serverDistTar') {

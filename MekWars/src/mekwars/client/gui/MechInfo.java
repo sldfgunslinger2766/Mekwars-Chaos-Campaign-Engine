@@ -50,7 +50,6 @@ import mekwars.client.campaign.CUnit;
 import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
-import megamek.client.ui.tileset.MekTileset;
 import megamek.client.ui.util.RotateFilter;
 import megamek.common.units.Entity;
 import megamek.common.units.Mek;
@@ -67,7 +66,6 @@ public class MechInfo extends JPanel {
      * 
      */
     private static final long serialVersionUID = 4308503800966118202L;
-    protected static MekTileset mt;
     private JLabel lblName = new JLabel();
     private JLabel lblImage = new JLabel();
     private int cellWidth = 86;
@@ -106,7 +104,7 @@ public class MechInfo extends JPanel {
 
                 // First draw the background image - tiled
                 if (Config.isParam("UNITHEX")) {
-                    ImageIcon image = new ImageIcon((new ImageIcon("data/images/hexes/boring/beige_plains_0.gif")).getImage().getScaledInstance(cellWidth, getHeight(), Image.SCALE_DEFAULT));
+                    ImageIcon image = new ImageIcon(new ImageIcon(MekWarsImages.hexImage("boring/beige_plains_0.gif")).getImage().getScaledInstance(cellWidth, getHeight(), Image.SCALE_DEFAULT));
                     g.drawImage(image.getImage(), (getWidth() - image.getIconWidth()) / 2, (getHeight() - image.getIconHeight()) / 2, null, null);
                 }
 
@@ -470,7 +468,7 @@ public class MechInfo extends JPanel {
             @Override
             public void paint(Graphics g) {
                 // first draw the background image - tiled
-                ImageIcon image = new ImageIcon((new ImageIcon("data/images/hexes/boring/beige_plains_0.gif")).getImage().getScaledInstance(80, 68, Image.SCALE_DEFAULT));
+                ImageIcon image = new ImageIcon(new ImageIcon(MekWarsImages.hexImage("boring/beige_plains_0.gif")).getImage().getScaledInstance(80, 68, Image.SCALE_DEFAULT));
                 g.drawImage(image.getImage(), (getWidth() - image.getIconWidth()) / 2, (getHeight() - image.getIconHeight()) / 2, null, null);
 
                 // Now let the regular paint code do it's work
@@ -512,17 +510,7 @@ public class MechInfo extends JPanel {
     }
 
     public static Image getImageFor(Entity m, Component c) {
-
-        if (mt == null) {
-            mt = new MekTileset(new File("data/images/units/"));
-            try {
-                mt.loadFromFile("mechset.txt");
-            } catch (IOException ex) {
-                MWLogger.errLog("Unable to read data/images/units/mechset.txt");
-            }
-        }// end if(null tileset)
-        //@Salient - from what i can tell from the megamek code, passing in the component does nothing.
-        return mt.imageFor(m, -1); 
+        return MekWarsImages.unitImage(m);
     }
 
     public void setPreviewIcon(ImageIcon preview) {
@@ -576,11 +564,11 @@ public class MechInfo extends JPanel {
         	    File pathToFile = new File("./data/images/ImageMissing.png");
         	    unit = ImageIO.read(pathToFile);
         	    unit = unit.getScaledInstance(84, 72, Image.SCALE_DEFAULT);
-        	    MWLogger.errLog("incorrect image filename in mechset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
+        	    MWLogger.errLog("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
         	} 
         	catch (IOException ex2) 
         	{
-        	    MWLogger.errLog("incorrect image filename in mechset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
+        	    MWLogger.errLog("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
         	    MWLogger.errLog(ex2);
         	}
         }
