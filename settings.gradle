@@ -1,0 +1,15 @@
+rootProject.name = 'MekWarsRoot'
+
+// Same composite-build layout as MekHQ and MegaMekLab: MegaMek and its data are
+// sibling source checkouts, built together with MekWars.
+//   ../megamek  - https://github.com/MegaMek/megamek
+//   ../mm-data  - https://github.com/MegaMek/mm-data
+includeBuild('../mm-data')
+includeBuild('../megamek')
+
+include 'MekWars'
+
+def localSettings = file('./settings_local.gradle')
+if (localSettings.exists()) {
+    apply from: localSettings
+}

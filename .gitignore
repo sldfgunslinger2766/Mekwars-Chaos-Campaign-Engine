@@ -17,3 +17,8 @@
 *.iml.local
 /.upgrade-backup/
 logs/
+# Gradle
+.gradle/
+build/
+/settings_local.gradle
+/properties_local.gradle

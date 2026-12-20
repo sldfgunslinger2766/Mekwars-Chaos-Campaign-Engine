@@ -1,0 +1,412 @@
+import java.time.LocalDateTime
+
+// MekWars build, set up like the MegaMek, MekHQ and MegaMekLab builds (root project
+// MekWarsRoot, this MekWars subproject, MegaMek and mm-data as included builds).
+//
+// MekWars differs from those projects in one way: it ships several programs from
+// one source tree. The source set is compiled once and the MekWars jars are cut
+// from it by package. They are packaged into two distributions:
+//   server: MekWarsServer.jar, PlanetDatConverter.jar, MekWarsTracker.jar, HPGNet.jar
+//   client: MekWarsClient.jar, MekWarsAdmin.jar, MekWarsDed.jar,
+//           MekWarsOpEditor.jar, MekWarsAutoUpdate.jar
+//
+//   gradlew :MekWars:jars            all MekWars jars (build/libs)
+//   gradlew :MekWars:installServerDist / installClientDist
+//                                    unpacked distributions in build/install/
+//   gradlew :MekWars:serverDistTar / clientDistTar
+//                                    release archives in build/distributions/
+//   gradlew :MekWars:runServer / runClient
+//   gradlew :MekWars:test
+
+plugins {
+    id 'application'
+    id 'edu.sc.seis.launch4j' version '4.0.0'
+    id 'jacoco'
+    id 'java'
+    id 'checkstyle'
+    id 'com.diffplug.spotless' version '8.10.1'
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = true
+    reproducibleFileOrder = true
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+        resources {
+            srcDirs = ['resources']
+        }
+    }
+    test {
+        java {
+            srcDirs = ['unittests']
+        }
+        resources {
+            srcDirs = ['testresources']
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.deprecation = true
+}
+
+ext {
+    // The one set of JVM options for every MekWars launch: run tasks, start scripts and the
+    // Windows launchers (*.l4j.ini). MekWars runs MegaMek's server, client and bots in the
+    // same JVM, so these match MegaMek's mmJvmOptions.
+    mwJvmOptions = [
+            '-Xmx4096m',
+            '--add-opens',
+            'java.base/java.util=ALL-UNNAMED',
+            '--add-opens',
+            'java.base/java.util.concurrent=ALL-UNNAMED',
+            '-Dsun.awt.disablegrab=true',
+            // Windows: draw glyphs with the JDK rasterizer, not GDI (see MegaMek's mmJvmOptions).
+            '-Dsun.java2d.font.scaler=jdk',
+            // See MegaMek's mmJvmOptions (Java4Shell, CVE-2026-114938).
+            '-XX:-UseBASE64Intrinsics'
+    ]
+
+    mmDir = "${rootDir}/../megamek"
+    mmDataDir = "${rootDir}/../mm-data"
+
+    Properties mmVersionProperties = new Properties()
+    file("${mmDir}/megamek/resources/Version.properties").withInputStream { mmVersionProperties.load(it) }
+    megamekVersion = String.format('%d.%02d.%02d',
+            Integer.parseInt(mmVersionProperties.getProperty('major')),
+            Integer.parseInt(mmVersionProperties.getProperty('minor')),
+            Integer.parseInt(mmVersionProperties.getProperty('patch')))
+}
+
+dependencies {
+    // Resolved from the ../megamek included build (see settings.gradle).
+    implementation "org.megamek:megamek:${megamekVersion}"
+
+    // Used directly by MekWars code; same versions as MegaMek's build.
+    implementation 'com.thoughtworks.xstream:xstream:1.4.21'
+    implementation 'jakarta.annotation:jakarta.annotation-api:3.0.0'
+
+    // Server
+    implementation('org.quartz-scheduler:quartz:2.2.3') {
+        // Only needed for Quartz's JDBC job store; MekWars uses the RAM job store.
+        exclude group: 'c3p0', module: 'c3p0'
+    }
+    implementation 'org.quartz-scheduler:quartz-jobs:2.2.3'
+    implementation 'org.apache.httpcomponents:httpclient:4.5.5'
+    implementation 'org.apache.httpcomponents:httpcore:4.4.9'
+    implementation 'org.jsoup:jsoup:1.5.2'
+    implementation 'org.ostermiller:utils:1.07.00'
+
+    // HPGNet
+    implementation 'com.google.code.gson:gson:2.8.2'
+    implementation 'com.google.guava:guava:24.0-jre'
+
+    // Admin
+    implementation 'org.jdatepicker:jdatepicker:1.3.4'
+
+    // Not published to Maven Central; kept in lib/.
+    implementation fileTree(dir: 'lib', include: '*.jar')
+
+    testImplementation 'org.junit.platform:junit-platform-launcher:6.0.3'
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.0.3'
+}
+
+application {
+    mainClass = 'mekwars.server.MWServ'
+    applicationDefaultJvmArgs = mwJvmOptions
+}
+
+// The application plugin's single-program jar, scripts and distribution are not used:
+// MekWars builds its own jars, start scripts and server/client distributions below.
+tasks.named('jar') { enabled = false }
+tasks.named('startScripts') { enabled = false }
+tasks.named('distTar') { enabled = false }
+tasks.named('distZip') { enabled = false }
+tasks.named('installDist') { enabled = false }
+
+// Runtime library jars shipped in lib/, i.e. everything on the runtime classpath except
+// MegaMek.jar, which sits next to the MekWars jars (MegaMek expects its data/ and mmconf/
+// in the working directory, so MekWars programs run from the distribution folder).
+FileCollection runtimeLibs() {
+    return sourceSets.main.runtimeClasspath.filter { it.name.endsWith('.jar') && it.name != 'MegaMek.jar' }
+}
+FileCollection megamekJar() {
+    return sourceSets.main.runtimeClasspath.filter { it.name == 'MegaMek.jar' }
+}
+
+// Defines a jar cut from the compiled classes by package.
+//   classPathPrefix: jars listed before lib/* in the manifest Class-Path (null: no Class-Path)
+def mekwarsJar(String taskName, String fileName, String mainClassName, List<String> classPathPrefix,
+               List<String> includePatterns, List<String> excludePatterns = []) {
+    tasks.register(taskName, Jar) {
+        group = 'mekwars'
+        description = "Builds ${fileName}"
+        archiveFileName = fileName
+        from(sourceSets.main.output) {
+            include includePatterns
+            exclude excludePatterns
+        }
+        def libs = runtimeLibs()
+        inputs.files(libs)
+        manifest {
+            if (mainClassName != null) {
+                attributes 'Main-Class': mainClassName
+            }
+            if (classPathPrefix != null) {
+                attributes 'Class-Path': (classPathPrefix + libs.files.collect { "lib/${it.name}" }.sort()).join(' ')
+                attributes 'Add-Opens': 'java.base/java.util java.base/java.util.concurrent'
+            }
+            attributes 'Implementation-Title': fileName - '.jar'
+            attributes 'Implementation-Version': project.version
+            attributes 'Build-Date': LocalDateTime.now()
+        }
+    }
+}
+
+// Same package filters as the former Ant build.
+mekwarsJar('serverJar', 'MekWarsServer.jar', 'mekwars.server.MWServ', ['MegaMek.jar'],
+        ['mekwars/common/**', 'mekwars/server/**', 'mekwars/client/**'],
+        ['mekwars/admin/**', 'mekwars/dedicatedhost/**'])
+mekwarsJar('planetDatConverterJar', 'PlanetDatConverter.jar',
+        'mekwars.server.campaign.tools.PlanetDatConverter.PlanetDatConverter', ['MekWarsServer.jar'],
+        ['mekwars/common/**', 'mekwars/server/**'])
+mekwarsJar('trackerJar', 'MekWarsTracker.jar', 'mekwars.tracker.MWTracker', [],
+        ['mekwars/tracker/**'])
+mekwarsJar('hpgNetJar', 'HPGNet.jar', 'mekwars.hpgnet.HPGNet', [],
+        ['mekwars/hpgnet/**'])
+mekwarsJar('clientJar', 'MekWarsClient.jar', 'mekwars.client.MWClient',
+        ['MegaMek.jar', 'MekWarsAdmin.jar', 'MekWarsOpEditor.jar'],
+        ['mekwars/client/**', 'mekwars/common/**'],
+        ['mekwars/server/**', 'mekwars/admin/**', 'mekwars/dedicatedhost/**'])
+mekwarsJar('adminJar', 'MekWarsAdmin.jar', null, null,
+        ['mekwars/admin/**', 'mekwars/common/**'],
+        ['mekwars/server/**', 'mekwars/client/**', 'mekwars/dedicatedhost/**'])
+mekwarsJar('dedJar', 'MekWarsDed.jar', 'mekwars.dedicatedhost.MWDedHost', ['MegaMek.jar'],
+        ['mekwars/dedicatedhost/**', 'mekwars/common/**'],
+        ['mekwars/server/**', 'mekwars/client/**', 'mekwars/admin/**'])
+mekwarsJar('opEditorJar', 'MekWarsOpEditor.jar', 'mekwars.operationsEditor.MainOperations', null,
+        ['mekwars/operationsEditor/**', 'mekwars/common/campaign/operations/**',
+         'mekwars/common/util/SpringLayoutHelper*', 'mekwars/common/flags/**', 'mekwars/common/CampaignData*',
+         'mekwars/common/TerrainProvider*', 'mekwars/common/util/MWLogger*', 'mekwars/common/VerticalLayout*'],
+        ['mekwars/server/**', 'mekwars/admin/**', 'mekwars/dedicatedhost/**', 'mekwars/hpgnet/**'])
+mekwarsJar('autoUpdateJar', 'MekWarsAutoUpdate.jar', 'mekwars.updaters.MekWarsAutoUpdate', null,
+        ['mekwars/updaters/**'])
+
+def serverJars = ['serverJar', 'planetDatConverterJar', 'trackerJar', 'hpgNetJar']
+def clientJars = ['clientJar', 'adminJar', 'dedJar', 'opEditorJar', 'autoUpdateJar']
+
+tasks.register('jars') {
+    group = 'mekwars'
+    description = 'Builds all MekWars jars'
+    dependsOn serverJars + clientJars
+}
+
+assemble {
+    dependsOn 'jars'
+}
+
+// Start scripts (bin/) and Windows launchers for the two main programs.
+def programs = [
+        server: [name: 'MekWarsServer', mainClass: 'mekwars.server.MWServ', jarTask: 'serverJar',
+                 headerType: 'console', distDir: 'server-dist'],
+        client: [name: 'MekWarsClient', mainClass: 'mekwars.client.MWClient', jarTask: 'clientJar',
+                 headerType: 'gui', distDir: 'client-dist'],
+]
+
+programs.each { key, p ->
+    tasks.register("${key}StartScripts", CreateStartScripts) {
+        group = 'mekwars'
+        description = "Creates the bin/ start scripts for ${p.name}"
+        applicationName = p.name
+        mainClass = p.mainClass
+        defaultJvmOpts = mwJvmOptions
+        outputDir = layout.buildDirectory.dir("scripts/${key}").get().asFile
+        classpath = files(tasks.named(p.jarTask)) + megamekJar() + runtimeLibs()
+    }
+
+    tasks.register("${key}Exe", edu.sc.seis.launch4j.tasks.Launch4jLibraryTask) {
+        group = 'mekwars'
+        description = "Creates ${p.name}.exe"
+        outfile = "${p.name}.exe"
+        // One folder per program; the plugin also copies the program's jars into <outputDir>/lib.
+        outputDir = "launch4j/${key}"
+        mainClassName = p.mainClass
+        jarTask = tasks.named(p.jarTask).get()
+        headerType = p.headerType
+        icon = "${projectDir}/client-dist/data/images/misc/megamek.ico"
+        windowTitle = p.name
+        internalName = p.name
+        productName = p.name
+        companyName = 'MekWars'
+        jreMinVersion = '21'
+        dontWrapJar = true
+        downloadUrl = 'https://adoptium.net/'
+        messagesJreVersionError = 'MekWars requires a Java Runtime of version 21 or higher. https://adoptium.net/'
+        messagesJreNotFoundError = 'MekWars requires Java 21. Installation instructions: https://adoptium.net/'
+    }
+
+    // JVM options for the .exe launcher, the same list as the start scripts.
+    tasks.register("${key}L4jIni") {
+        group = 'mekwars'
+        description = "Writes ${p.name}.l4j.ini"
+        def out = layout.buildDirectory.file("l4jini/${key}/${p.name}.l4j.ini")
+        outputs.file(out)
+        doLast {
+            out.get().asFile.text = "# Launch4j runtime config\n" +
+                    "# you can add arguments here that will be processed by the JVM at runtime\n" +
+                    mwJvmOptions.join('\n') + '\n'
+        }
+    }
+}
+
+distributions {
+    server {
+        distributionBaseName = 'MekWarsServer'
+        contents {
+            // Program jars and MegaMek.jar sit next to data/ and mmconf/ for java -jar, and
+            // in lib/ for the bin/ scripts and the .exe launcher (same layout as MegaMek).
+            from(serverJars.collect { tasks.named(it) })
+            from(megamekJar())
+            from(serverJars.collect { tasks.named(it) }) { into 'lib' }
+            from(megamekJar()) { into 'lib' }
+            from(runtimeLibs()) { into 'lib' }
+            from(tasks.named('serverStartScripts')) { into 'bin' }
+            from(tasks.named('serverExe')) { include '*.exe' }
+            from(tasks.named('serverL4jIni'))
+            from('server-dist') {
+                // Libraries come from the build; the old launcher scripts are replaced by
+                // bin/ and MekWarsServer.exe.
+                exclude 'lib/**', 'MegaMek.jar', 'startserver.bat'
+            }
+            duplicatesStrategy = 'exclude'
+        }
+    }
+    client {
+        distributionBaseName = 'MekWarsClient'
+        contents {
+            // Program jars and MegaMek.jar sit next to data/ and mmconf/ for java -jar, and
+            // in lib/ for the bin/ scripts and the .exe launcher (same layout as MegaMek).
+            from(clientJars.collect { tasks.named(it) })
+            from(megamekJar())
+            from(clientJars.collect { tasks.named(it) }) { into 'lib' }
+            from(megamekJar()) { into 'lib' }
+            from(runtimeLibs()) { into 'lib' }
+            from(tasks.named('clientStartScripts')) { into 'bin' }
+            from(tasks.named('clientExe')) { include '*.exe' }
+            from(tasks.named('clientL4jIni'))
+            from('client-dist') {
+                exclude 'lib/**', 'startClient.bat'
+            }
+            duplicatesStrategy = 'exclude'
+        }
+    }
+}
+
+tasks.named('serverDistTar') {
+    archiveExtension = 'tar.gz'
+    compression = Compression.GZIP
+}
+tasks.named('clientDistTar') {
+    archiveExtension = 'tar.gz'
+    compression = Compression.GZIP
+}
+tasks.named('serverDistZip') { enabled = false }
+tasks.named('clientDistZip') { enabled = false }
+
+assembleDist {
+    dependsOn 'serverDistTar', 'clientDistTar'
+}
+
+// Run from the installed distributions, so the working directory holds data/, mmconf/ and
+// lib/ exactly as in a release.
+tasks.named('run', JavaExec) {
+    dependsOn 'installServerDist'
+    workingDir = layout.buildDirectory.dir('install/MekWarsServer').get().asFile
+    classpath = files(layout.buildDirectory.file('install/MekWarsServer/MekWarsServer.jar'))
+    jvmArgs = mwJvmOptions
+}
+tasks.register('runServer') {
+    group = 'mekwars'
+    description = 'Starts the MekWars server from build/install/MekWarsServer'
+    dependsOn 'run'
+}
+tasks.register('runClient', JavaExec) {
+    group = 'mekwars'
+    description = 'Starts the MekWars client from build/install/MekWarsClient'
+    dependsOn 'installClientDist'
+    workingDir = layout.buildDirectory.dir('install/MekWarsClient').get().asFile
+    classpath = files(layout.buildDirectory.file('install/MekWarsClient/MekWarsClient.jar'))
+    mainClass = 'mekwars.client.MWClient'
+    jvmArgs = mwJvmOptions
+}
+
+checkstyle {
+    toolVersion = '13.4.0'
+    configFile = file("${rootDir}/config/checkstyle/checkstyle.xml")
+    configProperties = [
+            'suppressionFile': file("${rootDir}/config/checkstyle/checkstyle-suppressions.xml")
+    ]
+    // Report only for now: the legacy MekWars sources predate this style. Reports are in
+    // build/reports/checkstyle. Tighten to maxWarnings = 0 once the tree is cleaned up.
+    ignoreFailures = true
+}
+
+tasks.withType(Checkstyle).configureEach {
+    minHeapSize = '1g'
+    maxHeapSize = '4g'
+}
+
+// Same source hygiene checks as MegaMek and MekHQ (import order, unused imports, trailing
+// whitespace, final newline). Run explicitly with spotlessCheck / spotlessApply; until the
+// whole tree has been formatted once, only files changed since the ratchet ref are checked
+// (default master, or -PspotlessRatchetFrom=<ref>; -PspotlessFullTree for everything).
+spotless {
+    enforceCheck = false
+    if (!project.hasProperty('spotlessFullTree')) {
+        ratchetFrom project.findProperty('spotlessRatchetFrom') ?: 'master'
+    }
+    java {
+        target 'src/**/*.java', 'unittests/**/*.java'
+        importOrder('\\#', 'java|javax', '')
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+        toggleOffOn('@formatter:off', '@formatter:on')
+    }
+}
+
+test {
+    useJUnitPlatform()
+    // Match the runtime add-opens (see mwJvmOptions) so tests can exercise XStream.
+    jvmArgs '--add-opens', 'java.base/java.util=ALL-UNNAMED',
+            '--add-opens', 'java.base/java.util.concurrent=ALL-UNNAMED'
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn(test)
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+tasks.register('cleanAll') {
+    description = 'Cleans MekWars and the included MegaMek build.'
+    group = 'build'
+    dependsOn gradle.includedBuild('megamek').task(':megamek:clean')
+    dependsOn clean
+}

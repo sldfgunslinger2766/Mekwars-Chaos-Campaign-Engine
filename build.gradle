@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    Properties versionProperties = new Properties()
+    rootProject.file('MekWars/resources/Version.properties').withInputStream { versionProperties.load(it) }
+    def processedVersion = String.format('%d.%d.%d.%d',
+            Integer.parseInt(versionProperties.getProperty('major')),
+            Integer.parseInt(versionProperties.getProperty('minor')),
+            Integer.parseInt(versionProperties.getProperty('patch')),
+            Integer.parseInt(versionProperties.getProperty('revision', '0')))
+
+    if (project.hasProperty('extraVersion')) {
+        processedVersion = String.format('%s-%s', processedVersion, project.getProperty('extraVersion'))
+    }
+
+    group = 'org.mekwars'
+    version = processedVersion
+}
+
+// A properties_local.gradle file can be used to override any of the above options.
+def localProperties = file('properties_local.gradle')
+if (localProperties.exists()) {
+    apply from: localProperties
+}
