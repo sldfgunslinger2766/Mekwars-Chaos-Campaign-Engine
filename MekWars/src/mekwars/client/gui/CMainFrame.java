@@ -297,22 +297,9 @@ public class CMainFrame extends JFrame {
                     System.exit(0);
                 }
             }
-
-
-            @Override
-            public void windowGainedFocus(WindowEvent evt) {
-                for (ClientThread mmClient : mwclient.getMMClients()) {
-                    mmClient.getMegaMekController().setIgnoreKeyPresses(true);
-                }
-            }
-
-
-            @Override
-            public void windowLostFocus(WindowEvent evt) {
-                for (ClientThread mmClient : mwclient.getMMClients()) {
-                    mmClient.getMegaMekController().setIgnoreKeyPresses(false);
-                }
-            }
+            // MegaMek ignores its hotkeys while its game window is not active, so MekWars no
+            // longer needs to suppress them (the former focus handlers were never called anyway:
+            // focus events are not delivered to a listener added with addWindowListener).
         });
     }
 

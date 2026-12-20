@@ -73,16 +73,9 @@ public class Terminator
 
 	public void exit( int status )
 	{
+		// Finalization is deprecated for removal; the exit jobs are run here directly.
 		runExitJobs();
-		System.gc();
-		System.runFinalization();
 		//System.exit( status );
-	}
-
-	@Override
-	public void finalize()
-	{
-		runExitJobs();
 	}
 
 	public void runExitJobs()

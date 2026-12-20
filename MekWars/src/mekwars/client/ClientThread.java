@@ -276,7 +276,8 @@ public class ClientThread extends Thread implements CloseClientListener {
 
                         if ((mwclient.getBuildingTemplate() != null) && (mwclient.getBuildingTemplate().getTotalBuildings() > 0)) {
                             ArrayList<BuildingTemplate> buildingList = generateRandomBuildings(mySettings, mwclient.getBuildingTemplate());
-                            mySettings.setBoardBuildings(buildingList);
+                            mySettings.getBoardBuildings().clear();
+                            mySettings.getBoardBuildings().addAll(buildingList);
                         } else if (!env.getCityType().equalsIgnoreCase("NONE")) {
                             mySettings.setRoadParam(0);
                             mySettings.setCityParams(env.getRoads(), env.getCityType(), env.getMinCF(), env.getMaxCF(), env.getMinFloors(), env.getMaxFloors(), env.getCityDensity(), env.getTownSize());
@@ -342,7 +343,8 @@ public class ClientThread extends Thread implements CloseClientListener {
 
                     if ((mwclient.getBuildingTemplate() != null) && (mwclient.getBuildingTemplate().getTotalBuildings() > 0)) {
                         ArrayList<BuildingTemplate> buildingList = generateRandomBuildings(mySettings, mwclient.getBuildingTemplate());
-                        mySettings.setBoardBuildings(buildingList);
+                        mySettings.getBoardBuildings().clear();
+                        mySettings.getBoardBuildings().addAll(buildingList);
                     } else if (!env.getCityType().equalsIgnoreCase("NONE")) {
                         mySettings.setRoadParam(0);
                         mySettings.setCityParams(env.getRoads(), env.getCityType(), env.getMinCF(), env.getMaxCF(), env.getMinFloors(), env.getMaxFloors(), env.getCityDensity(), env.getTownSize());

@@ -34,6 +34,7 @@
 
 package mekwars.client.gui.dialog;
 
+import mekwars.client.gui.MekSummarySorts;
 import mekwars.common.util.MekSummaryLookup;
 import megamek.client.ui.util.ViewFormatting;
 import java.awt.BorderLayout;
@@ -89,7 +90,6 @@ import megamek.common.equipment.EquipmentType;
 import megamek.common.loaders.MekFileParser;
 import megamek.common.loaders.MekSummary;
 import megamek.common.loaders.MekSummaryCache;
-import megamek.common.comparators.MekSummaryComparator;
 import megamek.client.ui.entityreadout.EntityReadout;
 import megamek.common.equipment.MiscType;
 import megamek.common.equipment.Mounted;
@@ -559,7 +559,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
     }
 
     private void sortMechs() {
-        Arrays.sort(mechsCurrent, new MekSummaryComparator(chSort.getSelectedIndex()));
+        Arrays.sort(mechsCurrent, MekSummarySorts.byIndex(chSort.getSelectedIndex()));
         defaultModel.clear();
         try {
             mechList.setEnabled(false);

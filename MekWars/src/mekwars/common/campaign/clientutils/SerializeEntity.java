@@ -138,8 +138,8 @@ public class SerializeEntity{
 			else if (e instanceof MekWarrior) {
 				MekWarrior mw = (MekWarrior)e;
 				result.append("MW*");
-				result.append(mw.getOriginalRideExternalId() + "*");
-				result.append(mw.getPickedUpByExternalId() + "*");
+				result.append(originalRideExternalId(mw) + "*");
+				result.append(mw.getPickedUpByExternalIdAsString() + "*");
 				result.append(mw.isDestroyed()+"*");
 			}
 			
@@ -157,8 +157,8 @@ public class SerializeEntity{
 			//(InProgressUpdate) to the server.
 			if (e instanceof MekWarrior) {
 				MekWarrior mw = (MekWarrior)e;
-				result.append("MW*" + mw.getOriginalRideExternalId() + "*");
-				result.append(mw.getPickedUpByExternalId() + "*");
+				result.append("MW*" + originalRideExternalId(mw) + "*");
+				result.append(mw.getPickedUpByExternalIdAsString() + "*");
 				result.append(mw.isDestroyed()+"*");
 			} 
 			
@@ -184,5 +184,22 @@ public class SerializeEntity{
 		} //end else(un-full status)
 		
 		return result.toString();
+	}
+
+	/**
+	 * The MekWars unit id of the unit a MekWarrior ejected from. MegaMek 0.51 deprecates its own
+	 * original-ride external id getters, so the ride is looked up by its game id instead; entities
+	 * created by MegaMek carry UUID external ids, which are reported as -1 as elsewhere in this class.
+	 */
+	private static String originalRideExternalId(MekWarrior mw) {
+		Entity ride = (mw.getGame() == null) ? null : mw.getGame().getEntityFromAllSources(mw.getOriginalRideId());
+		if (ride == null) {
+			return "-1";
+		}
+		try {
+			return Integer.toString(ride.getExternalId());
+		} catch (NumberFormatException ex) {
+			return "-1";
+		}
 	}
 }

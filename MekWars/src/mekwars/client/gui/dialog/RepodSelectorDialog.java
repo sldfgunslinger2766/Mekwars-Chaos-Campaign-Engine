@@ -34,6 +34,7 @@
 
 package mekwars.client.gui.dialog;
 
+import mekwars.client.gui.MekSummarySorts;
 import megamek.client.ui.util.ViewFormatting;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -76,7 +77,6 @@ import megamek.common.units.Entity;
 import megamek.common.loaders.MekFileParser;
 import megamek.common.loaders.MekSummary;
 import megamek.common.loaders.MekSummaryCache;
-import megamek.common.comparators.MekSummaryComparator;
 import megamek.client.ui.entityreadout.EntityReadout;
 import megamek.common.loaders.EntityLoadingException;
 
@@ -297,7 +297,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
     }
 
     private void sortMechs() {
-        Arrays.sort(mechsCurrent, new MekSummaryComparator(0));
+        Arrays.sort(mechsCurrent, MekSummarySorts.byIndex(MekSummarySorts.CHASSIS));
         defaultModel.clear();
 
         for (int x = 0; x < mechsCurrent.length; x++) {
