@@ -278,6 +278,24 @@ programs.each { key, p ->
     }
 }
 
+// MegaMek's data/ and mmconf/ as staged by the MegaMek build from mm-data (the same subset
+// MegaMek ships). They are copied before the MekWars dist folders so that, with
+// duplicatesStrategy 'exclude', current MegaMek files win over stale copies of MegaMek data in
+// client-dist/server-dist; MekWars-only files are still added.
+def megamekStagedData = { CopySpec spec, List<String> dataExcludes ->
+    spec.from("${mmDir}/megamek/data") {
+        into 'data'
+        exclude '**/*.cache'
+        exclude dataExcludes
+    }
+    spec.from("${mmDir}/megamek/mmconf") {
+        into 'mmconf'
+        // User settings that MegaMek creates at runtime.
+        exclude 'clientsettings.xml', 'gameoptions.xml', '*.preferences', 'recent-advanced-searches.json',
+                'recent_boards.yml', 'searches/*.json'
+    }
+}
+
 distributions {
     server {
         distributionBaseName = 'MekWarsServer'
@@ -292,6 +310,8 @@ distributions {
             from(tasks.named('serverStartScripts')) { into 'bin' }
             from(tasks.named('serverExe')) { include '*.exe' }
             from(tasks.named('serverL4jIni'))
+            // The server needs unit files, boards and the rest, but not MegaMek's art and sound.
+            megamekStagedData(delegate, ['images/**', 'sounds/**', 'fonts/**'])
             from('server-dist') {
                 // Libraries come from the build; the old launcher scripts are replaced by
                 // bin/ and MekWarsServer.exe.
@@ -317,12 +337,19 @@ distributions {
             from(tasks.named('clientStartScripts')) { into 'bin' }
             from(tasks.named('clientExe')) { include '*.exe' }
             from(tasks.named('clientL4jIni'))
+            megamekStagedData(delegate, [])
             from('client-dist') {
                 exclude 'lib/**', 'startClient.bat'
             }
             duplicatesStrategy = 'exclude'
         }
     }
+}
+
+// The staged MegaMek data is produced by the MegaMek build; plain directory copies carry no task
+// dependency, so add it to every task that assembles a distribution.
+['installServerDist', 'serverDistTar', 'installClientDist', 'clientDistTar'].each { name ->
+    tasks.named(name) { dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles') }
 }
 
 tasks.named('serverDistTar') {
