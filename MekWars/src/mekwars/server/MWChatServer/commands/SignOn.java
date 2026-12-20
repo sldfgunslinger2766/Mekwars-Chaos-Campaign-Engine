@@ -21,7 +21,7 @@
  */ 
 package mekwars.server.MWChatServer.commands;
 
-import mekwars.common.util.MWLogger;
+import megamek.logging.MMLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.server.ServerWrapper;
 import mekwars.server.MWChatServer.MWChatClient;
@@ -36,6 +36,8 @@ import mekwars.server.campaign.CampaignMain;
 //sigon name password [protocol_version [chat_color]]
 
 public class SignOn extends CommandBase implements ICommands {
+    private static final MMLogger LOGGER = MMLogger.create(SignOn.class);
+
 	
 	private int nobody_id = 0;
 	
@@ -121,13 +123,13 @@ public class SignOn extends CommandBase implements ICommands {
 			return true;
 			
 		} catch (NullPointerException NPE) {
-			MWLogger.errLog("Sign On Error");
-			MWLogger.errLog(NPE);
+			LOGGER.error("Sign On Error");
+			LOGGER.error("", NPE);
 		} catch (Exception e) {//even though access is denied, find an acceptable nobody
 			
 			if (e.getMessage() == null) {
-				MWLogger.errLog("Sign On Error: Null exception message");
-				MWLogger.errLog(e);
+				LOGGER.error("Sign On Error: Null exception message");
+				LOGGER.error("", e);
 			}
 			
 			else if (e.getMessage().equals(ACCESS_DENIED)){
@@ -142,7 +144,7 @@ public class SignOn extends CommandBase implements ICommands {
 				return this.process(client, args);
 			}
 			else{
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 			String userId = client.getUserId();
 			//client.setUserId(null);

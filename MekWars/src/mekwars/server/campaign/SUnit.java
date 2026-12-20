@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign;
 
+import megamek.logging.MMLogger;
 import mekwars.common.util.MekSummaryLookup;
 import megamek.common.Configuration;
 import megamek.common.loaders.MULParser;
@@ -43,7 +44,6 @@ import mekwars.common.campaign.pilot.skills.PilotSkill;
 import mekwars.common.campaign.targetsystems.TargetSystem;
 import mekwars.common.campaign.targetsystems.TargetTypeNotImplementedException;
 import mekwars.common.campaign.targetsystems.TargetTypeOutOfBoundsException;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitUtils;
 import megamek.common.equipment.AmmoType;
@@ -79,6 +79,8 @@ import mekwars.server.util.QuirkHandler;
  */
 
 public final class SUnit extends Unit implements Comparable<SUnit> {
+    private static final MMLogger LOGGER = MMLogger.create(SUnit.class);
+
 
     // VARIABLES
     private Integer BV = 0;
@@ -720,8 +722,8 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 
             return s;
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
-            MWLogger.errLog("Unable to Load SUnit: " + s);
+            LOGGER.error("", ex);
+            LOGGER.error("Unable to Load SUnit: " + s);
             // the unit should still be good return what did get set
             return s;
         }
@@ -1123,7 +1125,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                      * missing unit. Either way, need to set up and return a
                      * failsafe unit.
                      */
-                    MWLogger.errLog("Error loading: " + Filename);
+                    LOGGER.error("Error loading: " + Filename);
 
                     try {
                         ent = UnitUtils.createOMG();// new MechFileParser(new
@@ -1133,8 +1135,8 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                          * Can't even find the default unit file. Are all the
                          * .zip files missing? Misnamed? Read access is denied?
                          */
-                        MWLogger.errLog("Unable to find default unit file. Server Exiting");
-                        MWLogger.errLog(exep);
+                        LOGGER.error("Unable to find default unit file. Server Exiting");
+                        LOGGER.error("", exep);
                         System.exit(1);
                     }
                 }
@@ -1290,8 +1292,8 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             loadedUnits = new MULParser(entityFile, null).getEntities();
             loadedUnits.trimToSize();
         } catch (Exception ex) {
-            MWLogger.errLog("Unable to load file " + entityFile.getName());
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to load file " + entityFile.getName());
+            LOGGER.error("", ex);
             return mulUnits;
         }
 
@@ -1442,7 +1444,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 		
 		if (refigureWeightClass) {
 			cm.setWeightclass(cm.getEntity().getWeightClass());
-			MWLogger.debugLog("Setting " + cm.getEntity().getModel() + " to weight class " + cm.getEntity().getWeightClass());
+			LOGGER.debug("Setting " + cm.getEntity().getModel() + " to weight class " + cm.getEntity().getWeightClass());
 		}
 		
 		SPilot pilot = null;

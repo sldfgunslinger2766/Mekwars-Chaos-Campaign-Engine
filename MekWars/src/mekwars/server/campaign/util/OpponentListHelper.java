@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.util;
 
+import megamek.logging.MMLogger;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.Iterator;
@@ -24,7 +25,6 @@ import java.util.Vector;
 
 import mekwars.common.House;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
@@ -48,6 +48,8 @@ import mekwars.server.campaign.operations.newopmanager.I_OperationManager;
  */
 
 public class OpponentListHelper {
+    private static final MMLogger LOGGER = MMLogger.create(OpponentListHelper.class);
+
 
 	//VARIABLES
 	private SPlayer searchPlayer;
@@ -119,8 +121,8 @@ public class OpponentListHelper {
 						if (p1.equals(p2))
 							continue playersLoop;
 					} catch (Exception e) {
-						MWLogger.errLog("Exception while checking players' IPs in OLH.");
-						MWLogger.errLog(e);
+						LOGGER.error("Exception while checking players' IPs in OLH.");
+						LOGGER.error("", e);
 					}
 				}
 

@@ -16,10 +16,10 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.DefaultServerOptions;
@@ -34,6 +34,8 @@ import mekwars.server.campaign.commands.Command;
  * off so that they have to update right away.
  */
 public class ForceUpdateCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(ForceUpdateCommand.class);
+
 	
 	int accessLevel = IAuthenticator.MODERATOR;
 	public int getExecutionLevel(){return accessLevel;}
@@ -102,7 +104,7 @@ public class ForceUpdateCommand implements Command {
 	            		CampaignMain.cm.getServer().doStoreMail(toKick+",update", Username);
 	                	Thread.sleep(120);
 	                }catch (Exception ex){
-	                    MWLogger.errLog(ex);
+	                    LOGGER.error("", ex);
 	                }
             	}
             }//end for

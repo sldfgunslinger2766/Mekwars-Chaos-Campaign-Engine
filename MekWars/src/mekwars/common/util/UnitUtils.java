@@ -16,6 +16,7 @@
 
 package mekwars.common.util;
 
+import megamek.logging.MMLogger;
 import megamek.common.equipment.ArmorType;
 import megamek.common.enums.Gender;
 import java.util.Iterator;
@@ -44,6 +45,8 @@ import megamek.common.units.Tank;
 import megamek.common.TechConstants;
 
 public class UnitUtils {
+    private static final MMLogger LOGGER = MMLogger.create(UnitUtils.class);
+
 
     // Engines
     public static final int STANDARD_ENGINE = 0;
@@ -987,8 +990,8 @@ public class UnitUtils {
             }
 
         } catch (Exception ex) {
-            MWLogger.errLog("Error in UnitUtils.isNonRepairableCrit");
-            MWLogger.errLog(ex);
+            LOGGER.error("Error in UnitUtils.isNonRepairableCrit");
+            LOGGER.error("", ex);
             return false;
         }
         return false;
@@ -1927,7 +1930,7 @@ public class UnitUtils {
                     return true;
                 }
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
                 continue;
             }
         }
@@ -2559,7 +2562,7 @@ public class UnitUtils {
             try {
                 UnitEntity = UnitUtils.createOMG();// new
             } catch (Exception exepe) {
-                MWLogger.errLog("Error unit failed to load. Exiting.");
+                LOGGER.error("Error unit failed to load. Exiting.");
                 return null;
             }
         }

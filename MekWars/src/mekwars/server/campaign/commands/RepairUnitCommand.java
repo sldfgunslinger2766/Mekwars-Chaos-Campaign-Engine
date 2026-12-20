@@ -20,9 +20,9 @@
  */
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
 import megamek.common.units.Entity;
@@ -40,6 +40,8 @@ import mekwars.server.util.RepairTrackingThread;
  * to the repair thread
  */
 public class RepairUnitCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(RepairUnitCommand.class);
+
 	
 	int accessLevel = 0;
 	String syntax = "";
@@ -215,7 +217,7 @@ public class RepairUnitCommand implements Command {
 
             if ( CampaignMain.cm.getRTT().getState() == Thread.State.TERMINATED ){
                 CampaignMain.cm.toUser("FSM|Sorry your repair order could not be processed, and the repair thread terminated. Staff was notified.",Username,false);
-                MWLogger.errLog("NOTE: Repair Thread terminated! Use the restartrepairthread command to restart. If all else fails, reboot.");
+                LOGGER.error("NOTE: Repair Thread terminated! Use the restartrepairthread command to restart. If all else fails, reboot.");
                 return;
             }
             if ( techType == UnitUtils.TECH_PILOT )
@@ -247,8 +249,8 @@ public class RepairUnitCommand implements Command {
             if ( sendDialogUpdate )
                 CampaignMain.cm.toUser("ARD|"+unitID,Username,false);
         }catch(Exception ex){
-            MWLogger.errLog("Unable to Process Repair Unit Command!");
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to Process Repair Unit Command!");
+            LOGGER.error("", ex);
         }
         
 	}//end process()

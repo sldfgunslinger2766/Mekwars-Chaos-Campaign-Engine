@@ -16,6 +16,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.logging.MMLogger;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Image;
@@ -47,7 +48,6 @@ import mekwars.client.GUIClientConfig;
 import mekwars.client.MWClient;
 import mekwars.client.campaign.CUnit;
 import mekwars.client.gui.MechInfo;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.units.Entity;
 import megamek.common.Player;
@@ -60,6 +60,8 @@ import megamek.common.icons.Camouflage;
  * inner class which sets up a camo selection dialog.
  */
 public class CamoSelectionDialog extends JDialog implements ListSelectionListener, ActionListener {
+    private static final MMLogger LOGGER = MMLogger.create(CamoSelectionDialog.class);
+
 
     /**
      * 
@@ -120,7 +122,7 @@ public class CamoSelectionDialog extends JDialog implements ListSelectionListene
             }
 
         } catch (Exception e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
             dispose();
             return;
         }

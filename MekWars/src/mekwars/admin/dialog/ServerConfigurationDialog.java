@@ -18,6 +18,7 @@
 
 package mekwars.admin.dialog;
 
+import megamek.logging.MMLogger;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -82,9 +83,10 @@ import mekwars.admin.dialog.serverConfigDialogs.UnitsCardPanel;
 import mekwars.admin.dialog.serverConfigDialogs.UnitsPanel;
 import mekwars.admin.dialog.serverConfigDialogs.VotingPanel;
 import mekwars.client.MWClient;
-import mekwars.common.util.MWLogger;
 
 public final class ServerConfigurationDialog implements ActionListener {
+    private static final MMLogger LOGGER = MMLogger.create(ServerConfigurationDialog.class);
+
 
     private final static String okayCommand = "okay";
     private final static String cancelCommand = "cancel";
@@ -314,7 +316,7 @@ public final class ServerConfigurationDialog implements ActionListener {
 
                 key = checkBox.getName();
                 if (key == null) {
-                    MWLogger.errLog("Null Checkbox: " + checkBox.getToolTipText());
+                    LOGGER.error("Null Checkbox: " + checkBox.getToolTipText());
                     continue;
                 }
                 checkBox.setSelected(Boolean.parseBoolean(mwclient.getserverConfigs(key)));
@@ -324,7 +326,7 @@ public final class ServerConfigurationDialog implements ActionListener {
 
                 key = radioButton.getName();
                 if (key == null) {
-                    MWLogger.errLog("Null RadioButton: " + radioButton.getToolTipText());
+                    LOGGER.error("Null RadioButton: " + radioButton.getToolTipText());
                     continue;
                 }
                 radioButton.setSelected(Boolean.parseBoolean(mwclient.getserverConfigs(key)));
@@ -334,7 +336,7 @@ public final class ServerConfigurationDialog implements ActionListener {
 
             	key = picker.getName();
             	if (key == null) {
-            		MWLogger.errLog("Null JDatePickerImpl: " + picker.getToolTipText());
+            		LOGGER.error("Null JDatePickerImpl: " + picker.getToolTipText());
             		continue;
             	}
             	String s = mwclient.getserverConfigs(key);

@@ -14,6 +14,7 @@
 
 package mekwars.server.dataProvider.commands;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -22,7 +23,6 @@ import java.util.Date;
 
 import mekwars.common.CampaignData;
 import mekwars.common.util.BinWriter;
-import mekwars.common.util.MWLogger;
 import mekwars.server.dataProvider.ServerCommand;
 
 /**
@@ -30,6 +30,8 @@ import mekwars.server.dataProvider.ServerCommand;
  * timestamp of the current OpList.txt file.
  */
 public class OpListTimestamp implements ServerCommand {
+    private static final MMLogger LOGGER = MMLogger.create(OpListTimestamp.class);
+
 
     public void execute(Date timestamp, BinWriter out, CampaignData data) throws Exception {
     	
@@ -46,13 +48,13 @@ public class OpListTimestamp implements ServerCommand {
 				
 				oplistTimestamp = tempTime.substring(11);//remove "#Timestamp="
 			} catch (Exception e) {
-				MWLogger.infoLog("Error reading first line from OpList.txt");       
+				LOGGER.info("Error reading first line from OpList.txt");       
 			}
     	
     	}//end if(oplist exists)
     		
     	else
-    		MWLogger.infoLog("OpList.txt didn't exist. Returning falsified timestamp to requesting client.");
+    		LOGGER.info("OpList.txt didn't exist. Returning falsified timestamp to requesting client.");
        
         out.println(oplistTimestamp, "OpListTimestamp");
         out.flush();

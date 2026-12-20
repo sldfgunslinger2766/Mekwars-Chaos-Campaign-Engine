@@ -16,16 +16,18 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
 
 
 public class AddTraitCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AddTraitCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "Faction#TraitName#Skill$Skill$Skill$Skill";
@@ -57,7 +59,7 @@ public class AddTraitCommand implements Command {
 			skillList = command.nextToken();
 			confirmString = command.nextToken();
 		}catch (Exception ex){
-		    MWLogger.errLog(ex);
+		    LOGGER.error("", ex);
 		}		
 
 		//MWLogger.errLog("faction: "+faction+" Trait: "+traitName+" skills: "+skillList+" Confirm: "+confirmString);

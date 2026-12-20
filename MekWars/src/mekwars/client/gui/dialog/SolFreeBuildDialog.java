@@ -27,6 +27,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.logging.MMLogger;
 import mekwars.common.util.MekSummaryLookup;
 import megamek.common.Configuration;
 import megamek.common.loaders.MULParser;
@@ -82,7 +83,6 @@ import mekwars.common.House;
 //import common.House;
 import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.Pilot;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
 import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
@@ -93,6 +93,8 @@ import megamek.common.loaders.MekSummary;
 import megamek.common.loaders.MekSummaryCache;
 
 public class SolFreeBuildDialog extends JFrame implements ItemListener {
+    private static final MMLogger LOGGER = MMLogger.create(SolFreeBuildDialog.class);
+
 
     /**
      *
@@ -633,8 +635,8 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
                                     loadedUnits.trimToSize();
                                     frequency /= loadedUnits.size();
                                 } catch (Exception ex) {
-                                    MWLogger.errLog("Unable to load file " + entityFile.getName());
-                                    MWLogger.errLog(ex);
+                                    LOGGER.error("Unable to load file " + entityFile.getName());
+                                    LOGGER.error("", ex);
                                     continue;
                                 }
 
@@ -773,7 +775,7 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
         // System.out.println("Attempting to find ./data/buildtables/standard");
         buildTablePath = new File("./data/buildtables/standard");
         if (!buildTablePath.exists()) {
-            MWLogger.errLog("Could not find build tables.");
+            LOGGER.error("Could not find build tables.");
             return;
         }
 
@@ -994,7 +996,7 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
                     // else
                     return "<html><body>" + currU.getModelName();
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                     return "";
                 }
             case WEIGHT:
@@ -1081,7 +1083,7 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
                             }
                             return d1.compareTo(d2);
                         } catch (Exception ex) {
-                            MWLogger.errLog(ex);
+                            LOGGER.error("", ex);
                             return 0;
                         }
                     }
@@ -1282,10 +1284,10 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
                         unitEntity = new MekFileParser(new File(Configuration.unitsDir(), "Infantry.zip"), fn).getEntity();
                     } catch (Exception exc) {
                         try {
-                            MWLogger.errLog("Error loading unit: " + fn + ". Try replacing with OMG.");
+                            LOGGER.error("Error loading unit: " + fn + ". Try replacing with OMG.");
                             unitEntity = UnitUtils.createOMG();// new
                         } catch (Exception exepe) {
-                            MWLogger.errLog("Error unit failed to load. Exiting.");
+                            LOGGER.error("Error unit failed to load. Exiting.");
                             System.exit(1);
                         }
                     }

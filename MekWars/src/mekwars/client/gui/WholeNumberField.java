@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.Toolkit;
 import java.text.NumberFormat;
 import java.text.ParseException;
@@ -28,9 +29,10 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.PlainDocument;
 
-import mekwars.common.util.MWLogger;
 
 public class WholeNumberField extends JTextField {
+    private static final MMLogger LOGGER = MMLogger.create(WholeNumberField.class);
+
     /**
      * 
      */
@@ -87,7 +89,7 @@ public class WholeNumberField extends JTextField {
                     result[j++] = source[i];
                 else {
                     toolkit.beep();
-                    MWLogger.errLog("insertString: " + source[i]);
+                    LOGGER.error("insertString: " + source[i]);
                 }
             }
             super.insertString(offs, new String(result, 0, j), a);

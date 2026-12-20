@@ -28,13 +28,13 @@
 
 package mekwars.server.MWChatServer;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.SocketException;
 import java.net.SocketTimeoutException;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.commands.ICommands;
 
 /**
@@ -42,6 +42,8 @@ import mekwars.server.MWChatServer.commands.ICommands;
  * Notifies the MWChatServerLocal via the incomingMessage() method
  */
 public class ReaderThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(ReaderThread.class);
+
     protected IConnectionListener _connectionListener;
     protected BufferedReader _in;
     protected InputStream _inputStream;
@@ -56,7 +58,7 @@ public class ReaderThread extends Thread {
         try {
 			_in = new BufferedReader(new InputStreamReader(in, "UTF8"));
         } catch (Exception e) {
-        	MWLogger.errLog(e);
+        	LOGGER.error("", e);
         }
     }
     
@@ -86,7 +88,7 @@ public class ReaderThread extends Thread {
     			// including but not limited to IOException
     			// -- in particular if the message handler croaks we want to know how/why
                 pleaseStop();//potential fix for MMNET crashing issue? @urgru 4.08.06
-                MWLogger.errLog(ex); 
+                LOGGER.error("", ex); 
             }
         }
     }

@@ -15,13 +15,13 @@
  */
 package mekwars.server.util.rss;
 
+import megamek.logging.MMLogger;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 
 /**
@@ -33,6 +33,8 @@ import mekwars.server.campaign.CampaignMain;
  * @since 2018-02-18
  */
 public class Feed {
+    private static final MMLogger LOGGER = MMLogger.create(Feed.class);
+
 	private ArrayList<FeedMessage> messages = new ArrayList<FeedMessage>();
 
 	private String header;
@@ -88,7 +90,7 @@ public class Feed {
         } catch (FileNotFoundException efnf) {
             // ignore
         } catch (Exception ex) {
-            MWLogger.errLog("Problems writing the news feed");
+            LOGGER.error("Problems writing the news feed");
         }
 
         

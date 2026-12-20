@@ -16,12 +16,12 @@
 
 package mekwars.hpgnet;
 
+import megamek.logging.MMLogger;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 
-import mekwars.common.util.MWLogger;
 
 /**
  * HPGListenerThread listens for connections from MekWars servers, makes
@@ -33,6 +33,8 @@ import mekwars.common.util.MWLogger;
  *
  */
 public class HPGListenerThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(HPGListenerThread.class);
+
 	//VARIABLES
 			HPGNet hpgnet;
 			
@@ -73,7 +75,7 @@ public class HPGListenerThread extends Thread {
 					try {
 						server.close();
 					} catch (IOException e) {
-						MWLogger.errLog(e);
+						LOGGER.error("", e);
 					}
 				}
 				

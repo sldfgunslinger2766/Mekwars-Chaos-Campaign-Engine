@@ -17,11 +17,11 @@
 package mekwars.server.campaign.commands;
 
 
+import mekwars.common.util.AuditLog;
 import java.net.InetAddress;
 import java.util.StringTokenizer;
 
 import mekwars.common.House;
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.NewbieHouse;
@@ -163,7 +163,7 @@ public class EnrollCommand implements Command {
 		//tell the mods and add to the IP log
 		InetAddress ip = CampaignMain.cm.getServer().getIP(Username);
 		//MWLogger.modLog(Username + " enrolled in the campaign (IP: " + ip + ").");
-		MWLogger.ipLog("ENROLL: " + Username + " IP: " + ip);
+		AuditLog.ip("ENROLL: " + Username + " IP: " + ip);
 		CampaignMain.cm.doSendModMail("NOTE",Username + " enrolled in the campaign (IP: " + ip + ").");
 
 	}//end process()

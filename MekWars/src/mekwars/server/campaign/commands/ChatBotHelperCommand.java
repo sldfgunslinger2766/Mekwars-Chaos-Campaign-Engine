@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -28,7 +29,6 @@ import java.io.UnsupportedEncodingException;
 //import java.nio.file.StandardOpenOption;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 //import server.MWClientInfo;
 import mekwars.server.campaign.CampaignMain;
 //import server.campaign.SPlayer;
@@ -38,6 +38,8 @@ import mekwars.server.campaign.CampaignMain;
  * used for capturing chat to a file a discord bot can manipulate
  */
 public class ChatBotHelperCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(ChatBotHelperCommand.class);
+
 
 	int accessLevel = 0;
 	String syntax = "";
@@ -97,13 +99,13 @@ public class ChatBotHelperCommand implements Command {
 		}
 		catch (UnsupportedEncodingException e)
 		{
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 			//CampaignMain.cm.toUser(e.toString(),Username,true);
 
 		}
 		catch (IOException e)
 		{
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 			//CampaignMain.cm.toUser(e.toString(),Username,true);
 
 		}

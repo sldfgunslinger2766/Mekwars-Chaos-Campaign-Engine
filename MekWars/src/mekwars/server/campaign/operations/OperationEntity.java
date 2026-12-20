@@ -16,11 +16,11 @@
 
 package mekwars.server.campaign.operations;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import megamek.common.interfaces.IEntityRemovalConditions;
 import megamek.common.units.Mek;
 import mekwars.server.campaign.CampaignMain;
@@ -29,6 +29,8 @@ import mekwars.server.campaign.SUnit;
 
 
 public class OperationEntity {
+    private static final MMLogger LOGGER = MMLogger.create(OperationEntity.class);
+
 	
 	//IVARS
 	private String ownerName;
@@ -152,8 +154,8 @@ public class OperationEntity {
     			this.setOffBoardRange(Integer.parseInt(ST.nextToken()));
         }
         catch(Exception ex){
-            MWLogger.errLog("Error while parsing the following String: "+s);
-            MWLogger.errLog(ex);
+            LOGGER.error("Error while parsing the following String: "+s);
+            LOGGER.error("", ex);
         }
 	}//end OperationEntity()
 	

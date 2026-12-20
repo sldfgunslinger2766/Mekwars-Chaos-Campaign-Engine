@@ -17,17 +17,19 @@
 
 package mekwars.client.cmd;
 
+import megamek.logging.MMLogger;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.StringTokenizer;
 
 import mekwars.client.MWClient;
-import mekwars.common.util.MWLogger;
 
 /**
  * @author Imi (immanuel.scholz@gmx.de)
  */
 public class TL extends Command {
+    private static final MMLogger LOGGER = MMLogger.create(TL.class);
+
 
 	/**
 	 * @param client
@@ -49,7 +51,7 @@ public class TL extends Command {
             out.write("\n");
             out.close();
         } catch (IOException e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
         }
 	}
 }

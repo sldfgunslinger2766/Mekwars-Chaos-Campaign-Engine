@@ -18,6 +18,9 @@ package mekwars.server;
 
 //The MegaMek.NET Master Server Application
 //@Author: Helge Richter (McWizard@gmx.de)
+import megamek.MegaMek;
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
 import java.io.File;
@@ -38,12 +41,10 @@ import java.util.StringTokenizer;
 import java.util.TimeZone;
 import java.util.Vector;
 
-import org.mekwars.libpk.logging.PKLogManager;
 
 import mekwars.common.MMGame;
 import mekwars.common.comm.Command;
 import mekwars.common.comm.ServerCommand;
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.MWChatClient;
 import mekwars.server.MWChatServer.MWChatServer;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
@@ -54,6 +55,8 @@ import mekwars.server.util.IpCountry;
 import mekwars.server.util.TrackerThread;
 
 public class MWServ {
+    private static final MMLogger LOGGER = MMLogger.create(MWServ.class);
+
 
 	// Static logging engine, and static version info.
     public static final String SERVER_VERSION = "0.8.0.0";
@@ -79,7 +82,6 @@ public class MWServ {
 	private Vector<String> factionLeaderIgnoreList = new Vector<String>(1, 1);
     private TrackerThread trackerThread;
     
-    private static MWLogger logger;
     
 	// private boolean debug = true;
 
@@ -111,8 +113,7 @@ public class MWServ {
 
 		String logFileName = "./logs/logFile.txt";
 		String errorFileName = "./logs/errorFile.txt";
-		logger = MWLogger.getInstance();
-		createLoggers();
+		MegaMek.initializeLogging("MekWars Server");
 
 		try {
 			// MWLogger.mainLog("Redirecting output to " +
@@ -120,8 +121,8 @@ public class MWServ {
 			PrintStream ps = new PrintStream(new BufferedOutputStream(new FileOutputStream(logFileName), 64));
 			System.setOut(ps);
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
-			MWLogger.errLog("Unable to redirect standard output to " + logFileName);
+			LOGGER.error("", ex);
+			LOGGER.error("Unable to redirect standard output to " + logFileName);
 		}
 
 		try {
@@ -130,15 +131,15 @@ public class MWServ {
 			PrintStream ps = new PrintStream(new BufferedOutputStream(new FileOutputStream(errorFileName), 64));
 			System.setErr(ps);
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
-			MWLogger.errLog("Unable to redirect standard error to " + errorFileName);
+			LOGGER.error("", ex);
+			LOGGER.error("Unable to redirect standard error to " + errorFileName);
 		}
 
-		MWLogger.mainLog("----- MekWars Server V " + SERVER_VERSION + " is starting up... -----");
+		LOGGER.info("----- MekWars Server V " + SERVER_VERSION + " is starting up... -----");
 		/*** Required to kick off the Server ***/
-		MWLogger.mainLog("Loading configuration...");
+		LOGGER.info("Loading configuration...");
 		loadConfig();
-		MWLogger.mainLog("Configuration loaded.");
+		LOGGER.info("Configuration loaded.");
 		/*
 		 * for (int i = 0; i < argv.length; i++) { if (argv[0].equals("debug"))
 		 * debug = false; }
@@ -147,31 +148,31 @@ public class MWServ {
 			ipToCountry = new IpCountry("./data/iplist.txt", "./data/countrynames.txt");
 		}
 
-		MWLogger.mainLog("Loading mail file...");
+		LOGGER.info("Loading mail file...");
 		mails = checkAndCreateConfig("./data/mails.txt");
-		MWLogger.mainLog("Mail file loaded.");
-		MWLogger.mainLog("Creating new campaign environment...");
+		LOGGER.info("Mail file loaded.");
+		LOGGER.info("Creating new campaign environment...");
 		campaign = new mekwars.server.campaign.CampaignMain(this);
-		MWLogger.mainLog("Environment created.");
+		LOGGER.info("Environment created.");
 
 		// Touch log files
-		MWLogger.mainLog("Initializing log subsystem. Touching log files.");
-		MWLogger.mainLog("Main channel log touched.");
-		MWLogger.gameLog("Game log touched.");
-		MWLogger.cmdLog("Command log touched.");
-		MWLogger.pmLog("Private messages (PM) log touched.");
-		MWLogger.bmLog("Black Market (BM) log touched.");
-		MWLogger.infoLog("Server info log touched.");
-		MWLogger.warnLog("Server warnings log touched.");
-		MWLogger.errLog("Server errors log touched.");
-		MWLogger.modLog("Moderators log touched.");
-		MWLogger.tickLog("Tick report log touched.");
+		LOGGER.info("Initializing log subsystem. Touching log files.");
+		LOGGER.info("Main channel log touched.");
+		AuditLog.game("Game log touched.");
+		LOGGER.error("Command log touched.");
+		AuditLog.pm("Private messages (PM) log touched.");
+		AuditLog.blackMarket("Black Market (BM) log touched.");
+		LOGGER.info("Server info log touched.");
+		LOGGER.warn("Server warnings log touched.");
+		LOGGER.error("Server errors log touched.");
+		AuditLog.mod("Moderators log touched.");
+		AuditLog.tick("Tick report log touched.");
 
 		// start the TrackerThread if using tracker
 		this.startTracker();
 		
 		//start server
-		MWLogger.mainLog("Entering main loop cycle. Starting the server...");
+		LOGGER.info("Entering main loop cycle. Starting the server...");
 		startServer(argv);
 	}
 
@@ -181,7 +182,7 @@ public class MWServ {
 			if(this.trackerThread != null) {
 				this.trackerThread.interrupt();
 			}
-			MWLogger.infoLog("Attempting to create TrackerThread in MWServ.");
+			LOGGER.info("Attempting to create TrackerThread in MWServ.");
 			TrackerThread trackT = new TrackerThread(this);
 			trackT.start();
 			this.trackerThread = trackT;
@@ -201,8 +202,8 @@ public class MWServ {
 			try {
 				config.store(new FileOutputStream("./data/serverconfig.txt"), "Server config File");
 			} catch (Exception e1) {
-				MWLogger.errLog("config file could not be read or written, defaults will be used.");
-				MWLogger.errLog(e1);
+				LOGGER.error("config file could not be read or written, defaults will be used.");
+				LOGGER.error("", e1);
 			}
 		}
 
@@ -210,36 +211,19 @@ public class MWServ {
 		loadBanIP();
 		loadISPs();
 	}
-
-	private void createLoggers() {
-        PKLogManager logger = PKLogManager.getInstance();
-        logger.addLog("infolog");
-        logger.addLog(PKLogManager.ERRORLOG);
-        logger.addLog("debuglog");
-        logger.addLog("mainlog");
-        logger.addLog("gamelog");
-        logger.addLog("resultslog");
-        logger.addLog("cmdlog");
-        logger.addLog("pmlog");
-        logger.addLog("bmlog");
-        logger.addLog("warnlog");
-        logger.addLog("modlog");
-        logger.addLog("ticklog");
-        logger.addLog("iplog");
-        logger.addLog("testlog");
-	}
+
 	
 	// this will just loop and take in info...
 	public void startServer(String[] args) {
 		if (args == null) {
-			MWLogger.infoLog("Server started without parameters");
+			LOGGER.info("Server started without parameters");
 		}
 		try {
 			myCommunicator = ServerWrapper.createServer(this);
 			myCommunicator.start();
 		} catch (Exception e) {
-			MWLogger.errLog("== PROBLEM STARTING SERVER WRAPPER ==");
-			MWLogger.errLog(e);
+			LOGGER.error("== PROBLEM STARTING SERVER WRAPPER ==");
+			LOGGER.error("", e);
 		}
 	}
 
@@ -253,8 +237,8 @@ public class MWServ {
 			fis.close();
 		} catch (Exception ex) {
 			try {
-				MWLogger.infoLog("Creating new File");
-				MWLogger.mainLog("Creating new File");
+				LOGGER.info("Creating new File");
+				LOGGER.info("Creating new File");
 				if (filename.equals("./data/mails.txt")) {
 					FileOutputStream out = new FileOutputStream(filename);
 					PrintStream p = new PrintStream(out);
@@ -263,8 +247,8 @@ public class MWServ {
 					out.close();
 				}
 			} catch (Exception e) {
-				MWLogger.errLog(e);
-				MWLogger.mainLog("No file named " + filename + " was found and cannot create one!");
+				LOGGER.error("", e);
+				LOGGER.info("No file named " + filename + " was found and cannot create one!");
 				System.exit(1);
 			}
 		}
@@ -282,7 +266,7 @@ public class MWServ {
 		MWChatClient client = myCommunicator.getClient(name);
 
 		
-		MWLogger.ipLog("Connection from " + getIP(name) + " (" + name + ")");
+		AuditLog.ip("Connection from " + getIP(name) + " (" + name + ")");
 		// Double account check
 		// Don't worry about deds or nobodies.
 		if (!originalName.startsWith("[Dedicated]") && !originalName.startsWith("Nobody")) {
@@ -389,7 +373,7 @@ public class MWServ {
 			invis = getCampaign().getPlayer(name).isInvisible();
 		}
 		MWClientInfo newUser = new MWClientInfo(originalName, getIP(name), System.currentTimeMillis(), status, invis);
-		MWLogger.infoLog(originalName + " logged in from " + getIP(name).toString() + " at " + new Date(System.currentTimeMillis()).toString());
+		LOGGER.info(originalName + " logged in from " + getIP(name).toString() + " at " + new Date(System.currentTimeMillis()).toString());
 
 		// Double IP Check
 		if (!originalName.startsWith("[Dedicated]")) {
@@ -549,7 +533,7 @@ public class MWServ {
 		} else { 
 			sendRemoveUserToAll(name, true);
 		}
-		MWLogger.infoLog("Client " + name + "logged out.");
+		LOGGER.info("Client " + name + "logged out.");
 		users.remove(name.toLowerCase());
 
 		// remove his host, if he has a game open
@@ -693,15 +677,15 @@ public class MWServ {
 				}
 			} else if (task.equals("CR")) {
 				String result = st.nextToken();
-				MWLogger.gameLog("Starting report process by " + name);
-				MWLogger.gameLog(name + " reported: " + lineIn);
+				AuditLog.game("Starting report process by " + name);
+				AuditLog.game(name + " reported: " + lineIn);
 				getCampaign().doProcessAutomaticReport(result, name);
 			} else if (task.equals("IPU")) {// InProgressUpdate
 				String result = st.nextToken();
 				getCampaign().addInProgressUpdate(result, name);
 			} else {
 				clientSend("CH|Unknown command. Please make sure your client is up to date.", name);
-				MWLogger.warnLog("Got a strange command, " + task + ", from " + name);
+				LOGGER.warn("Got a strange command, " + task + ", from " + name);
 			}
 		} catch (Exception ex) {
 			// The GB doesn't arrive at the server because of the client
@@ -710,15 +694,15 @@ public class MWServ {
 				// Most propably an out of date client. Send him the request to
 				// update
 				clientSend("CH|Your Client sent a false packet or caused a server error. You probably entered an illegal server command.", name);
-				MWLogger.errLog("False packet/illegal command (from " + name + "):");
-				MWLogger.errLog(ex);
+				LOGGER.error("False packet/illegal command (from " + name + "):");
+				LOGGER.error("", ex);
 			}
 		}
 	}
 
 	public void statusMessage() {
-		MWLogger.mainLog("Open Games: " + games.size());
-		MWLogger.infoLog("Open Games: " + games.size());
+		LOGGER.info("Open Games: " + games.size());
+		LOGGER.info("Open Games: " + games.size());
 	}
 
 	private void doCloseGame(MMGame game) {
@@ -747,7 +731,7 @@ public class MWServ {
 					String player = dis.readLine();
 					if (player.equalsIgnoreCase(name)) {
 						String provderName = newFile.getName().substring(0, newFile.getName().lastIndexOf(".prv"));
-						MWLogger.errLog("Provider: " + provderName);
+						LOGGER.error("Provider: " + provderName);
 						ISPlog.put(provderName, time);
 						in.close();
 						dis.close();
@@ -766,16 +750,16 @@ public class MWServ {
 
 	public void sendRemoveUserToAll(String name, boolean userGone, String ip) {
 		if (userGone && ip != null) {
-			MWLogger.infoLog(name + " left the room (IP:" + ip + ").");
+			LOGGER.info(name + " left the room (IP:" + ip + ").");
 		} else if (userGone) {
-			MWLogger.infoLog(name + " left the room");
+			LOGGER.info(name + " left the room");
 		}
 		myCommunicator.broadcastComm("UG|" + getUser(name) + (userGone ? "|GONE" : ""));
 	}
 	
 	public void sendRemoveUserToAll(String name, boolean userGone) {
 		if (userGone) {
-			MWLogger.infoLog(name + " left the room.");
+			LOGGER.info(name + " left the room.");
 		}
 		myCommunicator.broadcastComm("UG|" + getUser(name) + (userGone ? "|GONE" : ""));
 	}
@@ -786,7 +770,7 @@ public class MWServ {
 
 	public void sendChat(String s) {
 		myCommunicator.broadcastComm("CH|" + s);
-		MWLogger.mainLog(s);
+		LOGGER.info(s);
 	}
 
 	// Check for new Mail
@@ -853,8 +837,8 @@ public class MWServ {
 			dis.close();
 			fis.close();
 		} catch (Exception ex) {
-			MWLogger.errLog("Problems reading mail file:");
-			MWLogger.errLog(ex);
+			LOGGER.error("Problems reading mail file:");
+			LOGGER.error("", ex);
 		}
 		return result;
 	}
@@ -871,8 +855,8 @@ public class MWServ {
 			p.close();
 			out.close();
 		} catch (Exception ex) {
-			MWLogger.errLog("Problems writing mail file:");
-			MWLogger.errLog(ex);
+			LOGGER.error("Problems writing mail file:");
+			LOGGER.error("", ex);
 		}
 	}
 
@@ -932,12 +916,12 @@ public class MWServ {
 
 				if (campaign.getPlayer(name) != null) {
 					if (campaign.getPlayer(target) != null) {
-						MWLogger.pmLog(name + "[" + campaign.getPlayer(name).getMyHouse().getAbbreviation() + "] -> " + target + "[" + campaign.getPlayer(target).getMyHouse().getAbbreviation() + "]: " + mailtext);
+						AuditLog.pm(name + "[" + campaign.getPlayer(name).getMyHouse().getAbbreviation() + "] -> " + target + "[" + campaign.getPlayer(target).getMyHouse().getAbbreviation() + "]: " + mailtext);
 					} else {
-						MWLogger.pmLog(name + "[" + campaign.getPlayer(name).getMyHouse().getAbbreviation() + "] -> " + target + ": " + mailtext);
+						AuditLog.pm(name + "[" + campaign.getPlayer(name).getMyHouse().getAbbreviation() + "] -> " + target + ": " + mailtext);
 					}
 				} else {
-					MWLogger.pmLog(name + " -> " + target + ": " + mailtext);
+					AuditLog.pm(name + " -> " + target + ": " + mailtext);
 				}
 
 			}
@@ -1005,7 +989,7 @@ public class MWServ {
 				doStoreMailToHashtable(null, username, txt);
 			}
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 	}
 
@@ -1048,8 +1032,8 @@ public class MWServ {
 			p.close();
 			out.close();
 		} catch (Exception e) {
-			MWLogger.errLog("Problem updating ban files:");
-			MWLogger.errLog(e);
+			LOGGER.error("Problem updating ban files:");
+			LOGGER.error("", e);
 		}
 	}
 
@@ -1095,24 +1079,24 @@ public class MWServ {
 				InetAddress ia = InetAddress.getByName(ip);
 				if (ia != null) {
 					banips.put(ia, time);
-					MWLogger.infoLog("Added " + line + " to the list of banned IPs");
-					MWLogger.mainLog("Added " + line + " to the list of banned IP's");
+					LOGGER.info("Added " + line + " to the list of banned IPs");
+					LOGGER.info("Added " + line + " to the list of banned IP's");
 				} else {
-					MWLogger.warnLog("Importing IP bans; offending line: " + line);
+					LOGGER.warn("Importing IP bans; offending line: " + line);
 				}
 			}
 			dis.close();
 			fis.close();
 		} catch (Exception ex) {
-			MWLogger.errLog("Problems with loading IP banlist:");
-			MWLogger.errLog(ex);
+			LOGGER.error("Problems with loading IP banlist:");
+			LOGGER.error("", ex);
 		}
 	}
 
 	public void loadBanPlayers() {
 		// Loading the banned players file.
 		try {
-			MWLogger.infoLog("Loading Ban Players");
+			LOGGER.info("Loading Ban Players");
 			File banFile = new File("./data/accountbans.txt");
 
 			// make the file, if its missing
@@ -1129,23 +1113,23 @@ public class MWServ {
 				String howLong = st.nextToken().trim();
 				if ((toBan != null) && (howLong != null)) {
 					banaccounts.put(toBan.toLowerCase(), howLong);
-					MWLogger.infoLog("Added " + toBan + " to the banlist (for " + howLong + ")");
-					MWLogger.mainLog("Added " + toBan + " to the banlist (for " + howLong + ")");
+					LOGGER.info("Added " + toBan + " to the banlist (for " + howLong + ")");
+					LOGGER.info("Added " + toBan + " to the banlist (for " + howLong + ")");
 				} else {
-					MWLogger.warnLog("Initial bans warning: " + toBan + " / " + howLong);
+					LOGGER.warn("Initial bans warning: " + toBan + " / " + howLong);
 				}
 			}
 			dis.close();
 			fis.close();
 		} catch (Exception ex) {
-			MWLogger.errLog("Problems reading ban file at startup!");
+			LOGGER.error("Problems reading ban file at startup!");
 		}
 	}
 
 	public void loadISPs() {
 		// Loading the ISP file.
 		try {
-			MWLogger.infoLog("Loading ISPs");
+			LOGGER.info("Loading ISPs");
 			File ispFile = new File("./data/isps.txt");
 
 			// make the file, if its missing
@@ -1162,14 +1146,14 @@ public class MWServ {
 				Long address = Long.parseLong(st.nextToken().trim());
 				if ((isp != null) && (address != null)) {
 					ISPlog.put(isp.toLowerCase(), address);
-					MWLogger.infoLog("Added " + isp + " to the ISP List");
-					MWLogger.mainLog("Added " + isp + " to the ISP List");
+					LOGGER.info("Added " + isp + " to the ISP List");
+					LOGGER.info("Added " + isp + " to the ISP List");
 				}
 			}
 			dis.close();
 			fis.close();
 		} catch (Exception ex) {
-			MWLogger.errLog("Problems reading ISP file at startup!");
+			LOGGER.error("Problems reading ISP file at startup!");
 		}
 	}
 

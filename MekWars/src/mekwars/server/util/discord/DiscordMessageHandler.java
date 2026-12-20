@@ -15,6 +15,7 @@
  */
 package mekwars.server.util.discord;
 
+import megamek.logging.MMLogger;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
@@ -27,7 +28,6 @@ import org.apache.http.client.methods.HttpPost;
 import org.apache.http.impl.client.HttpClients;
 import org.apache.http.message.BasicNameValuePair;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 
 /**
@@ -38,6 +38,8 @@ import mekwars.server.campaign.CampaignMain;
  *
  */
 public class DiscordMessageHandler {
+    private static final MMLogger LOGGER = MMLogger.create(DiscordMessageHandler.class);
+
 	private String webhookAddress = "";
 	
 	public DiscordMessageHandler() {
@@ -65,13 +67,13 @@ public class DiscordMessageHandler {
 		try {
 			httppost.setEntity(new UrlEncodedFormEntity(params, "UTF-8"));
 		} catch (UnsupportedEncodingException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 
 		try {
 			httpclient.execute(httppost);
 		} catch (IOException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 	}
 }

@@ -29,6 +29,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.logging.MMLogger;
 import megamek.common.equipment.AmmoMounted;
 import mekwars.common.util.MountedUtil;
 import mekwars.common.util.MunitionsMapper;
@@ -59,7 +60,6 @@ import mekwars.client.campaign.CUnit;
 import mekwars.common.House;
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import megamek.client.Client;
 import megamek.common.units.Aero;
@@ -85,6 +85,8 @@ import megamek.common.equipment.WeaponType;
  */
 
 public class CustomUnitDialog extends JDialog implements ActionListener {
+    private static final MMLogger LOGGER = MMLogger.create(CustomUnitDialog.class);
+
 
     /**
      *
@@ -310,7 +312,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
         panMunitions.setLayout(new SpringLayout());
         MunitionChoicePanel mcp = null;// replaced repeatedly w/i while loop
         int year = Integer.parseInt(mwclient.getserverConfigs("CampaignYear"));
-        MWLogger.errLog("Year: " + year);
+        LOGGER.error("Year: " + year);
         // int row = 0;
         int location = -1;// also repeatedly replaced
 
@@ -428,7 +430,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 }
 
                 if (!mmClient.getGame().getOptions().booleanOption("minefields") && AmmoType.canDeliverMinefield(atCheck)) {
-                	MWLogger.debugLog("Minefields disabled");
+                	LOGGER.debug("Minefields disabled");
                 	continue;
                 }
                 // MWLogger.errLog("4.Ammo: "+atCheck.getInternalName()+" MType: "+atCheck.getMunitionType());
@@ -613,8 +615,8 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 try {
                     ammoCost = mwclient.getAmmoCost(at.getInternalName());
                 } catch (Exception ex) {
-                    MWLogger.errLog("error finding cost for: " + at.getName());
-                    MWLogger.errLog(ex);
+                    LOGGER.error("error finding cost for: " + at.getName());
+                    LOGGER.error("", ex);
                 }
                 if (m.getLocation() == Entity.LOC_NONE) {
                     if (usingCrits) {
@@ -920,7 +922,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
 
             // Targeting
             int newTargetSystem = unit.getTargetSystem().getTypeByName(targetSelection.getSelectedItem().toString());
-            MWLogger.errLog("Targeting Selected: " + newTargetSystem);
+            LOGGER.error("Targeting Selected: " + newTargetSystem);
             if (newTargetSystem != unit.getTargetSystem().getCurrentType()) {
             	// Change in targeting - send server notification
             	mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setTargetSystem#" + unit.getId() + "#" + newTargetSystem);

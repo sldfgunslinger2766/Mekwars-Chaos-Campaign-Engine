@@ -20,6 +20,7 @@
  */
 package mekwars.server.campaign;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -31,7 +32,6 @@ import java.util.Vector;
 import java.util.concurrent.ConcurrentHashMap;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 
 
 /**
@@ -45,6 +45,8 @@ import mekwars.common.util.MWLogger;
  */
  
 public class BuildTable {
+    private static final MMLogger LOGGER = MMLogger.create(BuildTable.class);
+
 
 	//VARIABLES
 	public static final String STANDARD = "standard";
@@ -133,7 +135,7 @@ public class BuildTable {
 		String result = "./data/buildtables/"+dir+"/" + faction + "_" + weightclass + addon + ".txt";
 		if (!new File(result).exists()){
 			if ( !result.trim().toLowerCase().endsWith(".txt") )
-				MWLogger.errLog("Unable to find build table file "+result+" using ./data/buildtables/"+dir+"/Common_" + weightclass + addon + ".txt");
+				LOGGER.error("Unable to find build table file "+result+" using ./data/buildtables/"+dir+"/Common_" + weightclass + addon + ".txt");
 			result = "./data/buildtables/"+dir+"/Common_" + weightclass + addon + ".txt";
 		}
 		return result;
@@ -231,7 +233,7 @@ public class BuildTable {
 			}
 			result.trimToSize();
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 		return result;
 	}
@@ -254,7 +256,7 @@ public class BuildTable {
 			fos.close();
 		}
 		catch(Exception ex){
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 
 	}
@@ -299,7 +301,7 @@ public class BuildTable {
             fis.close();
 
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
         return unitHolder;
 	}

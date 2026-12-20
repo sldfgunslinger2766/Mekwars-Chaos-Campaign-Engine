@@ -16,6 +16,7 @@
 
 package mekwars.common.util;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
@@ -35,6 +36,8 @@ import org.mekwars.libpk.converters.HTML;
  * @author Imi (immanuel.scholz@gmx.de)
  */
 public class BinReader {
+    private static final MMLogger LOGGER = MMLogger.create(BinReader.class);
+
 
     private BufferedReader in;
     private boolean debug;
@@ -64,7 +67,7 @@ public class BinReader {
             if (!debug)
                 this.in.reset();
         } catch (IOException e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
             debug = false;
         }
     }

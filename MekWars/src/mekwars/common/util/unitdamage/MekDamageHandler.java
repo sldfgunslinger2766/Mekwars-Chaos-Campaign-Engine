@@ -1,12 +1,12 @@
 package mekwars.common.util.unitdamage;
 
+import megamek.logging.MMLogger;
 import megamek.common.equipment.MiscMounted;
 import megamek.common.equipment.AmmoMounted;
 import mekwars.common.util.MountedUtil;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.equipment.AmmoType;
 import megamek.common.CriticalSlot;
@@ -18,6 +18,8 @@ import megamek.common.equipment.Mounted;
 
 
 public class MekDamageHandler extends AbstractUnitDamageHandler {
+    private static final MMLogger LOGGER = MMLogger.create(MekDamageHandler.class);
+
 
 	@Override
 	public String buildDamageString(Entity unit, boolean sendAmmo) {
@@ -239,8 +241,8 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
             result.append(delimiter);
 
         } catch (Exception ex) {
-            MWLogger.errLog("Entity: " + unit.getShortNameRaw());
-            MWLogger.errLog(ex);
+            LOGGER.error("Entity: " + unit.getShortNameRaw());
+            LOGGER.error("", ex);
             return "%%-%%-%%";
         }
         return result.toString();
@@ -347,7 +349,7 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
                 }
                 unit.setCritical(location, slot, critSlot);
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
         }
 
@@ -373,7 +375,7 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
                         weapon.setShotsLeft(ammoLeft);
                     }
                 } catch (Exception ex) {
-                    MWLogger.errLog("Error while parsing ammo Moving along");
+                    LOGGER.error("Error while parsing ammo Moving along");
                 }
             }
         }

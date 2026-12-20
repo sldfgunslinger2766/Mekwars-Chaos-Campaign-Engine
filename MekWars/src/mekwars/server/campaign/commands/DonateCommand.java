@@ -21,10 +21,10 @@
  */
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
 import mekwars.server.campaign.CampaignMain;
@@ -38,6 +38,8 @@ import mekwars.server.campaign.pilot.SPilot;
  * @author Helge Richter
  */
 public class DonateCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(DonateCommand.class);
+
 	
 	int accessLevel = 0;
 	String syntax = "";
@@ -96,7 +98,7 @@ public class DonateCommand implements Command {
         if (m.getModelName().startsWith("Error") || m.getModelName().startsWith("OMG")){
             CampaignMain.cm.toUser("AM:You tried to donate an Error unit. The unit was auto-scrapped and the staff was alerted.",Username,true);
             CampaignMain.cm.doSendModMail("NOTE",Username + " tried to donate an OMG. Unit auto-scrapped. Data: " + m.getProducer());
-            MWLogger.errLog(Username + " tried to donate an OMG. Unit auto-scrapped. Data: " + m.getProducer());
+            LOGGER.error(Username + " tried to donate an OMG. Unit auto-scrapped. Data: " + m.getProducer());
             p.removeUnit(unitid, true);
             return;
         }

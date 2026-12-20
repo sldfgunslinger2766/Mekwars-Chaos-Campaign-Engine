@@ -32,13 +32,15 @@
  */
 package mekwars.server.campaign;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 
 public class AutoArmy {
+    private static final MMLogger LOGGER = MMLogger.create(AutoArmy.class);
+
 	
 	//VARIABLES
 	private Vector<SUnit> theUnits;
@@ -469,7 +471,7 @@ public class AutoArmy {
 		try {
 			v.elements();
 		} catch (Exception e) {
-			MWLogger.mainLog("AUTOARMY UNITS WERE NULL");
+			LOGGER.info("AUTOARMY UNITS WERE NULL");
 		}
 		
 		for (SUnit currU : this.getUnits()){

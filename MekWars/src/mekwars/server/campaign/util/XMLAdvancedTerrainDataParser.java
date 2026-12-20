@@ -3,6 +3,7 @@
  */
 package mekwars.server.campaign.util;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -11,7 +12,6 @@ import java.util.Hashtable;
 import java.util.StringTokenizer;
 
 import mekwars.common.AdvancedTerrain;
-import mekwars.common.util.MWLogger;
 import gd.xml.ParseException;
 import gd.xml.XMLParser;
 import gd.xml.XMLResponder;
@@ -22,6 +22,8 @@ import mekwars.server.campaign.CampaignMain;
  *
  */
 public class XMLAdvancedTerrainDataParser implements XMLResponder{
+    private static final MMLogger LOGGER = MMLogger.create(XMLAdvancedTerrainDataParser.class);
+
     private String prefix;
     String Name = "";
 
@@ -84,8 +86,8 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
             XMLParser xp = new XMLParser();
             xp.parseXML(this);
         } catch (Exception ex) {
-            MWLogger.errLog("Error parsing " + filename);
-            MWLogger.errLog(ex);
+            LOGGER.error("Error parsing " + filename);
+            LOGGER.error("", ex);
         }
     }	
     
@@ -95,7 +97,7 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
             System.out.print("  pubID = " + pubID);
         if (sysID != null)
             System.out.print("  sysID = " + sysID);
-        MWLogger.mainLog("");
+        LOGGER.info("");
     }
     
 
@@ -109,12 +111,12 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
             System.out.print("  sysID = " + sysID);
         if (notation != null)
             System.out.print("  notation = " + notation);
-        MWLogger.mainLog("");
+        LOGGER.info("");
     }
 
     public void recordElementDeclaration(String name, String content) throws ParseException {
         System.out.print(prefix + "!ELEMENT: " + name);
-        MWLogger.mainLog("  content = " + content);
+        LOGGER.info("  content = " + content);
     }
 
     public void recordAttlistDeclaration(String element, String attr, boolean notation, String type, String defmod, String def) throws ParseException {
@@ -122,7 +124,7 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
         System.out.print("  attr = " + attr);
         System.out.print("  type = " + ((notation) ? "NOTATIONS " : "") + type);
         System.out.print("  def. modifier = " + defmod);
-        MWLogger.mainLog((def == null) ? "" : "  def = " + notation);
+        LOGGER.info((def == null) ? "" : "  def = " + notation);
     }
 
     public void recordDoctypeDeclaration(String name, String pubID, String sysID) throws ParseException {
@@ -131,7 +133,7 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
             System.out.print("  pubID = " + pubID);
         if (sysID != null)
             System.out.print("  sysID = " + sysID);
-        MWLogger.mainLog("");
+        LOGGER.info("");
         prefix = "";
     }
 
@@ -141,8 +143,8 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
     }
 
     public void recordDocEnd() {
-        MWLogger.mainLog("");
-        MWLogger.mainLog("Parsing finished without error");
+        LOGGER.info("");
+        LOGGER.info("Parsing finished without error");
     }
 
     @SuppressWarnings("rawtypes")
@@ -152,7 +154,7 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
     }
 
     public void recordElementEnd(String tagName) throws ParseException {
-        MWLogger.mainLog("Advanced Terrain READ");
+        LOGGER.info("Advanced Terrain READ");
         if (tagName.equals("ADVANCEDTERRAIN")) {
             planetTerrain = new AdvancedTerrain();
         	planetTerrain.setAtmosphere(atmo);
@@ -196,7 +198,7 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
         	planetTerrain.setWindStrength(windStrength);
         	planetTerrain.setName(name);
         	planetTerrain.setDisplayName(name);
-        	MWLogger.mainLog("ADVTERRAIN: adding " + planetTerrain.getName());
+        	LOGGER.info("ADVTERRAIN: adding " + planetTerrain.getName());
             CampaignMain.cm.getData().addAdvancedTerrain(planetTerrain);
             name = "reset";
         }
@@ -215,16 +217,16 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
 
 	@Override
 	public void recordCharData(String charData) {
-		MWLogger.mainLog(prefix + charData);
+		LOGGER.info(prefix + charData);
         if (!charData.equalsIgnoreCase("")) {
-            MWLogger.mainLog(lastElement + " --> " + charData);
+            LOGGER.info(lastElement + " --> " + charData);
         } else {
             lastElement = "";
         }
 
         if (lastElement.equalsIgnoreCase("NAME")) {
             name = charData;
-            MWLogger.mainLog(name);
+            LOGGER.info(name);
         }  else if (lastElement.equalsIgnoreCase("lowtemp")) {
         	lowtemp =  Integer.parseInt(charData);
         } else if (lastElement.equalsIgnoreCase("hitemp")) {
@@ -316,13 +318,13 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
 
 	@Override
     public void recordComment(String comment) {
-        MWLogger.mainLog(prefix + "*Comment: " + comment);
+        LOGGER.info(prefix + "*Comment: " + comment);
     }
 
 	@Override
 
     public void recordPI(String name, String pValue) {
-        MWLogger.mainLog(prefix + "*" + name + " PI: " + pValue);
+        LOGGER.info(prefix + "*" + name + " PI: " + pValue);
     }
 
 

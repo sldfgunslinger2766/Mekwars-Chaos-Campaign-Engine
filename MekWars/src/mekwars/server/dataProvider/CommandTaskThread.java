@@ -16,6 +16,7 @@
 
 package mekwars.server.dataProvider;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
@@ -28,7 +29,6 @@ import java.util.Date;
 import mekwars.common.CampaignData;
 import mekwars.common.util.BinWriter;
 //import common.util.BinReader;
-import mekwars.common.util.MWLogger;
 
 
 
@@ -37,6 +37,8 @@ import mekwars.common.util.MWLogger;
  * @author Imi (immanuel.scholz@gmx.de)
  */
 public class CommandTaskThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(CommandTaskThread.class);
+
     
     private Socket client;
     private CampaignData data;
@@ -64,7 +66,7 @@ public class CommandTaskThread extends Thread {
             // timestamp is in this format
             SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
 
-            MWLogger.infoLog("DataProvider call accepted from "+client.getInetAddress());
+            LOGGER.info("DataProvider call accepted from "+client.getInetAddress());
             BinWriter out = null;
             BufferedReader in = null;
             String cmdStr = "";
@@ -80,8 +82,8 @@ public class CommandTaskThread extends Thread {
                     	//System.err.println("timeStr: "+timeStr);
                     }catch (Exception e) {
                         in.close();
-                    	MWLogger.errLog("Error getting data provider command or timestamp from client.");
-                    	MWLogger.errLog(e);
+                    	LOGGER.error("Error getting data provider command or timestamp from client.");
+                    	LOGGER.error("", e);
                     	return;
                     }//end command name try/catch
                     
@@ -91,8 +93,8 @@ public class CommandTaskThread extends Thread {
                         	out = new BinWriter(new PrintWriter(client.getOutputStream()));
                         } catch (Exception e) {
                             in.close();
-                        	MWLogger.errLog("Error in data provider while creating output stream.");
-                        	MWLogger.errLog(e);
+                        	LOGGER.error("Error in data provider while creating output stream.");
+                        	LOGGER.error("", e);
                         	return;
                         } 
                     }//end output stream if
@@ -106,8 +108,8 @@ public class CommandTaskThread extends Thread {
                     } catch (Exception e) {
                         in.close();
                         out.close();
-                    	MWLogger.errLog("Error creating dataprovider command: " + cmdStr);
-                    	MWLogger.errLog(e);
+                    	LOGGER.error("Error creating dataprovider command: " + cmdStr);
+                    	LOGGER.error("", e);
                     	return;
                     }//end command class try/catch
                    
@@ -120,14 +122,14 @@ public class CommandTaskThread extends Thread {
                     } catch (Exception e) {
                         in.close();
                         out.close();
-                    	MWLogger.errLog("Error executing dataprovider command: " + cmdStr);
-                    	MWLogger.errLog(e);
+                    	LOGGER.error("Error executing dataprovider command: " + cmdStr);
+                    	LOGGER.error("", e);
                     	return;
                     }//end execute try/catch
                     out.flush();
                 }//end While            
                 try {
-                    MWLogger.infoLog("Closing DataProvider call from "+client.getInetAddress());
+                    LOGGER.info("Closing DataProvider call from "+client.getInetAddress());
                     in.close();
                     if(out != null)
                     	out.close();
@@ -138,7 +140,7 @@ public class CommandTaskThread extends Thread {
                     client = null;
                     return;
                 }catch (Exception e) {
-                	MWLogger.errLog(e);
+                	LOGGER.error("", e);
                 	return;
                 }//end client.close() try
             }catch (SocketException se ){
@@ -150,12 +152,12 @@ public class CommandTaskThread extends Thread {
                     if(out != null)
                     	out.close();
                     client.close();
-                    MWLogger.infoLog("TimeOut DataProvider call from "+client.getInetAddress());
+                    LOGGER.info("TimeOut DataProvider call from "+client.getInetAddress());
                 }catch(Exception ex){}
                 client = null;
                 return;
             }catch (Exception ex){
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
                 return;
             }//end first try
             

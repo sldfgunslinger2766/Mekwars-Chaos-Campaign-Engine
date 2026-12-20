@@ -16,10 +16,10 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.util.Enumeration;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
 import mekwars.server.campaign.SPlayer;
@@ -27,6 +27,8 @@ import mekwars.server.campaign.SUnit;
 import mekwars.server.campaign.pilot.SPilot;
 
 public class ExchangePilotInUnitCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(ExchangePilotInUnitCommand.class);
+
 	
 	int accessLevel = 0;
 	String syntax = "";
@@ -107,7 +109,7 @@ public class ExchangePilotInUnitCommand implements Command {
 							return;
 						}
 					} catch(Exception ex){
-						MWLogger.errLog(ex);
+						LOGGER.error("", ex);
 						CampaignMain.cm.toUser("AM:Invalid Pilot try again!",Username,true);
 						return;
 					}

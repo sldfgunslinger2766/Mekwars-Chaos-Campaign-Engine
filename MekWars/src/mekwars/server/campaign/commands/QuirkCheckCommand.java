@@ -1,15 +1,18 @@
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import java.io.File;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 
 //@salient a command to make sure hosts are using same quirk files
 public class QuirkCheckCommand implements Command 
-{	
+{
+    private static final MMLogger LOGGER = MMLogger.create(QuirkCheckCommand.class);
+	
 	int accessLevel = 0;
 	String syntax = "/c quirkCheck#canon#custom";
 	public int getExecutionLevel(){return accessLevel;}
@@ -84,14 +87,14 @@ public class QuirkCheckCommand implements Command
 		if(clientCanonQuirkLength == 0L)
 		{
 			player.toSelf("AM: canon quirk file is missing!");
-			MWLogger.modLog(username + " is missing canon quirk file on client!");
+			AuditLog.mod(username + " is missing canon quirk file on client!");
 			return;
 		}
 		
 		if(clientCustomQuirkLength == 0L)
 		{
 			player.toSelf("AM: canon quirk file is missing!");
-			MWLogger.modLog(username + " is missing canon quirk file on client!");
+			AuditLog.mod(username + " is missing canon quirk file on client!");
 			return;
 		}
 				
@@ -103,7 +106,7 @@ public class QuirkCheckCommand implements Command
 		if( serverCanonQuirkLength != clientCanonQuirkLength || serverCustomQuirkLength != clientCustomQuirkLength )
 		{
 			CampaignMain.cm.doSendModMail(username, " is hosting with quirk files that do not match server!");
-			MWLogger.errLog(username + " is hosting with quirk files that do not match server!");
+			LOGGER.error(username + " is hosting with quirk files that do not match server!");
 			CampaignMain.cm.doSendErrLog(username + " is hosting with quirk files that do not match server!");
 			player.toSelf("AM: Your files do not match the server, run autoupdate before hosting a match!");			
 		}

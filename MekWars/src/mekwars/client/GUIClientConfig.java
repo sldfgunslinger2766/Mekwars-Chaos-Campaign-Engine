@@ -17,6 +17,7 @@
 
 package mekwars.client;
 
+import megamek.logging.MMLogger;
 import java.awt.Image;
 import java.io.File;
 import java.io.FileInputStream;
@@ -31,13 +32,14 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import mekwars.common.campaign.clientutils.IClientConfig;
-import mekwars.common.util.MWLogger;
 
 
 /**
  * Class for Client's configuration.
  */
 public class GUIClientConfig implements IClientConfig {
+    private static final MMLogger LOGGER = MMLogger.create(GUIClientConfig.class);
+
 
     /**
      *
@@ -74,11 +76,11 @@ public class GUIClientConfig implements IClientConfig {
                 config.load(fis);
                 fis.close();
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
                 JOptionPane.showMessageDialog(null, "Unable to load Backup config file");
             }
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             JOptionPane.showMessageDialog(null, "Unable to load main config file");
         }
 
@@ -93,7 +95,7 @@ public class GUIClientConfig implements IClientConfig {
         } catch (FileNotFoundException fnfe) {
             // Exception simply means serverdata.dat is not present.
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 
         // if a -d arg was passed, set dedicated to true
@@ -552,14 +554,14 @@ public class GUIClientConfig implements IClientConfig {
         if (!new java.io.File(imagename).isFile()) {
             // A missing file would give a broken ImageIcon (for example the old default camo
             // Flame.jpg, which is not in MegaMek's camo folder); use no image instead.
-            MWLogger.warnLog("Image not found: " + imagename);
+            LOGGER.warn("Image not found: " + imagename);
             images.remove(image);
             return;
         }
         try {
             images.put(image, new ImageIcon(new ImageIcon(imagename).getImage().getScaledInstance(width, height, Image.SCALE_DEFAULT)));
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }
 
@@ -682,8 +684,8 @@ public class GUIClientConfig implements IClientConfig {
             fos.close();
             ps.close();
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
-            MWLogger.errLog("Failed backingup config file");
+            LOGGER.error("", ex);
+            LOGGER.error("Failed backingup config file");
             return;
         }
         try {
@@ -693,8 +695,8 @@ public class GUIClientConfig implements IClientConfig {
             fos.close();
             ps.close();
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
-            MWLogger.errLog("Failed saving config file");
+            LOGGER.error("", ex);
+            LOGGER.error("Failed saving config file");
         }
     }
 

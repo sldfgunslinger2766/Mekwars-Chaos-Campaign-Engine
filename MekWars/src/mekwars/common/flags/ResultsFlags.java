@@ -1,12 +1,14 @@
 package mekwars.common.flags;
 
+import megamek.logging.MMLogger;
 import java.util.Map;
 import java.util.StringTokenizer;
 import java.util.TreeMap;
 
-import mekwars.common.util.MWLogger;
 
 public class ResultsFlags extends PlayerFlags {
+    private static final MMLogger LOGGER = MMLogger.create(ResultsFlags.class);
+
 	private Map<Integer, Integer> flagsApplyTo;
 	
 	public static final int APPLIESTO_ATTACKER = 1;
@@ -144,7 +146,7 @@ public class ResultsFlags extends PlayerFlags {
 		if (flag != -1) {
 			flags.set(flag, value);
 		} else {
-			MWLogger.errLog("Unknown Flag checked: " + name);
+			LOGGER.error("Unknown Flag checked: " + name);
 		}
 	}
 	

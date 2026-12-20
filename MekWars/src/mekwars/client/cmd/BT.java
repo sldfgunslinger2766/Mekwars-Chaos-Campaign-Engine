@@ -17,6 +17,7 @@
 	
 package mekwars.client.cmd;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -26,7 +27,6 @@ import java.util.StringTokenizer;
 
 import mekwars.client.MWClient;
 import mekwars.client.gui.CCommPanel;
-import mekwars.common.util.MWLogger;
 
 /**
  * @author Spork
@@ -35,6 +35,8 @@ import mekwars.common.util.MWLogger;
  * 
  */
 public class BT extends Command {
+    private static final MMLogger LOGGER = MMLogger.create(BT.class);
+
 
 	/**
 	 * @param client
@@ -60,7 +62,7 @@ public class BT extends Command {
 			while(folderT.hasMoreTokens()) {
 				//Token 1 is the folder
 				String dName = folderT.nextToken();
-				MWLogger.infoLog(dName);
+				LOGGER.info(dName);
 				// Token 2 is the names of the lists
 				if(folderT.hasMoreTokens()) {
 					StringTokenizer listT = new StringTokenizer(folderT.nextToken(), "*");
@@ -89,7 +91,7 @@ public class BT extends Command {
             while(folderT.hasMoreTokens()) {
                 //Token 1 is the folder
                 String dName = folderT.nextToken();
-                MWLogger.infoLog(dName);
+                LOGGER.info(dName);
                 // Token 2 is the names of the lists
                 if(folderT.hasMoreTokens()) {
                     StringTokenizer listT = new StringTokenizer(folderT.nextToken(), "*");
@@ -140,11 +142,11 @@ public class BT extends Command {
 					out.close();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
-					MWLogger.errLog(e);
+					LOGGER.error("", e);
 				}
 			} catch (FileNotFoundException e) {
 				// TODO Auto-generated catch block
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		} else if ( cmd.equalsIgnoreCase("VS") ) {
 		    mwclient.setWaiting(false);

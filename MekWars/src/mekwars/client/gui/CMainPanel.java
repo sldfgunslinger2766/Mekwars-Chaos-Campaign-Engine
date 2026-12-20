@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -36,13 +37,14 @@ import javax.swing.event.ChangeListener;
 
 import mekwars.client.MWClient;
 import mekwars.common.BMEquipment;
-import mekwars.common.util.MWLogger;
 
 /**
  * Main panel
  */
 
 public class CMainPanel extends JPanel implements ChangeListener, ComponentListener {
+    private static final MMLogger LOGGER = MMLogger.create(CMainPanel.class);
+
 	/**
      *
      */
@@ -379,7 +381,7 @@ public class CMainPanel extends JPanel implements ChangeListener, ComponentListe
 		((CBMPartsPanel)BMETabbed.getComponentAt(2)).refresh();
 		((CBMPartsPanel)BMETabbed.getComponentAt(3)).refresh();
 		}catch (Exception ex){
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 	}
 

@@ -16,10 +16,10 @@
 
 package mekwars.server.campaign.commands.leader;
 
+import mekwars.common.util.AuditLog;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.commands.Command;
@@ -74,7 +74,7 @@ public class FactionLeaderMuteCommand implements Command {
 			CampaignMain.cm.getServer().sendChat(Username + " muted " + p.getName() + " (faction mute).");
 		} else { //unmute
 			factionIgnores.remove(p.getName());
-			MWLogger.modLog(Username + " faction unmuted " + p.getName());
+			AuditLog.mod(Username + " faction unmuted " + p.getName());
 			CampaignMain.cm.doSendModMail("NOTE",Username + " faction unmuted " + p.getName());
 			CampaignMain.cm.getServer().sendChat(Username + " unmuted " + p.getName() + " (faction mute).");
 		}

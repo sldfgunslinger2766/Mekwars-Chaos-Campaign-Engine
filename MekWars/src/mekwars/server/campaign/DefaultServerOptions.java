@@ -16,9 +16,9 @@
  */
 package mekwars.server.campaign;
 
+import megamek.logging.MMLogger;
 import java.util.Properties;
 
-import mekwars.common.util.MWLogger;
 
 /**
  * @author Torren Oct 22, 2004 Loads the default settings for the server config If any configs are added please add them to this function as well as
@@ -26,6 +26,8 @@ import mekwars.common.util.MWLogger;
  * @version 2016.10.06
  */
 public class DefaultServerOptions {
+    private static final MMLogger LOGGER = MMLogger.create(DefaultServerOptions.class);
+
     private Properties defaults; // default server config
 
     protected void createDefaults() {
@@ -1481,9 +1483,9 @@ public class DefaultServerOptions {
         try {
             CampaignMain.cm.saveConfigureFile(CampaignMain.cm.getConfig(), CampaignMain.cm.getServer().getConfigParam("CAMPAIGNCONFIG"));
         } catch (Exception ex) {
-            MWLogger.errLog("Unable to save config file.");
-            MWLogger.errLog(ex);
-            MWLogger.errLog(ex.getMessage());
+            LOGGER.error("Unable to save config file.");
+            LOGGER.error("", ex);
+            LOGGER.error(ex.getMessage());
         }
     }
 

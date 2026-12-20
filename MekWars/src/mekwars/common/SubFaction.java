@@ -16,12 +16,14 @@
 
 package mekwars.common;
 
+import megamek.logging.MMLogger;
 import java.util.Properties;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 
 public class SubFaction{
+    private static final MMLogger LOGGER = MMLogger.create(SubFaction.class);
+
 	
 	private static Properties defaultSettings = new Properties();
 	private Properties factionSettings = null;
@@ -66,7 +68,7 @@ public class SubFaction{
 			if ( SubFaction.getDefault().containsKey(key) )
 				return SubFaction.getDefault().getProperty(key);
 			
-			MWLogger.errLog("Unable to find subfaction config: "+key);
+			LOGGER.error("Unable to find subfaction config: "+key);
 			return "-1";
 		}
 		

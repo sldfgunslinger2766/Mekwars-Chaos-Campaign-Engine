@@ -17,6 +17,7 @@
 
 package mekwars.admin.dialog;
 
+import megamek.logging.MMLogger;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -34,10 +35,11 @@ import javax.swing.SpringLayout;
 
 import mekwars.client.MWClient;
 import mekwars.common.House;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 
 public final class BannedAmmoDialog implements ActionListener{
+    private static final MMLogger LOGGER = MMLogger.create(BannedAmmoDialog.class);
+
 	
 	//store the client backlink for other things to use
 	private MWClient mwclient = null; 
@@ -186,7 +188,7 @@ public final class BannedAmmoDialog implements ActionListener{
                     return true;
                 return false;
             }catch(Exception ex){
-                MWLogger.errLog("Unable to find ammo "+ammo);
+                LOGGER.error("Unable to find ammo "+ammo);
                 return false;
             }
         }
@@ -196,7 +198,7 @@ public final class BannedAmmoDialog implements ActionListener{
                 return true;
             return false;
         }catch(Exception ex){
-            MWLogger.errLog("Unable to find ammo "+ammo);
+            LOGGER.error("Unable to find ammo "+ammo);
             return false;
         }
 

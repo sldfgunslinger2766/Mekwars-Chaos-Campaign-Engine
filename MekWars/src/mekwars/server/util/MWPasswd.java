@@ -12,9 +12,9 @@
 
 package mekwars.server.util;
 
+import megamek.logging.MMLogger;
 import java.io.IOException;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.commands.ICommands;
 import mekwars.server.MWChatServer.translator.jcrypt;
 import mekwars.server.campaign.CampaignMain;
@@ -39,6 +39,8 @@ import mekwars.server.campaign.SPlayer;
  */
 
 public class MWPasswd implements ICommands{
+    private static final MMLogger LOGGER = MMLogger.create(MWPasswd.class);
+
     
     public static String getUserId(String target)
     {
@@ -89,7 +91,7 @@ public class MWPasswd implements ICommands{
             password = "";
         }
         if (password.length() < 2) {
-            MWLogger.infoLog("Access denied: " + userId);
+            LOGGER.info("Access denied: " + userId);
             throw new Exception(userId);
         }
 
@@ -105,7 +107,7 @@ public class MWPasswd implements ICommands{
         }
         
         //else
-        MWLogger.errLog("Access denied: " + userId);
+        LOGGER.error("Access denied: " + userId);
         throw new Exception(ACCESS_DENIED);
     }
 
@@ -150,7 +152,7 @@ public class MWPasswd implements ICommands{
         SPlayer player = CampaignMain.cm.getPlayer(userId);
         
         if ( player == null ){
-        	MWLogger.errLog("writeRecord::Player is null");
+        	LOGGER.error("writeRecord::Player is null");
             return;
         }
         
@@ -227,7 +229,7 @@ public class MWPasswd implements ICommands{
 			writeRecord(args[0], Integer.parseInt(args[1]), args[2]);
 		}
 		catch (IOException e) {
-			MWLogger.errLog("An I/O error occurred: " + e.getMessage());
+			LOGGER.error("An I/O error occurred: " + e.getMessage());
 		}
 		catch (Exception e) {
 			showUsageAndExit();
@@ -235,8 +237,8 @@ public class MWPasswd implements ICommands{
 	}
 
 	private static final void showUsageAndExit() {
-		MWLogger.errLog("Passwd Program.  Adds new line to the passwd file, encrypting the password.");
-		MWLogger.errLog("usage: java com.lyrisoft.chat.server.remote.auth.Passwd " +
+		LOGGER.error("Passwd Program.  Adds new line to the passwd file, encrypting the password.");
+		LOGGER.error("usage: java com.lyrisoft.chat.server.remote.auth.Passwd " +
 						   "[user id] [access level] [password] [timeoflastuse]");
 		System.exit(1);
 	}

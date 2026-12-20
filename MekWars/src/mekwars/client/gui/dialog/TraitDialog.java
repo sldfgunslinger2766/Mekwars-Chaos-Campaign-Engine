@@ -17,6 +17,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.logging.MMLogger;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
@@ -45,10 +46,11 @@ import javax.swing.SwingConstants;
 import mekwars.client.MWClient;
 import mekwars.common.House;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 
 public final class TraitDialog implements ActionListener, KeyListener{
+    private static final MMLogger LOGGER = MMLogger.create(TraitDialog.class);
+
 	
 	//store the client backlink for other things to use
 	private MWClient mwclient = null; 
@@ -390,13 +392,13 @@ public final class TraitDialog implements ActionListener, KeyListener{
 	        for ( int i =0; i < tempArray.length; i++)
 	            traitComboBox.addItem(tempArray[i]);
 	    }catch (Exception ex){
-	        MWLogger.errLog("Unable to load faction "+faction);
-	        MWLogger.errLog(ex);
+	        LOGGER.error("Unable to load faction "+faction);
+	        LOGGER.error("", ex);
 	    } finally {
 	    	try {
 				dis.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 	    }
 	    if ( traitComboBox.getItemCount() > 0 )
@@ -482,13 +484,13 @@ public final class TraitDialog implements ActionListener, KeyListener{
 	                
 	        }
 	    }catch (Exception ex){
-	        MWLogger.errLog("populate Traits error");
-	        MWLogger.errLog(ex);
+	        LOGGER.error("populate Traits error");
+	        LOGGER.error("", ex);
         } finally {
         	try {
 				dis.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
         }
 	}

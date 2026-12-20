@@ -36,6 +36,7 @@
 
 package mekwars.server.campaign.operations;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -44,7 +45,6 @@ import java.util.TreeMap;
 
 import mekwars.common.campaign.operations.ModifyingOperation;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
 import mekwars.server.campaign.SHouse;
@@ -56,6 +56,8 @@ import mekwars.server.campaign.operations.newopmanager.I_OperationManager;
 
 
 public class OperationManager extends AbstractOperationManager implements I_OperationManager {
+    private static final MMLogger LOGGER = MMLogger.create(OperationManager.class);
+
 	
 
 	
@@ -335,7 +337,7 @@ public class OperationManager extends AbstractOperationManager implements I_Oper
 		
 		//nullcheck, just in case.
 		if (so == null) {
-			MWLogger.errLog("Error: Tried to add a null ShortOperation to the Manager");
+			LOGGER.error("Error: Tried to add a null ShortOperation to the Manager");
 			return;
 		}
 		
@@ -393,7 +395,7 @@ public class OperationManager extends AbstractOperationManager implements I_Oper
 	public void terminateOperation(ShortOperation so, int termCode, SPlayer terminator, boolean ignoreStatus) {
 		
 		if (so == null) {
-			MWLogger.errLog("Attempted to terminate null ShortOperation");
+			LOGGER.error("Attempted to terminate null ShortOperation");
 			return;
 		}
 		
@@ -521,7 +523,7 @@ public class OperationManager extends AbstractOperationManager implements I_Oper
                     for(SUnit unit : so.preCapturedUnits )
                         faction.addUnit(unit, true);
                 }catch(Exception ex){
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
                     
             }
@@ -538,7 +540,7 @@ public class OperationManager extends AbstractOperationManager implements I_Oper
             try{
     			CampaignMain.cm.getPlayer(currN).lockArmy(-1);
             }catch(Exception ex){
-                MWLogger.errLog(currN+" had a null army while terminating. Continuing to next player.");
+                LOGGER.error(currN+" had a null army while terminating. Continuing to next player.");
                 continue;
             }
 		}
@@ -1002,7 +1004,7 @@ public class OperationManager extends AbstractOperationManager implements I_Oper
 			if (!modDir.exists())
 				modDir.mkdir();
 		} catch (Exception e) {
-			MWLogger.errLog("Error while creating operations directories.");
+			LOGGER.error("Error while creating operations directories.");
 		}
 		
 		ops.clear();
@@ -1044,7 +1046,7 @@ public class OperationManager extends AbstractOperationManager implements I_Oper
 				String currTarget = st.nextToken().trim();
 				Operation currOp = ops.get(currTarget);
 				if (currOp == null)
-					MWLogger.errLog("Error assigning modop target. Mod: " + currMod.getName() + " Target: " + currTarget);
+					LOGGER.error("Error assigning modop target. Mod: " + currMod.getName() + " Target: " + currTarget);
 				else
 					currOp.addModifyingOperation(currMod);
 			}//end while(more targets)

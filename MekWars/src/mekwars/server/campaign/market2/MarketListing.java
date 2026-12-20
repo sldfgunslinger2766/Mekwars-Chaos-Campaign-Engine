@@ -16,10 +16,10 @@
 
 package mekwars.server.campaign.market2;
 
+import megamek.logging.MMLogger;
 import java.util.TreeMap;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;
@@ -34,6 +34,8 @@ import mekwars.server.campaign.SUnit;
  * @author urgru
  */
 public final class MarketListing {
+    private static final MMLogger LOGGER = MMLogger.create(MarketListing.class);
+
 	
 	//IVARS
 	private String sellerName;
@@ -147,7 +149,7 @@ public final class MarketListing {
     			bidsReceived.remove(lowerName);
     		}
         } catch(Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 	}
 	

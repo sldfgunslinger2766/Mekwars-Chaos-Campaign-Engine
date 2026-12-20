@@ -1,6 +1,6 @@
 package mekwars.common.util.unitdamage;
 
-import mekwars.common.util.MWLogger;
+import megamek.logging.MMLogger;
 import megamek.common.units.Aero;
 import megamek.common.battleArmor.BattleArmor;
 import megamek.common.units.Entity;
@@ -10,6 +10,8 @@ import megamek.common.units.ProtoMek;
 import megamek.common.units.Tank;
 
 public final class UnitDamageHandlerFactory {
+    private static final MMLogger LOGGER = MMLogger.create(UnitDamageHandlerFactory.class);
+
 	public static AbstractUnitDamageHandler getHandler(Entity e) {
 		if (e instanceof Mek) {
 			return new MekDamageHandler();
@@ -35,7 +37,7 @@ public final class UnitDamageHandlerFactory {
 			return new InfantryDamageHandler();
 		}
 		
-		MWLogger.errLog("Unknown Unit Type in UnitDamageHandlerFactory.getHandler(): " + e.getModel());
+		LOGGER.error("Unknown Unit Type in UnitDamageHandlerFactory.getHandler(): " + e.getModel());
 		
 		return new GenericDamageHandler();
 	}

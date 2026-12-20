@@ -17,16 +17,18 @@
 
 package mekwars.client.cmd;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.client.MWClient;
-import mekwars.common.util.MWLogger;
 
 /**
  * Updates the faction status screen
  * @author Imi (immanuel.scholz@gmx.de)
  */
 public class HS extends Command {
+    private static final MMLogger LOGGER = MMLogger.create(HS.class);
+
 
 	/**
 	 * @see Command#Command(MMClient)
@@ -51,7 +53,7 @@ public class HS extends Command {
 			try{
 				this.issueSubCommand(cmdName, cmdData);
 			}catch(Exception ex){
-				MWLogger.errLog(ex);
+				LOGGER.error("", ex);
 			}
 			
 			if(cmdName.equals("CA"))

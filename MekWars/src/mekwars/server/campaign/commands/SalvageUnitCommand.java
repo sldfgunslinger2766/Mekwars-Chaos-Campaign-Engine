@@ -20,10 +20,10 @@
  */
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
 import megamek.common.units.Entity;
@@ -41,6 +41,8 @@ import mekwars.server.util.RepairTrackingThread;
  *         and sends that data to the repair thread
  */
 public class SalvageUnitCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(SalvageUnitCommand.class);
+
 
     int accessLevel = 0;
     String syntax = "";
@@ -202,7 +204,7 @@ public class SalvageUnitCommand implements Command {
 
             if (CampaignMain.cm.getRTT().getState() == Thread.State.TERMINATED) {
                 CampaignMain.cm.toUser("FSM|Sorry your repair order could not be processed, and the repair thread terminated. Staff was notified.", Username, false);
-                MWLogger.errLog("NOTE: Repair Thread terminated! Use the restartrepairthread command to restart. If all else fails, reboot.");
+                LOGGER.error("NOTE: Repair Thread terminated! Use the restartrepairthread command to restart. If all else fails, reboot.");
                 return;
             }
             if (techType == UnitUtils.TECH_PILOT) {
@@ -220,8 +222,8 @@ public class SalvageUnitCommand implements Command {
                 CampaignMain.cm.toUser("ARD|" + unitID + "|true", Username, false);
             }
         } catch (Exception ex) {
-            MWLogger.errLog("Unable to Process Salvage Unit Command!");
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to Process Salvage Unit Command!");
+            LOGGER.error("", ex);
         }
 
     }// end process()

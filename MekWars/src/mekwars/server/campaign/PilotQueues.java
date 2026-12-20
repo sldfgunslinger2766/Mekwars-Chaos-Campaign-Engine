@@ -20,6 +20,7 @@
  */
 package mekwars.server.campaign;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -31,7 +32,6 @@ import java.util.Vector;
 
 import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.pilot.SPilot;
 import mekwars.server.campaign.pilot.SPilotSkills;
 import mekwars.server.campaign.pilot.skills.SPilotSkill;
@@ -42,6 +42,8 @@ import mekwars.server.campaign.pilot.skills.TraitSkill;
  */
 
 public class PilotQueues {
+    private static final MMLogger LOGGER = MMLogger.create(PilotQueues.class);
+
 	
     private Vector<LinkedList<SPilot>> queues = new Vector<LinkedList<SPilot>>(Unit.MAXBUILD,1);
 	private Vector<Integer> baseGunnery = new Vector<Integer>(Unit.MAXBUILD,1);
@@ -397,7 +399,7 @@ public class PilotQueues {
         	fis.close();
 
         } catch (Exception e) {
-        	MWLogger.errLog("A problem occured while retreiving a name from the " + factionString + " Pilotnames File! Tried using Pilotnames.txt instead.");
+        	LOGGER.error("A problem occured while retreiving a name from the " + factionString + " Pilotnames File! Tried using Pilotnames.txt instead.");
         	result = SPilot.getRandomPilotName(CampaignMain.cm.getR());
         }finally{
         	

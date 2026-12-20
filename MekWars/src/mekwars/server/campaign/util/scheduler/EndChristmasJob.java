@@ -1,5 +1,6 @@
 package mekwars.server.campaign.util.scheduler;
 
+import megamek.logging.MMLogger;
 import static org.quartz.JobBuilder.newJob;
 import static org.quartz.TriggerBuilder.newTrigger;
 
@@ -14,7 +15,6 @@ import org.quartz.JobExecutionException;
 import org.quartz.Trigger;
 import org.quartz.TriggerKey;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.util.ChristmasHandler;
 
@@ -25,6 +25,8 @@ import mekwars.server.campaign.util.ChristmasHandler;
  * @version 2016.10.26
  */
 public class EndChristmasJob implements Job {
+    private static final MMLogger LOGGER = MMLogger.create(EndChristmasJob.class);
+
 	public EndChristmasJob() {
 		
 	}
@@ -50,7 +52,7 @@ public class EndChristmasJob implements Job {
 		try {
 			date = sdf.parse(endDateString);
 		} catch (ParseException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 		
 		Trigger trigger = newTrigger()

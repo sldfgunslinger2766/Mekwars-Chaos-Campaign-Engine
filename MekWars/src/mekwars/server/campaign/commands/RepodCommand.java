@@ -18,6 +18,7 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -29,7 +30,6 @@ import java.util.Vector;
 
 import mekwars.common.House;
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
 import megamek.common.units.Entity;
@@ -51,6 +51,8 @@ import mekwars.server.campaign.pilot.SPilot;
  */
 
 public class RepodCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(RepodCommand.class);
+
 
     int accessLevel = 0;
     String syntax = "";
@@ -309,18 +311,18 @@ public class RepodCommand implements Command {
                                 // chassis.equals(targetChassis)
                             }// end if (Filename.startsWith(targetChassis))
                         } else {
-                            MWLogger.mainLog("File " + prodFile + " has a problem with line:" + l);
+                            LOGGER.info("File " + prodFile + " has a problem with line:" + l);
                         }
                     }// end dis.ready()
                     dis.close();
                     fis.close();
                 } catch (FileNotFoundException ex) {
-                    MWLogger.mainLog("File " + prodFile + " was not Found");
+                    LOGGER.info("File " + prodFile + " was not Found");
                 } catch (IOException ex) {
-                    MWLogger.mainLog("File " + prodFile + " had an I/O error");
+                    LOGGER.info("File " + prodFile + " had an I/O error");
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
-                    MWLogger.mainLog("File " + prodFile + " has a problem");
+                    LOGGER.error("", ex);
+                    LOGGER.info("File " + prodFile + " has a problem");
                 }
 
                 finally {

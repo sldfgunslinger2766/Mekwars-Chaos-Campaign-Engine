@@ -16,13 +16,14 @@
 
 package mekwars.server.campaign.operations;
 
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import java.util.Iterator;
 import java.util.TreeMap;
 import java.util.Vector;
 
 import mekwars.common.CampaignData;
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import megamek.common.interfaces.IEntityRemovalConditions;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
@@ -30,6 +31,8 @@ import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;
 
 public class OperationReporter {
+    private static final MMLogger LOGGER = MMLogger.create(OperationReporter.class);
+
 
 	private OperationReportEntry opData = new OperationReportEntry();
 	private Vector<String> winnerSet = new Vector<String>();
@@ -61,14 +64,14 @@ public class OperationReporter {
 					wNames.append(winners.get(name).getName());
 				} catch (Exception e) {
 					if (wNames==null) {
-						MWLogger.testLog("wNames is null");
+						LOGGER.debug("wNames is null");
 					} else if (winners == null) {
-						MWLogger.testLog("winners is null");
+						LOGGER.debug("winners is null");
 					} else {
-						MWLogger.testLog("Winners must have returned a null object");
-						MWLogger.testLog("looking for: " + name);
-						MWLogger.testLog("size: " + winners.size());
-						MWLogger.testLog("conents: " + winners.keySet().toString());
+						LOGGER.debug("Winners must have returned a null object");
+						LOGGER.debug("looking for: " + name);
+						LOGGER.debug("size: " + winners.size());
+						LOGGER.debug("conents: " + winners.keySet().toString());
 					}
 				}
 			}
@@ -121,14 +124,14 @@ public class OperationReporter {
 	public void commit() {
 		opData.setEndTime(System.currentTimeMillis());
 				
-		MWLogger.resultsLog("Operation Finished: ");
-		MWLogger.resultsLog("  OpType: " + opData.getOpType());
-		MWLogger.resultsLog("  Planet: " + opData.getPlanet() + ", Terrain: " + opData.getTerrain() + ", Theme: " + opData.getTheme());
-		MWLogger.resultsLog("  Attacker(s): " + opData.getAttackers() + " (" + opData.getAttackerSize() + " units)  --  Defender(s): " + opData.getDefenders() + " (" + opData.getDefenderSize() + " units)");
-		MWLogger.resultsLog("  BVs: Attacker: " + opData.getAttackerStartBV() + " / " + opData.getAttackerEndBV() + "  --  Defender: " + opData.getDefenderStartBV() + " / " + opData.getDefenderEndBV());
-		MWLogger.resultsLog("  Attacker Won: " + Boolean.toString(opData.attackerIsWinner()));
-		MWLogger.resultsLog("  Winner(s): " + opData.getWinners() + "  --  Loser(s): " + opData.getLosers());
-		MWLogger.resultsLog("  Game Length: " + opData.getHumanReadableGameLength());
+		AuditLog.results("Operation Finished: ");
+		AuditLog.results("  OpType: " + opData.getOpType());
+		AuditLog.results("  Planet: " + opData.getPlanet() + ", Terrain: " + opData.getTerrain() + ", Theme: " + opData.getTheme());
+		AuditLog.results("  Attacker(s): " + opData.getAttackers() + " (" + opData.getAttackerSize() + " units)  --  Defender(s): " + opData.getDefenders() + " (" + opData.getDefenderSize() + " units)");
+		AuditLog.results("  BVs: Attacker: " + opData.getAttackerStartBV() + " / " + opData.getAttackerEndBV() + "  --  Defender: " + opData.getDefenderStartBV() + " / " + opData.getDefenderEndBV());
+		AuditLog.results("  Attacker Won: " + Boolean.toString(opData.attackerIsWinner()));
+		AuditLog.results("  Winner(s): " + opData.getWinners() + "  --  Loser(s): " + opData.getLosers());
+		AuditLog.results("  Game Length: " + opData.getHumanReadableGameLength());
 	}
 	
 	public void closeOperation(boolean draw, boolean attackerWon) {

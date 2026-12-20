@@ -1,17 +1,19 @@
 package mekwars.common;
 
+import megamek.logging.MMLogger;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.Iterator;
 import java.util.List;
 
-import mekwars.common.util.MWLogger;
 import megamek.common.units.Entity;
 import megamek.common.game.Game;
 import megamek.common.Player;
 
 
 public class GameWrapper implements GameInterface {
+    private static final MMLogger LOGGER = MMLogger.create(GameWrapper.class);
+
 	
 	private final Game game;
 	
@@ -42,12 +44,12 @@ public class GameWrapper implements GameInterface {
 		
 		Enumeration<Player> en = java.util.Collections.enumeration(game.getPlayersList());
 		
-		MWLogger.errLog("  :: game.getPlayers(): " + en.toString());
-		MWLogger.errLog("  :: VictoryTeam: " + game.getVictoryTeam());
+		LOGGER.error("  :: game.getPlayers(): " + en.toString());
+		LOGGER.error("  :: VictoryTeam: " + game.getVictoryTeam());
 		
 		while (en.hasMoreElements()){
 			final Player player = en.nextElement();
-			MWLogger.errLog("  :: ==> Player: " + player.getName().trim() + " :: Team: " + player.getTeam());
+			LOGGER.error("  :: ==> Player: " + player.getName().trim() + " :: Team: " + player.getTeam());
 			
 			if (player.getTeam() == game.getVictoryTeam()){
 				result.add(player.getName().trim());

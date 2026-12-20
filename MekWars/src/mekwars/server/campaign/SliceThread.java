@@ -16,7 +16,8 @@
 
 package mekwars.server.campaign;
 
-import mekwars.common.util.MWLogger;
+import megamek.logging.MMLogger;
+
 
 /**
  * @author urgru A barebones timing thread which calls slices in CampaignMain.
@@ -27,6 +28,8 @@ import mekwars.common.util.MWLogger;
  */
 
 public class SliceThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(SliceThread.class);
+
     mekwars.server.campaign.CampaignMain myCampaign;
     long until;
     int Duration;
@@ -48,7 +51,7 @@ public class SliceThread extends Thread {
         try {
             this.wait(time);
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }// end ExtendedWait(time)
 
@@ -84,7 +87,7 @@ public class SliceThread extends Thread {
                         }
                     }
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                     myCampaign.doSendToAllOnlinePlayers("Slice skipped. Errors occured", true);
                 }
                 sleepTime = (int)(Duration - (System.currentTimeMillis() - startTime));
@@ -92,7 +95,7 @@ public class SliceThread extends Thread {
                 
             }
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }
 }

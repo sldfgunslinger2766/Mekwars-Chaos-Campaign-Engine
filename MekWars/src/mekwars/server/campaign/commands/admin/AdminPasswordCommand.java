@@ -16,9 +16,9 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
@@ -26,6 +26,8 @@ import mekwars.server.campaign.commands.Command;
 import mekwars.server.util.MWPasswd;
 
 public class AdminPasswordCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminPasswordCommand.class);
+
 
     // conforming methods
     int accessLevel = IAuthenticator.REGISTERED;
@@ -76,7 +78,7 @@ public class AdminPasswordCommand implements Command {
             try {
                 MWPasswd.save();
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
             CampaignMain.cm.toUser("Password for " + target + " removed!", Username, true);
             CampaignMain.cm.doSendModMail("NOTE", Username + " has removed " + target + "'s password");
@@ -107,7 +109,7 @@ public class AdminPasswordCommand implements Command {
                 }
 
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
             CampaignMain.cm.toUser("Level for " + target + " set to " + level + "!", Username, true);

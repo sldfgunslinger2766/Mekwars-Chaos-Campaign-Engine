@@ -1,5 +1,6 @@
 package mekwars.server.campaign.util;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -9,10 +10,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.SPlayer;
 
 public class WhoToHTML {
+    private static final MMLogger LOGGER = MMLogger.create(WhoToHTML.class);
+
 	private HashMap<String,DataEntry> players = null;
 	private String outputPath;
 	
@@ -49,8 +51,8 @@ public class WhoToHTML {
 			fw.close();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
-			MWLogger.errLog("IOException in WhoToHTML");
-			MWLogger.errLog(e);
+			LOGGER.error("IOException in WhoToHTML");
+			LOGGER.error("", e);
 		} 
 		
 		return;

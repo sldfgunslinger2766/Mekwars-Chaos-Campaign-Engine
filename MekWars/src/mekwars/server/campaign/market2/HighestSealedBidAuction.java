@@ -16,11 +16,11 @@
 
 package mekwars.server.campaign.market2;
 
+import megamek.logging.MMLogger;
 import java.util.Iterator;
 import java.util.TreeMap;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
 import mekwars.server.campaign.SPlayer;
@@ -31,6 +31,8 @@ import mekwars.server.campaign.SUnit;
  * @author urgru
  */
 public final class HighestSealedBidAuction implements IAuction {
+    private static final MMLogger LOGGER = MMLogger.create(HighestSealedBidAuction.class);
+
 	
 	/**
 	 * Winner is simply the highest offering person who can
@@ -117,7 +119,7 @@ public final class HighestSealedBidAuction implements IAuction {
 					// OK, we've got a unit to work with
 					baysNeeded = SUnit.getHangarSpaceRequired(u, sellingFaction);
 				} else {
-					MWLogger.errLog("Spork effed something up.  Unable to find unit in HighestSealedBidAuction.getWinner()");
+					LOGGER.error("Spork effed something up.  Unable to find unit in HighestSealedBidAuction.getWinner()");
 					CampaignMain.cm.doSendModMail("NOTE", "Spork effed something up.  Unable to find unit in HighestSealedBidAuction.getWinner()");
 					baysNeeded = 0;
 				}
@@ -136,7 +138,7 @@ public final class HighestSealedBidAuction implements IAuction {
 			// if the buyer doesn't have room, move on as well.
 			
 			if (potentialWinner.isHuman() && !hiddenBM && !((SPlayer) potentialWinner).hasRoomForUnit(unitType, unitWeightClass)) {
-				MWLogger.errLog(currBid.getBidderName() + " has no room for a " + Unit.getWeightClassDesc(unitWeightClass) + " " + Unit.getTypeClassDesc(unitType) + " from the BM");
+				LOGGER.error(currBid.getBidderName() + " has no room for a " + Unit.getWeightClassDesc(unitWeightClass) + " " + Unit.getTypeClassDesc(unitType) + " from the BM");
 				CampaignMain.cm.toUser("The " + listing.getListedModelName() 
 						+ " from the BM could have been yours! Unfortunately, you don't have room for another "
 						+ Unit.getWeightClassDesc(unitWeightClass) + " " 

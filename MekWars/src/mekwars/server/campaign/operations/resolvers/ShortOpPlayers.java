@@ -1,13 +1,15 @@
 package mekwars.server.campaign.operations.resolvers;
 
+import megamek.logging.MMLogger;
 import java.util.HashMap;
 import java.util.Vector;
 
 import mekwars.common.CampaignData;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.SPlayer;
 
 public class ShortOpPlayers {
+    private static final MMLogger LOGGER = MMLogger.create(ShortOpPlayers.class);
+
 	private HashMap<Integer, Team> teams;
 	
 	public void addTeam(int id, Vector<SPlayer> p) {
@@ -29,10 +31,10 @@ public class ShortOpPlayers {
 	 */
 	public void reportTeams() {
 		for( int id : teams.keySet()) {
-			MWLogger.testLog("SOP Reporting: TeamID " + id);
+			LOGGER.debug("SOP Reporting: TeamID " + id);
 			Team t = getTeam(id);
 			for(SPlayer p : t.getPlayers()) {
-				MWLogger.testLog("==> " + p.getName());
+				LOGGER.debug("==> " + p.getName());
 			}
 		}
 	}

@@ -26,6 +26,7 @@
  */
 package mekwars.server.campaign.operations;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -36,7 +37,6 @@ import java.util.TreeSet;
 
 import mekwars.common.House;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 
 //IMPORTS
@@ -51,6 +51,8 @@ import mekwars.server.campaign.CampaignMain;
  * they connect and used to build menus and maps.
  */
 public class OperationWriter {
+    private static final MMLogger LOGGER = MMLogger.create(OperationWriter.class);
+
 	
 	//IVARS
 	
@@ -155,9 +157,9 @@ public class OperationWriter {
 			}
 			ps.close();
 		} catch (FileNotFoundException fe) {
-			MWLogger.errLog("Error: could not find " + path);
+			LOGGER.error("Error: could not find " + path);
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 		
 	}//end writeOpList

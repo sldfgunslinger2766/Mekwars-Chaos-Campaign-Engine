@@ -1,5 +1,6 @@
 package mekwars.updaters;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
 import java.io.File;
@@ -16,10 +17,11 @@ import java.util.StringTokenizer;
 
 import javax.swing.JFileChooser;
 
-import mekwars.common.util.MWLogger;
 import mekwars.updaters.utils.IOUtil;
 
 public class VersionManifest {
+    private static final MMLogger LOGGER = MMLogger.create(VersionManifest.class);
+
     public VersionManifest(BufferedReader manifestStream) {
         String line = null;
         try {
@@ -284,7 +286,7 @@ public class VersionManifest {
         	try {
 				manifestList.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
         }
     }

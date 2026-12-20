@@ -16,15 +16,17 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlanet;
 import mekwars.server.campaign.commands.Command;
 
 public class AdminRemoveAllTerrainCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminRemoveAllTerrainCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "Planet Name";
@@ -56,7 +58,7 @@ public class AdminRemoveAllTerrainCommand implements Command {
 			CampaignMain.cm.doSendModMail("NOTE",Username + " removed all terrain from " + p.getName() + ".");
 		}
 		catch (Exception ex){
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 		
 	}

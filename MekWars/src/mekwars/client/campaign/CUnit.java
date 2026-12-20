@@ -17,6 +17,7 @@
 
 package mekwars.client.campaign;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import megamek.common.Configuration;
 import java.util.List;
@@ -38,7 +39,6 @@ import mekwars.common.campaign.pilot.skills.PilotSkill;
 import mekwars.common.campaign.targetsystems.TargetSystem;
 import mekwars.common.campaign.targetsystems.TargetTypeNotImplementedException;
 import mekwars.common.campaign.targetsystems.TargetTypeOutOfBoundsException;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitUtils;
 import megamek.common.equipment.AmmoType;
@@ -58,6 +58,8 @@ import megamek.common.options.Quirks;
  * Class for unit object used by Client
  */
 public class CUnit extends Unit {
+    private static final MMLogger LOGGER = MMLogger.create(CUnit.class);
+
 
     // VARIABLES
     protected Entity unitEntity;
@@ -93,7 +95,7 @@ public class CUnit extends Unit {
         StringTokenizer ST;
         String element;
         String unitDamage = null;
-        MWLogger.infoLog("PDATA: " + data);
+        LOGGER.info("PDATA: " + data);
 
         ST = new StringTokenizer(data, "$");
         element = TokenReader.readString(ST);
@@ -166,7 +168,7 @@ public class CUnit extends Unit {
 
         createEntity();
         if (unitEntity == null) {
-            MWLogger.errLog("Cannot load entity!");
+            LOGGER.error("Cannot load entity!");
             return (false);
         }
 
@@ -566,7 +568,7 @@ public class CUnit extends Unit {
         unitEntity.setCrew(UnitUtils.createEntityPilot(this));
 
         if (unitEntity == null) {
-            MWLogger.errLog("Error unit failed to load. Exiting.");
+            LOGGER.error("Error unit failed to load. Exiting.");
             System.exit(1);
         }
 
@@ -649,7 +651,7 @@ public class CUnit extends Unit {
                 result = 0;
             }
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
         return result;
     }// end getPriceForCUnit()

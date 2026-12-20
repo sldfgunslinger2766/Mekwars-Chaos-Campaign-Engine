@@ -17,6 +17,7 @@
 
 package mekwars.client.cmd;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.client.MWClient;
@@ -24,7 +25,6 @@ import mekwars.client.campaign.CPlayer;
 import mekwars.client.campaign.CUnit;
 import mekwars.client.gui.dialog.AdvancedRepairDialog;
 import mekwars.common.campaign.pilot.Pilot;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitUtils;
 
@@ -33,6 +33,8 @@ import mekwars.common.util.UnitUtils;
  */
 
 public class PL extends Command {
+    private static final MMLogger LOGGER = MMLogger.create(PL.class);
+
 
     /**
      * @param client
@@ -221,10 +223,10 @@ public class PL extends Command {
                     }
                 }
             }
-            MWLogger.infoLog(player.getMyHouse().getSupportedUnits().toString());
+            LOGGER.info(player.getMyHouse().getSupportedUnits().toString());
         } else if (cmd.equals("CSU")) {
             // clear supported units
-            MWLogger.infoLog("Clearing Supported Units");
+            LOGGER.info("Clearing Supported Units");
             player.getMyHouse().supportedUnits.clear();
             player.getMyHouse().setNonFactionUnitsCostMore(Boolean.parseBoolean(mwclient.getserverConfigs("UseNonFactionUnitsIncreasedTechs")));
         } else if (cmd.equals("SMA")) {

@@ -36,15 +36,17 @@
 package mekwars.common.campaign.operations;
 
 //IMPORTS
+import megamek.logging.MMLogger;
 import java.util.Properties;
 import java.util.TreeMap;
 
 import mekwars.common.MWXMLWriter;
 import mekwars.common.MWXmlSerializable;
 import mekwars.common.util.MMNetXStream;
-import mekwars.common.util.MWLogger;
 
 public class Operation implements MWXmlSerializable {
+    private static final MMLogger LOGGER = MMLogger.create(Operation.class);
+
 	
 	//IVARS
 	
@@ -122,11 +124,11 @@ public class Operation implements MWXmlSerializable {
 		
 		//catastrophic failue. sysexit.
 		if (toReturn == null && log) {
-			MWLogger.errLog("Failed getting value \"" + valToGet + "\" from " + this.getName() + " and DefaultOp. Returning null.");
+			LOGGER.error("Failed getting value \"" + valToGet + "\" from " + this.getName() + " and DefaultOp. Returning null.");
 			try{
 				throw new Exception();
 			}catch(Exception ex){
-				MWLogger.errLog(ex);
+				LOGGER.error("", ex);
 			}
 		}
 			

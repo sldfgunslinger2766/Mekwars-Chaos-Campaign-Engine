@@ -17,12 +17,12 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import mekwars.common.util.MountedUtil;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
 import megamek.common.equipment.AmmoType;
@@ -45,6 +45,8 @@ import mekwars.server.campaign.pilot.SPilot;
  *
  */
 public class UseInfluenceCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(UseInfluenceCommand.class);
+
 
 	int accessLevel = 0;
 	String syntax = "";
@@ -268,8 +270,8 @@ public class UseInfluenceCommand implements Command {
 				player.addReward(-unitTotalRewardPointCost);
 			} catch (Exception ex){
 				CampaignMain.cm.toUser("AM:An error has occured while trying to create your requested unit. Please contact an admin. Faction: "+factionstring +" Type: "+unitType+" Class: "+unitWeight,Username,true);
-				MWLogger.errLog(ex);
-				MWLogger.errLog("Error creating unit in "+this.getClass().getName());
+				LOGGER.error("", ex);
+				LOGGER.error("Error creating unit in "+this.getClass().getName());
 			}
             break;
 

@@ -17,19 +17,21 @@
 
 package mekwars.client.cmd;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.util.StringTokenizer;
 
 import mekwars.client.MWClient;
-import mekwars.common.util.MWLogger;
 
 /**
  * @author Torren
  * Ded MegaMekLog
  */
 public class DMML extends Command {
+    private static final MMLogger LOGGER = MMLogger.create(DMML.class);
+
 
 	/**
 	 * @see Command#Command(MMClient)
@@ -63,7 +65,7 @@ public class DMML extends Command {
     			p.flush();
     			p.close();
         	}catch(Exception ex) {
-        		MWLogger.errLog(ex);
+        		LOGGER.error("", ex);
         	}
         }
 	}

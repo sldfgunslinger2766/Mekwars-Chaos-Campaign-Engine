@@ -24,6 +24,7 @@
 
 package mekwars.server.util;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -33,10 +34,11 @@ import java.util.Date;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 
 public class AutomaticBackup extends Thread{
+    private static final MMLogger LOGGER = MMLogger.create(AutomaticBackup.class);
+
 
 
     String dateTime = "";
@@ -66,7 +68,7 @@ public class AutomaticBackup extends Thread{
         if (lastBackup > time - backupHours )
             return;
         
-        MWLogger.mainLog("Archiving Started at "+time);
+        LOGGER.info("Archiving Started at "+time);
         CampaignMain.cm.setArchiving(true);
         
         SimpleDateFormat sDF = new SimpleDateFormat(dateTimeFormat);
@@ -91,8 +93,8 @@ public class AutomaticBackup extends Thread{
         	zipFile.close();
     	}
     	catch(Exception ex){
-        	MWLogger.errLog("Unable to create factions zip file");
-        	MWLogger.errLog(ex);
+        	LOGGER.error("Unable to create factions zip file");
+        	LOGGER.error("", ex);
     	}
 
     	try{
@@ -102,8 +104,8 @@ public class AutomaticBackup extends Thread{
         	zipFile.close();
     	}
     	catch(Exception ex){
-        	MWLogger.errLog("Unable to create planets zip file");
-        	MWLogger.errLog(ex);
+        	LOGGER.error("Unable to create planets zip file");
+        	LOGGER.error("", ex);
     	}
         try{
 	        out = new FileOutputStream(playerZipFileName);
@@ -112,8 +114,8 @@ public class AutomaticBackup extends Thread{
 	        zipFile.close();
         }
         catch(Exception ex){
-            MWLogger.errLog("Unable to create player zip file");
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to create player zip file");
+            LOGGER.error("", ex);
         }
 
         try{
@@ -123,13 +125,13 @@ public class AutomaticBackup extends Thread{
             zipFile.close();
         }
         catch(Exception ex){
-            MWLogger.errLog("Unable to create data zip file");
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to create data zip file");
+            LOGGER.error("", ex);
         }
 		CampaignMain.cm.getConfig().setProperty("LastAutomatedBackup",Long.toString(time));
 		CampaignMain.dso.createConfig();
         CampaignMain.cm.setArchiving(false);
-        MWLogger.mainLog("Archiving Ended.");
+        LOGGER.info("Archiving Ended.");
     }
     
     /**
@@ -157,11 +159,11 @@ public class AutomaticBackup extends Thread{
                     in.close();
                 }
                 catch ( FileNotFoundException fnfe ){
-                    MWLogger.errLog("Unable to backup faction file: "+files[i].getName());
+                    LOGGER.error("Unable to backup faction file: "+files[i].getName());
                 }
                 catch (Exception ex){
-                    MWLogger.errLog("Unable to backup faction files");
-                    MWLogger.errLog(ex);
+                    LOGGER.error("Unable to backup faction files");
+                    LOGGER.error("", ex);
                 }
             }
         
@@ -186,8 +188,8 @@ public class AutomaticBackup extends Thread{
             }
         }
         catch (Exception ex){
-            MWLogger.errLog("Unable to backup planet files");
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to backup planet files");
+            LOGGER.error("", ex);
         }
         
     }
@@ -211,8 +213,8 @@ public class AutomaticBackup extends Thread{
 	        }
         }
         catch (Exception ex){
-            MWLogger.errLog("Unable to backup player files");
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to backup player files");
+            LOGGER.error("", ex);
         }
         
     }
@@ -248,8 +250,8 @@ public class AutomaticBackup extends Thread{
             }
         }
         catch (Exception ex){
-            MWLogger.errLog("Unable to backup server data files: "+path);
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to backup server data files: "+path);
+            LOGGER.error("", ex);
         }
         
     }

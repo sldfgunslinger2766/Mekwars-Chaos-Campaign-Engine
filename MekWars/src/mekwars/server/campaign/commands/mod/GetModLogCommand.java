@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands.mod;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -23,12 +24,13 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
 
 public class GetModLogCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(GetModLogCommand.class);
+
 	
 	int accessLevel = IAuthenticator.MODERATOR;
 	String syntax = "";
@@ -56,12 +58,12 @@ public class GetModLogCommand implements Command {
 			CampaignMain.cm.toUser("SM|" + total,Username,false);
 			CampaignMain.cm.doSendModMail("NOTE",Username + " read the modlog.");
 		} catch (Exception ex) {
-		    MWLogger.errLog(ex);
+		    LOGGER.error("", ex);
 		} finally {
 			try {
 				dis.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		

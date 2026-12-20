@@ -16,6 +16,7 @@
 
 package mekwars.common;
 
+import megamek.logging.MMLogger;
 import mekwars.common.util.MunitionsMapper;
 import java.io.File;
 import java.io.IOException;
@@ -29,7 +30,6 @@ import java.util.Vector;
 
 import mekwars.common.util.BinReader;
 import mekwars.common.util.BinWriter;
-import mekwars.common.util.MWLogger;
 import megamek.common.equipment.AmmoType;
 
 
@@ -52,6 +52,8 @@ import megamek.common.equipment.AmmoType;
  * @author Imi (immanuel.scholz@gmx.de)
  */
 public class CampaignData implements TerrainProvider {
+    private static final MMLogger LOGGER = MMLogger.create(CampaignData.class);
+
 
     public static CampaignData cd;
     //public static final PKLogManager mwlog = PKLogManager.getInstance();
@@ -112,7 +114,7 @@ public class CampaignData implements TerrainProvider {
             Integer planetID = planetid.get(name.toLowerCase());
             return getPlanet(planetID);
         } catch (Exception ex) {
-            MWLogger.errLog("Looking for planet: " + name);
+            LOGGER.error("Looking for planet: " + name);
             // MWLogger.errLog(ex);
             return null;
         }

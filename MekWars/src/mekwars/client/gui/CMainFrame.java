@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import megamek.SuiteConstants;
 import java.awt.AWTEvent;
 import java.awt.BorderLayout;
@@ -79,12 +80,13 @@ import mekwars.client.gui.dialog.buildtableviewer.BuildTableViewer;
 import mekwars.common.House;
 import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.Pilot;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import megamek.MegaMek;
 import megamek.client.ui.dialogs.UnitLoadingDialog;
 
 public class CMainFrame extends JFrame {
+    private static final MMLogger LOGGER = MMLogger.create(CMainFrame.class);
+
     /**
      *
      */
@@ -276,7 +278,7 @@ public class CMainFrame extends JFrame {
             // factored out to reduce bloat
             createMenu();
         } catch (Exception e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
         }
         setJMenuBar(jMenuBar1);
         enableMenu();
@@ -384,7 +386,7 @@ public class CMainFrame extends JFrame {
 
             // dont print an entire trace if the jar is missing.
             if (!loadJar.exists()) {
-                MWLogger.errLog("Player/Server menu creation skipped. No MekWarsAdmin.jar present.");
+                LOGGER.error("Player/Server menu creation skipped. No MekWarsAdmin.jar present.");
             } else {
                 // assume mod
                 try {
@@ -400,8 +402,8 @@ public class CMainFrame extends JFrame {
                      * if ( jMenuMod.getItemCount() < 1 ){ mod = false; }
                      */
                 } catch (Exception ex) {
-                    MWLogger.errLog("ModeratorMenu creation FAILED!");
-                    MWLogger.errLog(ex);
+                    LOGGER.error("ModeratorMenu creation FAILED!");
+                    LOGGER.error("", ex);
                 }
                 try {
                     URLClassLoader loader = new URLClassLoader(new URL[] { loadJar.toURI().toURL() });
@@ -413,8 +415,8 @@ public class CMainFrame extends JFrame {
                     jMenuBar1.add(jMenuAdmin);
                     loader.close();
                 } catch (Exception ex) {
-                    MWLogger.errLog("AdminMenu creation FAILED!");
-                    MWLogger.errLog(ex);
+                    LOGGER.error("AdminMenu creation FAILED!");
+                    LOGGER.error("", ex);
                 }
             }// end else(Admin.jar exists)
 
@@ -431,7 +433,7 @@ public class CMainFrame extends JFrame {
                             c.getDeclaredMethod("main", new Class[] { Object.class }).invoke(o, new Object[] { mwclient });
                             loader.close();
                         } catch (Exception ex) {
-                            MWLogger.errLog(ex);
+                            LOGGER.error("", ex);
                         }
                         // new
                         // OperationsEditor.dialog.OperationsDialog(mwclient);
@@ -1176,7 +1178,7 @@ public class CMainFrame extends JFrame {
                 try {
                     Browser.displayURL("http://sourceforge.net/tracker/?group_id=122002&atid=692058");
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }
         };
@@ -1185,7 +1187,7 @@ public class CMainFrame extends JFrame {
                 try {
                     Browser.displayURL("http://sourceforge.net/tracker/?group_id=47079&atid=448394");
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }
         };
@@ -1194,7 +1196,7 @@ public class CMainFrame extends JFrame {
                 try {
                     Browser.displayURL("http://sourceforge.net/tracker/?group_id=47079&atid=448397");
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }
         };
@@ -1203,7 +1205,7 @@ public class CMainFrame extends JFrame {
                 try {
                     Browser.displayURL("http://sourceforge.net/tracker/?group_id=122002&atid=692061");
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }
         };
@@ -3022,7 +3024,7 @@ public class CMainFrame extends JFrame {
         try {
             createMenu();
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
         enableMenu();
         this.repaint();
@@ -3033,7 +3035,7 @@ public class CMainFrame extends JFrame {
         // login call of UOE occures before the menu is
         // created. return to stop NPE's.
         if (jMenuAttackMenu == null) {
-            MWLogger.errLog("Attack Menu is Null!");
+            LOGGER.error("Attack Menu is Null!");
             return;
         }
 
@@ -3071,25 +3073,25 @@ public class CMainFrame extends JFrame {
                 try {
                     setIconImage(mwclient.getConfig().getImage("RESERVE").getImage());
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             } else if (status == MWClient.STATUS_ACTIVE) {
                 try {
                     setIconImage(mwclient.getConfig().getImage("ACTIVE").getImage());
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             } else if (status == MWClient.STATUS_FIGHTING) {
                 try {
                     setIconImage(mwclient.getConfig().getImage("FIGHT").getImage());
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             } else if ((status == MWClient.STATUS_LOGGEDOUT) || (status == MWClient.STATUS_DISCONNECTED)) {
                 try {
                     setIconImage(mwclient.getConfig().getImage("LOGOUT").getImage());
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }
         }
@@ -3099,7 +3101,7 @@ public class CMainFrame extends JFrame {
             try {
                 setIconImage(mwclient.getConfig().getImage("TRAY").getImage());
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
         }
 
@@ -3190,7 +3192,7 @@ public class CMainFrame extends JFrame {
                 fis.close();
 
             } catch (Exception ex) {
-                MWLogger.errLog("Unable to read " + opFile);
+                LOGGER.error("Unable to read " + opFile);
                 return;
             }
             mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setoperation#short#" + opData.toString());
@@ -3226,7 +3228,7 @@ public class CMainFrame extends JFrame {
             fis.close();
 
         } catch (Exception ex) {
-            MWLogger.errLog("Unable to read " + opFile);
+            LOGGER.error("Unable to read " + opFile);
             return;
         }
 
@@ -3297,7 +3299,7 @@ public class CMainFrame extends JFrame {
             fis.close();
 
         } catch (Exception ex) {
-            MWLogger.errLog("Unable to read " + opFile);
+            LOGGER.error("Unable to read " + opFile);
             return;
         }
 

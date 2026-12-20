@@ -16,10 +16,10 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.common.Continent;
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlanet;
@@ -27,6 +27,8 @@ import mekwars.server.campaign.commands.Command;
 
 
 public class AdminCreateTerrainCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminCreateTerrainCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "Planet Name#TerrainType#AdvancedTerrain#Chance";
@@ -63,7 +65,7 @@ public class AdminCreateTerrainCommand implements Command {
 		}
 		
 		catch (Exception ex){
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 	}
 }

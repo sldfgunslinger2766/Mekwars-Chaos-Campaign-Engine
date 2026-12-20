@@ -27,9 +27,9 @@
 
 package mekwars.server.MWChatServer;
 
+import megamek.logging.MMLogger;
 import java.net.Socket;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.MWChatServer.commands.ICommands;
 
@@ -41,6 +41,8 @@ import mekwars.server.MWChatServer.commands.ICommands;
  * @see CommandMakerRemote
  */
 public class MWChatClient implements IConnectionListener, ICommands {
+    private static final MMLogger LOGGER = MMLogger.create(MWChatClient.class);
+
 
 	protected AbstractConnectionHandler _connectionHandler;
 	protected MWChatServer _server;
@@ -146,8 +148,8 @@ public class MWChatClient implements IConnectionListener, ICommands {
            try{
             throw new NullPointerException();
            }catch (Exception ex){
-               MWLogger.errLog("Null user in setUserId report the following error to Torren");
-               MWLogger.errLog(ex);
+               LOGGER.error("Null user in setUserId report the following error to Torren");
+               LOGGER.error("", ex);
            }
         }
 		// it's possible for this to be called multiple times

@@ -34,6 +34,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.logging.MMLogger;
 import mekwars.client.gui.MekSummarySorts;
 import megamek.client.ui.util.ViewFormatting;
 import java.awt.Dimension;
@@ -68,7 +69,6 @@ import javax.swing.event.ListSelectionListener;
 import mekwars.client.MWClient;
 import mekwars.client.gui.CMainFrame;
 import mekwars.client.gui.MechInfo;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
 import megamek.client.ui.dialogs.UnitFailureDialog;
@@ -85,6 +85,8 @@ import megamek.common.loaders.EntityLoadingException;
  */
 
 public class RepodSelectorDialog extends JFrame implements ActionListener, KeyListener, ListSelectionListener, Runnable, WindowListener, ItemListener {
+    private static final MMLogger LOGGER = MMLogger.create(RepodSelectorDialog.class);
+
 
     /**
      *
@@ -288,7 +290,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
                 }// end if(chassie)
             }// end for(all mechs)
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             System.err.println("mechs size: " + mechs.length + " x: " + x);
         }
         mechsCurrent = new MekSummary[vMechs.size()];
@@ -361,7 +363,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
                 Thread.sleep(125);
                 dispose();
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
                 // MMClient.mwClientLog.clientErrLog("Problem with actionPerformed in RepodDialog");
             }
         }
@@ -375,7 +377,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
                 Thread.sleep(125);
                 dispose();
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
                 // MMClient.mwClientLog.clientErrLog("Problem with actionPerformed in RepodDialog");
             }
         }
@@ -398,7 +400,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
             previewMech(entity);
         } catch (EntityLoadingException ex) {
             System.out.println("Unable to load mech: " + ms.getSourceFile() + ": " + ms.getEntryName() + ": " + ex.getMessage());
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             clearMechPreview();
             return;
         }

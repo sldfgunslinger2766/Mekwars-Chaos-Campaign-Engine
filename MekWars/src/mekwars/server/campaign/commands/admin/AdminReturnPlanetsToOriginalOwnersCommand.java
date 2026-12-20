@@ -16,12 +16,12 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.HashMap;
 import java.util.StringTokenizer;
 
 import mekwars.common.House;
 import mekwars.common.Planet;
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
@@ -29,6 +29,8 @@ import mekwars.server.campaign.SPlanet;
 import mekwars.server.campaign.commands.Command;
 
 public class AdminReturnPlanetsToOriginalOwnersCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminReturnPlanetsToOriginalOwnersCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "";
@@ -69,7 +71,7 @@ public class AdminReturnPlanetsToOriginalOwnersCommand implements Command {
 			
 			//cast to planet
 			SPlanet p = (SPlanet)currP;
-			MWLogger.mainLog("Returning planet " + p.getName() + " to original owner");
+			LOGGER.info("Returning planet " + p.getName() + " to original owner");
 			int totalCP	= p.getConquestPoints();
 			//get original owner
 			SHouse origOwner = CampaignMain.cm.getHouseFromPartialString(p.getOriginalOwner(), Username);

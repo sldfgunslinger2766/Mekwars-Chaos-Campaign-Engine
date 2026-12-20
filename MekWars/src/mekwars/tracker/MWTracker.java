@@ -15,6 +15,7 @@
  */
 package mekwars.tracker;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -31,7 +32,6 @@ import java.util.Date;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
-import mekwars.common.util.MWLogger;
 
 /**
  * Starts a server which listens for information
@@ -42,6 +42,8 @@ import mekwars.common.util.MWLogger;
  */
 
 public final class MWTracker {
+    private static final MMLogger LOGGER = MMLogger.create(MWTracker.class);
+
 	
 	//VARIABLES
 	public static final String VERSION = "0.1.0.4";
@@ -251,7 +253,7 @@ public final class MWTracker {
 				try {
 					server.close();
 				} catch (IOException e) {
-					MWLogger.errLog(e);
+					LOGGER.error("", e);
 				}
 			}
 			

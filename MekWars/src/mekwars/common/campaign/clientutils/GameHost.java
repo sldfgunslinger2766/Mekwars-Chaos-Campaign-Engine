@@ -1,5 +1,6 @@
 package mekwars.common.campaign.clientutils;
 
+import megamek.logging.MMLogger;
 import megamek.common.units.IBuilding;
 import megamek.common.event.PostGameResolution;
 import megamek.common.enums.GamePhase;
@@ -20,7 +21,6 @@ import mekwars.common.campaign.clientutils.protocol.CConnector;
 import mekwars.common.campaign.clientutils.protocol.IClient;
 import mekwars.common.campaign.clientutils.protocol.TransportCodec;
 import mekwars.common.campaign.clientutils.protocol.commands.IProtCommand;
-import mekwars.common.util.MWLogger;
 import megamek.common.units.Building;
 import megamek.common.game.IGame;
 import megamek.common.event.board.GameBoardChangeEvent;
@@ -46,6 +46,8 @@ import megamek.common.event.GameVictoryEvent;
 import megamek.server.Server;
 
 public abstract class GameHost implements GameListener, IGameHost {
+    private static final MMLogger LOGGER = MMLogger.create(GameHost.class);
+
     public static final int STATUS_DISCONNECTED = 0;
     public static final int STATUS_LOGGEDOUT = 1;
     public static final int STATUS_RESERVE = 2;
@@ -172,8 +174,8 @@ public abstract class GameHost implements GameListener, IGameHost {
 
         }// end try
         catch (Exception ex) {
-            MWLogger.errLog("Error reporting game!");
-            MWLogger.errLog(ex);
+            LOGGER.error("Error reporting game!");
+            LOGGER.error("", ex);
         }
     }
 
@@ -233,7 +235,7 @@ public abstract class GameHost implements GameListener, IGameHost {
 
 	public void gameVictory(PostGameResolution e) {
         sendGameReport();
-        MWLogger.infoLog("GAME END");	
+        LOGGER.info("GAME END");	
 	}
     
     protected abstract void sendGameReport();
@@ -278,14 +280,14 @@ public abstract class GameHost implements GameListener, IGameHost {
                     && savedFile.isFile()
                     && (lastTime < (System.currentTimeMillis() - daysInSeconds))) {
                 try {
-                    MWLogger.infoLog("Purging File: "
+                    LOGGER.info("Purging File: "
                             + savedFile.getName() + " Time: " + lastTime
                             + " purge Time: "
                             + (System.currentTimeMillis() - daysInSeconds));
                     savedFile.delete();
                 } catch (Exception ex) {
-                    MWLogger.errLog("Error trying to delete these files!");
-                    MWLogger.errLog(ex);
+                    LOGGER.error("Error trying to delete these files!");
+                    LOGGER.error("", ex);
                 }
             }
         }
@@ -368,7 +370,7 @@ public abstract class GameHost implements GameListener, IGameHost {
         try {
             Connector.send(IClient.PROTOCOL_PREFIX + "comm" + "\t" + TransportCodec.encode(s));
         } catch (Exception e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
         }
     }
 }

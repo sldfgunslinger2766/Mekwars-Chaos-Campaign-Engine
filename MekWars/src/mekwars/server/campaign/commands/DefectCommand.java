@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.util.HashMap;
@@ -25,7 +26,6 @@ import java.util.TreeSet;
 
 import mekwars.common.Planet;
 import mekwars.common.UnitFactory;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.TechConstants;
 import mekwars.server.campaign.BuildTable;
@@ -40,6 +40,8 @@ import mekwars.server.campaign.util.HouseRankingHelpContainer;
 import mekwars.server.util.MWPasswd;
 
 public class DefectCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(DefectCommand.class);
+
 
     int accessLevel = 0;
     String syntax = "";
@@ -688,7 +690,7 @@ public class DefectCommand implements Command {
         }
 
         if (planetList.size() < 1) {
-            MWLogger.errLog("Error Unable to find planet for new faction " + house.getName());
+            LOGGER.error("Error Unable to find planet for new faction " + house.getName());
             CampaignMain.cm.doSendModMail("NOTE", "Error Unable to find planet for new faction " + house.getName());
         }
 
@@ -755,7 +757,7 @@ public class DefectCommand implements Command {
                     ps.close();
                     out.close();
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }
         }

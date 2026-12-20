@@ -23,6 +23,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.Component;
 import java.awt.Graphics;
 import java.awt.GridBagConstraints;
@@ -48,7 +49,6 @@ import mekwars.client.MWClient;
 import mekwars.client.campaign.CArmy;
 import mekwars.client.campaign.CUnit;
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.client.ui.util.RotateFilter;
 import megamek.common.units.Entity;
@@ -61,6 +61,8 @@ import megamek.common.units.Tank;
  */
 
 public class MechInfo extends JPanel {
+    private static final MMLogger LOGGER = MMLogger.create(MechInfo.class);
+
 
     /**
      * 
@@ -558,18 +560,18 @@ public class MechInfo extends JPanel {
         }
         catch (Exception ex)
         {
-        	MWLogger.errLog(ex);   	
+        	LOGGER.error("", ex);   	
         	try 
         	{
         	    File pathToFile = new File("./data/images/ImageMissing.png");
         	    unit = ImageIO.read(pathToFile);
         	    unit = unit.getScaledInstance(84, 72, Image.SCALE_DEFAULT);
-        	    MWLogger.errLog("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
+        	    LOGGER.error("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
         	} 
         	catch (IOException ex2) 
         	{
-        	    MWLogger.errLog("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
-        	    MWLogger.errLog(ex2);
+        	    LOGGER.error("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
+        	    LOGGER.error("", ex2);
         	}
         }
 
@@ -675,11 +677,11 @@ public class MechInfo extends JPanel {
             try {
                 pgMech.grabPixels();
             } catch (InterruptedException e) {
-                MWLogger.errLog("EntityImage.applyColor(): Failed to grab pixels for mech image." + e.getMessage());
+                LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mech image." + e.getMessage());
                 return image;
             }
             if ((pgMech.getStatus() & ImageObserver.ABORT) != 0) {
-                MWLogger.errLog("EntityImage.applyColor(): Failed to grab pixels for mech image. ImageObserver aborted.");
+                LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mech image. ImageObserver aborted.");
                 return image;
             }
 
@@ -688,11 +690,11 @@ public class MechInfo extends JPanel {
                 try {
                     pgCamo.grabPixels();
                 } catch (InterruptedException e) {
-                    MWLogger.errLog("EntityImage.applyColor(): Failed to grab pixels for camo image." + e.getMessage());
+                    LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for camo image." + e.getMessage());
                     return image;
                 }
                 if ((pgCamo.getStatus() & ImageObserver.ABORT) != 0) {
-                    MWLogger.errLog("EntityImage.applyColor(): Failed to grab pixels for mech image. ImageObserver aborted.");
+                    LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mech image. ImageObserver aborted.");
                     return image;
                 }
             }

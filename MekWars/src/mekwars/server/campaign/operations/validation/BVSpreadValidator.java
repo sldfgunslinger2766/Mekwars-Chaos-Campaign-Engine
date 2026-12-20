@@ -15,8 +15,8 @@
  */
 package mekwars.server.campaign.operations.validation;
 
+import megamek.logging.MMLogger;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.SArmy;
 
 /**
@@ -27,6 +27,8 @@ import mekwars.server.campaign.SArmy;
  * Abstract class to validate unit spreads based on BV
  */
 public abstract class BVSpreadValidator implements I_SpreadValidator {
+    private static final MMLogger LOGGER = MMLogger.create(BVSpreadValidator.class);
+
 	private int validatorClass;
 	
 	protected int maxAllowedSpread = 0;
@@ -157,7 +159,7 @@ public abstract class BVSpreadValidator implements I_SpreadValidator {
 		s.append("\tMin/Max Actual BV:  " + minActualBV + "/" + maxActualBV + "\n");
 		s.append("\tSpread: " + getSpread() + "\n");
 		s.append("\tErrorLevel Returned: " + getError());
-		MWLogger.debugLog(s.toString());		
+		LOGGER.debug(s.toString());		
 	}
 	
 	public boolean getDebug() {

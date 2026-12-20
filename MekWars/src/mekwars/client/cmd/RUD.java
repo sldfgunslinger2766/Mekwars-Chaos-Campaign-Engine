@@ -17,17 +17,19 @@
 
 package mekwars.client.cmd;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.client.MWClient;
 import mekwars.client.gui.dialog.RepodSelectorDialog;
-import mekwars.common.util.MWLogger;
 import megamek.client.ui.dialogs.UnitLoadingDialog;
 
 /**
  * @@author jtighe
  */
 public class RUD extends Command {
+    private static final MMLogger LOGGER = MMLogger.create(RUD.class);
+
 
     /**
      * @param client
@@ -63,8 +65,8 @@ public class RUD extends Command {
             }
 
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
-            MWLogger.errLog("Unable to run Repod Dialog");
+            LOGGER.error("", ex);
+            LOGGER.error("Unable to run Repod Dialog");
         }
     }
 }

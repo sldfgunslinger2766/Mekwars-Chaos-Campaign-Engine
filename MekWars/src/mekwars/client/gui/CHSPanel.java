@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -55,7 +56,6 @@ import mekwars.client.campaign.CUnit;
 import mekwars.common.House;
 import mekwars.common.Unit;
 import mekwars.common.UnitFactory;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
 import megamek.client.generator.RandomGenderGenerator;
@@ -69,6 +69,8 @@ import megamek.common.units.Infantry;
  */
 
 public class CHSPanel extends JPanel {
+    private static final MMLogger LOGGER = MMLogger.create(CHSPanel.class);
+
 
     /**
      *
@@ -459,14 +461,14 @@ public class CHSPanel extends JPanel {
         // if weight and type map is null, there is no way to change the
         // factory.
         if (weightAndTypeMap == null) {
-            MWLogger.errLog("Error updating factory: null treemap at weight & type.");
+            LOGGER.error("Error updating factory: null treemap at weight & type.");
             return;
         }
 
         // no factory with matching name on planet. return.
         String oldFactoryInfo = weightAndTypeMap.get(planet + "$" + factoryName);
         if (oldFactoryInfo == null) {
-            MWLogger.errLog("Error updating factory: null oldFactory.");
+            LOGGER.error("Error updating factory: null oldFactory.");
             return;
         }
 

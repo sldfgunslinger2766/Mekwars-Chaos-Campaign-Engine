@@ -16,9 +16,10 @@
 
 package mekwars.server.campaign.commands.mod;
 
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.MWChatServer;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
@@ -31,6 +32,8 @@ import mekwars.server.campaign.commands.Command;
  * Syntax  /c Kick#Player
  */
 public class KickCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(KickCommand.class);
+
 	
 	int accessLevel = IAuthenticator.MODERATOR;
 	String syntax = "Player Name";
@@ -67,7 +70,7 @@ public class KickCommand implements Command {
 		//Use this to kick ghost players from the clients.
 		CampaignMain.cm.getServer().sendRemoveUserToAll(toKick,false);
 		CampaignMain.cm.getServer().sendChat("AM:"+Username + " kicked " + toKick);
-		MWLogger.modLog(Username + " kicked " + toKick);
+		AuditLog.mod(Username + " kicked " + toKick);
 		
 		/*try {
 			Thread.sleep(100);//Why do we sleep here? Anyone?
@@ -83,7 +86,7 @@ public class KickCommand implements Command {
 				CampaignMain.cm.getServer().killClient(toKick,Username);
 			
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
        
 

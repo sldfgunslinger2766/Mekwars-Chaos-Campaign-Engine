@@ -16,13 +16,13 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.util.NoSuchElementException;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.BuildTable;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.NewbieHouse;
@@ -34,6 +34,8 @@ import mekwars.server.campaign.SUnitFactory;
 import mekwars.server.campaign.pilot.SPilot;
 
 public class RequestCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(RequestCommand.class);
+
 
     int accessLevel = 0;
     String syntax = "";
@@ -434,7 +436,7 @@ public class RequestCommand implements Command {
 
             result = "AM:You've been granted the following " + results.toString() + ". (-";
             result += CampaignMain.cm.moneyOrFluMessage(true, false, mechCbills) + " / -" + CampaignMain.cm.moneyOrFluMessage(false, true, mechInfluence) + ")";
-            MWLogger.mainLog(p.getName() + " bought the following " + results.toString() + " from " + factory.getName() + " on " + planet.getName());
+            LOGGER.info(p.getName() + " bought the following " + results.toString() + " from " + factory.getName() + " on " + planet.getName());
             CampaignMain.cm.toUser(result, Username, true);
             CampaignMain.cm.doSendHouseMail(playerHouse, "NOTE", p.getName() + " bought the following " + results.toString() + " from " + factory.getName() + " on " + planet.getName() + "!");
 

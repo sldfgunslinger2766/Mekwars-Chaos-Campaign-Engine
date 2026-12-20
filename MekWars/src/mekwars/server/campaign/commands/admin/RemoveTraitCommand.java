@@ -16,16 +16,18 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
 
 
 public class RemoveTraitCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(RemoveTraitCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "Faction Name#Trait Name#CONFIRM";
@@ -55,7 +57,7 @@ public class RemoveTraitCommand implements Command {
 			traitName = command.nextToken();
 			confirmString = command.nextToken();
 		}catch (Exception ex){
-		    MWLogger.errLog(ex);
+		    LOGGER.error("", ex);
 		}		
 
 		if ( !confirmString.equals("CONFIRM") )

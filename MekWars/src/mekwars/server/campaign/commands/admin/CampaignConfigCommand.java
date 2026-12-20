@@ -16,15 +16,17 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.io.FileInputStream;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
 
 public class CampaignConfigCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(CampaignConfigCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "";
@@ -44,7 +46,7 @@ public class CampaignConfigCommand implements Command {
 		try {//Try to read the config file
 			CampaignMain.cm.getConfig().load(new FileInputStream(CampaignMain.cm.getServer().getConfigParam("CAMPAIGNCONFIG")));
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 			CampaignMain.cm.toUser("Failed to read campaign config.",Username,true);
 		}	
 		CampaignMain.cm.toUser("Campaign config reread!",Username,true);

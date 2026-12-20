@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -23,13 +24,14 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
 
 
 public class RetrieveMulCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(RetrieveMulCommand.class);
+
 
 	/*
 	 * This command allows an Admin to upload a single build table
@@ -82,7 +84,7 @@ public class RetrieveMulCommand implements Command {
 				try {
 					br.close();
 				} catch (IOException e) {
-					MWLogger.errLog(e);
+					LOGGER.error("", e);
 				}
 			}
 			return;
@@ -90,7 +92,7 @@ public class RetrieveMulCommand implements Command {
 			try {
 				br.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		

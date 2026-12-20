@@ -16,15 +16,17 @@
 
 package mekwars.server.campaign.operations;
 
+import megamek.logging.MMLogger;
 import java.util.TreeMap;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;
 import mekwars.server.util.StringUtil;
 
 public class OpsScrapThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(OpsScrapThread.class);
+
 
 	// VARIABLES
 	private String playerName;
@@ -196,7 +198,7 @@ public class OpsScrapThread extends Thread {
 		try {
 			this.wait(waitTime);
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 
 		/*

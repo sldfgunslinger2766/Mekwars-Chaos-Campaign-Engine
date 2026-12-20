@@ -17,6 +17,7 @@
 
 package mekwars.client.campaign;
 
+import megamek.logging.MMLogger;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -31,7 +32,6 @@ import mekwars.common.House;
 import mekwars.common.Player;
 import mekwars.common.SubFaction;
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitComponents;
 import mekwars.common.util.UnitUtils;
@@ -42,6 +42,8 @@ import megamek.common.OffBoardDirection;
  * Class for Player object used by Client
  */
 public class CPlayer extends Player {
+    private static final MMLogger LOGGER = MMLogger.create(CPlayer.class);
+
 
     public static final String PREFIX = "PL"; // prefix for player strings
     public static final String DELIMITER = "#"; // delimiter for player strings
@@ -228,7 +230,7 @@ public class CPlayer extends Player {
 
         //flags.loadDefaults(mwclient.getPlayer().getDefaultPlayerFlags().export());
         //flags.loadPersonal(TokenReader.readString(ST));
-        MWLogger.infoLog("My Player Flags: " + flags.export());
+        LOGGER.info("My Player Flags: " + flags.export());
         // traps run. sort the HQ. this isn't duplicative, b/c
         // direct lods (PS instead of PL) don't trigger sorts.
         sortHangar();
@@ -246,7 +248,7 @@ public class CPlayer extends Player {
                 sortHangar();// sort it!
             }
         } catch (Exception e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
             return;
         }
     }
@@ -260,7 +262,7 @@ public class CPlayer extends Player {
             currUnit.setData(TokenReader.readString(st));
             sortHangar();// properties have changes. sort. YARR!
         } catch (Exception e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
             return;
         }
     }
@@ -277,7 +279,7 @@ public class CPlayer extends Player {
 
             sortHangar();// properties have changes. sort. YARR!
         } catch (Exception e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
             return;
         }
     }
@@ -922,7 +924,7 @@ public class CPlayer extends Player {
             if (getArmy(army) != null) {
                 getArmy(army).setBV(TokenReader.readInt(ST));
             } else {
-                MWLogger.errLog("Bad Army id: " + army);
+                LOGGER.error("Bad Army id: " + army);
             }
         }
     }

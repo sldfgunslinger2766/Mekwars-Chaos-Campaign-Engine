@@ -1,12 +1,12 @@
 package mekwars.server.campaign.pilot;
 
+import megamek.logging.MMLogger;
 import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.pilot.skills.AstechSkill;
 import mekwars.server.campaign.pilot.skills.BufferedVDNI;
@@ -35,6 +35,8 @@ import mekwars.server.campaign.pilot.skills.VDNI;
 import mekwars.server.campaign.pilot.skills.WeaponSpecialistSkill;
 
 public class SPilotSkills {
+    private static final MMLogger LOGGER = MMLogger.create(SPilotSkills.class);
+
     private static Hashtable<Integer, SPilotSkill> pilotSkills = new Hashtable<Integer, SPilotSkill>();
 
 	
@@ -130,7 +132,7 @@ public class SPilotSkills {
 
 	            return skillBuilder.elementAt(CampaignMain.cm.getRandomNumber(skillBuilder.size()));
 	        } catch (Exception ex) {
-	            MWLogger.errLog("Problems during skill earning! Skill Table Size = " + skillBuilder.size() + " total = " + total);
+	            LOGGER.error("Problems during skill earning! Skill Table Size = " + skillBuilder.size() + " total = " + total);
 	            return null;
 	        }
 	    }

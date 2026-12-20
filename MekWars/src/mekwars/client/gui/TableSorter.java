@@ -18,6 +18,7 @@ package mekwars.client.gui;
  * @author Philip Milne
  */
 
+import megamek.logging.MMLogger;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Date;
@@ -29,9 +30,10 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableModel;
 
 import mekwars.client.MWClient;
-import mekwars.common.util.MWLogger;
 
 public class TableSorter extends TableMap {
+    private static final MMLogger LOGGER = MMLogger.create(TableSorter.class);
+
 
     /**
      * 
@@ -223,7 +225,7 @@ public class TableSorter extends TableMap {
 
     public void checkModel() {
         if (indexes.length != model.getRowCount()) {
-            MWLogger.errLog("Sorter not informed of a change in model.");
+            LOGGER.error("Sorter not informed of a change in model.");
         }
     }
 

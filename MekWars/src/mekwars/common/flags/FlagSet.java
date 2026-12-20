@@ -1,5 +1,6 @@
 package mekwars.common.flags;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -14,12 +15,13 @@ import java.util.StringTokenizer;
 import java.util.TreeMap;
 import java.util.Vector;
 
-import mekwars.common.util.MWLogger;
 
 /**
  * 
  */
 public class FlagSet {
+    private static final MMLogger LOGGER = MMLogger.create(FlagSet.class);
+
 	protected BitSet flags = new BitSet();
 	protected Map<Integer, String> flagNames;
 	protected int flagType;
@@ -79,7 +81,7 @@ public class FlagSet {
 		if (flag != -1) {
 			flags.set(flag, value);
 		} else {
-			MWLogger.errLog("Unknown Flag checked: " + name);
+			LOGGER.error("Unknown Flag checked: " + name);
 		}
 	}
 	
@@ -93,7 +95,7 @@ public class FlagSet {
 		if (flag != -1) {
 			return flags.get(flag);
 		} else {
-			MWLogger.errLog("Unknown Flag checked: " + name);
+			LOGGER.error("Unknown Flag checked: " + name);
 			return false;
 		}
 	}
@@ -218,8 +220,8 @@ public class FlagSet {
 			try{
 				file.createNewFile();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
-				MWLogger.errLog("Unable to create pFlags.dat");
+				LOGGER.error("", e);
+				LOGGER.error("Unable to create pFlags.dat");
 				return;
 			}
 		}
@@ -230,8 +232,8 @@ public class FlagSet {
 			out.close();
 			fstream.close();
 		} catch (IOException e) {
-			MWLogger.errLog(e);
-			MWLogger.errLog("Error saving pFlags.dat");
+			LOGGER.error("", e);
+			LOGGER.error("Error saving pFlags.dat");
 		}
 		
 	}
@@ -253,11 +255,11 @@ public class FlagSet {
 					loadDefaults(s);
 				}
 			} catch (IOException e) {
-				MWLogger.errLog(e);
-				MWLogger.errLog("Error reading pFlags.dat");
+				LOGGER.error("", e);
+				LOGGER.error("Error reading pFlags.dat");
 			}
 		} catch (FileNotFoundException e) {
-			MWLogger.errLog("No pFlags.dat. Returning");
+			LOGGER.error("No pFlags.dat. Returning");
 			return;
 		}
 	}

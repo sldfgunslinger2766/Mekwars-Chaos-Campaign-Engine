@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -25,7 +26,6 @@ import java.util.Iterator;
 import java.util.StringTokenizer;
 
 import mekwars.common.House;
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
@@ -33,6 +33,8 @@ import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.commands.Command;
 
 public class SingASongCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(SingASongCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "Song Name";
@@ -138,7 +140,7 @@ public class SingASongCommand implements Command {
 			try {
 				dis.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		
@@ -169,7 +171,7 @@ public class SingASongCommand implements Command {
 			try {
 				dis.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		

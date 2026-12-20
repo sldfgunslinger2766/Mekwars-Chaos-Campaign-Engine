@@ -30,6 +30,7 @@
  */
 package mekwars.common.campaign.clientutils.protocol;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -40,12 +41,13 @@ import java.util.StringTokenizer;
 import java.util.Vector;
 import java.util.zip.Inflater;
 
-import mekwars.common.util.MWLogger;
 
 /**
  * Constantly read from the socket's input stream
  */
 public class ReaderThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(ReaderThread.class);
+
     private boolean keepGoing = true;
 
     //private BufferedReader _in;
@@ -70,7 +72,7 @@ public class ReaderThread extends Thread {
         try {
             _sis = s.getInputStream();
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
         _connectionHandler = handler;
     }
@@ -181,7 +183,7 @@ public class ReaderThread extends Thread {
                             try {
                                 inflate(newLine);
                             } catch (Exception ex) {
-                                MWLogger.errLog(ex);
+                                LOGGER.error("", ex);
                             }
                             continue;
                         }
@@ -192,16 +194,16 @@ public class ReaderThread extends Thread {
                     _listener.incomingMessage(newLine);
                     
                 } else {
-                    MWLogger.errLog("Null listener: " + newLine);
+                    LOGGER.error("Null listener: " + newLine);
                 }
             }
-            MWLogger.errLog("ReaderThread: stopping gracefully.");
+            LOGGER.error("ReaderThread: stopping gracefully.");
             
         } catch (IOException e) {
             if (keepGoing) {
             	pleaseStop();
-                MWLogger.errLog("ReaderThread Error");
-                MWLogger.errLog(e);
+                LOGGER.error("ReaderThread Error");
+                LOGGER.error("", e);
                 _connectionHandler.shutdown(true);
             }
         }

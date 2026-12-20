@@ -17,6 +17,7 @@
  */
 
 package mekwars.client.gui;
+import megamek.logging.MMLogger;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Frame;
@@ -48,7 +49,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-import mekwars.common.util.MWLogger;
 
 /**
  * Allows URLs to be opened in the system browser on Windows and Unix.
@@ -59,6 +59,8 @@ import mekwars.common.util.MWLogger;
  * @since ostermillerutils 1.00.00
  */
 public class Browser {
+    private static final MMLogger LOGGER = MMLogger.create(Browser.class);
+
 
     /**
      * The dialog that allows user configuration of the options for this class.
@@ -317,7 +319,7 @@ public class Browser {
                          openURL.invoke(null, new Object[] {url});
                          //com.apple.mrj.MRJFileUtils.openURL(url);
                     } catch (Exception x){
-                         MWLogger.errLog(x.getMessage());
+                         LOGGER.error(x.getMessage());
                          throw new IOException(labels.getString("failed"));
                     }
                 }
@@ -430,7 +432,7 @@ public class Browser {
                         }
                     } catch (IOException x){
                         // the command was not a valid command.
-                    	MWLogger.errLog(labels.getString("warning") + " " + x.getMessage());
+                    	LOGGER.error(labels.getString("warning") + " " + x.getMessage());
                     }
                 }
                 if (!found){
@@ -692,7 +694,7 @@ public class Browser {
             } catch (InterruptedException x){
             }
         } catch (IOException e){
-        	MWLogger.errLog(e.getMessage());
+        	LOGGER.error(e.getMessage());
         }
         System.exit(0);
     }

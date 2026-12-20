@@ -17,6 +17,7 @@
 
 package mekwars.operationsEditor.dialog;
 
+import megamek.logging.MMLogger;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -63,10 +64,11 @@ import javax.swing.SwingConstants;
 import mekwars.common.VerticalLayout;
 import mekwars.common.campaign.operations.DefaultOperation;
 import mekwars.common.flags.FlagSet;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 
 public class OperationsDialog extends JFrame implements ActionListener, KeyListener, MouseListener {
+    private static final MMLogger LOGGER = MMLogger.create(OperationsDialog.class);
+
 
     /**
 	 *
@@ -143,7 +145,7 @@ public class OperationsDialog extends JFrame implements ActionListener, KeyListe
             System.setOut(ps);
             System.setErr(ps);
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 
         JMenuBar menuBar = new JMenuBar();
@@ -4125,7 +4127,7 @@ public class OperationsDialog extends JFrame implements ActionListener, KeyListe
         } catch (Exception ex) {
         	System.err.println(ex.getMessage());
             System.err.println("Unable to save file");
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 
     }
@@ -4173,12 +4175,12 @@ public class OperationsDialog extends JFrame implements ActionListener, KeyListe
             }
         } catch (Exception ex) {
             System.err.println("Error loading file " + filePathName);
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         } finally {
         	try {
 				dis.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
         }
 
@@ -4529,7 +4531,7 @@ public class OperationsDialog extends JFrame implements ActionListener, KeyListe
             fis.close();
 
         } catch (Exception ex) {
-            MWLogger.errLog("Unable to read " + opFile);
+            LOGGER.error("Unable to read " + opFile);
             return;
         }
 

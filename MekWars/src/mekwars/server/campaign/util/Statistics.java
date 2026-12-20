@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.util;
 
+import megamek.logging.MMLogger;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.util.Enumeration;
@@ -26,7 +27,6 @@ import java.util.Vector;
 
 import mekwars.common.House;
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
 import mekwars.server.campaign.SmallPlayer;
@@ -34,6 +34,8 @@ import mekwars.server.util.StringUtil;
 
 
 public class Statistics {
+    private static final MMLogger LOGGER = MMLogger.create(Statistics.class);
+
 
 	public static String doGetMechStats(int size) {
 	    TreeSet<MechStatistics> Sorted = new TreeSet<MechStatistics>();
@@ -136,8 +138,8 @@ public class Statistics {
 			        result.append("</tr>");
 			        rank++;
 		        }catch(Exception ex){
-		        	MWLogger.errLog("Error while Referencing player: "+p.getName());
-		        	MWLogger.errLog(ex);
+		        	LOGGER.error("Error while Referencing player: "+p.getName());
+		        	LOGGER.error("", ex);
 		        }
 		    }
 		    result.append("</table>");
@@ -153,7 +155,7 @@ public class Statistics {
 	        out.close();
         	Statistics.doEXPRanking();
 	    } catch (Exception ex) {
-	    	MWLogger.errLog(ex);
+	    	LOGGER.error("", ex);
 	    }
 	}
 

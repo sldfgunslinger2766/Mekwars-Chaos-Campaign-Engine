@@ -14,11 +14,11 @@
 
 package mekwars.server.campaign.commands;
 
+import mekwars.common.util.AuditLog;
 import java.util.StringTokenizer;
 
 import mekwars.common.CampaignData;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
 import mekwars.server.campaign.SPlayer;
@@ -296,7 +296,7 @@ public class DefendCommand implements Command {
             toSend += ".";
 
         // tell the defender that he has successfully joined the attack.
-        MWLogger.gameLog("Defend: " + so.getShortID() + "/" + dp.getName() + " w. Army #" + da.getID());
+        AuditLog.game("Defend: " + so.getShortID() + "/" + dp.getName() + " w. Army #" + da.getID());
         CampaignMain.cm.toUser(toSend, Username, true);
 
         if (o.getBooleanValue("FreeForAllOperation")) {

@@ -16,6 +16,7 @@
  */
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -29,10 +30,11 @@ import java.util.StringTokenizer;
 import java.util.Vector;
 
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 
 public class GetOpsCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(GetOpsCommand.class);
+
 
 	int accessLevel = 2;
 	public int getExecutionLevel() {
@@ -126,7 +128,7 @@ public class GetOpsCommand implements Command {
 	                }
 	            } catch (FileNotFoundException e) {
 	                // TODO Auto-generated catch block
-	                MWLogger.errLog(e);
+	                LOGGER.error("", e);
 	            }
 				CampaignMain.cm.toUser("OP|md5|" + toReturn.toString(), Username, false);
 				

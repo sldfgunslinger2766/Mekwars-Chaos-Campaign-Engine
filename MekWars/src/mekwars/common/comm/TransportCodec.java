@@ -6,12 +6,12 @@
 
 package mekwars.common.comm;
 
+import megamek.logging.MMLogger;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-import mekwars.common.util.MWLogger;
 /**
  * Provides a method to encode any string into a URL-safe
  * form.
@@ -20,6 +20,8 @@ import mekwars.common.util.MWLogger;
  * encoded as %HH escapes.
  */
 public class TransportCodec {
+    private static final MMLogger LOGGER = MMLogger.create(TransportCodec.class);
+
   
   final static String[] hex = {
     "%00", "%01", "%02", "%03", "%04", "%05", "%06", "%07",
@@ -64,7 +66,7 @@ public class TransportCodec {
       oos.close();
       return TransportCodec.encode(baos.toString());
     } catch (Exception e) {
-      MWLogger.errLog(e);
+      LOGGER.error("", e);
     }
     return "";
   }
@@ -79,7 +81,7 @@ public class TransportCodec {
       ois.close();
       return result;
     } catch (Exception e) {
-      MWLogger.errLog(e);
+      LOGGER.error("", e);
     }
     return null;
   }

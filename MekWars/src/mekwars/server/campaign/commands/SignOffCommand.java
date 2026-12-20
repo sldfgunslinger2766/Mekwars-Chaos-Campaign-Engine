@@ -16,9 +16,9 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 
 
@@ -29,6 +29,8 @@ import mekwars.server.campaign.CampaignMain;
  * Syntax  /c SignOff
  */
 public class SignOffCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(SignOffCommand.class);
+
 	
 	public int getExecutionLevel(){return 0;}
 	public void setExecutionLevel(int i) {}
@@ -37,7 +39,7 @@ public class SignOffCommand implements Command {
 
 	public void process(StringTokenizer command,String Username) {
 		
-        MWLogger.errLog(Username+" has sent signoff command");
+        LOGGER.error(Username+" has sent signoff command");
         CampaignMain.cm.getServer().clientLogout(Username);
 	}
 }

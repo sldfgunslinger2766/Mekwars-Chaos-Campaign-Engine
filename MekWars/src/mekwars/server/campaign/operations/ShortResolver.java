@@ -20,6 +20,8 @@
  */
 package mekwars.server.campaign.operations;
 
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -40,7 +42,6 @@ import mekwars.common.Unit;
 import mekwars.common.UnitFactory;
 import mekwars.common.campaign.operations.Operation;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.ThreadManager;
 import mekwars.common.util.UnitUtils;
@@ -63,6 +64,8 @@ import mekwars.server.campaign.util.ELORanking;
 import mekwars.server.util.BattleToJSON;
 
 public class ShortResolver {
+    private static final MMLogger LOGGER = MMLogger.create(ShortResolver.class);
+
 
     // IVARS
 
@@ -279,7 +282,7 @@ public class ShortResolver {
             // set to reporting status
             so.changeStatus(ShortOperation.STATUS_REPORTING);
             CampaignMain.cm.getOpsManager().terminateOperation(so, OperationManager.TERM_REPORTINGERROR, null);
-            MWLogger.errLog("Error while trying to Resolve game: " + so.getShortID() + " Result sent by Game: " + report);
+            LOGGER.error("Error while trying to Resolve game: " + so.getShortID() + " Result sent by Game: " + report);
             return;
         }
 
@@ -443,7 +446,7 @@ public class ShortResolver {
 
             // stick the result into the human readable result log, per
             // RFE1479311.
-            MWLogger.resultsLog(toSend);
+            AuditLog.results(toSend);
 
             // deal with scrapThread for player, if he has one.
             if (scrapThreads.containsKey(currName)) {
@@ -569,7 +572,7 @@ public class ShortResolver {
 
         // return if there is no winner. terminate the game.
         if (so.getWinners().size() == 0) {
-            MWLogger.errLog("Autoreporting error: Game had no winner." + so.getShortID() + " Result sent by Game: ");
+            LOGGER.error("Autoreporting error: Game had no winner." + so.getShortID() + " Result sent by Game: ");
             CampaignMain.cm.toUser("Autoreporting error: Game had no winner.", loserName, true);
             CampaignMain.cm.getOpsManager().terminateOperation(so, OperationManager.TERM_REPORTINGERROR, null);
 			return;
@@ -577,7 +580,7 @@ public class ShortResolver {
 
         // return if there is no loser. terminate the game.
         if (so.getLosers().size() == 0) {
-            MWLogger.errLog("Autoreporting error: Game had no loser." + so.getShortID() + " Result sent by Game: ");
+            LOGGER.error("Autoreporting error: Game had no loser." + so.getShortID() + " Result sent by Game: ");
             CampaignMain.cm.toUser("Autoreporting error: Game had no loser.", winnerName, true);
             CampaignMain.cm.getOpsManager().terminateOperation(so, OperationManager.TERM_REPORTINGERROR, null);
             return;
@@ -607,7 +610,7 @@ public class ShortResolver {
         }
 
         if ((winnerA == null) || (winnerA.getPlayerName().trim().length() == 0)) {
-            MWLogger.errLog("Autoreporting error ["+ so.getShortID() + "]:" + " Winner(" + winnerName + ") army  null or had empty owner name.");
+            LOGGER.error("Autoreporting error ["+ so.getShortID() + "]:" + " Winner(" + winnerName + ") army  null or had empty owner name.");
 			CampaignMain.cm.toUser("Autoreporting error: Winner army null or had empty owner name.", winnerName, true);
 			CampaignMain.cm.toUser("Autoreporting error: Winner army null or had empty owner name.", loserName, true);
             CampaignMain.cm.getOpsManager().terminateOperation(so, OperationManager.TERM_REPORTINGERROR, null);
@@ -615,7 +618,7 @@ public class ShortResolver {
         }
 
         if ((loserA == null) || (loserA.getPlayerName().trim().length() == 0)) {
-            MWLogger.errLog("Autoreporting error ["+ so.getShortID() + "]:" + "Loser(" + loserName + ") army  null or had empty owner name.");
+            LOGGER.error("Autoreporting error ["+ so.getShortID() + "]:" + "Loser(" + loserName + ") army  null or had empty owner name.");
 			CampaignMain.cm.toUser("Autoreporting error: Loser army null or had empty owner name.", loserName, true);
 			CampaignMain.cm.toUser("Autoreporting error: Loser army null or had empty owner name.", winnerName, true);
             CampaignMain.cm.getOpsManager().terminateOperation(so, OperationManager.TERM_REPORTINGERROR, null);
@@ -633,7 +636,7 @@ public class ShortResolver {
             }
         }
 
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "break " + loserName + "'s units in living/salvagable/dead, etc.");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "break " + loserName + "'s units in living/salvagable/dead, etc.");
         possibleSalvageFromInProgressInfo(so, loser);
 
         unlockAllPlayerUnits(); //@salient - this is only active if using locked units w/ one fight only option
@@ -643,7 +646,7 @@ public class ShortResolver {
          * string. NOTE: This is where meta-impacts are applied. See method for
          * more detailed comments on assignment of conquest %, thefts, etc.
          */
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "assemble the winner and loser strings, and the final status info string");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "assemble the winner and loser strings, and the final status info string");
         assembleDescriptionStrings(o, so);
 
         /*
@@ -651,20 +654,20 @@ public class ShortResolver {
          * determine cost of player's salvage. save these costs so they may be
          * used to adjust players' paystrings.
          */
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "put together the salvage strings, and move units around");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "put together the salvage strings, and move units around");
         assembleSalvageStrings(o, so);
 
         /*
          * Put together the payment strings, and pay the players. Adjust the
          * actual game pay by the salvage costs.
          */
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "Put together the payment strings, and pay the players");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "Put together the payment strings, and pay the players");
         assemblePaymentStrings(o, so, loser);
 
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "Process Captured units");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "Process Captured units");
         processCapturedUnits(so);
 
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "Process repods");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "Process repods");
         repodUnits(so, o);
         /*
          * Check to see if this resolves a long operation.
@@ -677,7 +680,7 @@ public class ShortResolver {
          * server.
          */
 
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "Unlock all participating armies");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "Unlock all participating armies");
         for (SArmy currA : allArmies.values()) {
             currA.setLocked(false);
             CampaignMain.cm.toUser("PL|SAL|" + currA.getID() + "#" + false, currA.getPlayerName(), false);
@@ -688,7 +691,7 @@ public class ShortResolver {
          * inform him of any immunity he may have received.
          */
 
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "Send messages to the winner, remove them from fighting status");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "Send messages to the winner, remove them from fighting status");
         // send message
         String winName = "";
         if (winner != null) {
@@ -699,7 +702,7 @@ public class ShortResolver {
         CampaignMain.cm.toUser(toSend, winName, true);
 
         // stick the result into the human readable result log, per RFE1479311.
-        MWLogger.resultsLog(toSend);
+        AuditLog.results(toSend);
 
         // update operations and set unbusy. we know the loser isn't
         // online, so we only need to send to the winner.
@@ -712,7 +715,7 @@ public class ShortResolver {
         }
 
         // start scrap thread
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "start scrap thread");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "start scrap thread");
         if (scrapThreads.containsKey(winName)) {
             Integer maxScrapPay = unitCosts.get(winName);
             if ((maxScrapPay == null) || (maxScrapPay < 0)) {
@@ -733,7 +736,7 @@ public class ShortResolver {
         }
 
         // set immunity && make unbusy
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "set immunity && make unbusy");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "set immunity && make unbusy");
         CampaignMain.cm.getIThread().addImmunePlayer(winner);
         if (so.isFromReserve() && (winner != null)) {
             winner.setFighting(false, true);// return AFR players to reserve
@@ -747,21 +750,21 @@ public class ShortResolver {
          * to avoid games, so they can scrap units without cost and reset in
          * SOL.
          */
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "send winner to reserve");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "send winner to reserve");
         if (!so.isFromReserve() && CampaignMain.cm.getBooleanConfig("ForcedDeactivation") && (winner != null)) {
             winner.setActive(false);
             CampaignMain.cm.toUser("You've left the front lines to repair and refit, and are now in reserve.", winner.getName());
         }
 
         // send the status update to all players
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "send status update");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "send status update");
         CampaignMain.cm.sendPlayerStatusUpdate(winner, true);
 
         /*
          * Send the message to the loser/disconnector. The player is offline, so
          * their status and immunity time are not concerns at the moment.
          */
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "send loser updates");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "send loser updates");
         String loseName = "";
         if (loser != null) {
             loseName = loser.getName().toLowerCase();
@@ -770,7 +773,7 @@ public class ShortResolver {
         // longStrings.get(loseName);
         CampaignMain.cm.toUser(toSend, loseName, true);
 
-        MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "save players");
+        LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "save players");
 
         if (winner != null) {
             winner.setSave();
@@ -779,21 +782,21 @@ public class ShortResolver {
             loser.setSave();
         }
         // stick the result into the human readable result log, per RFE1479311.
-		MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "stick the result into the human readable result log");
+		LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "stick the result into the human readable result log");
 
-        MWLogger.resultsLog(toSend);
+        AuditLog.results(toSend);
 
         /*
          * Set the finished strings for the ShortOperation.
          */
-		MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "Set the finished strings for the ShortOperation");
+		LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "Set the finished strings for the ShortOperation");
         so.setCompleteFinishedInfo(completeFinishedInfoString);
         so.setIncompleteFinishedInfo(incompleteFinishedInfoString);
 
         /*
          * Set the game to finished staus and bump the game counter.
          */
-		MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "Set the game to finished staus and bump the game counter");
+		LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "Set the game to finished staus and bump the game counter");
         so.changeStatus(ShortOperation.STATUS_FINISHED);
         CampaignMain.cm.addGamesCompleted(1);
 
@@ -812,7 +815,7 @@ public class ShortResolver {
          */
         checkAllPlayersForRestockMC();
 
-		MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "check for promotions and then save again?");
+		LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "check for promotions and then save again?");
         if (winner != null) {
             winner.checkForPromotion();
             winner.checkForDemotion();
@@ -823,7 +826,7 @@ public class ShortResolver {
             loser.checkForDemotion();
             loser.setSave();
         }
-		MWLogger.debugLog("Autoreporting debug ["+ so.getShortID() + "]:" + "All Done!");
+		LOGGER.debug("Autoreporting debug ["+ so.getShortID() + "]:" + "All Done!");
 
 
     }
@@ -1521,7 +1524,7 @@ public class ShortResolver {
         if(CampaignMain.cm.getBooleanConfig("Django_CaptureBattleAsJson"))
         {
         	BattleToJSON.writeToFile(shortOp, livingUnits, destroyedUnits, drawGame);
-        	MWLogger.debugLog("Battle " + shortOp.getLongID() + " written to file as JSON");
+        	LOGGER.debug("Battle " + shortOp.getLongID() + " written to file as JSON");
         }
 
         /*
@@ -1541,7 +1544,7 @@ public class ShortResolver {
              * resolution.
              */
             if (owner == null) {
-                MWLogger.errLog("Null _owner_ while processing post-game salvage for " + " Attack #" + so.getShortID() + ". Needed to find Player: " + ownerName + " Unit #" + currEntity.getID() + "/Type: " + currEntity.getType());
+                LOGGER.error("Null _owner_ while processing post-game salvage for " + " Attack #" + so.getShortID() + ". Needed to find Player: " + ownerName + " Unit #" + currEntity.getID() + "/Type: " + currEntity.getType());
                 continue;
             }
 
@@ -1567,8 +1570,8 @@ public class ShortResolver {
                     UnitUtils.applyBattleDamage(currU.getEntity(), currEntity.getUnitDamage(), false);
                 }
             } catch (Exception ex) {
-                MWLogger.errLog("Unable to apply damage to unit " + currU.getModelName());
-                MWLogger.errLog(ex);
+                LOGGER.error("Unable to apply damage to unit " + currU.getModelName());
+                LOGGER.error("", ex);
             }
 
             // If damaged is transfered from Game to campaign then save it the
@@ -1646,8 +1649,8 @@ public class ShortResolver {
                     UnitUtils.applyBattleDamage(currU.getEntity(), currEntity.getUnitDamage(), false);
                 }
             } catch (Exception ex) {
-                MWLogger.errLog("Unable to apply damage to unit " + currU.getModelName());
-                MWLogger.errLog(ex);
+                LOGGER.error("Unable to apply damage to unit " + currU.getModelName());
+                LOGGER.error("", ex);
             }
 
             /*
@@ -2450,7 +2453,7 @@ public class ShortResolver {
                      */
                     return;
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }// end if(polluted)
 
@@ -2575,7 +2578,7 @@ public class ShortResolver {
                 newsFeedBody += " on " + so.getTargetWorld().getName() + " (" + so.getName() + ").";
                 newsFeedTitle += " on " + so.getTargetWorld().getName();
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
             /*
@@ -2895,11 +2898,11 @@ public class ShortResolver {
                                 	maxBVToAward = (int)(((double)totalAttackerBV * (double)bvAwardPercent) / 100D);
                                 	maxTotalBVToAward = (int)(((double)totalAttackerBV * (double)bvMaxAwardPercent) / 100D);
 
-                                	MWLogger.debugLog("bvAwardPercent -> " + bvAwardPercent);
-                                	MWLogger.debugLog("bvMaxAwardPercent -> " + bvMaxAwardPercent);
-                                	MWLogger.debugLog("totalAttackerBV -> " + totalAttackerBV);
-                                	MWLogger.debugLog("maxBVToAward -> " + maxBVToAward);
-                                	MWLogger.debugLog("maxTotalBVToAward -> " + maxTotalBVToAward);
+                                	LOGGER.debug("bvAwardPercent -> " + bvAwardPercent);
+                                	LOGGER.debug("bvMaxAwardPercent -> " + bvMaxAwardPercent);
+                                	LOGGER.debug("totalAttackerBV -> " + totalAttackerBV);
+                                	LOGGER.debug("maxBVToAward -> " + maxBVToAward);
+                                	LOGGER.debug("maxTotalBVToAward -> " + maxTotalBVToAward);
                                 }
 
                             	StringBuilder sendToPlayerString = new StringBuilder();
@@ -3281,7 +3284,7 @@ public class ShortResolver {
                         }// end while(factories remain)
                         so.checkMercContracts(aWinner, ContractInfo.CONTRACT_COMPONENTS, ppDestroyed);
                     } catch (Exception ex) {
-                        MWLogger.errLog(ex);
+                        LOGGER.error("", ex);
                     }
 
                 }// end if(attackerWon)
@@ -3457,7 +3460,7 @@ public class ShortResolver {
                             }// end if ppToGenerate > 0
                         }// end if(defender has factories on world)
                     } catch (Exception ex) {
-                        MWLogger.errLog(ex);
+                        LOGGER.error("", ex);
                     }
 
                 }// end elseif(defenderWon)
@@ -3514,11 +3517,11 @@ public class ShortResolver {
                 }
 
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }// end this.assembleMetaStrings()
 
@@ -3670,7 +3673,7 @@ public class ShortResolver {
             } catch (Exception ex) {
             	CampaignMain.cm.doSendErrLog("Error processing unit: ");
             	CampaignMain.cm.doSendErrLog(errorUnit);
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
             /*
@@ -3725,11 +3728,11 @@ public class ShortResolver {
                     }// end if
                 }// end while(More To Check)
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 
     }// end possibleSalvageFromReport
@@ -3768,7 +3771,7 @@ public class ShortResolver {
                     }
                 }
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
             /*
@@ -3787,7 +3790,7 @@ public class ShortResolver {
                     }// end for(all units in currArmy)
                 }// end for(all armies)
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
             /*
@@ -3808,7 +3811,7 @@ public class ShortResolver {
                     }
                 }
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
             /*
@@ -3860,11 +3863,11 @@ public class ShortResolver {
 
                 }// end if(no units to shift)
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 
     }// end possibleSalvageFromInProgressInfo
@@ -3914,7 +3917,7 @@ public class ShortResolver {
                 toReturn += " " + newPilotDescription(unit);
             }
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             return toReturn;
         }
 
@@ -3942,7 +3945,7 @@ public class ShortResolver {
                 owner.getHouseFightingFor().addDispossessedPilot(unit, false);
             }
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }
 
@@ -4299,7 +4302,7 @@ public class ShortResolver {
             // captured, but did not defect
             toReturn[2] = ((SPilot) currUnit.getPilot()).getPilotCaptureAndRemovedMessage(currUnit);
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             return toReturn;
         }
 
@@ -4362,7 +4365,7 @@ public class ShortResolver {
             }
 
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             return Math.round(repairCost);
         }
 
@@ -4477,7 +4480,7 @@ public class ShortResolver {
 
             return null;
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             return null;
         }
 
@@ -4514,7 +4517,7 @@ public class ShortResolver {
 
             return null;
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             return null;
         }
 
@@ -4541,7 +4544,7 @@ public class ShortResolver {
             result += "]";
             return result;
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             return result;
         }
 
@@ -4580,7 +4583,7 @@ public class ShortResolver {
             }
             return false;
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             return false;
         }
 
@@ -4813,7 +4816,7 @@ public class ShortResolver {
 //    	MWLogger.debugLog(" --> Initial Land: " + land);
 
     	land *= (aMult * dMult);
-    	MWLogger.debugLog(" --> Final Land: " + land);
+    	LOGGER.debug(" --> Final Land: " + land);
 
     	return land;
     }
@@ -4994,12 +4997,12 @@ public class ShortResolver {
                             dis.close();
                             fis.close();
                         } catch (FileNotFoundException ex) {
-                            MWLogger.mainLog("File " + buildTable + " was not Found");
+                            LOGGER.info("File " + buildTable + " was not Found");
                         } catch (IOException ex) {
-                            MWLogger.mainLog("File " + buildTable + " had an I/O error");
+                            LOGGER.info("File " + buildTable + " had an I/O error");
                         } catch (Exception ex) {
-                            MWLogger.errLog(ex);
-                            MWLogger.mainLog("File " + buildTable + " has a problem");
+                            LOGGER.error("", ex);
+                            LOGGER.info("File " + buildTable + " has a problem");
                         }
 
                         finally {
@@ -5035,7 +5038,7 @@ public class ShortResolver {
                     }
                 }
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
         }

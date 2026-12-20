@@ -1,10 +1,10 @@
 package mekwars.server.util;
 
+import megamek.logging.MMLogger;
 import java.io.IOException;
 import java.util.Enumeration;
 import java.util.StringJoiner;
 
-import mekwars.common.util.MWLogger;
 import megamek.common.options.IOption;
 import megamek.common.options.IOptionGroup;
 import mekwars.server.campaign.CampaignMain;
@@ -13,6 +13,8 @@ import mekwars.server.campaign.SUnit;
 //@Salient this is a wrapper class for MM's QuirksHandler
 public class QuirkHandler 
 {
+    private static final MMLogger LOGGER = MMLogger.create(QuirkHandler.class);
+
 	private static QuirkHandler handler;
 	
 	protected QuirkHandler() throws IOException
@@ -32,7 +34,7 @@ public class QuirkHandler
 			} 
 			catch (IOException e) 
 			{
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		return handler;
@@ -43,7 +45,7 @@ public class QuirkHandler
 		if(CampaignMain.cm.getBooleanConfig("EnableQuirks"))
 		{
 			// Quirks are loaded with the entity from its unit file (MegaMek 0.51+).
-			MWLogger.debugLog(unit.getModelName() +" "+ unit.getId() +" Quirks: " + returnQuirkList(unit));			
+			LOGGER.debug(unit.getModelName() +" "+ unit.getId() +" Quirks: " + returnQuirkList(unit));			
 		}
 	}
 	
@@ -123,7 +125,7 @@ public class QuirkHandler
 		quirksList.add(returnHtmlQuirkList(unit));
 		quirksList.add(returnQuirkList(unit));
 		
-		MWLogger.debugLog(unit.getVerboseModelName() + ": " +quirksList.toString());
+		LOGGER.debug(unit.getVerboseModelName() + ": " +quirksList.toString());
 		
 		return quirksList.toString(); // if a unit has no quirks, it will return a "!"
 		}

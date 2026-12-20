@@ -31,12 +31,12 @@
  */
 package mekwars.common.campaign.clientutils.protocol;
 
+import megamek.logging.MMLogger;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.net.Socket;
 import java.util.Vector;
 
-import mekwars.common.util.MWLogger;
 
 /**
  * The keeper of the Socket on the client side.
@@ -49,6 +49,8 @@ import mekwars.common.util.MWLogger;
  */
 
 public class ConnectionHandlerLocal implements IConnectionHandler {
+    private static final MMLogger LOGGER = MMLogger.create(ConnectionHandlerLocal.class);
+
     protected PrintStream _out;
     protected Socket _socket;
     //protected BufferedReader _in;
@@ -104,15 +106,15 @@ public class ConnectionHandlerLocal implements IConnectionHandler {
         try {_socket.close();}
         catch (IOException e) 
         {
-          MWLogger.errLog("Error closing socket.");
-          MWLogger.errLog(e);
+          LOGGER.error("Error closing socket.");
+          LOGGER.error("", e);
         }
         if (notify) {_listener.socketClosed();}
     }
 
     public static final void DEBUG(String s) {
         if (DEBUG) {
-            MWLogger.errLog(s);
+            LOGGER.error(s);
         }
     }
 }
@@ -121,6 +123,8 @@ public class ConnectionHandlerLocal implements IConnectionHandler {
  * Write the messages in the queue to the socket's output stream
  */
 class WriterThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(WriterThread.class);
+
     private boolean keepGoing = true;
     private Vector<String> outgoingMessages;
     private PrintStream _out;
@@ -140,10 +144,10 @@ class WriterThread extends Thread {
                 // wait until there are more messages
                 wait(1000);
             }
-            MWLogger.errLog("WriterThread: stopping gracefully.");
+            LOGGER.error("WriterThread: stopping gracefully.");
         }
         catch (InterruptedException e) {
-            MWLogger.errLog("ConnectionHandlerLocal$WriterThread.run(): Interrupted!");
+            LOGGER.error("ConnectionHandlerLocal$WriterThread.run(): Interrupted!");
         }
     }
 

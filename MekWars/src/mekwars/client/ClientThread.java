@@ -12,6 +12,7 @@
 
 package mekwars.client;
 
+import megamek.logging.MMLogger;
 import megamek.common.enums.GamePhase;
 import megamek.common.enums.Gender;
 import mekwars.common.util.PlanetaryConditionsMapper;
@@ -32,7 +33,6 @@ import mekwars.common.AdvancedTerrain;
 import mekwars.common.PlanetEnvironment;
 import mekwars.common.Unit;
 import mekwars.common.campaign.Buildings;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.client.Client;
 import megamek.client.CloseClientListener;
@@ -59,6 +59,8 @@ import megamek.common.preference.PreferenceManager;
 import megamek.common.util.BuildingTemplate;
 
 public class ClientThread extends Thread implements CloseClientListener {
+    private static final MMLogger LOGGER = MMLogger.create(ClientThread.class);
+
 
     // VARIABLES
     private String myname;
@@ -141,8 +143,8 @@ public class ClientThread extends Thread implements CloseClientListener {
 
         }// end try
         catch (Exception ex) {
-            MWLogger.errLog("Error reporting game!");
-            MWLogger.errLog(ex);
+            LOGGER.error("Error reporting game!");
+            LOGGER.error("", ex);
         }
 
         if (swingGui != null) {
@@ -178,7 +180,7 @@ public class ClientThread extends Thread implements CloseClientListener {
         } catch (Exception ex) {
             client = null;
             mwclient.showInfoWindow("Couldn't join this game!");
-            MWLogger.infoLog(serverip + " " + serverport);
+            LOGGER.info(serverip + " " + serverport);
             return;
         }
         // client.retrieveServerInfo();
@@ -395,8 +397,8 @@ public class ClientThread extends Thread implements CloseClientListener {
                         Thread.sleep(50);
                     }
                 } catch (Exception ex) {
-                    MWLogger.errLog("Bot Error!");
-                    MWLogger.errLog(ex);
+                    LOGGER.error("Bot Error!");
+                    LOGGER.error("", ex);
                 }
 //                bot.retrieveServerInfo();
                 Thread.sleep(125);
@@ -595,7 +597,7 @@ public class ClientThread extends Thread implements CloseClientListener {
             }
 
         } catch (Exception e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
         }
         /*the swingGui object ref was initialized and is
         *active on the client thread, so release the ref to it- BarukKhazad!
@@ -652,14 +654,14 @@ public class ClientThread extends Thread implements CloseClientListener {
                 }
                 Thread.sleep(10);// give the queue time to refresh
             } catch (Exception ex) {
-                MWLogger.errLog("Error in linkMegaMekC3Units");
-                MWLogger.errLog(ex);
+                LOGGER.error("Error in linkMegaMekC3Units");
+                LOGGER.error("", ex);
             }
         }
 
         // catch for some funky stuff
         if ((c3Unit == null) || (c3Master == null)) {
-            MWLogger.errLog("Null Units c3Unit: " + c3Unit + " C3Master: " + c3Master);
+            LOGGER.error("Null Units c3Unit: " + c3Unit + " C3Master: " + c3Master);
             return;
         }
 
@@ -695,8 +697,8 @@ public class ClientThread extends Thread implements CloseClientListener {
             // "+c3Unit.getC3MasterId()+" "+c3Unit.getC3NetId());
             client.sendUpdateEntity(c3Unit);
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
-            MWLogger.errLog("Error in setting up C3Network");
+            LOGGER.error("", ex);
+            LOGGER.error("Error in setting up C3Network");
         }
     }
 

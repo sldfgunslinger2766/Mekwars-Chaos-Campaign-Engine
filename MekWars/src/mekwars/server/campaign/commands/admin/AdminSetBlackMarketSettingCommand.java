@@ -21,15 +21,17 @@
  */
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.common.Equipment;
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
 
 public class AdminSetBlackMarketSettingCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminSetBlackMarketSettingCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "Item Name#Min Cost#Max Cost#Min Production#Max Production";
@@ -76,7 +78,7 @@ public class AdminSetBlackMarketSettingCommand implements Command {
 			CampaignMain.cm.getBlackMarketEquipmentTable().put(key, bme);
 			
 		}catch (Exception ex){
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 		
 		//NOTE:

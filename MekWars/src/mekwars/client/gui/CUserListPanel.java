@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -64,7 +65,6 @@ import javax.swing.plaf.basic.BasicButtonUI;
 import mekwars.client.CUser;
 import mekwars.client.MWClient;
 import mekwars.common.campaign.clientutils.IClientConfig;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 
 
@@ -76,6 +76,8 @@ import mekwars.common.util.StringUtils;
  */
 
 public class CUserListPanel extends JPanel implements ActionListener{
+    private static final MMLogger LOGGER = MMLogger.create(CUserListPanel.class);
+
 
 	/**
      *
@@ -361,7 +363,7 @@ public class CUserListPanel extends JPanel implements ActionListener{
 
 	public synchronized void refresh() {
 		try {((CUserListModel)UserList.getModel()).refreshModel();}
-		catch (Exception ex) {MWLogger.errLog(ex);}
+		catch (Exception ex) {LOGGER.error("", ex);}
 		CountLabel.setText("Player Count: " + UserList.getModel().getSize());
 	}
 
@@ -493,7 +495,7 @@ public class CUserListPanel extends JPanel implements ActionListener{
                         try {
                             File loadJar = new File("./MekWarsAdmin.jar");
                             if (!loadJar.exists())
-                                MWLogger.errLog("StaffUserlistPopupMenu creation skipped. No MekWarsAdmin.jar present.");
+                                LOGGER.error("StaffUserlistPopupMenu creation skipped. No MekWarsAdmin.jar present.");
                             else {
                                 loader = new URLClassLoader(new URL[] {loadJar.toURI().toURL()});
                                 Class<?> c = loader.loadClass("mekwars.admin.StaffUserlistPopupMenu");
@@ -503,13 +505,13 @@ public class CUserListPanel extends JPanel implements ActionListener{
                                 popup.add((JMenu)o);
                             }
                         } catch (Exception ex) {
-                            MWLogger.errLog("StaffUserlistPopupMenu creation FAILED!");
-                            MWLogger.errLog(ex);
+                            LOGGER.error("StaffUserlistPopupMenu creation FAILED!");
+                            LOGGER.error("", ex);
                         } finally {
                         	try {
 								loader.close();
 							} catch (IOException e1) {
-								MWLogger.errLog(e1);
+								LOGGER.error("", e1);
 							}
                         }
 
@@ -1254,16 +1256,16 @@ public class CUserListPanel extends JPanel implements ActionListener{
 
 						//logged out users are never bold
 						setFont(getFont().deriveFont(Font.PLAIN));
-						if (TextImage) {try {setIcon(LogoutImage);} catch (Exception ex) {MWLogger.errLog(ex);}}
+						if (TextImage) {try {setIcon(LogoutImage);} catch (Exception ex) {LOGGER.error("", ex);}}
 					}
 					else {
 						if (TextBold) {setFont(getFont().deriveFont(Font.BOLD));}
 						else {setFont(getFont().deriveFont(Font.PLAIN));}
 
 						if (TextImage) {
-							if (status == MWClient.STATUS_RESERVE) {try {setIcon(ReserveImage);} catch (Exception ex) {MWLogger.errLog(ex);}}
-							if (status == MWClient.STATUS_ACTIVE) {try {setIcon(ActiveImage);} catch (Exception ex) {MWLogger.errLog(ex);}}
-							if (status == MWClient.STATUS_FIGHTING) {try {setIcon(FightImage);} catch (Exception ex) {MWLogger.errLog(ex);}}
+							if (status == MWClient.STATUS_RESERVE) {try {setIcon(ReserveImage);} catch (Exception ex) {LOGGER.error("", ex);}}
+							if (status == MWClient.STATUS_ACTIVE) {try {setIcon(ActiveImage);} catch (Exception ex) {LOGGER.error("", ex);}}
+							if (status == MWClient.STATUS_FIGHTING) {try {setIcon(FightImage);} catch (Exception ex) {LOGGER.error("", ex);}}
 						} else {
 							setIcon(null);
 						}

@@ -16,6 +16,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -42,7 +43,6 @@ import mekwars.client.campaign.CBMUnit;
 import mekwars.client.campaign.CCampaign;
 import mekwars.client.campaign.CPlayer;
 import mekwars.client.gui.dialog.SellUnitDialog;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
 import megamek.common.units.Entity;
@@ -52,6 +52,8 @@ import megamek.common.units.Entity;
  */
 
 public class CBMPanel extends JPanel {
+    private static final MMLogger LOGGER = MMLogger.create(CBMPanel.class);
+
     /**
      *
      */
@@ -435,7 +437,7 @@ public class CBMPanel extends JPanel {
                     mwclient.doParseDataInput(toUser);
                     return;
                 }catch (Exception ex){
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }
         }

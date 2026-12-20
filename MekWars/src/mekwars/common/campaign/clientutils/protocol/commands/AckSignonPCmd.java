@@ -1,15 +1,17 @@
 package mekwars.common.campaign.clientutils.protocol.commands;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.common.campaign.clientutils.protocol.IClient;
-import mekwars.common.util.MWLogger;
 
 /**
  * AckSignon command
  */
 
 public class AckSignonPCmd extends CProtCommand {
+    private static final MMLogger LOGGER = MMLogger.create(AckSignonPCmd.class);
+
 
 	public AckSignonPCmd(IClient mwclient) {
 		super(mwclient);
@@ -28,13 +30,13 @@ public class AckSignonPCmd extends CProtCommand {
 			if (client.isDedicated()) {
 				
 				try {Thread.sleep(5000);}
-				catch (Exception ex) {MWLogger.errLog(ex);}
+				catch (Exception ex) {LOGGER.error("", ex);}
 				
 				try {
 					client.startHost(true,false,false);
 				} catch (Exception ex) {
-					MWLogger.errLog("AckSignonPCmd: Error attempting to start host on signon.");
-					MWLogger.errLog(ex);
+					LOGGER.error("AckSignonPCmd: Error attempting to start host on signon.");
+					LOGGER.error("", ex);
 				}
 			}
 			
@@ -47,8 +49,8 @@ public class AckSignonPCmd extends CProtCommand {
 	// echo command in GUI
 	@Override
 	protected void echo(String input) {
-		MWLogger.infoLog("Signon acknowledged");
-		MWLogger.errLog("Signon acknowledged");
+		LOGGER.info("Signon acknowledged");
+		LOGGER.error("Signon acknowledged");
 	}
 
 }

@@ -16,6 +16,7 @@
 
 package mekwars.common.util;
 
+import megamek.logging.MMLogger;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Hashtable;
@@ -29,6 +30,8 @@ import megamek.common.equipment.Mounted;
 import megamek.common.TechConstants;
 
 public class UnitComponents{
+    private static final MMLogger LOGGER = MMLogger.create(UnitComponents.class);
+
 
     Hashtable<String, Integer> components = new Hashtable<String, Integer>();
 
@@ -120,7 +123,7 @@ public class UnitComponents{
                 components.put(key, value);
             }
         }catch(Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 
     }
@@ -133,7 +136,7 @@ public class UnitComponents{
                 components.put(st.nextToken(), Integer.parseInt(st.nextToken()));
             }
         }catch(Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 
     }

@@ -20,6 +20,7 @@
  */
 package mekwars.server.campaign.pilot;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -31,7 +32,6 @@ import java.util.StringTokenizer;
 
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import megamek.common.units.Infantry;
 import mekwars.server.campaign.CampaignMain;
@@ -50,6 +50,8 @@ import mekwars.server.campaign.util.SerializedMessage;
  *
  */
 public class SPilot extends Pilot {
+    private static final MMLogger LOGGER = MMLogger.create(SPilot.class);
+
     /**
      *
      */
@@ -552,8 +554,8 @@ public class SPilot extends Pilot {
                 setPilotId(CampaignMain.cm.getAndUpdateCurrentPilotID());
             }
         } catch (Exception ex) {
-            MWLogger.errLog("Error loading Pilot " + getName());
-            MWLogger.errLog(ex);
+            LOGGER.error("Error loading Pilot " + getName());
+            LOGGER.error("", ex);
         }
     }
 
@@ -651,7 +653,7 @@ public class SPilot extends Pilot {
         } catch (FileNotFoundException fnfn) {
             return getName() + " was captured by enemy forces after fleeing the " + unit.getModelName() + ".";
         } catch (Exception e) {
-            MWLogger.errLog("A problem occured with your pilotcapturemessagestoowner File!");
+            LOGGER.error("A problem occured with your pilotcapturemessagestoowner File!");
             return getName() + " was captured by enemy forces after fleeing the " + unit.getModelName() + ".";
         } finally {
         	if (dis != null) {
@@ -659,8 +661,8 @@ public class SPilot extends Pilot {
 					dis.close();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
-					MWLogger.errLog("Unable to close reader in GetPilotCaptureMessageToOwner");
-					MWLogger.errLog(e.getMessage());
+					LOGGER.error("Unable to close reader in GetPilotCaptureMessageToOwner");
+					LOGGER.error(e.getMessage());
 				}
         	}
         }
@@ -704,7 +706,7 @@ public class SPilot extends Pilot {
         } catch (FileNotFoundException fnfn) {
             return getName() + " was rescued from his unit by our infantry and has decided to join " + house.getColoredNameAsLink() + ".";
         } catch (Exception e) {
-            MWLogger.errLog("A problem occured with your pilotcapturemessagesdefect File!");
+            LOGGER.error("A problem occured with your pilotcapturemessagesdefect File!");
             return getName() + " was rescued from his unit by our infantry and has decided to join " + house.getColoredNameAsLink() + ".";
         } finally {
         	if (dis != null) {
@@ -712,8 +714,8 @@ public class SPilot extends Pilot {
 					dis.close();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
-					MWLogger.errLog("Unable to close reader in GetPilotCaptureAndDefectedMessage");
-					MWLogger.errLog(e.getMessage());
+					LOGGER.error("Unable to close reader in GetPilotCaptureAndDefectedMessage");
+					LOGGER.error(e.getMessage());
 				}
         	}
         }
@@ -755,7 +757,7 @@ public class SPilot extends Pilot {
         } catch (FileNotFoundException fnfn) {
             return getName() + " captured by our infantry transferred to HQ for interrogation.";
         } catch (Exception e) {
-            MWLogger.errLog("A problem occured with your pilotcapturemessagesdefect File!");
+            LOGGER.error("A problem occured with your pilotcapturemessagesdefect File!");
             return getName() + " captured by our infantry transferred to HQ for interrogation.";
         } finally {
         	if (dis != null) {
@@ -763,8 +765,8 @@ public class SPilot extends Pilot {
 					dis.close();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
-					MWLogger.errLog("Unable to close reader in GetPilotCaptureAndRemoveMessage");
-					MWLogger.errLog(e.getMessage());
+					LOGGER.error("Unable to close reader in GetPilotCaptureAndRemoveMessage");
+					LOGGER.error(e.getMessage());
 				}
         	}
         }
@@ -807,7 +809,7 @@ public class SPilot extends Pilot {
         } catch (FileNotFoundException fnfn) {
             return getName() + " hiked back to base.";
         } catch (Exception e) {
-            MWLogger.errLog("A problem occured with your pilotcapturemessages File!");
+            LOGGER.error("A problem occured with your pilotcapturemessages File!");
             return getName() + " hiked back to base.";
         } finally {
         	if (dis != null) {
@@ -815,8 +817,8 @@ public class SPilot extends Pilot {
 					dis.close();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
-					MWLogger.errLog("Unable to close reader in GetPilotRescueMessage");
-					MWLogger.errLog(e.getMessage());
+					LOGGER.error("Unable to close reader in GetPilotRescueMessage");
+					LOGGER.error(e.getMessage());
 				}
         	}
         }
@@ -849,15 +851,15 @@ public class SPilot extends Pilot {
                 pilotid--;
             }
         } catch (Exception e) {
-            MWLogger.errLog("A problem occured with your Pilotnames File!");
+            LOGGER.error("A problem occured with your Pilotnames File!");
         } finally {
         	if (dis != null) {
         		try {
 					dis.close();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
-					MWLogger.errLog("Unable to close reader in GetRandomPilotName");
-					MWLogger.errLog(e.getMessage());
+					LOGGER.error("Unable to close reader in GetRandomPilotName");
+					LOGGER.error(e.getMessage());
 				}
         	}
         }

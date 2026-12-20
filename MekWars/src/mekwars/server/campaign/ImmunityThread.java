@@ -16,10 +16,10 @@
 
 package mekwars.server.campaign;
 
+import megamek.logging.MMLogger;
 import java.util.ArrayList;
 import java.util.TreeMap;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.util.OpponentListHelper;
 
 /**
@@ -29,7 +29,9 @@ import mekwars.server.campaign.util.OpponentListHelper;
  * methods that modify the immunePlayers TreeMap lock the map in order to
  * prevent concurrent modification errors.
  */
-public final class ImmunityThread extends Thread {//no extension
+public final class ImmunityThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(ImmunityThread.class);
+//no extension
 	
 	//VARIABLES
 	private TreeMap<String,Long> immunePlayers;
@@ -49,7 +51,7 @@ public final class ImmunityThread extends Thread {//no extension
 		try {
 			this.wait(time);
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 	}
 	

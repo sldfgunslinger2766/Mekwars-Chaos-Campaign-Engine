@@ -24,6 +24,7 @@
 
 package mekwars.server.campaign;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.Serializable;
 import java.util.Random;
@@ -33,13 +34,14 @@ import java.util.Vector;
 
 import mekwars.common.Unit;
 import mekwars.common.UnitFactory;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.server.campaign.pilot.SPilot;
 import mekwars.server.campaign.util.SerializedMessage;
 
 
 public class SUnitFactory extends UnitFactory implements Serializable {
+    private static final MMLogger LOGGER = MMLogger.create(SUnitFactory.class);
+
 
     /**
      * 
@@ -195,9 +197,9 @@ public class SUnitFactory extends UnitFactory implements Serializable {
             buildtableName += Unit.getTypeClassDesc(type_id);
 
 		if(this.getPlanet().getOwner() != null)
-			MWLogger.infoLog("New unit for " + this.getPlanet().getOwner().getName() + " on " + this.getPlanet().getName() + ": " + Filename + "(Table: " + buildtableName + ")");
+			LOGGER.info("New unit for " + this.getPlanet().getOwner().getName() + " on " + this.getPlanet().getName() + ": " + Filename + "(Table: " + buildtableName + ")");
 		else 
-			MWLogger.infoLog("New unit for " + this.getFounder() + " on " + this.getPlanet().getName() + ": " + Filename + "(Table: " + buildtableName + ")");
+			LOGGER.info("New unit for " + this.getFounder() + " on " + this.getPlanet().getName() + ": " + Filename + "(Table: " + buildtableName + ")");
 		
         if (Filename.toLowerCase().trim().endsWith(".mul")) {
             units.addAll(SUnit.createMULUnits(Filename, producer));
@@ -216,7 +218,7 @@ public class SUnitFactory extends UnitFactory implements Serializable {
      * updates players' clients with accurate refresh times.
      */
     public String addRefresh(int i, boolean sendHSUpdate) {
-    	MWLogger.debugLog("Starting refresh on " + getName() + ", adding " + i);
+    	LOGGER.debug("Starting refresh on " + getName() + ", adding " + i);
         int startRefresh = getTicksUntilRefresh();
 
         setTicksUntilRefresh(getTicksUntilRefresh() + i);

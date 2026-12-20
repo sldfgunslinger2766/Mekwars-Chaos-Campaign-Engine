@@ -15,15 +15,17 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlanet;
 import mekwars.server.campaign.commands.Command;
 
 public class AdminRemoveAllFactoriesCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminRemoveAllFactoriesCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "Planet Name";
@@ -52,7 +54,7 @@ public class AdminRemoveAllFactoriesCommand implements Command {
 			//server.MWLogger.modLog(Username + "  removed " + factoryname + " from " + p.getName() + ".");
 			CampaignMain.cm.doSendModMail("NOTE",Username + "  removed all factories  from " + p.getName() + ".");
 		} catch (Exception ex){
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}//end catch
 		
 	}

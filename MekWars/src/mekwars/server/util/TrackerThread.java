@@ -16,12 +16,12 @@
 
 package mekwars.server.util;
 
+import megamek.logging.MMLogger;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.UUID;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWServ;
 import mekwars.server.campaign.CampaignMain;
 
@@ -38,6 +38,8 @@ import mekwars.server.campaign.CampaignMain;
  * have to reboot to affect change.  *
  */
 public class TrackerThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(TrackerThread.class);
+
 	
 	//VARIABLE
 	MWServ serv;
@@ -56,7 +58,7 @@ public class TrackerThread extends Thread {
 				serv.saveConfigs();
 			}
 		}		
-		MWLogger.infoLog("Created TrackerThread");
+		LOGGER.info("Created TrackerThread");
 	}
 	
 	//METHODS
@@ -64,7 +66,7 @@ public class TrackerThread extends Thread {
 	@Override
 	public synchronized void run() {
 		
-		MWLogger.infoLog("TrackerThread running.");
+		LOGGER.info("TrackerThread running.");
 		
 		//core info
 		String name = serv.getCampaign().getConfig("ServerName");
@@ -74,32 +76,32 @@ public class TrackerThread extends Thread {
 		//ip of tracker
 		//String trackerAddress = serv.getConfigParam("TRACKERADDRESS");
 		String trackerAddress = serv.getCampaign().getConfig("TrackerAddress");
-		MWLogger.infoLog(name + " " + link + " " + desc + " " + trackerAddress);
+		LOGGER.info(name + " " + link + " " + desc + " " + trackerAddress);
 		
 		/*
 		 * Immediately send core info to tracker.
 		 */
 		Socket sock = null;
 		try {
-			MWLogger.infoLog("TrackerThread attempting to send ServerStart information.");
+			LOGGER.info("TrackerThread attempting to send ServerStart information.");
 			sock = new Socket(trackerAddress, 13731);//fixed port
 			PrintWriter pw = new PrintWriter(sock.getOutputStream());
 			
 			pw.println("SS%" + name + "%" + link + "%" + MWServ.SERVER_VERSION + "%" + desc);
 			pw.flush();
 			pw.close();
-			MWLogger.infoLog("TrackerThread sent server start information.");
+			LOGGER.info("TrackerThread sent server start information.");
 		} catch (Exception e) {
-			MWLogger.infoLog("TrackerThread could not contact tracker. Shutting down.");
-			MWLogger.errLog("Could not contact tracker. Shutting down trackerthread.");
-			MWLogger.errLog(e);
+			LOGGER.info("TrackerThread could not contact tracker. Shutting down.");
+			LOGGER.error("Could not contact tracker. Shutting down trackerthread.");
+			LOGGER.error("", e);
 			return;
 		} finally {
 			try {
 				if(sock != null)
 					sock.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		
@@ -144,23 +146,23 @@ public class TrackerThread extends Thread {
 				
 				//set up a socket to the tracker and send this record
 				try {
-					MWLogger.infoLog("TrackerThread attempting to send PhoneHome information.");
+					LOGGER.info("TrackerThread attempting to send PhoneHome information.");
 					sock = new Socket(trackerAddress, 13731);//fixed port
 					PrintWriter pw = new PrintWriter(sock.getOutputStream());
 					
 					pw.println(toSend);
 					pw.flush();
 					pw.close();
-					MWLogger.infoLog("TrackerThread sent PH% information.");
+					LOGGER.info("TrackerThread sent PH% information.");
 				} catch (Exception e) {
-					MWLogger.infoLog("TrackerThread could not reach tracker for PH%.");
-					MWLogger.errLog("Could not contact tracker.");
-					MWLogger.errLog(e);
+					LOGGER.info("TrackerThread could not reach tracker for PH%.");
+					LOGGER.error("Could not contact tracker.");
+					LOGGER.error("", e);
 				}
 			}//end (forever)	
 		}
 		catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 	}
 }

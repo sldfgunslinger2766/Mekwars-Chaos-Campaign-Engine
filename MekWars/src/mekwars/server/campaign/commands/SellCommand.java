@@ -21,11 +21,11 @@
  */
 package mekwars.server.campaign.commands;
 
+import mekwars.common.util.AuditLog;
 import java.util.StringTokenizer;
 
 import mekwars.common.CampaignData;
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
@@ -212,7 +212,7 @@ public class SellCommand implements Command {
 		if (! CampaignMain.cm.getBooleanConfig("HiddenBMUnits")) {
 			CampaignMain.cm.doSendHouseMail(p.getMyHouse(), "NOTE", p.getName() + " added a unit to the market [" + unitToSell.getModelName() + "].");
 		}
-		MWLogger.bmLog(p.getName() + " added a " + unitToSell.getModelName() + ". Asking: " + minBid + ". Length: " + salesTicks);
+		AuditLog.blackMarket(p.getName() + " added a " + unitToSell.getModelName() + ". Asking: " + minBid + ". Length: " + salesTicks);
 				
 	}//end process()
 }//end SellCommand.java

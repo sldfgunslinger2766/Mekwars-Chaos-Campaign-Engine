@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -23,13 +24,14 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import megamek.common.units.Entity;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SUnit;
 
 
 public class BuildTableListCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(BuildTableListCommand.class);
+
 	
 	int accessLevel = 2;
 	public int getExecutionLevel(){return accessLevel;}
@@ -74,7 +76,7 @@ public class BuildTableListCommand implements Command {
 						String fileWithOutChance = line.substring(line.indexOf(" ")).trim();
 					    Entity ent = SUnit.loadMech(fileWithOutChance);
 						if ( ent.getModel().equals("OMG-UR-FD") ){
-						    MWLogger.errLog(fileWithOutChance+" errored in Build Table: "+filePath);
+						    LOGGER.error(fileWithOutChance+" errored in Build Table: "+filePath);
 						    results += fileWithOutChance.trim()+"<br>";
 						}
 						else
@@ -99,8 +101,8 @@ public class BuildTableListCommand implements Command {
 		}
 		catch(Exception ex){
 		    CampaignMain.cm.toUser("AM:Unknown path try again!",Username,true);
-		    MWLogger.errLog("Error with build table list");
-		    MWLogger.errLog(ex);
+		    LOGGER.error("Error with build table list");
+		    LOGGER.error("", ex);
 		    return;
 		} finally {
 			try {
@@ -108,7 +110,7 @@ public class BuildTableListCommand implements Command {
 					dis.close();
 				}
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		

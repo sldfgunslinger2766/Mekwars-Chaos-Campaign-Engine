@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
@@ -68,7 +69,6 @@ import mekwars.common.House;
 import mekwars.common.Influences;
 import mekwars.common.Planet;
 import mekwars.common.util.MMNetXStream;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.Position;
 import mekwars.common.util.StringUtils;
 
@@ -79,6 +79,8 @@ import mekwars.common.util.StringUtils;
  */
 
 public class InnerStellarMap extends JComponent implements MouseListener, MouseMotionListener, MouseWheelListener, ActionListener {
+    private static final MMLogger LOGGER = MMLogger.create(InnerStellarMap.class);
+
 
     /**
      *
@@ -389,7 +391,7 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
 
                     File loadJar = new File("./MekWarsAdmin.jar");
                     if (!loadJar.exists()) {
-                        MWLogger.errLog("AdminMapPopupMenu creation skipped. No MekWarsAdmin.jar present.");
+                        LOGGER.error("AdminMapPopupMenu creation skipped. No MekWarsAdmin.jar present.");
                     } else {
                         loader = new URLClassLoader(new URL[] { loadJar.toURI().toURL() });
                         Class<?> c = loader.loadClass("mekwars.admin.AdminMapPopupMenu");
@@ -398,8 +400,8 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
                         popup.add((JMenu) o);
                     }
                 } catch (Exception ex) {
-                    MWLogger.errLog("AdminMapPopupMenu creation FAILED!");
-                    MWLogger.errLog(ex);
+                    LOGGER.error("AdminMapPopupMenu creation FAILED!");
+                    LOGGER.error("", ex);
                 }
             }
 
@@ -475,9 +477,9 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
             }
         } catch (Throwable e) {
             if (!(e instanceof FileNotFoundException)) {
-                MWLogger.errLog((Exception) e);
+                LOGGER.error((Exception) e);
             }
-            MWLogger.infoLog("could not read map config file. Will use defaults");
+            LOGGER.info("could not read map config file. Will use defaults");
             conf = new InnerStellarMapConfig();
         }
 
@@ -485,9 +487,9 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
             parseOverlayFile();
         } catch (Throwable e) {
             if (!(e instanceof FileNotFoundException)) {
-                MWLogger.errLog((Exception) e);
+                LOGGER.error((Exception) e);
             }
-            MWLogger.infoLog("could not read map overlay file.");
+            LOGGER.info("could not read map overlay file.");
         }
 
         for (int i = 0; i < displayStr.length; ++i) {
@@ -685,7 +687,7 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
                 g.drawImage(ic.getImage(), map2scrX(x), map2scrY(y), width, height, ic.getImageObserver());
 
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
         }
@@ -716,15 +718,15 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
                 try {
                     c = StringUtils.html2Color(houseColor);
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
-                    MWLogger.errLog("Bad House for planet: " + p.getName());
+                    LOGGER.error("", ex);
+                    LOGGER.error("Bad House for planet: " + p.getName());
                 }
             } else {
                 try {
                     c = adjustColor(StringUtils.html2Color(houseColor));
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
-                    MWLogger.errLog("Bad House for planet: " + p.getName());
+                    LOGGER.error("", ex);
+                    LOGGER.error("Bad House for planet: " + p.getName());
                 }
             }
 
@@ -855,7 +857,7 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
             }// end if(should display)
 
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
 
     }
@@ -1118,7 +1120,7 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
         try {
             new MMNetXStream().toXML(conf, new FileWriter(mwclient.getCacheDir() + "/mapconf.xml"));
         } catch (IOException e1) {
-            MWLogger.errLog(e1);
+            LOGGER.error("", e1);
         }
     }
 
@@ -1138,7 +1140,7 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
                     mp.repaint();
                 }
             } catch (Exception ex) {
-                MWLogger.errLog("Error with Planet: " + mwclient.getData().getPlanet(id).getName());
+                LOGGER.error("Error with Planet: " + mwclient.getData().getPlanet(id).getName());
             }
         }
     }

@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.Component;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
@@ -30,7 +31,6 @@ import javax.swing.event.ChangeListener;
 
 import mekwars.client.MWClient;
 import mekwars.common.CampaignData;
-import mekwars.common.util.MWLogger;
 
 /**
  * Class used to display Stellar InnerStellarMap in GUI
@@ -41,6 +41,8 @@ import mekwars.common.util.MWLogger;
  */
 
 public class CMapPanel extends JPanel {
+    private static final MMLogger LOGGER = MMLogger.create(CMapPanel.class);
+
 
     /**
      * 
@@ -142,7 +144,7 @@ public class CMapPanel extends JPanel {
         	try {
             	map.activate(client.getData().getPlanet(map.conf.planetID));
             } catch (Exception ex) {
-            	MWLogger.errLog(ex);
+            	LOGGER.error("", ex);
             }
         }
         

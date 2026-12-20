@@ -20,6 +20,7 @@
  */
 package mekwars.client.campaign;
 
+import megamek.logging.MMLogger;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.StringTokenizer;
@@ -27,7 +28,6 @@ import java.util.StringTokenizer;
 import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 
 /**
@@ -41,6 +41,8 @@ import mekwars.common.util.TokenReader;
  */
 
 public class CPersonalPilotQueues {
+    private static final MMLogger LOGGER = MMLogger.create(CPersonalPilotQueues.class);
+
 
     /*
      * Don't need to synchronize on the client side. Two threads won't WRITE to
@@ -144,8 +146,8 @@ public class CPersonalPilotQueues {
 
             this.getUnitTypeQueue(pilotType).get(pilotClass).addLast(pilot);
         } catch (Exception ex) {
-            MWLogger.errLog("Error while adding pilot to PPQ");
-            MWLogger.errLog(ex);
+            LOGGER.error("Error while adding pilot to PPQ");
+            LOGGER.error("", ex);
         }
 
     }
@@ -166,8 +168,8 @@ public class CPersonalPilotQueues {
 
             this.getUnitTypeQueue(pilotType).get(pilotClass).remove(pilotPosition);
         } catch (Exception ex) {
-            MWLogger.errLog("Unable to remove pilot form queue");
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to remove pilot form queue");
+            LOGGER.error("", ex);
         }
     }
 

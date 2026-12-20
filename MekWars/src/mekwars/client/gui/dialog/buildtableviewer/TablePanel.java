@@ -16,6 +16,7 @@
  */
 package mekwars.client.gui.dialog.buildtableviewer;
 
+import megamek.logging.MMLogger;
 import mekwars.common.util.MekSummaryLookup;
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -37,7 +38,6 @@ import mekwars.client.MWClient;
 import mekwars.client.gui.MWUnitDisplay;
 import mekwars.common.House;
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
 import megamek.common.units.Entity;
 import megamek.common.loaders.MekFileParser;
@@ -51,6 +51,8 @@ import megamek.common.loaders.EntityLoadingException;
  *
  */
 public class TablePanel extends JPanel implements ActionListener {
+    private static final MMLogger LOGGER = MMLogger.create(TablePanel.class);
+
 	
 	private static final long serialVersionUID = 1348587767892438630L;
 	private SelectorPanel selector;
@@ -193,7 +195,7 @@ public class TablePanel extends JPanel implements ActionListener {
                 unitdisplay.displayEntity(entity);
 				
 			} catch (EntityLoadingException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 	}

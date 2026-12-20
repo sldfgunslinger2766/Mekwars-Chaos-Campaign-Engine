@@ -16,13 +16,14 @@
 
 package mekwars.server.campaign.operations;
 
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import java.util.ArrayList;
 import java.util.Vector;
 
 import mekwars.common.Unit;
 import mekwars.common.UnitFactory;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
@@ -33,6 +34,8 @@ import mekwars.server.campaign.SUnit;
 import mekwars.server.campaign.SUnitFactory;
 
 public class OpsChickenThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(OpsChickenThread.class);
+
 
     // VARIABLE
     private SPlayer pdefender;
@@ -78,7 +81,7 @@ public class OpsChickenThread extends Thread {
      * "stopped."
      */
     public synchronized void stopChicken() {
-        MWLogger.gameLog("ChickenThread " + opID + "/" + pdefender.getName() + " turned off.");
+        AuditLog.game("ChickenThread " + opID + "/" + pdefender.getName() + " turned off.");
         shouldContinue = false;
     }
 
@@ -208,7 +211,7 @@ public class OpsChickenThread extends Thread {
         // get the actual ShortOperation. Catch any nulls.
         ShortOperation parentOp = CampaignMain.cm.getOpsManager().getRunningOps().get(opID);
         if (parentOp == null) {
-            MWLogger.errLog("Tried to do a leech with a null ShortOperation!");
+            LOGGER.error("Tried to do a leech with a null ShortOperation!");
             return;
         }
 
@@ -392,7 +395,7 @@ public class OpsChickenThread extends Thread {
             CampaignMain.cm.doSendToAllOnlinePlayers(defendH, "HS|" + loserHSUpdates.toString(), false);
 
         // and add the info to the log
-        MWLogger.gameLog("Leech: " + this.opID + "/" + pdefender.getName() + "<br> Player saw: " + toPlayer + "<br> Main saw: " + toMain);
+        AuditLog.game("Leech: " + this.opID + "/" + pdefender.getName() + "<br> Player saw: " + toPlayer + "<br> Main saw: " + toMain);
     }
 
     @Override
@@ -423,7 +426,7 @@ public class OpsChickenThread extends Thread {
             try {
                 this.wait(waittime * 1000);// time given in seconds
             } catch (Exception ex) {
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
 
             // if the stop signal was sent while we were

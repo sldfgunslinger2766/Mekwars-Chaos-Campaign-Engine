@@ -1,14 +1,16 @@
 package mekwars.common.campaign.clientutils.protocol.commands;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import mekwars.common.campaign.clientutils.protocol.IClient;
-import mekwars.common.util.MWLogger;
 
 /**
  * Ping command
  */
 public class PingPCmd extends CProtCommand {
+    private static final MMLogger LOGGER = MMLogger.create(PingPCmd.class);
+
 
 	public PingPCmd(IClient client) {
 		super(client);
@@ -26,7 +28,7 @@ public class PingPCmd extends CProtCommand {
 			String sender = ST.nextToken();
 			String stamp = ST.nextToken();
 
-			MWLogger.infoLog("Received server ping.");
+			LOGGER.info("Received server ping.");
 
 			getConnector().send(getPrefix() + "pong" + getDelimiter() + sender + getDelimiter() + stamp);
 			if (!sender.equals("server")) {echo(input);}

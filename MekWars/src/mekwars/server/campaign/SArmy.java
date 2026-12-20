@@ -15,6 +15,7 @@
  */
 package mekwars.server.campaign;
 
+import megamek.logging.MMLogger;
 import mekwars.common.util.MunitionsMapper;
 import java.util.Iterator;
 import java.util.StringTokenizer;
@@ -24,7 +25,6 @@ import java.util.Vector;
 import mekwars.common.Army;
 import mekwars.common.Unit;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import megamek.common.units.Aero;
 import megamek.common.equipment.AmmoType;
@@ -44,6 +44,8 @@ import megamek.common.units.VTOL;
  */
 
 public class SArmy extends Army {
+    private static final MMLogger LOGGER = MMLogger.create(SArmy.class);
+
 
     // VARIABLES
     private float rawForceSize = 0;
@@ -188,8 +190,8 @@ public class SArmy extends Army {
                 }
             }
         } catch (Exception ex) {
-            MWLogger.errLog("Bad unit in army for TAGandHomingCombo. Returning false.");
-            MWLogger.errLog(ex);
+            LOGGER.error("Bad unit in army for TAGandHomingCombo. Returning false.");
+            LOGGER.error("", ex);
             return false;
         }
         return false;
@@ -217,8 +219,8 @@ public class SArmy extends Army {
                 }
             }
         } catch (Exception ex) {
-            MWLogger.errLog("Bad unit in army for hasTAGAndSemiGuidedCombo. Returning false.");
-            MWLogger.errLog(ex);
+            LOGGER.error("Bad unit in army for hasTAGAndSemiGuidedCombo. Returning false.");
+            LOGGER.error("", ex);
             return false;
         }
         return false;
@@ -661,8 +663,8 @@ public class SArmy extends Army {
             opponents.add(a);
             opponents.trimToSize();
         } catch (Exception e) {
-            MWLogger.errLog("Error adding army to opponentList. Trace follows.");
-            MWLogger.errLog(e);
+            LOGGER.error("Error adding army to opponentList. Trace follows.");
+            LOGGER.error("", e);
         }
     }// end addOpponent
 
@@ -671,8 +673,8 @@ public class SArmy extends Army {
             opponents.remove(a);
             opponents.trimToSize();
         } catch (Exception e) {
-            MWLogger.errLog("Error removing army from opponentList. Trace follows.");
-            MWLogger.errLog(e);
+            LOGGER.error("Error removing army from opponentList. Trace follows.");
+            LOGGER.error("", e);
         }
     }// end removeOpponent()
 

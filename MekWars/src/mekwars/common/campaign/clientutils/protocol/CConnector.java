@@ -31,11 +31,11 @@
  */
 package mekwars.common.campaign.clientutils.protocol;
 
+import megamek.logging.MMLogger;
 import java.io.IOException;
 import java.net.Socket;
 
 import mekwars.client.gui.SplashWindow;
-import mekwars.common.util.MWLogger;
 
 /**
  *
@@ -43,6 +43,8 @@ import mekwars.common.util.MWLogger;
  */
 public class CConnector implements IConnectionListener
 {
+    private static final MMLogger LOGGER = MMLogger.create(CConnector.class);
+
     protected IClient Client;
 
     protected String _host = "";
@@ -85,7 +87,7 @@ public class CConnector implements IConnectionListener
     	if ( message.indexOf("CH%7c%2fc+sendclientdata%23") < 0
     	        && message.indexOf("CH%7c%2fc+sendtomisc%23") < 0
     	        && message.indexOf("/pong") < 0) {
-            MWLogger.infoLog("SENT: " + message);
+            LOGGER.info("SENT: " + message);
         }
       _connectionHandler.queueMessage(message);
     }
@@ -108,23 +110,23 @@ public class CConnector implements IConnectionListener
 
       try {
         if (_connected) {
-            MWLogger.errLog("already connected...");
+            LOGGER.error("already connected...");
             return;
         }
 
         if (_host.equals("") || _port == -1)
         {
-            MWLogger.errLog("no host or port set...");
+            LOGGER.error("no host or port set...");
             return;
         }
 
         IOException ioexception = null;
 
-        MWLogger.errLog("Opening socket connection to " + _host + ":" + _port);
+        LOGGER.error("Opening socket connection to " + _host + ":" + _port);
         Socket s = null;
         try {
           s = new Socket(_host, _port);
-          MWLogger.errLog("CConnector: connected to " + _host + ":" + _port);
+          LOGGER.error("CConnector: connected to " + _host + ":" + _port);
           //MWLogger.errLog("setting NO_DELAY = true");
           s.setTcpNoDelay(true);
           _connectionHandler = new ConnectionHandlerLocal(s);
@@ -134,7 +136,7 @@ public class CConnector implements IConnectionListener
           return;
         }
         catch (IOException e) {ioexception = e;}
-        MWLogger.errLog("giving up");
+        LOGGER.error("giving up");
         if (ioexception != null) {throw ioexception;}
       }
       catch (IOException e) {
@@ -143,7 +145,7 @@ public class CConnector implements IConnectionListener
             splash.setStatus(splash.STATUS_CONNECTFAILED);
         }
 
-        MWLogger.errLog(e);
+        LOGGER.error("", e);
         /*Object[] options = {"Exit"};
         int selectedValue = JOptionPane.showOptionDialog(null,"Could not connect to " + _host + ":" + _port,"Connection error!",JOptionPane.DEFAULT_OPTION, JOptionPane.ERROR_MESSAGE,null,options,options[0]);
         if (selectedValue == 0)

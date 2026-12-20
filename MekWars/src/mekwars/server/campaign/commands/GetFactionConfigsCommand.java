@@ -20,10 +20,10 @@
  */
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.util.Enumeration;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
@@ -34,6 +34,8 @@ import mekwars.server.campaign.SPlayer;
  *         Faction Name variable for Staff to pull different factions configs.
  */
 public class GetFactionConfigsCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(GetFactionConfigsCommand.class);
+
 
     int accessLevel = 0;
     String syntax = "";
@@ -110,7 +112,7 @@ public class GetFactionConfigsCommand implements Command {
             CampaignMain.cm.toUser(result.toString(), Username, false);
         } catch (Exception ex) {
             CampaignMain.cm.toUser("PL|FC|DONE#DONE", Username, false);
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }
 }// end GetFactionConfigsCommand 

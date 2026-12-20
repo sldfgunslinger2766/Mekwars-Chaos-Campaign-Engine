@@ -24,6 +24,7 @@
 package mekwars.server.campaign.operations;
 
 // IMPORTS
+import megamek.logging.MMLogger;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.StringTokenizer;
@@ -34,7 +35,6 @@ import mekwars.common.Planet;
 import mekwars.common.Unit;
 import mekwars.common.campaign.operations.Operation;
 import mekwars.common.flags.PlayerFlags;
-import mekwars.common.util.MWLogger;
 import megamek.common.battleArmor.BattleArmor;
 import megamek.common.units.ProtoMek;
 import mekwars.server.campaign.CampaignMain;
@@ -50,6 +50,8 @@ import mekwars.server.campaign.operations.validation.PercentBVSpreadValidator;
 import mekwars.server.campaign.operations.validation.StandardBVSpreadValidator;
 
 public class ShortValidator {
+    private static final MMLogger LOGGER = MMLogger.create(ShortValidator.class);
+
 
     // IVARS
     // back reference to the manager
@@ -684,12 +686,12 @@ public class ShortValidator {
                 if (defenderFails.size() == 0)// if player can defend, add
                     fullMatches.add(currArmy);
                 else if (o.getBooleanValue("DebugOp")) { // spamalama
-                    MWLogger.errLog("Failed Defense reasons for Op: " + o.getName() + " Launched by player: " + ap.getName() + " with army: #" + aa.getID());
-                    MWLogger.errLog("Defending Player: " + currPlayer.getName() + " Army id: #" + currArmy.getID());
+                    LOGGER.error("Failed Defense reasons for Op: " + o.getName() + " Launched by player: " + ap.getName() + " with army: #" + aa.getID());
+                    LOGGER.error("Defending Player: " + currPlayer.getName() + " Army id: #" + currArmy.getID());
 
                     Iterator<Integer> df = defenderFails.iterator();
                     while (df.hasNext()) {
-                        MWLogger.errLog("Reason: " + this.decodeFailure((Integer) df.next()));
+                        LOGGER.error("Reason: " + this.decodeFailure((Integer) df.next()));
                     }
                 }
             }

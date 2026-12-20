@@ -35,6 +35,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.logging.MMLogger;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
@@ -64,7 +65,6 @@ import mekwars.client.campaign.CArmy;
 import mekwars.client.campaign.CPlayer;
 import mekwars.client.campaign.CUnit;
 import mekwars.common.Unit;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import megamek.common.units.Infantry;
 
@@ -74,6 +74,8 @@ import megamek.common.units.Infantry;
  */
 
 public class ArmyViewerDialog extends JDialog implements ActionListener, ListSelectionListener, ItemListener {
+    private static final MMLogger LOGGER = MMLogger.create(ArmyViewerDialog.class);
+
 	
 	/**
      * 
@@ -286,7 +288,7 @@ public class ArmyViewerDialog extends JDialog implements ActionListener, ListSel
                 
 			}
 			catch(Exception ex){
-				MWLogger.errLog(ex);
+				LOGGER.error("", ex);
 				//MMClient.mwClientLog.clientErrLog("Problem with actionPerformed in RepodDialog");
 			}
 		}// end unit selector if.

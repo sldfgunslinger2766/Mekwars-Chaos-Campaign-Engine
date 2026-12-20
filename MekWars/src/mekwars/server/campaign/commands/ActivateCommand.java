@@ -12,13 +12,13 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
 import mekwars.common.Unit;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.units.Mek;
 import mekwars.server.MWServ;
@@ -32,6 +32,8 @@ import mekwars.server.util.SPlayerToJSON;
 import mekwars.server.util.StringUtil;
 
 public class ActivateCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(ActivateCommand.class);
+
 
     int accessLevel = 0;
     String syntax = "";
@@ -78,7 +80,7 @@ public class ActivateCommand implements Command {
                 return;
             }
         } catch (Exception ex) {
-            MWLogger.errLog("Error activating player. User reported client verson: " + p.getPlayerClientVersion() + " --- Stack Trace Follows.");
+            LOGGER.error("Error activating player. User reported client verson: " + p.getPlayerClientVersion() + " --- Stack Trace Follows.");
             // MWLogger.errLog(ex);
             CampaignMain.cm.toUser("AM:Your clients version was not reported to the server. <a href=\"MEKWARS/c setclientversion#" + Username + "#" + MWServ.SERVER_VERSION + "\">Click here to update the server.</a> then try to activate again.", Username);
             return;
@@ -512,6 +514,8 @@ public class ActivateCommand implements Command {
  *         private thread. simple minactivetime wait which runs a checkattack for the activating player.
  */
 class CheckAttackThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(CheckAttackThread.class);
+
 
     // vars
     SPlayer p;
@@ -539,7 +543,7 @@ class CheckAttackThread extends Thread {
             // ran once. kill the thread by returning.
             return;
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }// end run()
 }// end CheckAttackThread

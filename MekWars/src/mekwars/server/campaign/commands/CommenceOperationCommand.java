@@ -15,11 +15,11 @@
 
 package mekwars.server.campaign.commands;
 
+import mekwars.common.util.AuditLog;
 import java.util.StringTokenizer;
 
 import mekwars.common.CampaignData;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.operations.ShortOperation;
@@ -114,7 +114,7 @@ public class CommenceOperationCommand implements Command {
 		so.changeStatus(ShortOperation.STATUS_INPROGRESS);
 		
 		//tell the defender that he has succesfully joined the attack.
-		MWLogger.gameLog("Operation Commenced: " + so.getShortID() + "/" + ap.getName());
+		AuditLog.game("Operation Commenced: " + so.getShortID() + "/" + ap.getName());
 		CampaignMain.cm.toUser("AM:Operation Commenced!",Username,true);
 		
 	}//end process

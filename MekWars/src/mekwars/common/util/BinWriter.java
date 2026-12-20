@@ -16,6 +16,7 @@
 
 package mekwars.common.util;
 
+import megamek.logging.MMLogger;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -28,6 +29,8 @@ import org.mekwars.libpk.converters.HTML;
  * @author Imi (immanuel.scholz@gmx.de)
  */
 public class BinWriter {
+    private static final MMLogger LOGGER = MMLogger.create(BinWriter.class);
+
 	
     private PrintWriter out;
     private boolean debug;
@@ -46,7 +49,7 @@ public class BinWriter {
             this.out = new PrintWriter(new TeePrinter(out,new FileWriter(debugFilename)));
             System.setProperty("line.seperator",ls);
         } catch (IOException e) {
-            MWLogger.errLog(e);
+            LOGGER.error("", e);
             this.out = new PrintWriter(out);
         }
         debug = true;

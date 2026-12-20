@@ -17,12 +17,12 @@
 
 package mekwars.client.cmd;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.util.HashMap;
 import java.util.StringTokenizer;
 
 import mekwars.client.MWClient;
-import mekwars.common.util.MWLogger;
 import megamek.common.options.GameOptions;
 import megamek.common.options.IBasicOption;
 import megamek.common.options.Option;
@@ -32,6 +32,8 @@ import megamek.common.options.Option;
  */
 
 public class GO extends Command {
+    private static final MMLogger LOGGER = MMLogger.create(GO.class);
+
 	
 	public GO(MWClient mwclient) {
 		super(mwclient);
@@ -75,7 +77,7 @@ public class GO extends Command {
                             optionsHash.put(gameOption.getName(),gameOption);
                     	}
                     }catch (Exception ex2){
-                    		MWLogger.infoLog("Uknown format: " + option + " :: " + value);
+                    		LOGGER.info("Uknown format: " + option + " :: " + value);
                         }
                 }
             }

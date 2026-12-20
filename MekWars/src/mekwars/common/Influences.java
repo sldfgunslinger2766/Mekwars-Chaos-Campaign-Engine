@@ -16,6 +16,7 @@
 
 package mekwars.common;
 
+import megamek.logging.MMLogger;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Arrays;
@@ -31,7 +32,6 @@ import java.util.TreeSet;
 
 import mekwars.common.util.BinReader;
 import mekwars.common.util.BinWriter;
-import mekwars.common.util.MWLogger;
 
 /**
  * Represents the influences of different Houses of a planet. This may be used
@@ -42,6 +42,8 @@ import mekwars.common.util.MWLogger;
  */
 
 public class Influences implements MutableSerializable {
+    private static final MMLogger LOGGER = MMLogger.create(Influences.class);
+
 
     /**
      * A hash table with key=House and value=Integer of the influences of the
@@ -147,8 +149,8 @@ public class Influences implements MutableSerializable {
 
             return faction.getId();
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
-            MWLogger.errLog("Error in Influenes.getOwner()");
+            LOGGER.error("", ex);
+            LOGGER.error("Error in Influenes.getOwner()");
             return null;
         }
 

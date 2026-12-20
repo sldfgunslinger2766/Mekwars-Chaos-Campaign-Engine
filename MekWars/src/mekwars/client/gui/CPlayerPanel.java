@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
@@ -37,7 +38,6 @@ import javax.swing.text.html.HTMLEditorKit;
 import mekwars.client.MWClient;
 import mekwars.client.campaign.CPlayer;
 import mekwars.common.campaign.clientutils.IClientConfig;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 
 /**
@@ -45,6 +45,8 @@ import mekwars.common.util.UnitUtils;
  */
 
 public class CPlayerPanel extends JScrollPane {
+    private static final MMLogger LOGGER = MMLogger.create(CPlayerPanel.class);
+
 
     /**
      *
@@ -203,7 +205,7 @@ public class CPlayerPanel extends JScrollPane {
                     new StringReader(mwclient.getPlayer().getLogo()), lblLogo.getDocument(),0);
                 lblLogo.setCaretPosition(lblLogo.getDocument().getLength());
             }catch(Exception ex){
-                MWLogger.errLog(ex);
+                LOGGER.error("", ex);
             }
             //lblLogo.setIcon(mwclient.getPlayer().getLogo());
         }//lblLogo.setIcon(mwclient.getConfig().getImage("LOGO"));}
@@ -261,7 +263,7 @@ public class CPlayerPanel extends JScrollPane {
                 try {
                     wait(1000);
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
             }//unendting while
         }//end run

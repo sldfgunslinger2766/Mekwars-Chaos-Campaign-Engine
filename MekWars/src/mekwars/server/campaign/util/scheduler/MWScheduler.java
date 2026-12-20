@@ -1,5 +1,6 @@
 package mekwars.server.campaign.util.scheduler;
 
+import megamek.logging.MMLogger;
 import java.util.Date;
 
 import org.quartz.JobDetail;
@@ -12,7 +13,6 @@ import org.quartz.impl.StdSchedulerFactory;
 
 import mekwars.common.CampaignData;
 import mekwars.common.House;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
 import mekwars.server.campaign.SPlayer;
@@ -24,6 +24,8 @@ import mekwars.server.campaign.SPlayer;
  * @version 2016.10.10
  */
 public class MWScheduler implements ScheduleHandler {
+    private static final MMLogger LOGGER = MMLogger.create(MWScheduler.class);
+
 
 	private static MWScheduler handler = null;
 	private static Scheduler scheduler = null;
@@ -95,7 +97,7 @@ public class MWScheduler implements ScheduleHandler {
 		} else if (scheduleType == ScheduleHandler.TYPE_CHRISTMAS_END) {
 			
 		} else {
-			MWLogger.errLog("Unknown ScheduleType in changeFrequency: " + scheduleType);
+			LOGGER.error("Unknown ScheduleType in changeFrequency: " + scheduleType);
 			CampaignMain.cm.doSendModMail("SERVER", "Unknown ScheduleType in changeFrequency: " + scheduleType);
 		}
 	}
@@ -109,8 +111,8 @@ public class MWScheduler implements ScheduleHandler {
 			scheduler = StdSchedulerFactory.getDefaultScheduler();
 			scheduler.start();
 		} catch (SchedulerException e) {
-			MWLogger.errLog(e);
-			MWLogger.errLog("Unable to start scheduler!");
+			LOGGER.error("", e);
+			LOGGER.error("Unable to start scheduler!");
 		}
 	}
 	
@@ -124,7 +126,7 @@ public class MWScheduler implements ScheduleHandler {
 			scheduler.shutdown();
 		} catch (SchedulerException e) {
 			CampaignMain.cm.doSendModMail("SERVER", e.getStackTrace().toString());
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 	}
 
@@ -137,7 +139,7 @@ public class MWScheduler implements ScheduleHandler {
 	@Override
 	public void scheduleChristmas(Date startDate, Date endDate) {
 		// TODO Auto-generated method stub
-		MWLogger.infoLog("Scheduling Christmas");
+		LOGGER.info("Scheduling Christmas");
 	}
 
 	/**
@@ -153,7 +155,7 @@ public class MWScheduler implements ScheduleHandler {
 		try {
 			scheduler.scheduleJob(job, trigger);
 		} catch (SchedulerException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 	}
 
@@ -167,7 +169,7 @@ public class MWScheduler implements ScheduleHandler {
 		try {
 			scheduler.unscheduleJob(key);
 		} catch (SchedulerException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 	}
 
@@ -192,7 +194,7 @@ public class MWScheduler implements ScheduleHandler {
 		try {
 			scheduler.rescheduleJob(oldKey, newTrigger);
 		} catch (SchedulerException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 	}
 	

@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
@@ -23,13 +24,14 @@ import java.util.Iterator;
 import java.util.StringTokenizer;
 import java.util.TreeMap;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
 
 
 public class AdminSaveCommandLevelsCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminSaveCommandLevelsCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "";
@@ -68,8 +70,8 @@ public class AdminSaveCommandLevelsCommand implements Command {
 			}	
 		}
 		catch (Exception ex){
-		    MWLogger.errLog(ex);
-		    MWLogger.errLog("Unable to save command levels");
+		    LOGGER.error("", ex);
+		    LOGGER.error("Unable to save command levels");
 		} finally {
 			p.close();
 		}

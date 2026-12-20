@@ -17,6 +17,7 @@
 
 package mekwars.client.gui.dialog.opviewer;
 
+import megamek.logging.MMLogger;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -46,9 +47,10 @@ import mekwars.common.VerticalLayout;
 import mekwars.common.campaign.operations.DefaultOperation;
 import mekwars.common.campaign.operations.Operation;
 import mekwars.common.util.MMNetXStream;
-import mekwars.common.util.MWLogger;
 
 public class OperationViewerDialog extends JDialog implements Runnable {
+    private static final MMLogger LOGGER = MMLogger.create(OperationViewerDialog.class);
+
 	/**
 	 * 
 	 */
@@ -164,7 +166,7 @@ public class OperationViewerDialog extends JDialog implements Runnable {
 				} catch (FileNotFoundException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
-					MWLogger.errLog(e);
+					LOGGER.error("", e);
 				}
 				o = new Operation(fileEntry.getName().replace(".xml", ""), new DefaultOperation(), p);
 				ops.put(o.getName(), new OpViewerOpPane(getOpHTML(o)));
@@ -293,11 +295,11 @@ public class OperationViewerDialog extends JDialog implements Runnable {
 			} catch (FileNotFoundException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			} 
 			
 		}

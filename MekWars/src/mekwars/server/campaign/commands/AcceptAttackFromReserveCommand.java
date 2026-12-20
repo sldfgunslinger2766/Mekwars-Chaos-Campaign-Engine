@@ -14,13 +14,13 @@
 
 package mekwars.server.campaign.commands;
 
+import mekwars.common.util.AuditLog;
 import java.util.ArrayList;
 import java.util.StringTokenizer;
 
 import mekwars.common.CampaignData;
 import mekwars.common.Unit;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
 import mekwars.server.campaign.SPlanet;
@@ -227,7 +227,7 @@ public class AcceptAttackFromReserveCommand implements Command {
 			toSend += ".";
 		
 		//tell the defender that he has succesfully joined the attack.
-		MWLogger.gameLog("AcceptAttackFromReserve: " + so.getShortID() + "/" + dp.getName() + " w. Army #" + da.getID());
+		AuditLog.game("AcceptAttackFromReserve: " + so.getShortID() + "/" + dp.getName() + " w. Army #" + da.getID());
 		CampaignMain.cm.toUser(toSend,Username,true);
 		
 	}//end process

@@ -15,6 +15,7 @@
 
 package mekwars.admin;
 
+import megamek.logging.MMLogger;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
@@ -53,11 +54,12 @@ import mekwars.common.Planet;
 import mekwars.common.Terrain;
 import mekwars.common.Unit;
 import mekwars.common.UnitFactory;
-import mekwars.common.util.MWLogger;
 import megamek.client.ui.dialogs.UnitLoadingDialog;
 import megamek.common.TechConstants;
 
 public class AdminMenu extends JMenu {
+    private static final MMLogger LOGGER = MMLogger.create(AdminMenu.class);
+
 
     /**
      *
@@ -239,7 +241,7 @@ public class AdminMenu extends JMenu {
                         // MWLogger.errLog("Waiting for faction config");
                     }
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                     mwclient.setWaiting(false);
                 }
 
@@ -275,7 +277,7 @@ public class AdminMenu extends JMenu {
                 try {
                     mwclient.refreshData();
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                 }
                 SubFactionNameDialog subFactionDialog = new SubFactionNameDialog(mwclient, "SubFaction", faction);
                 subFactionDialog.setVisible(true);
@@ -1355,10 +1357,10 @@ public class AdminMenu extends JMenu {
                     br.close();
                     in.close();
                 } catch (IOException ioex) {
-                    MWLogger.errLog("IOException: " + line.toString());
+                    LOGGER.error("IOException: " + line.toString());
                 }
             } catch (FileNotFoundException fnfex) {
-                MWLogger.errLog("FileNotFoundException: " + line.toString());
+                LOGGER.error("FileNotFoundException: " + line.toString());
             }
             line.append("#");
             mwclient.sendChat(line.toString());
@@ -1403,10 +1405,10 @@ public class AdminMenu extends JMenu {
                     br.close();
                     in.close();
                 } catch (IOException ioex) {
-                    MWLogger.errLog("IOException: " + line.toString());
+                    LOGGER.error("IOException: " + line.toString());
                 }
             } catch (FileNotFoundException fnfex) {
-                MWLogger.errLog("FileNotFoundException: " + line.toString());
+                LOGGER.error("FileNotFoundException: " + line.toString());
             }
             line.append("#");
             mwclient.sendChat(line.toString());

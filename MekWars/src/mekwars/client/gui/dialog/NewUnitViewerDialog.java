@@ -1,5 +1,6 @@
 package mekwars.client.gui.dialog;
 
+import megamek.logging.MMLogger;
 import mekwars.common.util.MekSummaryLookup;
 import megamek.client.ui.dialogs.abstractDialogs.BVDisplayDialog;
 import java.awt.Dimension;
@@ -43,7 +44,6 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableRowSorter;
 
 import mekwars.client.MWClient;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.client.Client;
 import megamek.client.ui.dialogs.advancedsearch.AdvancedSearchDialog;
@@ -63,6 +63,8 @@ import megamek.common.loaders.EntityLoadingException;
 
 	public class NewUnitViewerDialog extends JDialog implements Runnable,
 	    KeyListener, ActionListener {
+    private static final MMLogger LOGGER = MMLogger.create(NewUnitViewerDialog.class);
+
 
 	    /**
 	     *
@@ -791,7 +793,7 @@ import megamek.common.loaders.EntityLoadingException;
 
 	                    dispose();
 	                } catch (Exception ex) {
-	                    MWLogger.errLog(ex);
+	                    LOGGER.error("", ex);
 	                    // MMClient.mwClientLog.clientErrLog("Problem with
 	                    // actionPerformed in RepodDialog");
 	                }
@@ -843,7 +845,7 @@ import megamek.common.loaders.EntityLoadingException;
 
 	                    dispose();
 	                } catch (Exception ex) {
-	                    MWLogger.errLog(ex);
+	                    LOGGER.error("", ex);
 	                    // MMClient.mwClientLog.clientErrLog("Problem with
 	                    // actionPerformed in RepodDialog");
 	                }

@@ -22,6 +22,7 @@
 
 package mekwars.server.util;
 
+import megamek.logging.MMLogger;
 import java.util.Calendar;
 import java.util.StringTokenizer;
 import java.util.Vector;
@@ -29,7 +30,6 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
 import megamek.common.equipment.AmmoType;
@@ -48,6 +48,8 @@ import mekwars.server.campaign.SUnit;
  * Thread use to track all repairs made by all users on the server.
  */
 public class RepairTrackingThread extends Thread{
+    private static final MMLogger LOGGER = MMLogger.create(RepairTrackingThread.class);
+
 
     private Vector<Repair> repairList = new Vector<Repair>(1,1);
     private long repairtime = 0;
@@ -68,8 +70,8 @@ public class RepairTrackingThread extends Thread{
                 checkRepairs();
             }
         }catch(Exception ex){
-            MWLogger.errLog("Error while trying to sleep in RepairTrackingThread");
-            MWLogger.errLog(ex);
+            LOGGER.error("Error while trying to sleep in RepairTrackingThread");
+            LOGGER.error("", ex);
         }
 
     }
@@ -97,16 +99,16 @@ public class RepairTrackingThread extends Thread{
                             }
                         }
                         catch(Exception ex){
-                            MWLogger.errLog("Unable to finish repair for "+repairOrder.getUsername()+" for unit #"+repairOrder.getUnitID()+" "+repairOrder.getUnit().getShortNameRaw());
-                            MWLogger.errLog(ex);
+                            LOGGER.error("Unable to finish repair for "+repairOrder.getUsername()+" for unit #"+repairOrder.getUnitID()+" "+repairOrder.getUnit().getShortNameRaw());
+                            LOGGER.error("", ex);
                         }
                     }
                 }
             }
         }
         catch (Exception ex){
-            MWLogger.errLog("Error while checking repair. Containing and continuing.");
-            MWLogger.errLog(ex);
+            LOGGER.error("Error while checking repair. Containing and continuing.");
+            LOGGER.error("", ex);
         }
     }
 
@@ -307,6 +309,8 @@ public class RepairTrackingThread extends Thread{
 }
 
 class Repair{
+    private static final MMLogger LOGGER = MMLogger.create(Repair.class);
+
 
     private Entity unit;
     private String Username;
@@ -373,13 +377,13 @@ class Repair{
 
         SPlayer player = CampaignMain.cm.getPlayer(Username);
         if ( player == null ){
-            MWLogger.errLog("Could not find player "+Username+" removing repair job from queue.");
+            LOGGER.error("Could not find player "+Username+" removing repair job from queue.");
             return true;
         }
         SUnit mek = player.getUnit(unitID);
 
         if ( mek == null ){
-            MWLogger.errLog("Could not find unit # "+unitID+" for player "+player.getName()+ " removing repair job from queue.");
+            LOGGER.error("Could not find unit # "+unitID+" for player "+player.getName()+ " removing repair job from queue.");
             return true;
         }
         pilot = mek.getPilot();
@@ -1093,8 +1097,8 @@ class Repair{
             player.checkAndUpdateArmies(mek);
             return true;
         }catch(Exception ex){
-            MWLogger.errLog("Failed to trap the following error removing repair job from queue: ");
-            MWLogger.errLog(ex);
+            LOGGER.error("Failed to trap the following error removing repair job from queue: ");
+            LOGGER.error("", ex);
             if ( (mek != null) && (player != null) ){
                 mek.setEntity(unit);
                 CampaignMain.cm.toUser("PL|UU|"+unitID+"|"+mek.toString(true),Username,false);

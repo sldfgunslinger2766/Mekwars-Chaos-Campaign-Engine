@@ -16,13 +16,13 @@
 
 package mekwars.server.campaign.commands.mod;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import megamek.common.units.Entity;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
@@ -38,6 +38,8 @@ import mekwars.server.campaign.commands.Command;
  * Syntax  /c buildtablevalidator#era
  */
 public class BuildTableValidatorCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(BuildTableValidatorCommand.class);
+
 	
 	int accessLevel = IAuthenticator.MODERATOR;
 	String syntax = "[Standard/Reward/Rare]";
@@ -144,13 +146,13 @@ public class BuildTableValidatorCommand implements Command {
 
 				}
 			} catch (Exception e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 				return "Error from FileReader of BufferedReader while opening files. Check permissions.";
 			} finally {
 				try {
 					dis.close();
 				} catch (IOException e) {
-					MWLogger.errLog(e);
+					LOGGER.error("", e);
 				}
 			}
 		}

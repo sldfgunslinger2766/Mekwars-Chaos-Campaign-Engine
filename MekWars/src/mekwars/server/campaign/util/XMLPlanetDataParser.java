@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.util;
 
+import megamek.logging.MMLogger;
 import java.awt.Dimension;
 import java.io.File;
 import java.io.FileInputStream;
@@ -32,7 +33,6 @@ import mekwars.common.Continent;
 import mekwars.common.Influences;
 import mekwars.common.PlanetEnvironments;
 import mekwars.common.UnitFactory;
-import mekwars.common.util.MWLogger;
 import gd.xml.ParseException;
 import gd.xml.XMLParser;
 import gd.xml.XMLResponder;
@@ -42,6 +42,8 @@ import mekwars.server.campaign.SPlanet;
 import mekwars.server.campaign.SUnitFactory;
 
 public class XMLPlanetDataParser implements XMLResponder {
+    private static final MMLogger LOGGER = MMLogger.create(XMLPlanetDataParser.class);
+
     String lastElement = "";
     String lastInfFaction = "";
     String Name = "";
@@ -121,7 +123,7 @@ public class XMLPlanetDataParser implements XMLResponder {
             XMLParser xp = new XMLParser();
             xp.parseXML(this);
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }
 
@@ -136,7 +138,7 @@ public class XMLPlanetDataParser implements XMLResponder {
         if (sysID != null) {
             System.out.print("  sysID = " + sysID);
         }
-        MWLogger.mainLog("");
+        LOGGER.info("");
     }
 
     public void recordEntityDeclaration(String name, String value, String pubID, String sysID, String notation) throws ParseException {
@@ -153,12 +155,12 @@ public class XMLPlanetDataParser implements XMLResponder {
         if (notation != null) {
             System.out.print("  notation = " + notation);
         }
-        MWLogger.mainLog("");
+        LOGGER.info("");
     }
 
     public void recordElementDeclaration(String name, String content) throws ParseException {
         System.out.print(prefix + "!ELEMENT: " + name);
-        MWLogger.mainLog("  content = " + content);
+        LOGGER.info("  content = " + content);
     }
 
     public void recordAttlistDeclaration(String element, String attr, boolean notation, String type, String defmod, String def) throws ParseException {
@@ -166,7 +168,7 @@ public class XMLPlanetDataParser implements XMLResponder {
         System.out.print("  attr = " + attr);
         System.out.print("  type = " + ((notation) ? "NOTATIONS " : "") + type);
         System.out.print("  def. modifier = " + defmod);
-        MWLogger.mainLog((def == null) ? "" : "  def = " + notation);
+        LOGGER.info((def == null) ? "" : "  def = " + notation);
     }
 
     public void recordDoctypeDeclaration(String name, String pubID, String sysID) throws ParseException {
@@ -177,7 +179,7 @@ public class XMLPlanetDataParser implements XMLResponder {
         if (sysID != null) {
             System.out.print("  sysID = " + sysID);
         }
-        MWLogger.mainLog("");
+        LOGGER.info("");
         prefix = "";
     }
 
@@ -187,8 +189,8 @@ public class XMLPlanetDataParser implements XMLResponder {
     }
 
     public void recordDocEnd() {
-        MWLogger.mainLog("");
-        MWLogger.mainLog("Planet Parsing finished without error");
+        LOGGER.info("");
+        LOGGER.info("Planet Parsing finished without error");
     }
 
     public void recordElementStart(String name, Hashtable attr) throws ParseException {
@@ -213,7 +215,7 @@ public class XMLPlanetDataParser implements XMLResponder {
     public void recordElementEnd(String name) throws ParseException {
 
         if (name.equalsIgnoreCase("TIMEZONE")) {
-            MWLogger.errLog("planets.xml contains TIMEZONE field. No longer necessary!");
+            LOGGER.error("planets.xml contains TIMEZONE field. No longer necessary!");
         }
 
         if (name.equalsIgnoreCase("UNITFACTORY")) {
@@ -238,7 +240,7 @@ public class XMLPlanetDataParser implements XMLResponder {
         }
         if (name.equalsIgnoreCase("CONTINENT")) {
           //TODO remove this later MDR
-        	MWLogger.mainLog("continent to try and add is: "+ terrainProb +"% " +terrainName + "[" + CampaignMain.cm.getData().getTerrainByName(terrainName).getId() + "]"
+        	LOGGER.info("continent to try and add is: "+ terrainProb +"% " +terrainName + "[" + CampaignMain.cm.getData().getTerrainByName(terrainName).getId() + "]"
         			+ "(" + advTerrainName +"[" + CampaignMain.cm.getData().getAdvancedTerrainByName(advTerrainName).getId() + "])");
         	
             Continent cont = new Continent(terrainProb, CampaignMain.cm.getData().getTerrainByName(terrainName),CampaignMain.cm.getData().getAdvancedTerrainByName(advTerrainName));
@@ -256,7 +258,7 @@ public class XMLPlanetDataParser implements XMLResponder {
         }
 
         if (name.equalsIgnoreCase("PLANET")) {
-            MWLogger.mainLog("PLANET READ");
+            LOGGER.info("PLANET READ");
             SPlanet p;
             p = new SPlanet(counter++, Name, null, Income, CompProduction, Double.parseDouble(XCood), Double.parseDouble(YCood));
             for (int i = 0; i < unitFactories.size(); i++) {
@@ -267,7 +269,7 @@ public class XMLPlanetDataParser implements XMLResponder {
             p.setEnvironments(PlanEnv);
             p.setDescription(Description);
             p.setBaysProvided(Warehousesize);
-            MWLogger.mainLog("Influence: " + Influence);
+            LOGGER.info("Influence: " + Influence);
             // This has to be called last since the Bays provided are added to
             // the faction then for instance
             p.setInfluence(new Influences(Influence));
@@ -338,20 +340,20 @@ public class XMLPlanetDataParser implements XMLResponder {
     }
 
     public void recordPI(String name, String pValue) {
-        MWLogger.mainLog(prefix + "*" + name + " PI: " + pValue);
+        LOGGER.info(prefix + "*" + name + " PI: " + pValue);
     }
 
     public void recordCharData(String charData) {
-        MWLogger.mainLog(prefix + charData);
+        LOGGER.info(prefix + charData);
         if (!charData.equalsIgnoreCase("")) {
-            MWLogger.mainLog(lastElement + " --> " + charData);
+            LOGGER.info(lastElement + " --> " + charData);
         } else {
             lastElement = "";
         }
 
         if (lastElement.equalsIgnoreCase("NAME")) {
             Name = charData;
-            MWLogger.mainLog(Name);
+            LOGGER.info(Name);
         } else if (lastElement.equalsIgnoreCase("INCOME")) {
             Income = Integer.parseInt(charData);
         } else if (lastElement.equalsIgnoreCase("XCOOD")) {
@@ -369,9 +371,9 @@ public class XMLPlanetDataParser implements XMLResponder {
             SHouse h = CampaignMain.cm.getHouseFromPartialString(lastInfFaction, null);
             if (h != null) {
                 Influence.put(h.getId(), Integer.parseInt(charData));
-                MWLogger.mainLog("Parsed: " + h.toString() + " - " + charData);
+                LOGGER.info("Parsed: " + h.toString() + " - " + charData);
             } else {
-                MWLogger.mainLog("ERROR READING FACTION: " + lastInfFaction);
+                LOGGER.info("ERROR READING FACTION: " + lastInfFaction);
             }
         }
 
@@ -474,7 +476,7 @@ public class XMLPlanetDataParser implements XMLResponder {
     }
 
     public void recordComment(String comment) {
-        MWLogger.mainLog(prefix + "*Comment: " + comment);
+        LOGGER.info(prefix + "*Comment: " + comment);
     }
 
     /* INPUT METHODS */

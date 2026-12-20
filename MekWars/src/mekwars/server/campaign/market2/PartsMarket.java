@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.market2;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -29,11 +30,12 @@ import java.util.StringTokenizer;
 
 import mekwars.common.BMEquipment;
 import mekwars.common.Equipment;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 
 public class PartsMarket {
+    private static final MMLogger LOGGER = MMLogger.create(PartsMarket.class);
+
 	
 	// IVARS
 	private HashMap<String,BMEquipment> equipmentList = new HashMap<String, BMEquipment>();
@@ -114,7 +116,7 @@ public class PartsMarket {
 				eq.setAmount(Math.abs(eq.getAmount()));
 			}catch (Exception ex) {
 
-				MWLogger.errLog(ex);
+				LOGGER.error("", ex);
 			}
 			eq.setAmount(Math.max(eq.getAmount(), masterEq.getMinProduction()));
 			eq.getEquipmentName();
@@ -162,7 +164,7 @@ public class PartsMarket {
 				
 			}
 		}catch(Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 		
 		return result.toString();
@@ -193,9 +195,9 @@ public class PartsMarket {
 			}
 			ps.close();
 		} catch (FileNotFoundException fe) {
-			MWLogger.errLog("partsblackmarket.dat not found");
+			LOGGER.error("partsblackmarket.dat not found");
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}   
 
 	}
@@ -230,13 +232,13 @@ public class PartsMarket {
 			}
 			
 		}catch (Exception ex){
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		} finally {
 			try {
 				if (dis!=null)
 				dis.close();
 			} catch (IOException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 	}

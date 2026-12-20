@@ -20,18 +20,20 @@
  */
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.util.StringTokenizer;
 
 import mekwars.common.Equipment;
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
 
 public class AdminSaveBlackMarketConfigsCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminSaveBlackMarketConfigsCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "";
@@ -70,9 +72,9 @@ public class AdminSaveBlackMarketConfigsCommand implements Command {
 			}
 			ps.close();
 		} catch (FileNotFoundException fe) {
-			MWLogger.errLog("blackmarketsettings.dat not found");
+			LOGGER.error("blackmarketsettings.dat not found");
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}   
 
 		CampaignMain.cm.toUser("AM:Black Market Settings saved!",Username,true);

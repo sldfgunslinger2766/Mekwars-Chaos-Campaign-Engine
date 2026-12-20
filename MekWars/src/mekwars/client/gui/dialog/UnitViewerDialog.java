@@ -34,6 +34,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.logging.MMLogger;
 import mekwars.client.gui.MekSummarySorts;
 import mekwars.common.util.MekSummaryLookup;
 import megamek.client.ui.util.ViewFormatting;
@@ -79,7 +80,6 @@ import javax.swing.event.ListSelectionListener;
 import mekwars.client.MWClient;
 import mekwars.client.gui.CMainFrame;
 import mekwars.client.gui.MechInfo;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
 import megamek.client.ui.dialogs.UnitFailureDialog;
@@ -103,6 +103,8 @@ import megamek.common.loaders.EntityLoadingException;
  */
 
 public class UnitViewerDialog extends JFrame implements ActionListener, KeyListener, ListSelectionListener, Runnable, WindowListener, ItemListener {
+    private static final MMLogger LOGGER = MMLogger.create(UnitViewerDialog.class);
+
 
     /**
      *
@@ -472,7 +474,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
                 }
             }
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             System.err.println("mechs size: " + mechs.length);
         }
         mechsCurrent = new MekSummary[vMechs.size()];
@@ -550,8 +552,8 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             m_cWeapons2.setSelectedIndex(0);
             m_cEquipment.setSelectedIndex(0);
         } catch (IllegalArgumentException ex) {
-            MWLogger.errLog("Error in Unit Viewer. Could not set slider indices to 0");
-            MWLogger.errLog(ex);
+            LOGGER.error("Error in Unit Viewer. Could not set slider indices to 0");
+            LOGGER.error("", ex);
         }
         m_cWeapons1.invalidate();
         m_cWeapons2.invalidate();
@@ -645,7 +647,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
 
                     dispose();
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                     // MMClient.mwClientLog.clientErrLog("Problem with
                     // actionPerformed in RepodDialog");
                 }
@@ -697,7 +699,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
 
                     dispose();
                 } catch (Exception ex) {
-                    MWLogger.errLog(ex);
+                    LOGGER.error("", ex);
                     // MMClient.mwClientLog.clientErrLog("Problem with
                     // actionPerformed in RepodDialog");
                 }
@@ -933,7 +935,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             previewMech(entity);
         } catch (EntityLoadingException ex) {
             System.out.println("Unable to load mech: " + ms.getSourceFile() + ": " + ms.getEntryName() + ": " + ex.getMessage());
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
             clearMechPreview();
             return;
         }

@@ -16,9 +16,10 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
@@ -31,6 +32,8 @@ import mekwars.server.util.MWPasswd;
  * Syntax  /c Register#Name,Password
  */
 public class RegisterCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(RegisterCommand.class);
+
 	
 	int accessLevel = 0;
 	String syntax = "";
@@ -59,7 +62,7 @@ public class RegisterCommand implements Command {
                 regname = str.nextToken().trim().toLowerCase();
                 pw = str.nextToken();
             }catch (Exception ex){
-                MWLogger.errLog("Failure to register: "+regname);
+                LOGGER.error("Failure to register: "+regname);
                 return;
             }
             
@@ -112,14 +115,14 @@ public class RegisterCommand implements Command {
 
             //acknowledge registration
             CampaignMain.cm.toUser("AM:\"" + regname + "\" successfully registered.", Username);
-            MWLogger.modLog("New nickname registered: " + regname);
+            AuditLog.mod("New nickname registered: " + regname);
             CampaignMain.cm.doSendModMail("NOTE","New nickname registered: " + regname + " by: " + Username);
     	
         } catch (Exception e) {
-            MWLogger.errLog(e);
-            MWLogger.errLog("^ Not supposed to happen! ^");
-            MWLogger.errLog(e);
-            MWLogger.errLog("Not supposed to happen");
+            LOGGER.error("", e);
+            LOGGER.error("^ Not supposed to happen! ^");
+            LOGGER.error("", e);
+            LOGGER.error("Not supposed to happen");
         }
     }
 }

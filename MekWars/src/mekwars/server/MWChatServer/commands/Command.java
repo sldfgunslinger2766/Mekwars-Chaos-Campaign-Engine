@@ -17,7 +17,7 @@
  */
 package mekwars.server.MWChatServer.commands;
 
-import mekwars.common.util.MWLogger;
+import megamek.logging.MMLogger;
 import mekwars.server.ServerWrapper;
 import mekwars.server.MWChatServer.MWChatClient;
 import mekwars.server.MWChatServer.MWChatServer;
@@ -27,6 +27,8 @@ import mekwars.server.MWChatServer.MWChatServer;
  * @author  Administrator
  */
 public class Command extends CommandBase implements ICommands {
+    private static final MMLogger LOGGER = MMLogger.create(Command.class);
+
   
   /** @return true if this message should be distributed to other clients
    */
@@ -34,8 +36,8 @@ public class Command extends CommandBase implements ICommands {
     try {
 		((ServerWrapper)client.getServer()).processCommand(client.getUserId(), mekwars.common.comm.TransportCodec.unescape(args[1]));
     } catch (Exception e) {
-      MWLogger.errLog(e);
-      MWLogger.errLog("Not supposed to happen");
+      LOGGER.error("", e);
+      LOGGER.error("Not supposed to happen");
     }
     return false;
   }

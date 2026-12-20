@@ -14,13 +14,15 @@
 
 package mekwars.dedicatedhost.cmd;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.dedicatedhost.MWDedHost;
 
 public class SSC extends Command {
+    private static final MMLogger LOGGER = MMLogger.create(SSC.class);
+
 	
 	public SSC(MWDedHost mwclient) {
 		super(mwclient);
@@ -39,7 +41,7 @@ public class SSC extends Command {
 	            mwclient.getServerConfigs().put(TokenReader.readString(st), TokenReader.readString(st));
 	        }
 	    }catch( Exception ex) {
-	        MWLogger.errLog(ex);
+	        LOGGER.error("", ex);
 	    }
 		//mwclient.setWaiting(false);
 	}//end execute

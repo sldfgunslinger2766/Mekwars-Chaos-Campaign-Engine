@@ -21,10 +21,13 @@
 
 package mekwars.common.util;
 
+import megamek.logging.MMLogger;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class ThreadManager{
+    private static final MMLogger LOGGER = MMLogger.create(ThreadManager.class);
+
 	
 	private static ThreadManager instance = new ThreadManager();
 	
@@ -42,7 +45,7 @@ public class ThreadManager{
 		try{
 			executor.execute(runnable);
 		}catch(Exception ex ){
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 	}
 	

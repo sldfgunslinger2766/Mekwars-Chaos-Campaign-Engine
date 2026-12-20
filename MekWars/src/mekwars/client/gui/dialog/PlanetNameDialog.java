@@ -19,6 +19,7 @@
 package mekwars.client.gui.dialog;
 
 //awt imports
+import megamek.logging.MMLogger;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -45,7 +46,6 @@ import javax.swing.event.CaretListener;
 import mekwars.client.MWClient;
 import mekwars.common.House;
 import mekwars.common.Planet;
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 //util imports
 //swing imports
@@ -67,6 +67,8 @@ import mekwars.common.util.SpringLayoutHelper;
  */
 
 public class PlanetNameDialog extends JDialog implements ActionListener {
+    private static final MMLogger LOGGER = MMLogger.create(PlanetNameDialog.class);
+
 
 	/**
      * 
@@ -190,7 +192,7 @@ public class PlanetNameDialog extends JDialog implements ActionListener {
                         if ( key.trim().length() < 1 )
                             continue;
                         if ( !tp.getPlanetFlags().containsKey(key) ){
-                            MWLogger.errLog(tp.getName()+" does not have flag: "+key);
+                            LOGGER.error(tp.getName()+" does not have flag: "+key);
                             allowOp = false;
                             break;
                         }

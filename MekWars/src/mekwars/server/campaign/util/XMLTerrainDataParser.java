@@ -21,6 +21,7 @@
  */
 package mekwars.server.campaign.util;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -30,7 +31,6 @@ import java.util.StringTokenizer;
 
 import mekwars.common.PlanetEnvironment;
 import mekwars.common.Terrain;
-import mekwars.common.util.MWLogger;
 import gd.xml.ParseException;
 import gd.xml.XMLParser;
 import gd.xml.XMLResponder;
@@ -40,6 +40,8 @@ import mekwars.server.campaign.CampaignMain;
  * @author Helge Richter
  */
 public class XMLTerrainDataParser implements XMLResponder {
+    private static final MMLogger LOGGER = MMLogger.create(XMLTerrainDataParser.class);
+
     private String prefix;
     String lastElement = "";
     String name;
@@ -171,7 +173,7 @@ public class XMLTerrainDataParser implements XMLResponder {
             XMLParser xp = new XMLParser();
             xp.parseXML(this);
         } catch (Exception ex) {
-            MWLogger.errLog(ex);
+            LOGGER.error("", ex);
         }
     }
 
@@ -181,7 +183,7 @@ public class XMLTerrainDataParser implements XMLResponder {
             System.out.print("  pubID = " + pubID);
         if (sysID != null)
             System.out.print("  sysID = " + sysID);
-        MWLogger.mainLog("");
+        LOGGER.info("");
     }
 
     public void recordEntityDeclaration(String name, String value, String pubID, String sysID, String notation) throws ParseException {
@@ -194,12 +196,12 @@ public class XMLTerrainDataParser implements XMLResponder {
             System.out.print("  sysID = " + sysID);
         if (notation != null)
             System.out.print("  notation = " + notation);
-        MWLogger.mainLog("");
+        LOGGER.info("");
     }
 
     public void recordElementDeclaration(String name, String content) throws ParseException {
         System.out.print(prefix + "!ELEMENT: " + name);
-        MWLogger.mainLog("  content = " + content);
+        LOGGER.info("  content = " + content);
     }
 
     public void recordAttlistDeclaration(String element, String attr, boolean notation, String type, String defmod, String def) throws ParseException {
@@ -207,7 +209,7 @@ public class XMLTerrainDataParser implements XMLResponder {
         System.out.print("  attr = " + attr);
         System.out.print("  type = " + ((notation) ? "NOTATIONS " : "") + type);
         System.out.print("  def. modifier = " + defmod);
-        MWLogger.mainLog((def == null) ? "" : "  def = " + notation);
+        LOGGER.info((def == null) ? "" : "  def = " + notation);
     }
 
     public void recordDoctypeDeclaration(String name, String pubID, String sysID) throws ParseException {
@@ -216,7 +218,7 @@ public class XMLTerrainDataParser implements XMLResponder {
             System.out.print("  pubID = " + pubID);
         if (sysID != null)
             System.out.print("  sysID = " + sysID);
-        MWLogger.mainLog("");
+        LOGGER.info("");
         prefix = "";
     }
 
@@ -226,8 +228,8 @@ public class XMLTerrainDataParser implements XMLResponder {
     }
 
     public void recordDocEnd() {
-        MWLogger.mainLog("");
-        MWLogger.mainLog("Parsing finished without error");
+        LOGGER.info("");
+        LOGGER.info("Parsing finished without error");
     }
 
     @SuppressWarnings("rawtypes")
@@ -237,7 +239,7 @@ public class XMLTerrainDataParser implements XMLResponder {
     }
 
     public void recordElementEnd(String tagName) throws ParseException {
-        MWLogger.mainLog("ENVIRONMENT READ");
+        LOGGER.info("ENVIRONMENT READ");
         if (tagName.equals("ENVIRONMENT")) {
             PlanetEnvironment PE = new PlanetEnvironment();
 
@@ -464,7 +466,7 @@ public class XMLTerrainDataParser implements XMLResponder {
     }
 
     public void recordPI(String name, String pValue) {
-        MWLogger.mainLog(prefix + "*" + name + " PI: " + pValue);
+        LOGGER.info(prefix + "*" + name + " PI: " + pValue);
     }
 
     public void recordCharData(String charData) {
@@ -475,7 +477,7 @@ public class XMLTerrainDataParser implements XMLResponder {
             lastElement = "";
         if (lastElement.equalsIgnoreCase("NAME")) {
             name = charData;
-            MWLogger.mainLog(name);
+            LOGGER.info(name);
         } else if (lastElement.equalsIgnoreCase("CRATERPROB"))
             CraterProb = Integer.parseInt(charData);
         else if (lastElement.equalsIgnoreCase("CRATERMINNUM"))
@@ -658,7 +660,7 @@ public class XMLTerrainDataParser implements XMLResponder {
     }
 
     public void recordComment(String comment) {
-        MWLogger.mainLog(prefix + "*Comment: " + comment);
+        LOGGER.info(prefix + "*Comment: " + comment);
     }
 
     /* INPUT METHODS */

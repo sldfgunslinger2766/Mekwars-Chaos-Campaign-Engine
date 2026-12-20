@@ -16,13 +16,16 @@
 
 package mekwars.server.campaign.operations;
 
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import mekwars.common.CampaignData;
 import mekwars.common.campaign.operations.Operation;
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.util.StringUtil;
 
 public class OpsDisconnectionThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(OpsDisconnectionThread.class);
+
 	
 	//VARIABLES
 	private boolean playerReturned;
@@ -65,12 +68,12 @@ public class OpsDisconnectionThread extends Thread {
 		CampaignMain.cm.toUser(CampaignMain.cm.getPlayer(loserName).getColoredName() + " disconnected. You will win by forfeit if he does not return within " + timeToReturn + ".",winnerName,true);
 		
 		//add the start to the log
-		MWLogger.gameLog("Disco Thread/Start:" + id + "/" + loserName + ". " + winnerName + " wins in " + timeToReturn);
+		AuditLog.game("Disco Thread/Start:" + id + "/" + loserName + ". " + winnerName + " wins in " + timeToReturn);
 		
 		try {
 			this.wait(timeToReport);
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 		
 		//only report if player is still missing
@@ -85,7 +88,7 @@ public class OpsDisconnectionThread extends Thread {
 		Operation o = CampaignMain.cm.getOpsManager().getOperation(so.getName());
 				
 		//add to log and send to resolver
-		MWLogger.gameLog("Autoreport: " + id + "/" + loserName + ". " + winnerName + " wins by forfeit");
+		AuditLog.game("Autoreport: " + id + "/" + loserName + ". " + winnerName + " wins by forfeit");
 		CampaignMain.cm.getOpsManager().resolveShortAttack(o, so, winnerName, loserName);
 		
 	}//end run()
@@ -93,9 +96,9 @@ public class OpsDisconnectionThread extends Thread {
 	public void playerReturned(boolean tellOtherPlayer, long timeOffline) {
 		if (tellOtherPlayer) {
 			CampaignMain.cm.toUser(CampaignMain.cm.getPlayer(loserName).getColoredName() + " returned. He was offline for " + StringUtil.readableTimeWithSeconds(timeOffline) + ".",winnerName,true);
-			MWLogger.gameLog("Disco Thread/Stop:" + id + "/" + loserName + ". Player returned.");
+			AuditLog.game("Disco Thread/Stop:" + id + "/" + loserName + ". Player returned.");
 		} else {
-			MWLogger.gameLog("Disco Thread/Stop:" + id + "/" + loserName + ". Player threads cleared.");
+			AuditLog.game("Disco Thread/Stop:" + id + "/" + loserName + ". Player threads cleared.");
 		}
 		playerReturned = true;
 	}

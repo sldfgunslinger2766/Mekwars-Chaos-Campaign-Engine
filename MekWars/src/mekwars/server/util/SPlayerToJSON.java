@@ -1,12 +1,12 @@
 package mekwars.server.util;
 
+import megamek.logging.MMLogger;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.SPlayer;
 
 
@@ -14,6 +14,8 @@ import mekwars.server.campaign.SPlayer;
 //			 for use with discord bot
 public class SPlayerToJSON 
 {
+    private static final MMLogger LOGGER = MMLogger.create(SPlayerToJSON.class);
+
     private static String jsonString = "";
     
     private static boolean jsonStart = false;
@@ -41,7 +43,7 @@ public class SPlayerToJSON
 		{
 			if(pathCheck.mkdirs() == false)
 			{
-				MWLogger.errLog("error in SPlayerToJSON, failed to create directories");
+				LOGGER.error("error in SPlayerToJSON, failed to create directories");
 				return;
 			}			
 		}
@@ -52,12 +54,12 @@ public class SPlayerToJSON
 			         StandardOpenOption.CREATE,
 			         StandardOpenOption.TRUNCATE_EXISTING);
 						
-			MWLogger.debugLog("SPlayer to json filewrite completed successfully");
+			LOGGER.debug("SPlayer to json filewrite completed successfully");
 		} 
 		catch (IOException e) 
 		{
-			MWLogger.debugLog(e);
-			MWLogger.errLog(e);
+			LOGGER.debug(e, "");
+			LOGGER.error("", e);
 		}
 		
 		jsonString = ""; //clear for next use

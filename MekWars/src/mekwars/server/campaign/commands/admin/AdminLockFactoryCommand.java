@@ -16,9 +16,9 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlanet;
@@ -27,6 +27,8 @@ import mekwars.server.campaign.commands.Command;
 
 // AdminLockPlanet#Planet#factory#true/false
 public class AdminLockFactoryCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(AdminLockFactoryCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "Planet#factory#true/false";
@@ -93,7 +95,7 @@ public class AdminLockFactoryCommand implements Command {
 
 		} catch (Exception ex){
 			CampaignMain.cm.toUser("Command failed. Make sure format was: /c adminlockfactory#planetname#factoryname", Username, true);
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 		
 	}

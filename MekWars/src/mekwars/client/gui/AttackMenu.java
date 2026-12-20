@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusListener;
@@ -44,7 +45,6 @@ import mekwars.client.gui.dialog.PlanetNameDialog;
 import mekwars.client.gui.dialog.PlayerNameDialog;
 import mekwars.common.House;
 import mekwars.common.Planet;
-import mekwars.common.util.MWLogger;
 
 /**
  * Create an "Attack" menu. Used in Map, CMainFramge, etc. to generate
@@ -56,6 +56,8 @@ import mekwars.common.util.MWLogger;
  */
 
 public class AttackMenu extends JMenu implements ActionListener {
+    private static final MMLogger LOGGER = MMLogger.create(AttackMenu.class);
+
 	
 	
 	/**
@@ -230,7 +232,7 @@ public class AttackMenu extends JMenu implements ActionListener {
                             if ( key.trim().length() < 1 )
                                 continue;
                             if ( !tp.getPlanetFlags().containsKey(key) ){
-                                MWLogger.errLog(tp.getName()+" does not have flag: "+key);
+                                LOGGER.error(tp.getName()+" does not have flag: "+key);
                                 allowOp = false;
                                 break;
                             }
@@ -257,7 +259,7 @@ public class AttackMenu extends JMenu implements ActionListener {
                                 continue;
                             if ( tp.getPlanetFlags().containsKey(key)){
                                 allowOp = false;
-                                MWLogger.errLog(tp.getName()+" has flag: "+key);
+                                LOGGER.error(tp.getName()+" has flag: "+key);
                                 break;
                             }
                         }
@@ -296,12 +298,12 @@ public class AttackMenu extends JMenu implements ActionListener {
 					mwclient.updateOpData(false);
 					
 					if (!allOps.containsKey(currName)) {
-						MWLogger.errLog("Error in updateMenuItems(): no _" + currName + "_ in allOps.");
+						LOGGER.error("Error in updateMenuItems(): no _" + currName + "_ in allOps.");
 						
 						StringBuilder allOpsList = new StringBuilder("allOps contains: ");
 						for(String currO : allOps.keySet())
 							allOpsList.append(currO + " ");
-						MWLogger.errLog(allOpsList.toString());
+						LOGGER.error(allOpsList.toString());
 						
 						//don't want to stop building because of one bad apple - continue to next element.
 		                continue;
@@ -352,12 +354,12 @@ public class AttackMenu extends JMenu implements ActionListener {
     			for (String currName : clickArmy.getLegalOperations()) {
     				
     				if (!allOps.containsKey(currName)) {
-    					MWLogger.errLog("Error in updateMenuItems(): no _" + currName + "_ in allOps.");
+    					LOGGER.error("Error in updateMenuItems(): no _" + currName + "_ in allOps.");
     					
     					String allOpsList = "allOps contains: ";
     					for(String currO : allOps.keySet())
     						allOpsList += currO + " ";
-    					MWLogger.errLog(allOpsList);
+    					LOGGER.error(allOpsList);
     					
     	                //don't stop building the list just because of one bad apple...
     	                continue;

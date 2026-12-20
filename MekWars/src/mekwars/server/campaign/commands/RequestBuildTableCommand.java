@@ -17,6 +17,7 @@
 	
 package mekwars.server.campaign.commands;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -25,11 +26,12 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 
 
 public class RequestBuildTableCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(RequestBuildTableCommand.class);
+
 
 	/*
 	 * This command allows an Admin to upload a single build table
@@ -128,7 +130,7 @@ public class RequestBuildTableCommand implements Command {
 				}
 			} catch (FileNotFoundException e) {
 				// TODO Auto-generated catch block
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 			CampaignMain.cm.toUser("BT|BT|" + folder + "|" + table + toReturn.toString(), Username, false);
 			

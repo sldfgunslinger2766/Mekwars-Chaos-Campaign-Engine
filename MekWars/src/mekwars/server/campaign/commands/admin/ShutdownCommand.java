@@ -16,9 +16,9 @@
 
 package mekwars.server.campaign.commands.admin;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
@@ -32,6 +32,8 @@ import mekwars.server.util.MWPasswd;
  * Syntax  /c Shutdown
  */
 public class ShutdownCommand implements Command {
+    private static final MMLogger LOGGER = MMLogger.create(ShutdownCommand.class);
+
 	
 	int accessLevel = IAuthenticator.ADMIN;
 	String syntax = "";
@@ -56,14 +58,14 @@ public class ShutdownCommand implements Command {
         CampaignMain.cm.saveBannedAmmo();
         CampaignMain.cm.getDefaultPlayerFlags().save();
         CampaignMain.cm.toUser("AM:You halted the server. Have a nice day.", Username,true);
-        MWLogger.infoLog(Username + " halted the server. Have a nice day!");
+        LOGGER.info(Username + " halted the server. Have a nice day!");
         CampaignMain.cm.addToNewsFeed("Server halted!", "Server News", "");
         CampaignMain.cm.postToDiscord("Server halted!");
         try {
             MWPasswd.save();
         } catch(Exception ex) {
-            MWLogger.errLog("Unable to save passwords before shutdown!");
-            MWLogger.errLog(ex);
+            LOGGER.error("Unable to save passwords before shutdown!");
+            LOGGER.error("", ex);
         }
         
         System.exit(0);

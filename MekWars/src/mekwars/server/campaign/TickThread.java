@@ -17,13 +17,16 @@
 package mekwars.server.campaign;
 
 
+import megamek.logging.MMLogger;
+import mekwars.common.util.AuditLog;
 import java.io.FileWriter;
 import java.io.IOException;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.util.Statistics;
 
 public class TickThread extends Thread {
+    private static final MMLogger LOGGER = MMLogger.create(TickThread.class);
+
 	
 	mekwars.server.campaign.CampaignMain myCampaign;
 	private long until;
@@ -45,7 +48,7 @@ public class TickThread extends Thread {
 		try {
 			this.wait(time);
 		} catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 		
 	}
@@ -62,12 +65,12 @@ public class TickThread extends Thread {
 				this.extendedWait(Duration);  //15 mins by default
 				
 				tickid++;
-				MWLogger.tickLog("Tick (" + tickid + ") Started");
+				AuditLog.tick("Tick (" + tickid + ") Started");
 				
 				try {
 					myCampaign.tick(true,tickid);
 				} catch (Exception ex) {
-					MWLogger.errLog(ex);
+					LOGGER.error("", ex);
 					myCampaign.doSendToAllOnlinePlayers("Tick skipped. Errors occured", true);
 				}
 				
@@ -91,16 +94,16 @@ public class TickThread extends Thread {
 						out.write("\n");
 						out.close();
 					} catch (IOException e) {
-						MWLogger.errLog(e);
+						LOGGER.error("", e);
 					}
 				}
 				
-				MWLogger.tickLog("Tick (" + tickid + ") Finished");
+				AuditLog.tick("Tick (" + tickid + ") Finished");
 				myCampaign.doSendToAllOnlinePlayers("CC|NT|" + this.Duration + "|" + true,false);
 			}
 		}
 		catch (Exception ex) {
-			MWLogger.errLog(ex);
+			LOGGER.error("", ex);
 		}
 	}
 }

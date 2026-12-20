@@ -13,9 +13,9 @@
  */
 package mekwars.server.campaign.commands;
 
+import mekwars.common.util.AuditLog;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 
 public class SendClientDataCommand implements Command {
 	
@@ -50,8 +50,8 @@ public class SendClientDataCommand implements Command {
 				}
 				count++;
 			}
-			MWLogger.ipLog(userData.toString());
-			MWLogger.ipLog(verifyData.toString());
+			AuditLog.ip(userData.toString());
+			AuditLog.ip(verifyData.toString());
 		}catch (Exception ex){
 			//do nothing
 		}

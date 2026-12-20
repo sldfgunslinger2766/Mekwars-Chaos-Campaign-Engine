@@ -1,11 +1,13 @@
 package mekwars.common.campaign.targetsystems;
 
+import megamek.logging.MMLogger;
 import java.util.Vector;
 
-import mekwars.common.util.MWLogger;
 import megamek.common.units.Entity;
 
 public class TargetSystem {
+    private static final MMLogger LOGGER = MMLogger.create(TargetSystem.class);
+
 
 	public final static int TS_TYPE_STANDARD = 0;
 	public final static int TS_TYPE_ANTIAIR = 1;
@@ -129,10 +131,10 @@ public class TargetSystem {
 			name = getTypeName(currentType);
 		} catch (TargetTypeOutOfBoundsException e) {
 			// TODO Auto-generated catch block
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		} catch (TargetTypeNotImplementedException e) {
 			// TODO Auto-generated catch block
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 		return name;
 	}
@@ -144,9 +146,9 @@ public class TargetSystem {
 			try {
 				names.add(getTypeName(i));
 			} catch (TargetTypeOutOfBoundsException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			} catch (TargetTypeNotImplementedException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		String toReturn[] = new String[names.size()];
@@ -162,9 +164,9 @@ public class TargetSystem {
 					names.add(getTypeName(i));
 				}
 			} catch (TargetTypeOutOfBoundsException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			} catch (TargetTypeNotImplementedException e) {
-				MWLogger.errLog(e);
+				LOGGER.error("", e);
 			}
 		}
 		String toReturn[] = new String[names.size()];

@@ -17,6 +17,7 @@
 
 package mekwars.client.gui;
 
+import megamek.logging.MMLogger;
 import java.util.StringTokenizer;
 
 import javax.swing.JEditorPane;
@@ -29,9 +30,10 @@ import javax.swing.text.html.HTMLFrameHyperlinkEvent;
 
 import mekwars.client.MWClient;
 import mekwars.common.Planet;
-import mekwars.common.util.MWLogger;
 
 class MMNetHyperLinkListener implements HyperlinkListener {
+    private static final MMLogger LOGGER = MMLogger.create(MMNetHyperLinkListener.class);
+
 	
 	MWClient mwclient;
 	protected boolean isHovering = false;
@@ -74,13 +76,13 @@ class MMNetHyperLinkListener implements HyperlinkListener {
 			try
 			{
 				Tooltip = (String)e.getSourceElement().getAttributes().getAttribute(HTML.getAttributeKey("alt"));
-				MWLogger.infoLog(Tooltip);
+				LOGGER.info(Tooltip);
 				if (HSPanel != null)
 					HSPanel.setInfoText(Tooltip);
 			}
 			catch (Exception ex)
 			{
-				MWLogger.errLog(ex);
+				LOGGER.error("", ex);
 			}
 			//MWLogger.infoLog("hyperlinkUpdate fired");
 			//MWLogger.infoLog("     entered->");
@@ -113,7 +115,7 @@ class MMNetHyperLinkListener implements HyperlinkListener {
 						command = command.substring(7);
 						StringTokenizer commandStr = new StringTokenizer(command,"*");
 						command = commandStr.nextToken() +", "+commandStr.nextToken(); 
-						MWLogger.errLog("Command "+command);	
+						LOGGER.error("Command "+command);	
 						mwclient.sendChat("/mail "+command);
 					}
 					else if (e.getDescription().startsWith("MEKINFO")) {
@@ -210,7 +212,7 @@ class MMNetHyperLinkListener implements HyperlinkListener {
 					}
 				}
 				catch (Throwable t) {
-					MWLogger.errLog((Exception)t);
+					LOGGER.error((Exception)t);
 				}
 			}
 		}

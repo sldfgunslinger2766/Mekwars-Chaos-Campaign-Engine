@@ -1,10 +1,10 @@
 package mekwars.common.util.unitdamage;
 
+import megamek.logging.MMLogger;
 import megamek.common.equipment.AmmoMounted;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 
-import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
 import megamek.common.units.Entity;
@@ -13,6 +13,8 @@ import megamek.common.equipment.Mounted;
 import megamek.common.units.Tank;
 
 public class VehicleDamageHandler extends AbstractUnitDamageHandler {
+    private static final MMLogger LOGGER = MMLogger.create(VehicleDamageHandler.class);
+
 
 	@Override
 	public String buildDamageString(Entity unit, boolean sendAmmo) {
@@ -176,8 +178,8 @@ public class VehicleDamageHandler extends AbstractUnitDamageHandler {
             result.append(delimiter);
 
         } catch (Exception ex) {
-            MWLogger.errLog("Entity: " + unit.getShortNameRaw());
-            MWLogger.errLog(ex);
+            LOGGER.error("Entity: " + unit.getShortNameRaw());
+            LOGGER.error("", ex);
             return "%%-%%-%%";
         }
         return result.toString();
@@ -292,7 +294,7 @@ public class VehicleDamageHandler extends AbstractUnitDamageHandler {
                         weapon.setShotsLeft(ammoLeft);
                     }
                 } catch (Exception ex) {
-                    MWLogger.errLog("Error while parsing ammo Moving along");
+                    LOGGER.error("Error while parsing ammo Moving along");
                 }
             }
         }

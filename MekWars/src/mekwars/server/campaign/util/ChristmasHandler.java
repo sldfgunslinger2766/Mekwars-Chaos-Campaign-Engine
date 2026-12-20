@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.util;
 
+import megamek.logging.MMLogger;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -30,7 +31,6 @@ import java.util.Scanner;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import mekwars.common.util.MWLogger;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;
@@ -45,6 +45,8 @@ import mekwars.server.campaign.util.scheduler.StartChristmasJob;
  * @version 2016.10.26
  */
 public class ChristmasHandler {
+    private static final MMLogger LOGGER = MMLogger.create(ChristmasHandler.class);
+
 	private static ChristmasHandler handler;
 	
 	/**
@@ -115,7 +117,7 @@ public class ChristmasHandler {
 			startDate = sdf.parse(CampaignMain.cm.getConfig("Christmas_StartDate"));
 			endDate = sdf.parse(CampaignMain.cm.getConfig("Christmas_EndDate"));
 			} catch (ParseException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 		Date today = new Date();
 		if(today.after(startDate) && today.before(endDate)) {
@@ -236,7 +238,7 @@ public class ChristmasHandler {
 			
 			end = sdf.parse(CampaignMain.cm.getConfig("Christmas_EndDate"));
 		} catch (ParseException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		}
 		schedule(start, end);
 	}
@@ -363,7 +365,7 @@ public class ChristmasHandler {
 				gifts.put(scanner.nextLine().toLowerCase(), true);
 			}
 		} catch (FileNotFoundException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		} finally {
 			if (scanner != null) {
 				scanner.close();
@@ -386,13 +388,13 @@ public class ChristmasHandler {
 				writer.write(s.toLowerCase() + "\n");
 			}
 		} catch (IOException e) {
-			MWLogger.errLog(e);
+			LOGGER.error("", e);
 		} finally {
 			if (writer != null) {
 				try {
 					writer.close();
 				} catch (IOException e) {
-					MWLogger.errLog(e);
+					LOGGER.error("", e);
 				}
 			}
 		}
