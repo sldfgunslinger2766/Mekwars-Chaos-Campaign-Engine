@@ -37,7 +37,7 @@ import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitComponents;
 import mekwars.common.util.UnitUtils;
-import megamek.common.Protomech;
+import megamek.common.units.ProtoMek;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.market2.IBuyer;
 import mekwars.server.campaign.market2.ISeller;
@@ -434,11 +434,11 @@ public final class SPlayer extends Player implements Comparable<Object>, IBuyer,
                 }
 
                 // proto counting
-                if ((currU.getEntity() instanceof Protomech) && !advanceRep) {
+                if ((currU.getEntity() instanceof ProtoMek) && !advanceRep) {
                     if (!currU.getPilot().getSkills().has(PilotSkill.AstechSkillID)) {
                         totalProtos++;
                     }
-                } else if (currU.getEntity() instanceof Protomech) {
+                } else if (currU.getEntity() instanceof ProtoMek) {
                     totalProtos++;
                 }
 

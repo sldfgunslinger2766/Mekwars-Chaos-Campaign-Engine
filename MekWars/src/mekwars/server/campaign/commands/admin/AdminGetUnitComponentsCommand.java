@@ -21,9 +21,9 @@ import java.util.StringTokenizer;
 
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.EquipmentType;
-import megamek.common.Mech;
+import megamek.common.units.Entity;
+import megamek.common.equipment.EquipmentType;
+import megamek.common.units.Mek;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
@@ -159,7 +159,7 @@ public class AdminGetUnitComponentsCommand implements Command {
                 if (UnitUtils.isActuator(crit)) {
                     part = "Actuator";
                 } else if (crit.getType() == CriticalSlot.TYPE_SYSTEM) {
-                    part = ((Mech) ent).getSystemName(crit.getIndex());
+                    part = ((Mek) ent).getSystemName(crit.getIndex());
                 } else {
                     part = crit.getMount().getType().getInternalName();
                 }

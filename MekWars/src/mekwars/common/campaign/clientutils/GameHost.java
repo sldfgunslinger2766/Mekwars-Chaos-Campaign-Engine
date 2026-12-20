@@ -18,25 +18,25 @@ import mekwars.common.campaign.clientutils.protocol.IClient;
 import mekwars.common.campaign.clientutils.protocol.TransportCodec;
 import mekwars.common.campaign.clientutils.protocol.commands.IProtCommand;
 import mekwars.common.util.MWLogger;
-import megamek.common.Building;
-import megamek.common.IGame;
-import megamek.common.IGame.Phase;
-import megamek.common.event.GameBoardChangeEvent;
-import megamek.common.event.GameBoardNewEvent;
+import megamek.common.units.Building;
+import megamek.common.game.IGame;
+import megamek.common.game.IGame.Phase;
+import megamek.common.event.board.GameBoardChangeEvent;
+import megamek.common.event.board.GameBoardNewEvent;
 import megamek.common.event.GameCFREvent;
 import megamek.common.event.GameEndEvent;
-import megamek.common.event.GameEntityChangeEvent;
-import megamek.common.event.GameEntityNewEvent;
-import megamek.common.event.GameEntityNewOffboardEvent;
-import megamek.common.event.GameEntityRemoveEvent;
+import megamek.common.event.entity.GameEntityChangeEvent;
+import megamek.common.event.entity.GameEntityNewEvent;
+import megamek.common.event.entity.GameEntityNewOffboardEvent;
+import megamek.common.event.entity.GameEntityRemoveEvent;
 import megamek.common.event.GameListener;
 import megamek.common.event.GameMapQueryEvent;
 import megamek.common.event.GameNewActionEvent;
 import megamek.common.event.GamePhaseChangeEvent;
-import megamek.common.event.GamePlayerChangeEvent;
-import megamek.common.event.GamePlayerChatEvent;
-import megamek.common.event.GamePlayerConnectedEvent;
-import megamek.common.event.GamePlayerDisconnectedEvent;
+import megamek.common.event.player.GamePlayerChangeEvent;
+import megamek.common.event.player.GamePlayerChatEvent;
+import megamek.common.event.player.GamePlayerConnectedEvent;
+import megamek.common.event.player.GamePlayerDisconnectedEvent;
 import megamek.common.event.GameReportEvent;
 import megamek.common.event.GameSettingsChangeEvent;
 import megamek.common.event.GameTurnChangeEvent;
@@ -132,7 +132,7 @@ public abstract class GameHost implements GameListener, IGameHost {
         // in the game
 
         // get the entity
-        megamek.common.Entity removedE = e.getEntity();
+        megamek.common.units.Entity removedE = e.getEntity();
         if (removedE.getOwner().getName().startsWith("War Bot")) {
             return;
         }

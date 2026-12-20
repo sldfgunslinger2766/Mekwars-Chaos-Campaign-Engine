@@ -44,8 +44,8 @@ import mekwars.client.campaign.CPlayer;
 import mekwars.client.gui.dialog.SellUnitDialog;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
-import megamek.client.ui.swing.unitDisplay.UnitDisplay;
-import megamek.common.Entity;
+import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
+import megamek.common.units.Entity;
 
 /**
  * Black Market Panel
@@ -355,7 +355,7 @@ public class CBMPanel extends JPanel {
         theEntity.loadAllWeapons();
 
         JFrame infoWindow = new JFrame();
-        UnitDisplay unitDisplay = new MWUnitDisplay(null, mwclient);
+        UnitDisplayPanel unitDisplay = new MWUnitDisplay(null, mwclient);
 
         infoWindow.getContentPane().add(unitDisplay);
         infoWindow.setSize(300,400);

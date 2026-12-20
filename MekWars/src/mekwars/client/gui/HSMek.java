@@ -25,13 +25,13 @@ import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.util.TokenReader;
 import megamek.client.generator.RandomGenderGenerator;
-import megamek.common.BattleArmor;
-import megamek.common.CrewType;
-import megamek.common.Entity;
-import megamek.common.Infantry;
-import megamek.common.Mech;
-import megamek.common.Protomech;
-import megamek.common.QuadMech;
+import megamek.common.battleArmor.BattleArmor;
+import megamek.common.units.CrewType;
+import megamek.common.units.Entity;
+import megamek.common.units.Infantry;
+import megamek.common.units.Mek;
+import megamek.common.units.ProtoMek;
+import megamek.common.units.QuadMek;
 
 public class HSMek {
 
@@ -85,13 +85,13 @@ public class HSMek {
 		 * stringed CUnit BV. The server sends over units without pilot data, so we set
 		 * a faction-default crew. See CHSPanel.java for usage.
 		 */
-		embeddedUnit.getEntity().setCrew(new megamek.common.Crew(CrewType.SINGLE, "Generic Pilot", 1, factionGunnery, factionGunnery, factionGunnery, factionPiloting, RandomGenderGenerator.generate(), null));
+		embeddedUnit.getEntity().setCrew(new megamek.common.units.Crew(CrewType.SINGLE, "Generic Pilot", 1, factionGunnery, factionGunnery, factionGunnery, factionPiloting, RandomGenderGenerator.generate(), null));
 
 		//set type
 		Entity e = embeddedUnit.getEntity();
-		if ((e instanceof Mech) || (e instanceof QuadMech)) {
+		if ((e instanceof Mek) || (e instanceof QuadMek)) {
             type = "Mek";
-        } else if (e instanceof Protomech) {
+        } else if (e instanceof ProtoMek) {
             type = "Protomek";
         } else if (e instanceof BattleArmor) {
             type = "BattleArmor";

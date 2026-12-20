@@ -32,8 +32,8 @@ import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
-import megamek.common.Entity;
-import megamek.common.Mech;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
 import mekwars.server.campaign.BuildTable;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
@@ -488,7 +488,7 @@ public class RepodCommand implements Command {
         // remove the old unit *before* adding the new one, since they share a
         // unit id.
         if (cm.getType() == Unit.MEK) {
-            ((Mech) cm.getEntity()).setAutoEject(((Mech) entity).isAutoEject());
+            ((Mek) cm.getEntity()).setAutoEject(((Mek) entity).isAutoEject());
         }
 
        	cm.getEntity().setExternalSearchlight(entity.hasSearchlight());

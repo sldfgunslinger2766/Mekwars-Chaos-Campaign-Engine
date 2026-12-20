@@ -19,9 +19,9 @@ package mekwars.server.campaign.commands;
 import java.util.StringTokenizer;
 
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Mounted;
-import megamek.common.WeaponType;
+import megamek.common.units.Entity;
+import megamek.common.equipment.Mounted;
+import megamek.common.equipment.WeaponType;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;

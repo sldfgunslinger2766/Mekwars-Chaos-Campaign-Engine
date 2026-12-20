@@ -35,8 +35,8 @@ import mekwars.common.Unit;
 import mekwars.common.campaign.operations.Operation;
 import mekwars.common.flags.PlayerFlags;
 import mekwars.common.util.MWLogger;
-import megamek.common.BattleArmor;
-import megamek.common.Protomech;
+import megamek.common.battleArmor.BattleArmor;
+import megamek.common.units.ProtoMek;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.NewbieHouse;
 import mekwars.server.campaign.SArmy;
@@ -1114,7 +1114,7 @@ public class ShortValidator {
             // and set the normInf variable, as appropriate.
             else if (currUnit.getType() == Unit.INFANTRY || currUnit.getType() == Unit.BATTLEARMOR || currUnit.getType() == Unit.PROTOMEK) {
                 hasInf = true;
-                if ((currUnit.getEntity() instanceof BattleArmor) || (currUnit.getEntity() instanceof Protomech))
+                if ((currUnit.getEntity() instanceof BattleArmor) || (currUnit.getEntity() instanceof ProtoMek))
                     powerInf = true;
                 else
                     normInf = true;
@@ -1602,7 +1602,7 @@ public class ShortValidator {
                 hasAeros = true;
             else if (currUnit.getType() == Unit.INFANTRY || currUnit.getType() == Unit.BATTLEARMOR || currUnit.getType() == Unit.PROTOMEK) {
                 hasInf = true;
-                if ((currUnit.getEntity() instanceof BattleArmor) || (currUnit.getEntity() instanceof Protomech))
+                if ((currUnit.getEntity() instanceof BattleArmor) || (currUnit.getEntity() instanceof ProtoMek))
                     powerInf = true;
                 else
                     normInf = true;

@@ -24,11 +24,11 @@ import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
-import megamek.common.AmmoType;
+import megamek.common.equipment.AmmoType;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Mech;
-import megamek.common.Mounted;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
 import mekwars.server.campaign.BuildTable;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
@@ -293,7 +293,7 @@ public class UseRewardPointsCommand implements Command {
 
             Entity entity = unit.getEntity();
 
-            if ( entity.getInternal(Mech.LOC_CT) < 1 ){
+            if ( entity.getInternal(Mek.LOC_CT) < 1 ){
                 CampaignMain.cm.toUser("AM:Sorry but cored units cannot be repaired with " + CampaignMain.cm.getConfig("RPLongName") + "!", Username);
                 return;
             }
@@ -318,7 +318,7 @@ public class UseRewardPointsCommand implements Command {
                             UnitUtils.repairDamagedEngine(entity);
                         }
                         else{
-                            if (entity instanceof Mech) {
+                            if (entity instanceof Mek) {
                                 //Fix both breached and damaged crits.
                                 UnitUtils.fixCriticalSlot(cs,entity,true);
                                 UnitUtils.fixCriticalSlot(cs,entity,false);

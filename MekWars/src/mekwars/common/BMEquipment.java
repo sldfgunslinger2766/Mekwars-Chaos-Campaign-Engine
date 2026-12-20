@@ -16,10 +16,10 @@
 
 package mekwars.common;
 
-import megamek.common.AmmoType;
-import megamek.common.EquipmentType;
+import megamek.common.equipment.AmmoType;
+import megamek.common.equipment.EquipmentType;
 import megamek.common.TechConstants;
-import megamek.common.WeaponType;
+import megamek.common.equipment.WeaponType;
 
 /**
  * Unit Equipment Container

@@ -19,8 +19,8 @@ package mekwars.server.campaign.commands;
 
 import java.util.StringTokenizer;
 
-import megamek.common.Entity;
-import megamek.common.Mech;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;
@@ -66,7 +66,7 @@ public class SetAutoEjectCommand implements Command {
 		
 		SUnit unit = p.getUnit(unitid);
 		Entity en = unit.getEntity();
-		((Mech)en).setAutoEject(autoEject);
+		((Mek)en).setAutoEject(autoEject);
 		unit.setEntity(en);
 		CampaignMain.cm.toUser("AM:AutoEject set for "+ unit.getModelName(),Username,true);
 		

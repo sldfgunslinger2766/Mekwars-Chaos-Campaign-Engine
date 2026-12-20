@@ -47,7 +47,7 @@ import mekwars.common.campaign.operations.Operation;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
-import megamek.common.PlanetaryConditions;
+import megamek.common.planetaryConditions.PlanetaryConditions;
 import mekwars.server.campaign.AutoArmy;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;

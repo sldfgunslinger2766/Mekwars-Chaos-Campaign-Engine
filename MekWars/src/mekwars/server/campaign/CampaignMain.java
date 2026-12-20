@@ -48,10 +48,10 @@ import mekwars.common.util.UnitUtils;
 import megamek.MegaMek;
 import megamek.client.Client;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Mech;
-import megamek.common.Mounted;
-import megamek.common.WeaponType;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
+import megamek.common.equipment.WeaponType;
 import megamek.common.options.IOption;
 import mekwars.server.MWServ;
 import mekwars.server.campaign.commands.*;
@@ -3358,7 +3358,7 @@ public final class CampaignMain implements Serializable {
                 if (!cs.isBreached() && !cs.isDamaged()) {
                     continue;
                 }
-                if (cs.getType() == CriticalSlot.TYPE_SYSTEM && cs.getIndex() != Mech.SYSTEM_ENGINE) {
+                if (cs.getType() == CriticalSlot.TYPE_SYSTEM && cs.getIndex() != Mek.SYSTEM_ENGINE) {
                     if (techType != UnitUtils.TECH_PILOT) {
                         techWorkMod = UnitUtils.getTechRoll(unit, location, slot, techType, true, house.getTechLevel()) - baseRoll;
                     }

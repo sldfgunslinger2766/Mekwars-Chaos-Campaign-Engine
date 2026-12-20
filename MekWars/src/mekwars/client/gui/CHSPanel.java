@@ -59,10 +59,10 @@ import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
 import megamek.client.generator.RandomGenderGenerator;
-import megamek.client.ui.swing.unitDisplay.UnitDisplay;
-import megamek.common.CrewType;
-import megamek.common.Entity;
-import megamek.common.Infantry;
+import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
+import megamek.common.units.CrewType;
+import megamek.common.units.Entity;
+import megamek.common.units.Infantry;
 
 /**
  * SHouse Status Panel
@@ -827,9 +827,9 @@ public class CHSPanel extends JPanel {
         unitEntity = embeddedUnit.getEntity();
 
         JFrame InfoWindow = new JFrame();
-        UnitDisplay unitDetailInfo = new MWUnitDisplay(null, mwclient);
+        UnitDisplayPanel unitDetailInfo = new MWUnitDisplay(null, mwclient);
         unitEntity.loadAllWeapons();
-        unitEntity.setCrew(new megamek.common.Crew(CrewType.SINGLE, "", 1, gunnery, gunnery, gunnery, piloting, RandomGenderGenerator.generate(), null));
+        unitEntity.setCrew(new megamek.common.units.Crew(CrewType.SINGLE, "", 1, gunnery, gunnery, gunnery, piloting, RandomGenderGenerator.generate(), null));
         if (battleDamage.trim().length() > 1) {
             UnitUtils.applyBattleDamage(unitEntity, battleDamage, false);
         }

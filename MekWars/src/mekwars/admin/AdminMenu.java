@@ -54,7 +54,7 @@ import mekwars.common.Terrain;
 import mekwars.common.Unit;
 import mekwars.common.UnitFactory;
 import mekwars.common.util.MWLogger;
-import megamek.client.ui.swing.UnitLoadingDialog;
+import megamek.client.ui.dialogs.UnitLoadingDialog;
 import megamek.common.TechConstants;
 
 public class AdminMenu extends JMenu {

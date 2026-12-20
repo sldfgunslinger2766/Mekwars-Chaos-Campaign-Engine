@@ -40,7 +40,7 @@ import mekwars.client.campaign.CUnit;
 import mekwars.client.gui.WholeNumberField;
 import mekwars.common.Unit;
 import mekwars.common.util.SpringLayoutHelper;
-import megamek.common.Infantry;
+import megamek.common.units.Infantry;
 
 /*
  * 

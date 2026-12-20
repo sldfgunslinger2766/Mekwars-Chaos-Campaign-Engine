@@ -136,16 +136,16 @@ import mekwars.common.util.ThreadManager;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitUtils;
 import megamek.MegaMek;
-import megamek.client.ui.swing.GameOptionsDialog;
+import megamek.client.ui.dialogs.buttonDialogs.GameOptionsDialog;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.EquipmentType;
-import megamek.common.Game;
-import megamek.common.IGame;
+import megamek.common.units.Entity;
+import megamek.common.equipment.EquipmentType;
+import megamek.common.game.Game;
+import megamek.common.game.IGame;
 //import megamek.common.IGame;
 //import megamek.common.IGame.Phase;
-import megamek.common.Mech;
-import megamek.common.MechWarrior;
+import megamek.common.units.Mek;
+import megamek.common.units.MekWarrior;
 import megamek.common.event.GameCFREvent;
 //import megamek.common.event.GameEntityRemoveEvent;
 import megamek.common.event.GameEvent;
@@ -154,7 +154,7 @@ import megamek.common.event.GameEvent;
 //import megamek.common.event.GameVictoryEvent;
 import megamek.common.options.GameOptions;
 import megamek.common.options.IBasicOption;
-import megamek.common.preference.IClientPreferences;
+import megamek.common.preference.ClientPreferences;
 import megamek.common.preference.PreferenceManager;
 import megamek.server.Server;
 import net.sourceforge.mlf.metouia.MetouiaLookAndFeel;
@@ -2576,7 +2576,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         } else {
             clearSavedGames();
             purgeOldLogs();
-            IClientPreferences cs = PreferenceManager.getClientPreferences();
+            ClientPreferences cs = PreferenceManager.getClientPreferences();
             cs.setStampFilenames(Boolean
                     .parseBoolean(getserverConfigs("MMTimeStampLogFile")));
         }
@@ -3465,8 +3465,8 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         for (int critLocation = 0; critLocation < unit.locations(); critLocation++) {
             // These three location have rear armor so the user might be
             // selecting that armor instead of crit.
-            if ((critLocation == Mech.LOC_CT) || (critLocation == Mech.LOC_LT)
-                    || (critLocation == Mech.LOC_RT)) {
+            if ((critLocation == Mek.LOC_CT) || (critLocation == Mek.LOC_LT)
+                    || (critLocation == Mek.LOC_RT)) {
                 if (unit.getArmor(critLocation, false) != unit.getOArmor(
                         critLocation, false)) {
                     cost += CUnit.getArmorCost(unit, this, critLocation)
@@ -3559,8 +3559,8 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         for (int critLocation = 0; critLocation < unit.locations(); critLocation++) {
             // These three location have rear armor so the user might be
             // selecting that armor instead of crit.
-            if ((critLocation == Mech.LOC_CT) || (critLocation == Mech.LOC_LT)
-                    || (critLocation == Mech.LOC_RT)) {
+            if ((critLocation == Mek.LOC_CT) || (critLocation == Mek.LOC_LT)
+                    || (critLocation == Mek.LOC_RT)) {
                 if (unit.getArmor(critLocation, false) != unit.getOArmor(
                         critLocation, false)) {
                     cost += techCost;
@@ -3887,7 +3887,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         while (en.hasNext()) {
             Entity ent = en.next();
             if (ent.getOwner().getName().startsWith("War Bot")
-                    || (!(ent instanceof MechWarrior)
+                    || (!(ent instanceof MekWarrior)
                             && !UnitUtils.hasArmorDamage(ent)
                             && !UnitUtils.hasISDamage(ent)
                             && !UnitUtils.hasCriticalDamage(ent)
@@ -3895,7 +3895,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
                                 .hasEmptyAmmo(ent))) {
                 continue;
             }
-            if ((ent instanceof Mech) && (ent.getInternal(Mech.LOC_CT) <= 0)) {
+            if ((ent instanceof Mek) && (ent.getInternal(Mek.LOC_CT) <= 0)) {
                 serverSend("IPU|"
                         + SerializeEntity.serializeEntity(ent, true, true,
                                 isUsingAdvanceRepairs()));

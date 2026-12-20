@@ -49,7 +49,7 @@ import mekwars.client.campaign.CUnit;
 import mekwars.client.gui.MechInfo;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 import megamek.common.Player;
 import megamek.common.icons.Camouflage;
 

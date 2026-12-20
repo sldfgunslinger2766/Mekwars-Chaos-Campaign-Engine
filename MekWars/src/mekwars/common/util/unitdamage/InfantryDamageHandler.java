@@ -1,6 +1,6 @@
 package mekwars.common.util.unitdamage;
 
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 
 public class InfantryDamageHandler extends AbstractUnitDamageHandler {
 	@Override

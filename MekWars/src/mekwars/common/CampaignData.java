@@ -29,7 +29,7 @@ import java.util.Vector;
 import mekwars.common.util.BinReader;
 import mekwars.common.util.BinWriter;
 import mekwars.common.util.MWLogger;
-import megamek.common.AmmoType;
+import megamek.common.equipment.AmmoType;
 
 
 /**

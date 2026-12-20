@@ -25,17 +25,17 @@ import mekwars.common.Unit;
 import mekwars.common.campaign.operations.Operation;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
-import megamek.common.Aero;
-import megamek.common.AmmoType;
-import megamek.common.BattleArmor;
-import megamek.common.Crew;
-import megamek.common.Entity;
-import megamek.common.Infantry;
-import megamek.common.Mech;
-import megamek.common.Mounted;
-import megamek.common.Protomech;
-import megamek.common.Tank;
-import megamek.common.VTOL;
+import megamek.common.units.Aero;
+import megamek.common.equipment.AmmoType;
+import megamek.common.battleArmor.BattleArmor;
+import megamek.common.units.Crew;
+import megamek.common.units.Entity;
+import megamek.common.units.Infantry;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
+import megamek.common.units.ProtoMek;
+import megamek.common.units.Tank;
+import megamek.common.units.VTOL;
 
 /**
  * @author Helge Richter
@@ -430,7 +430,7 @@ public class SArmy extends Army {
     		int numMechs = 0, numVees=0, numVTOLs=0, numInf=0, numProtos=0, numBA=0, numAero=0;
     		for (Unit unit : getUnits()) {
     			Entity e = CampaignMain.cm.getPlayer(playerName).getUnit(unit.getId()).getEntity();
-    			if (e instanceof Mech) {
+    			if (e instanceof Mek) {
     				numMechs++;
     			} else if (e instanceof VTOL) {
     				numVTOLs++;
@@ -442,7 +442,7 @@ public class SArmy extends Army {
     				numAero++;
     			} else if (e instanceof BattleArmor) {
     				numBA++;
-    			} else if (e instanceof Protomech) {
+    			} else if (e instanceof ProtoMek) {
     				numProtos++;
     			}
     		}

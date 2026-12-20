@@ -38,7 +38,7 @@ import mekwars.common.util.SpringLayoutHelper;
 //util imports
 //swing imports
 //mekwars imports
-import megamek.common.Infantry;
+import megamek.common.units.Infantry;
 
 /*
  * Dialog, based on HouseNameDialog, which allows players

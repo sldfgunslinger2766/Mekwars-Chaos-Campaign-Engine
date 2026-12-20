@@ -50,11 +50,11 @@ import mekwars.client.campaign.CUnit;
 import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
-import megamek.client.ui.swing.tileset.MechTileset;
-import megamek.client.ui.swing.util.RotateFilter;
-import megamek.common.Entity;
-import megamek.common.Mech;
-import megamek.common.Tank;
+import megamek.client.ui.tileset.MekTileset;
+import megamek.client.ui.util.RotateFilter;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
+import megamek.common.units.Tank;
 
 /**
  * 
@@ -67,7 +67,7 @@ public class MechInfo extends JPanel {
      * 
      */
     private static final long serialVersionUID = 4308503800966118202L;
-    protected static MechTileset mt;
+    protected static MekTileset mt;
     private JLabel lblName = new JLabel();
     private JLabel lblImage = new JLabel();
     private int cellWidth = 86;
@@ -121,7 +121,7 @@ public class MechInfo extends JPanel {
                     ImageIcon ic = null;
                     Entity m = cm.getEntity();
 
-                    if (lblImage.isVisible() && (m instanceof Mech || m instanceof Tank)) {
+                    if (lblImage.isVisible() && (m instanceof Mek || m instanceof Tank)) {
 
                         boolean useAdvanceRepairs = mwclient.isUsingAdvanceRepairs();
 
@@ -138,7 +138,7 @@ public class MechInfo extends JPanel {
                                 ic = new ImageIcon("data/images/status/wound.gif");
                                 g.drawImage(ic.getImage(), 0, height, ic.getImageObserver());
                                 height += ic.getIconHeight();
-                            } else if (m instanceof Mech && ((Mech) m).isAutoEject()) {
+                            } else if (m instanceof Mek && ((Mek) m).isAutoEject()) {
                                 if (!dynamic) {
                                     ic = new ImageIcon("data/images/status/eject.gif");
                                     g.drawImage(ic.getImage(), 0, height, ic.getImageObserver());
@@ -287,7 +287,7 @@ public class MechInfo extends JPanel {
                                 ic = new ImageIcon("data/images/status/wound.gif");
                                 g.drawImage(ic.getImage(), cellWidth - ic.getIconWidth(), height, ic.getImageObserver());
                                 height += ic.getIconHeight();
-                            } else if (m instanceof Mech && ((Mech) m).isAutoEject()) {
+                            } else if (m instanceof Mek && ((Mek) m).isAutoEject()) {
                                 if (!dynamic) {
                                     ic = new ImageIcon("data/images/status/eject.gif");
                                     g.drawImage(ic.getImage(), cellWidth - ic.getIconWidth(), height, ic.getImageObserver());
@@ -514,7 +514,7 @@ public class MechInfo extends JPanel {
     public static Image getImageFor(Entity m, Component c) {
 
         if (mt == null) {
-            mt = new MechTileset(new File("data/images/units/"));
+            mt = new MekTileset(new File("data/images/units/"));
             try {
                 mt.loadFromFile("mechset.txt");
             } catch (IOException ex) {

@@ -6,10 +6,10 @@ import java.util.StringTokenizer;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.IArmorState;
-import megamek.common.Mounted;
-import megamek.common.Tank;
+import megamek.common.units.Entity;
+import megamek.common.equipment.IArmorState;
+import megamek.common.equipment.Mounted;
+import megamek.common.units.Tank;
 
 public class VehicleDamageHandler extends AbstractUnitDamageHandler {
 

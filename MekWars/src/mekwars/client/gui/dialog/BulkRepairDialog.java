@@ -48,10 +48,10 @@ import mekwars.common.campaign.pilot.skills.PilotSkill;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Mech;
-import megamek.common.Mounted;
-import megamek.common.WeaponType;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
+import megamek.common.equipment.WeaponType;
 
 public class BulkRepairDialog extends JFrame implements ActionListener, KeyListener, ChangeListener {
 
@@ -502,7 +502,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
                             ((JSpinner) rollBox.getComponent(EQUIPMENT)).setValue(roll);
                             setEquipmentCost();
                         }
-                    } else if ((cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mech.SYSTEM_ENGINE)) {
+                    } else if ((cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mek.SYSTEM_ENGINE)) {
                         ((JCheckBox) repairBox.getComponent(SYSTEMS)).setSelected(true);
                         tech = Integer.parseInt(mwclient.getConfigParam(("REPAIRSYSTEMSTECH")));
                         roll = Integer.parseInt(mwclient.getConfigParam(("REPAIRSYSTEMSROLL")));
@@ -737,7 +737,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
                     continue;
                 }
                 if (isSalvage()) {
-                    if (!cs.isDamaged() && (cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mech.SYSTEM_ENGINE)) {
+                    if (!cs.isDamaged() && (cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mek.SYSTEM_ENGINE)) {
                         String workOrder = unit.getExternalId() + "#" + location + "#" + slot;
                         mwclient.getSMT().addWorkOrder(techType, workOrder);
                         slot += UnitUtils.getNumberOfCrits(unit, cs) - 1;
@@ -746,7 +746,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
                     if (!cs.isBreached() && !cs.isDamaged()) {
                         continue;
                     }
-                    if ((cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mech.SYSTEM_ENGINE)) {
+                    if ((cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mek.SYSTEM_ENGINE)) {
                         String workOrder = unit.getExternalId() + "#" + location + "#" + slot + "#" + baseRoll + "#999";
                         mwclient.getRMT().addWorkOrder(techType, workOrder);
                         slot += UnitUtils.getNumberOfCrits(unit, cs) - 1;
@@ -1019,7 +1019,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
                     continue;
                 }
                 if (isSalvage()) {
-                    if (!cs.isDamaged() && (cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mech.SYSTEM_ENGINE)) {
+                    if (!cs.isDamaged() && (cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mek.SYSTEM_ENGINE)) {
                         int crits = UnitUtils.getNumberOfCrits(unit, cs) - UnitUtils.getNumberOfDamagedCrits(unit, slot, location, false);
                         cost += techCost * crits;
                         cost += techCost;
@@ -1032,7 +1032,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
                 if (!cs.isBreached() && !cs.isDamaged()) {
                     continue;
                 }
-                if ((cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mech.SYSTEM_ENGINE)) {
+                if ((cs.getType() == CriticalSlot.TYPE_SYSTEM) && (cs.getIndex() != Mek.SYSTEM_ENGINE)) {
                     if (techType != UnitUtils.TECH_PILOT) {
                         techWorkMod = UnitUtils.getTechRoll(unit, location, slot, techType, true, mwclient.getData().getHouseByName(mwclient.getPlayer().getHouse()).getTechLevel()) - baseRoll;
                     }

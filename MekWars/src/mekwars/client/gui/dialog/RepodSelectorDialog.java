@@ -69,14 +69,14 @@ import mekwars.client.gui.MechInfo;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
-import megamek.client.ui.swing.UnitFailureDialog;
-import megamek.client.ui.swing.UnitLoadingDialog;
-import megamek.common.Entity;
-import megamek.common.MechFileParser;
-import megamek.common.MechSummary;
-import megamek.common.MechSummaryCache;
-import megamek.common.MechSummaryComparator;
-import megamek.common.MechView;
+import megamek.client.ui.dialogs.UnitFailureDialog;
+import megamek.client.ui.dialogs.UnitLoadingDialog;
+import megamek.common.units.Entity;
+import megamek.common.loaders.MekFileParser;
+import megamek.common.loaders.MekSummary;
+import megamek.common.loaders.MekSummaryCache;
+import megamek.common.comparators.MekSummaryComparator;
+import megamek.client.ui.entityreadout.EntityReadout;
 import megamek.common.loaders.EntityLoadingException;
 
 /*
@@ -96,7 +96,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
     // frame which owns the dialog
     private CMainFrame clientgui;
 
-    private MechSummary[] mechsCurrent;
+    private MekSummary[] mechsCurrent;
     private UnitLoadingDialog unitLoadingDialog;
 
     private StringBuilder m_sbSearch = new StringBuilder();
@@ -247,7 +247,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
         sortMechs();
         unitLoadingDialog.setVisible(false);
 
-        final Map<String, String> hFailedFiles = MechSummaryCache.getInstance().getFailedFiles();
+        final Map<String, String> hFailedFiles = MekSummaryCache.getInstance().getFailedFiles();
         if ((hFailedFiles != null) && (hFailedFiles.size() > 0)) {
             new UnitFailureDialog(clientgui, hFailedFiles); // self-showing
             // dialog
@@ -266,8 +266,8 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
 
     private void filterMechs() {
 
-        Vector<MechSummary> vMechs = new Vector<MechSummary>(1, 1);
-        MechSummary[] mechs = MechSummaryCache.getInstance().getAllMechs();
+        Vector<MekSummary> vMechs = new Vector<MekSummary>(1, 1);
+        MekSummary[] mechs = MekSummaryCache.getInstance().getAllMechs();
 
         // break out if there are no units to filter
         if (mechs == null) {
@@ -290,13 +290,13 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
             MWLogger.errLog(ex);
             System.err.println("mechs size: " + mechs.length + " x: " + x);
         }
-        mechsCurrent = new MechSummary[vMechs.size()];
+        mechsCurrent = new MekSummary[vMechs.size()];
         vMechs.copyInto(mechsCurrent);
         sortMechs();
     }
 
     private void sortMechs() {
-        Arrays.sort(mechsCurrent, new MechSummaryComparator(0));
+        Arrays.sort(mechsCurrent, new MekSummaryComparator(0));
         defaultModel.clear();
 
         for (int x = 0; x < mechsCurrent.length; x++) {
@@ -322,7 +322,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
         pack();
     }
 
-    private String formatMech(MechSummary ms) {
+    private String formatMech(MekSummary ms) {
         // return makeLength(ms.getModel(), 10) + " " +
         // makeLength(ms.getChassis(), 20) + " " +
         // makeLength("" + ms.getTons(), 3) + " " +
@@ -349,7 +349,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
         }
         if (ae.getSource() == bRepod) {
             try {
-                MechSummary ms = mechsCurrent[mechList.getSelectedIndex()];
+                MekSummary ms = mechsCurrent[mechList.getSelectedIndex()];
 
                 String unitFile = UnitUtils.getMechSummaryFileName(ms);
                 if (global) {
@@ -391,9 +391,9 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
             return;
         }
         // else
-        MechSummary ms = mechsCurrent[selected];
+        MekSummary ms = mechsCurrent[selected];
         try {
-            Entity entity = new MechFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
+            Entity entity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
             previewMech(entity);
         } catch (EntityLoadingException ex) {
             System.out.println("Unable to load mech: " + ms.getSourceFile() + ": " + ms.getEntryName() + ": " + ex.getMessage());
@@ -445,9 +445,9 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
             }
         }
 
-        MechView mechView = null;
+        EntityReadout mechView = null;
         try {
-            mechView = new MechView(currEntity, true);
+            mechView = new EntityReadout(currEntity, true);
         } catch (Exception e) {
             // error unit didn't load right. this is bad news.
             populateTextFields = false;

@@ -28,10 +28,10 @@ import mekwars.common.campaign.pilot.skills.PilotSkill;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Mech;
-import megamek.common.Mounted;
-import megamek.common.WeaponType;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
+import megamek.common.equipment.WeaponType;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
 import mekwars.server.campaign.SPlayer;
@@ -183,7 +183,7 @@ public class SimpleRepairCommand implements Command {
                 
                 if ( !cs.isBreached() && !cs.isDamaged() )
                     continue;
-                if ( cs.getType() == CriticalSlot.TYPE_SYSTEM && cs.getIndex() != Mech.SYSTEM_ENGINE){
+                if ( cs.getType() == CriticalSlot.TYPE_SYSTEM && cs.getIndex() != Mek.SYSTEM_ENGINE){
                     techType = techs.elementAt(UnitUtils.SYSTEMS);
                     baseRoll = rolls.elementAt(UnitUtils.SYSTEMS);
                     totalTime += calculateTime(unit,location,slot,techType,baseRoll,false,house);
@@ -191,7 +191,7 @@ public class SimpleRepairCommand implements Command {
                     slot += Math.max(0,UnitUtils.getNumberOfCrits(unit,cs)-1);
                     continue;
                 }
-                if ( cs.getType() == CriticalSlot.TYPE_SYSTEM && cs.getIndex() == Mech.SYSTEM_ENGINE
+                if ( cs.getType() == CriticalSlot.TYPE_SYSTEM && cs.getIndex() == Mek.SYSTEM_ENGINE
                         && !engineFound ){
                     techType = techs.elementAt(UnitUtils.ENGINES);
                     baseRoll = rolls.elementAt(UnitUtils.ENGINES);

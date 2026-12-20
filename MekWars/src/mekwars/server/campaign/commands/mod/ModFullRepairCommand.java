@@ -18,7 +18,7 @@ package mekwars.server.campaign.commands.mod;
 
 import java.util.StringTokenizer;
 
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;

@@ -1,17 +1,17 @@
 package mekwars.common.util.unitdamage;
 
 import mekwars.common.util.MWLogger;
-import megamek.common.Aero;
-import megamek.common.BattleArmor;
-import megamek.common.Entity;
-import megamek.common.Infantry;
-import megamek.common.Mech;
-import megamek.common.Protomech;
-import megamek.common.Tank;
+import megamek.common.units.Aero;
+import megamek.common.battleArmor.BattleArmor;
+import megamek.common.units.Entity;
+import megamek.common.units.Infantry;
+import megamek.common.units.Mek;
+import megamek.common.units.ProtoMek;
+import megamek.common.units.Tank;
 
 public final class UnitDamageHandlerFactory {
 	public static AbstractUnitDamageHandler getHandler(Entity e) {
-		if (e instanceof Mech) {
+		if (e instanceof Mek) {
 			return new MekDamageHandler();
 		}
 		
@@ -23,7 +23,7 @@ public final class UnitDamageHandlerFactory {
 			return new AeroDamageHandler();
 		}
 		
-		if (e instanceof Protomech) {
+		if (e instanceof ProtoMek) {
 			return new ProtoDamageHandler();
 		}
 		

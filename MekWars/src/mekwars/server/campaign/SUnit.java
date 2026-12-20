@@ -38,21 +38,21 @@ import mekwars.common.campaign.targetsystems.TargetTypeOutOfBoundsException;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitUtils;
-import megamek.common.AmmoType;
-import megamek.common.BattleArmor;
-import megamek.common.Crew;
-import megamek.common.CrewType;
+import megamek.common.equipment.AmmoType;
+import megamek.common.battleArmor.BattleArmor;
+import megamek.common.units.Crew;
+import megamek.common.units.CrewType;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.EntityListFile;
-import megamek.common.Infantry;
-import megamek.common.Mech;
-import megamek.common.MechFileParser;
-import megamek.common.MechSummary;
-import megamek.common.MechSummaryCache;
-import megamek.common.Mounted;
-import megamek.common.Tank;
-import megamek.common.WeaponType;
+import megamek.common.units.Entity;
+import megamek.common.units.EntityListFile;
+import megamek.common.units.Infantry;
+import megamek.common.units.Mek;
+import megamek.common.loaders.MekFileParser;
+import megamek.common.loaders.MekSummary;
+import megamek.common.loaders.MekSummaryCache;
+import megamek.common.equipment.Mounted;
+import megamek.common.units.Tank;
+import megamek.common.equipment.WeaponType;
 import megamek.common.options.PilotOptions;
 import mekwars.server.campaign.pilot.SPilot;
 import mekwars.server.campaign.pilot.SPilotSkills;
@@ -472,9 +472,9 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             return msg.getMessage();
         }
 
-        if (getEntity() instanceof Mech) {
+        if (getEntity() instanceof Mek) {
             unitEntity = getEntity();
-            msg.append(((Mech) unitEntity).isAutoEject());
+            msg.append(((Mek) unitEntity).isAutoEject());
         }
         ArrayList<Mounted> en_Ammo = unitEntity.getAmmo();
         msg.append(en_Ammo.size());
@@ -492,7 +492,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             msg.append(hotloaded);
         }
 
-        if ((unitEntity instanceof Mech) || (unitEntity instanceof Tank)) {
+        if ((unitEntity instanceof Mek) || (unitEntity instanceof Tank)) {
             int mgCount = CampaignMain.cm.getMachineGunCount(unitEntity.getWeaponList());
             msg.append(mgCount);
 
@@ -610,8 +610,8 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                 return s;
             }
 
-            if (unitEntity instanceof Mech) {
-                ((Mech) unitEntity).setAutoEject(TokenReader.readBoolean(ST));
+            if (unitEntity instanceof Mek) {
+                ((Mek) unitEntity).setAutoEject(TokenReader.readBoolean(ST));
             }
             String defaultField = "0";
             if (ST.hasMoreElements()) {
@@ -692,7 +692,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 
             setScrappableFor(TokenReader.readInt(ST));
 
-            if (CampaignMain.cm.isUsingAdvanceRepair() && ((unitEntity instanceof Mech) || (unitEntity instanceof Tank))) {
+            if (CampaignMain.cm.isUsingAdvanceRepair() && ((unitEntity instanceof Mek) || (unitEntity instanceof Tank))) {
                 UnitUtils.applyBattleDamage(unitEntity, TokenReader.readString(ST), ((CampaignMain.cm.getRTT() != null) && (CampaignMain.cm.getRTT().unitRepairTimes(getId()) != null)));
             } else {
                 TokenReader.readString(ST);
@@ -835,7 +835,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             // positive
             // number.
             int FastHoverBVMod = CampaignMain.cm.getIntegerConfig("FastHoverBVMod");
-            if ((FastHoverBVMod > 0) && (getType() == Unit.VEHICLE) && (getEntity().getMovementMode() == megamek.common.EntityMovementMode.HOVER)) {
+            if ((FastHoverBVMod > 0) && (getType() == Unit.VEHICLE) && (getEntity().getMovementMode() == megamek.common.units.EntityMovementMode.HOVER)) {
                 if (getEntity().getWalkMP() >= 8) {
                     calcedBV += FastHoverBVMod;
                 }
@@ -1061,11 +1061,11 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
         if (new File("./data/mechfiles").exists()) {
 
             try {
-                MechSummary ms = MechSummaryCache.getInstance().getMech(Filename.trim());
+                MekSummary ms = MekSummaryCache.getInstance().getMech(Filename.trim());
                 if (ms == null) {
-                    MechSummary[] units = MechSummaryCache.getInstance().getAllMechs();
+                    MekSummary[] units = MekSummaryCache.getInstance().getAllMechs();
                     // System.err.println("unit: "+getUnitFilename());
-                    for (MechSummary unit : units) {
+                    for (MekSummary unit : units) {
                         // System.err.println("Source file:
                         // "+unit.getSourceFile().getName());
                         // System.err.println("Model: "+unit.getModel());
@@ -1080,7 +1080,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                 }
 
                 if (ms != null) {
-                    ent = new MechFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
+                    ent = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
                 }
             } catch (Exception exep) {
                 ent = null;
@@ -1094,17 +1094,17 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 
         // look for a mek first
         try {
-            ent = new MechFileParser(new File("./data/mechfiles/Meks.zip"), Filename).getEntity();
+            ent = new MekFileParser(new File("./data/mechfiles/Meks.zip"), Filename).getEntity();
         } catch (Exception ex) {
 
             // not a mek, see if file is a vehicle...
             try {
-                ent = new MechFileParser(new File("./data/mechfiles/Vehicles.zip"), Filename).getEntity();
+                ent = new MekFileParser(new File("./data/mechfiles/Vehicles.zip"), Filename).getEntity();
             } catch (Exception exe) {
 
                 // neither mek nor veh. look for infantry.
                 try {
-                    ent = new MechFileParser(new File("./data/mechfiles/Infantry.zip"), Filename).getEntity();
+                    ent = new MekFileParser(new File("./data/mechfiles/Infantry.zip"), Filename).getEntity();
                 } catch (Exception exei) {
 
                     /*

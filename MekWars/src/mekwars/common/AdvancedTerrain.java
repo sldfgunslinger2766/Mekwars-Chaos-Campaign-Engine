@@ -23,7 +23,7 @@ import java.util.StringTokenizer;
 import mekwars.common.util.BinReader;
 import mekwars.common.util.BinWriter;
 import mekwars.common.util.TokenReader;
-import megamek.common.PlanetaryConditions;
+import megamek.common.planetaryConditions.PlanetaryConditions;
 
 /**
  * Advanced Environment for planets.

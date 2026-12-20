@@ -3,7 +3,7 @@ package mekwars.common.campaign.targetsystems;
 import java.util.Vector;
 
 import mekwars.common.util.MWLogger;
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 
 public class TargetSystem {
 

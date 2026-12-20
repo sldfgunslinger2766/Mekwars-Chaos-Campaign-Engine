@@ -23,7 +23,7 @@ package mekwars.server.campaign.commands;
 import java.util.StringTokenizer;
 
 import mekwars.common.Unit;
-import megamek.common.VTOL;
+import megamek.common.units.VTOL;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
 import mekwars.server.campaign.SHouse;

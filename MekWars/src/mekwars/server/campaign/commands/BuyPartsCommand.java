@@ -22,7 +22,7 @@ import java.util.StringTokenizer;
 
 import mekwars.common.BMEquipment;
 import mekwars.common.util.UnitUtils;
-import megamek.common.EquipmentType;
+import megamek.common.equipment.EquipmentType;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 

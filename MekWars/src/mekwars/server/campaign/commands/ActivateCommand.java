@@ -20,7 +20,7 @@ import mekwars.common.Unit;
 import mekwars.common.campaign.operations.Operation;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
-import megamek.common.Mech;
+import megamek.common.units.Mek;
 import mekwars.server.MWServ;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
@@ -342,26 +342,26 @@ public class ActivateCommand implements Command {
                 // check RL/LL on a standard mek
                 SUnit unit = (SUnit) units.next();
                 if (unit.getType() == Unit.MEK) {
-                    if (unit.getEntity().getInternal(Mech.LOC_LLEG) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_LLEG) <= 0) {
                         return true;
                     }
-                    if (unit.getEntity().getInternal(Mech.LOC_RLEG) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_RLEG) <= 0) {
                         return true;
                     }
                 }
 
                 // check all 4 legs on a quad
                 else if (unit.getType() == Unit.QUAD) {
-                    if (unit.getEntity().getInternal(Mech.LOC_LLEG) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_LLEG) <= 0) {
                         return true;
                     }
-                    if (unit.getEntity().getInternal(Mech.LOC_RLEG) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_RLEG) <= 0) {
                         return true;
                     }
-                    if (unit.getEntity().getInternal(Mech.LOC_LARM) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_LARM) <= 0) {
                         return true;
                     }
-                    if (unit.getEntity().getInternal(Mech.LOC_RARM) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_RARM) <= 0) {
                         return true;
                     }
                 }

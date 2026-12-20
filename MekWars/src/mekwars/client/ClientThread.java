@@ -36,23 +36,23 @@ import megamek.client.CloseClientListener;
 import megamek.client.bot.BotClient;
 import megamek.client.bot.princess.Princess;
 import megamek.client.bot.ui.swing.BotGUI;
-import megamek.client.ui.swing.util.MegaMekController;
-import megamek.common.Board;
-import megamek.common.BoardDimensions;
-import megamek.common.Coords;
-import megamek.common.Crew;
-import megamek.common.CrewType;
-import megamek.common.Entity;
-import megamek.common.IGame;
-import megamek.common.IPlayer;
+import megamek.client.ui.util.MegaMekController;
+import megamek.common.board.Board;
+import megamek.common.board.BoardDimensions;
+import megamek.common.board.Coords;
+import megamek.common.units.Crew;
+import megamek.common.units.CrewType;
+import megamek.common.units.Entity;
+import megamek.common.game.IGame;
+import megamek.common.Player;
 import megamek.common.KeyBindParser;
-import megamek.common.MapSettings;
+import megamek.common.loaders.MapSettings;
 import megamek.common.OffBoardDirection;
-import megamek.common.PlanetaryConditions;
+import megamek.common.planetaryConditions.PlanetaryConditions;
 import megamek.common.icons.Camouflage;
 import megamek.common.logging.LogLevel;
 import megamek.common.options.IBasicOption;
-import megamek.common.preference.IClientPreferences;
+import megamek.common.preference.ClientPreferences;
 import megamek.common.preference.PreferenceManager;
 import megamek.common.util.BuildingTemplate;
 
@@ -65,8 +65,8 @@ public class ClientThread extends Thread implements CloseClientListener {
     private int serverport;
     private MWClient mwclient;
     private Client client;
-    private megamek.client.ui.swing.ClientGUI swingGui;
-    private megamek.client.ui.swing.util.MegaMekController controller;
+    private megamek.client.ui.clientGUI.ClientGUI swingGui;
+    private megamek.client.ui.util.MegaMekController controller;
 
     private ArrayList<Unit> mechs = new ArrayList<Unit>();
     private ArrayList<CUnit> autoarmy = new ArrayList<CUnit>();// from server's
@@ -150,7 +150,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                 swingGui.getBots().clear();
             }
 
-            swingGui = new megamek.client.ui.swing.ClientGUI(client, controller);
+            swingGui = new megamek.client.ui.clientGUI.ClientGUI(client, controller);
             swingGui.initialize();
 
 
@@ -444,7 +444,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                     client.sendGameOptions("", xmlGameOptions);
                 }
 
-                IClientPreferences cs = PreferenceManager.getClientPreferences();
+                ClientPreferences cs = PreferenceManager.getClientPreferences();
                 cs.setStampFilenames(Boolean.parseBoolean(mwclient.getserverConfigs("MMTimeStampLogFile")));
                 cs.setShowUnitId(Boolean.parseBoolean(mwclient.getserverConfigs("MMShowUnitId")));
                 cs.setKeepGameLog(Boolean.parseBoolean(mwclient.getserverConfigs("MMKeepGameLog")));

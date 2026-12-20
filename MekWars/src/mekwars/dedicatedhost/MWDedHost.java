@@ -62,14 +62,14 @@ import mekwars.common.util.UnitUtils;
 import mekwars.dedicatedhost.cmd.Command;
 import mekwars.dedicatedhost.protocol.DataFetchClient;
 import megamek.MegaMek;
-import megamek.common.Entity;
-import megamek.common.IGame;
-import megamek.common.IGame.Phase;
-import megamek.common.Mech;
-import megamek.common.MechWarrior;
+import megamek.common.units.Entity;
+import megamek.common.game.IGame;
+import megamek.common.game.IGame.Phase;
+import megamek.common.units.Mek;
+import megamek.common.units.MekWarrior;
 import megamek.common.event.GameCFREvent;
 import megamek.common.options.IOption;
-import megamek.common.preference.IClientPreferences;
+import megamek.common.preference.ClientPreferences;
 import megamek.common.preference.PreferenceManager;
 import megamek.server.Server;
 
@@ -1224,7 +1224,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
         serverSend("NG|" + new MMGame(myUsername, ip, myPort, MaxPlayers, MegaMek.VERSION + " " + MegaMek.TIMESTAMP, comment).toString());
         clearSavedGames();
         purgeOldLogs();
-        IClientPreferences cs = PreferenceManager.getClientPreferences();
+        ClientPreferences cs = PreferenceManager.getClientPreferences();
         cs.setStampFilenames(Boolean.parseBoolean(getserverConfigs("MMTimeStampLogFile")));
     }
 
@@ -1649,7 +1649,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
         while (en.hasNext()) {
             Entity ent = en.next();
             if (ent.getOwner().getName().startsWith("War Bot")
-                    || (!(ent instanceof MechWarrior)
+                    || (!(ent instanceof MekWarrior)
                             && !UnitUtils.hasArmorDamage(ent)
                             && !UnitUtils.hasISDamage(ent)
                             && !UnitUtils.hasCriticalDamage(ent)
@@ -1657,7 +1657,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
                                 .hasEmptyAmmo(ent))) {
                 continue;
             }
-            if ((ent instanceof Mech) && (ent.getInternal(Mech.LOC_CT) <= 0)) {
+            if ((ent instanceof Mek) && (ent.getInternal(Mek.LOC_CT) <= 0)) {
                 serverSend("IPU|"
                         + SerializeEntity.serializeEntity(ent, true, true,
                                 isUsingAdvanceRepairs()));

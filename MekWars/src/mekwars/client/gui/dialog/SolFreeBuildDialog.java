@@ -82,12 +82,12 @@ import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
-import megamek.client.ui.swing.unitDisplay.UnitDisplay;
-import megamek.common.Entity;
-import megamek.common.EntityListFile;
-import megamek.common.MechFileParser;
-import megamek.common.MechSummary;
-import megamek.common.MechSummaryCache;
+import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
+import megamek.common.units.Entity;
+import megamek.common.units.EntityListFile;
+import megamek.common.loaders.MekFileParser;
+import megamek.common.loaders.MekSummary;
+import megamek.common.loaders.MekSummaryCache;
 
 public class SolFreeBuildDialog extends JFrame implements ItemListener {
 
@@ -298,7 +298,7 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
                     theEntity.loadAllWeapons();
 
                     JFrame infoWindow = new JFrame();
-                    UnitDisplay unitDetailInfo = new MWUnitDisplay(null, client);
+                    UnitDisplayPanel unitDetailInfo = new MWUnitDisplay(null, client);
 
                     infoWindow.getContentPane().add(unitDetailInfo);
                     infoWindow.setSize(300, 400);
@@ -1200,8 +1200,8 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
                 modfn = modfn.substring(0, modfn.length() - 4);
 
                 // get the unit from the summary cache
-                MechSummary ms = MechSummaryCache.getInstance().getMech(modfn);
-                unitEntity = new MechFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
+                MekSummary ms = MekSummaryCache.getInstance().getMech(modfn);
+                unitEntity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
 
             } catch (Exception e) {
                 // MWLogger.errLog(e);
@@ -1270,13 +1270,13 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
 
             unitEntity = null;
             try {
-                unitEntity = new MechFileParser(new File("./data/mechfiles/Meks.zip"), fn).getEntity();
+                unitEntity = new MekFileParser(new File("./data/mechfiles/Meks.zip"), fn).getEntity();
             } catch (Exception e) {
                 try {
-                    unitEntity = new MechFileParser(new File("./data/mechfiles/Vehicles.zip"), fn).getEntity();
+                    unitEntity = new MekFileParser(new File("./data/mechfiles/Vehicles.zip"), fn).getEntity();
                 } catch (Exception ex) {
                     try {
-                        unitEntity = new MechFileParser(new File("./data/mechfiles/Infantry.zip"), fn).getEntity();
+                        unitEntity = new MekFileParser(new File("./data/mechfiles/Infantry.zip"), fn).getEntity();
                     } catch (Exception exc) {
                         try {
                             MWLogger.errLog("Error loading unit: " + fn + ". Try replacing with OMG.");

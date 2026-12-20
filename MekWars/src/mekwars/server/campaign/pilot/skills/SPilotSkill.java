@@ -17,7 +17,7 @@ package mekwars.server.campaign.pilot.skills;
 
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 import mekwars.server.campaign.pilot.SPilot;
 
 /**

@@ -25,10 +25,10 @@ import java.util.zip.ZipInputStream;
 
 import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
-import megamek.common.Entity;
-import megamek.common.MechFileParser;
-import megamek.common.MechSummary;
-import megamek.common.MechSummaryCache;
+import megamek.common.units.Entity;
+import megamek.common.loaders.MekFileParser;
+import megamek.common.loaders.MekSummary;
+import megamek.common.loaders.MekSummaryCache;
 
 /**
  * @version 2016.10.26
@@ -99,9 +99,9 @@ public class UnitCosts {
 
         if (new File("./data/mechfiles").exists()) {
             try {
-                MechSummary[] units = MechSummaryCache.getInstance().getAllMechs();
-                for (MechSummary unit : units) {
-                    Entity ent = new MechFileParser(unit.getSourceFile(), unit.getEntryName()).getEntity();
+                MekSummary[] units = MekSummaryCache.getInstance().getAllMechs();
+                for (MekSummary unit : units) {
+                    Entity ent = new MekFileParser(unit.getSourceFile(), unit.getEntryName()).getEntity();
                     double cost = unit.getCost();
                     double maxCost = getMaxCostValue(Unit.getEntityWeight(ent), Unit.getEntityType(ent));
                     double minCost = getMinCostValue(Unit.getEntityWeight(ent), Unit.getEntityType(ent));

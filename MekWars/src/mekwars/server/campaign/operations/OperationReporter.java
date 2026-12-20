@@ -23,7 +23,7 @@ import java.util.Vector;
 import mekwars.common.CampaignData;
 import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
-import megamek.common.IEntityRemovalConditions;
+import megamek.common.interfaces.IEntityRemovalConditions;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
 import mekwars.server.campaign.SPlayer;

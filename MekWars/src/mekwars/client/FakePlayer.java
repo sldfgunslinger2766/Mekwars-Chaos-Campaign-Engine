@@ -2,15 +2,15 @@ package mekwars.client;
 
 import java.util.Vector;
 
-import megamek.client.ui.swing.util.PlayerColour;
-import megamek.common.Coords;
-import megamek.common.IGame;
-import megamek.common.IPlayer;
-import megamek.common.InitiativeRoll;
-import megamek.common.Minefield;
+import megamek.client.ui.util.PlayerColour;
+import megamek.common.board.Coords;
+import megamek.common.game.IGame;
+import megamek.common.Player;
+import megamek.common.game.InitiativeRoll;
+import megamek.common.equipment.Minefield;
 import megamek.common.icons.Camouflage;
 
-public class FakePlayer implements IPlayer {
+public class FakePlayer implements Player {
 	private String name;
 	private String team;
 	
@@ -467,7 +467,7 @@ public class FakePlayer implements IPlayer {
 	}
 
 	@Override
-	public boolean isEnemyOf(IPlayer other) {
+	public boolean isEnemyOf(Player other) {
 		// TODO Auto-generated method stub
 		return false;
 	}

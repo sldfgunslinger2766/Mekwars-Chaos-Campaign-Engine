@@ -23,9 +23,9 @@ package mekwars.server.campaign.pilot.skills;
 import mekwars.common.MegaMekPilotOption;
 import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.Pilot;
-import megamek.common.Entity;
-import megamek.common.Mounted;
-import megamek.common.WeaponType;
+import megamek.common.units.Entity;
+import megamek.common.equipment.Mounted;
+import megamek.common.equipment.WeaponType;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
 import mekwars.server.campaign.pilot.SPilot;
@@ -82,8 +82,8 @@ public class GunneryLaserSkill extends SPilotSkill {
     	double sumWeaponBV = 0;
     	double effectedWeaponBV = 0;
         double bvSkillDelta = 
-        		megamek.common.Crew.getBVSkillMultiplier(unit.getCrew().getGunnery() - 1, unit.getCrew().getPiloting())
-        		/megamek.common.Crew.getBVSkillMultiplier(unit.getCrew().getGunnery() , unit.getCrew().getPiloting())
+        		megamek.common.units.Crew.getBVSkillMultiplier(unit.getCrew().getGunnery() - 1, unit.getCrew().getPiloting())
+        		/megamek.common.units.Crew.getBVSkillMultiplier(unit.getCrew().getGunnery() , unit.getCrew().getPiloting())
         		;
         for (Mounted weapon : unit.getWeaponList()) {
         	sumWeaponBV += weapon.getType().getBV(unit);

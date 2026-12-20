@@ -37,15 +37,15 @@ import mekwars.common.campaign.targetsystems.TargetTypeOutOfBoundsException;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitUtils;
-import megamek.common.AmmoType;
-import megamek.common.CrewType;
+import megamek.common.equipment.AmmoType;
+import megamek.common.units.CrewType;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Infantry;
-import megamek.common.Mech;
-import megamek.common.Mounted;
+import megamek.common.units.Entity;
+import megamek.common.units.Infantry;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
 import megamek.common.OffBoardDirection;
-import megamek.common.WeaponType;
+import megamek.common.equipment.WeaponType;
 import megamek.common.options.IOption;
 import megamek.common.options.IOptionGroup;
 import megamek.common.options.Quirks;
@@ -170,14 +170,14 @@ public class CUnit extends Unit {
         if (getModelName().startsWith("Error")
                 || getModelName().startsWith("OMG")) {
             unitEntity.setExternalId(getId());
-            unitEntity.setCrew(new megamek.common.Crew(CrewType.SINGLE, p.getName(), 1, p
+            unitEntity.setCrew(new megamek.common.units.Crew(CrewType.SINGLE, p.getName(), 1, p
                     .getGunnery(), p.getPiloting()));
             return true;
         }
 
         // set autoeject if its a mech
-        if ((unitEntity instanceof Mech) && ST.hasMoreElements()) {
-            ((Mech) unitEntity).setAutoEject(Boolean.parseBoolean(TokenReader
+        if ((unitEntity instanceof Mek) && ST.hasMoreElements()) {
+            ((Mek) unitEntity).setAutoEject(Boolean.parseBoolean(TokenReader
                     .readString(ST)));
         }
 

@@ -25,10 +25,10 @@ import java.util.StringTokenizer;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Mech;
-import megamek.common.Mounted;
-import megamek.common.Tank;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
+import megamek.common.units.Tank;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;
@@ -206,8 +206,8 @@ public class RepairUnitCommand implements Command {
                         repairMessage = "Work on your "+entity.getShortNameRaw()+"'s engine has begun.  <b>At a Cost of "+CampaignMain.cm.moneyOrFluMessage(true,true,cost)+"</b>";
                     }
                     else{
-                        if (entity instanceof Mech) 
-                            repairMessage = "Work has begun on the "+((Mech)entity).getSystemName(cs.getIndex())+"("+entity.getLocationAbbr(location)+") for your "+entity.getShortName()+".  <b>At a Cost of "+CampaignMain.cm.moneyOrFluMessage(true,true,cost)+"</b>";
+                        if (entity instanceof Mek) 
+                            repairMessage = "Work has begun on the "+((Mek)entity).getSystemName(cs.getIndex())+"("+entity.getLocationAbbr(location)+") for your "+entity.getShortName()+".  <b>At a Cost of "+CampaignMain.cm.moneyOrFluMessage(true,true,cost)+"</b>";
                     }
                 }//end CS type else
 

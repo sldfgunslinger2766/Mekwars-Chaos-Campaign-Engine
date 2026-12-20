@@ -61,6 +61,10 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
     options.encoding = 'UTF-8'
     options.deprecation = true
+    // -PjavacMaxErrors=N raises javac's default limit of 100 reported errors.
+    if (project.hasProperty('javacMaxErrors')) {
+        options.compilerArgs += ['-Xmaxerrs', project.property('javacMaxErrors').toString()]
+    }
 }
 
 ext {

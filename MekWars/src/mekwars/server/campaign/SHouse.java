@@ -50,7 +50,7 @@ import mekwars.common.util.StringUtils;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitComponents;
 import mekwars.common.util.UnitUtils;
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 import megamek.common.TechConstants;
 import mekwars.server.campaign.commands.Command;
 import mekwars.server.campaign.data.TimeUpdateHouse;

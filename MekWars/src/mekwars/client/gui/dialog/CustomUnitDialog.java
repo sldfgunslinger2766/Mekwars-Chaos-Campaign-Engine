@@ -59,19 +59,19 @@ import mekwars.common.campaign.pilot.skills.PilotSkill;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import megamek.client.Client;
-import megamek.common.Aero;
-import megamek.common.AmmoType;
-import megamek.common.BattleArmor;
+import megamek.common.units.Aero;
+import megamek.common.equipment.AmmoType;
+import megamek.common.battleArmor.BattleArmor;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Infantry;
-import megamek.common.Mech;
-import megamek.common.Mounted;
+import megamek.common.units.Entity;
+import megamek.common.units.Infantry;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
 import megamek.common.OffBoardDirection;
-import megamek.common.Protomech;
-import megamek.common.Tank;
+import megamek.common.units.ProtoMek;
+import megamek.common.units.Tank;
 import megamek.common.TechConstants;
-import megamek.common.WeaponType;
+import megamek.common.equipment.WeaponType;
 
 /**
  * A dialog that a player can use to customize his mech before battle.
@@ -183,10 +183,10 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
         boxPanel = new JPanel(new SpringLayout());
 
         // only show autoeject for mechs
-        if (entity instanceof Mech) {
+        if (entity instanceof Mek) {
 
             // load mech and set ejection status from entity
-            Mech mech = (Mech) entity;
+            Mek mech = (Mek) entity;
             chAutoEject.setSelected(!mech.isAutoEject());
 
             // add autoeject label and cbox
@@ -431,14 +431,14 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 // MWLogger.errLog("4.Ammo: "+atCheck.getInternalName()+" MType: "+atCheck.getMunitionType());
 
                 // Only Protos can use Proto-specific ammo
-                if (atCheck.hasFlag(AmmoType.F_PROTOMECH) && !(entity instanceof Protomech)) {
+                if (atCheck.hasFlag(AmmoType.F_PROTOMECH) && !(entity instanceof ProtoMek)) {
                     continue;
                 }
                 // MWLogger.errLog("5.Ammo: "+atCheck.getInternalName()+" MType: "+atCheck.getMunitionType());
 
                 // When dealing with machine guns, Protos can only
                 // use proto-specific machine gun ammo
-                if ((entity instanceof Protomech) && atCheck.hasFlag(AmmoType.F_MG) && !atCheck.hasFlag(AmmoType.F_PROTOMECH)) {
+                if ((entity instanceof ProtoMek) && atCheck.hasFlag(AmmoType.F_MG) && !atCheck.hasFlag(AmmoType.F_PROTOMECH)) {
                     continue;
                 }
                 // MWLogger.errLog("6.Ammo: "+atCheck.getInternalName()+" MType: "+atCheck.getMunitionType());
@@ -457,7 +457,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
             }
 
             // Protomechs need special choice panels.
-            if (entity instanceof Protomech) {
+            if (entity instanceof ProtoMek) {
                 mcp = new ProtomechMunitionChoicePanel(m, vTypes, location);
             } else if (!(entity instanceof Aero)) {
                 mcp = new MunitionChoicePanel(m, vTypes, location);
@@ -527,7 +527,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
         int mgRows = 0;
         panMachineGuns.setLayout(new SpringLayout());
 
-        for (int location = Mech.LOC_HEAD; location <= Mech.LOC_LLEG; location++) {
+        for (int location = Mek.LOC_HEAD; location <= Mek.LOC_LLEG; location++) {
             for (int slot = 0; slot < entity.getNumberOfCriticals(location); slot++) {
                 CriticalSlot crit = entity.getCritical(location, slot);
 
@@ -660,7 +660,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 chDump.setText("Dump");
                 add(chDump);
             }
-            if (mmClient.getGame().getOptions().booleanOption("tacops_hotload") && ((entity instanceof Mech) || (entity instanceof Tank)) && ((AmmoType) m.getType()).hasFlag(AmmoType.F_HOTLOAD)) {
+            if (mmClient.getGame().getOptions().booleanOption("tacops_hotload") && ((entity instanceof Mek) || (entity instanceof Tank)) && ((AmmoType) m.getType()).hasFlag(AmmoType.F_HOTLOAD)) {
                 chHotLoad.setSelected(m.isHotLoaded());
                 chHotLoad.setText("Hot-Load");
                 add(chHotLoad);
@@ -893,8 +893,8 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
             }
 
             // change entity
-            if (entity instanceof Mech) {
-                Mech mech = (Mech) entity;
+            if (entity instanceof Mek) {
+                Mek mech = (Mek) entity;
                 if (mech.isAutoEject() == autoEject) {
                     mech.setAutoEject(!autoEject);
                     mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mech.getExternalId() + "#" + !autoEject);

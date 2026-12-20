@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Vector;
 
 import mekwars.common.GameInterface;
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 
 public class Battlefield implements GameInterface {
 	

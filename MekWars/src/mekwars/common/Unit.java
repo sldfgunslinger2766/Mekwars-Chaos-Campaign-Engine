@@ -24,14 +24,14 @@ import java.util.Vector;
 
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.campaign.targetsystems.TargetSystem;
-import megamek.common.Aero;
-import megamek.common.AmmoType;
-import megamek.common.BattleArmor;
-import megamek.common.Entity;
-import megamek.common.EntityWeightClass;
-import megamek.common.Mech;
-import megamek.common.Protomech;
-import megamek.common.Tank;
+import megamek.common.units.Aero;
+import megamek.common.equipment.AmmoType;
+import megamek.common.battleArmor.BattleArmor;
+import megamek.common.units.Entity;
+import megamek.common.units.EntityWeightClass;
+import megamek.common.units.Mek;
+import megamek.common.units.ProtoMek;
+import megamek.common.units.Tank;
 
 
 /**
@@ -149,7 +149,7 @@ public class Unit {
     }
 
     public static int getEntityType(Entity ent){
-        if ( ent instanceof Mech )
+        if ( ent instanceof Mek )
             return Unit.MEK;
 
         if ( ent instanceof Tank)
@@ -158,7 +158,7 @@ public class Unit {
         if ( ent instanceof BattleArmor)
             return Unit.BATTLEARMOR;
 
-        if ( ent instanceof Protomech)
+        if ( ent instanceof ProtoMek)
             return Unit.PROTOMEK;
 
         if ( ent instanceof Aero )

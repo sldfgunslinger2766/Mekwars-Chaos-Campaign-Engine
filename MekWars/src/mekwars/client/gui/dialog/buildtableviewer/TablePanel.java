@@ -37,11 +37,11 @@ import mekwars.client.gui.MWUnitDisplay;
 import mekwars.common.House;
 import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
-import megamek.client.ui.swing.unitDisplay.UnitDisplay;
-import megamek.common.Entity;
-import megamek.common.MechFileParser;
-import megamek.common.MechSummary;
-import megamek.common.MechSummaryCache;
+import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
+import megamek.common.units.Entity;
+import megamek.common.loaders.MekFileParser;
+import megamek.common.loaders.MekSummary;
+import megamek.common.loaders.MekSummaryCache;
 import megamek.common.loaders.EntityLoadingException;
 
 /**
@@ -176,12 +176,12 @@ public class TablePanel extends JPanel implements ActionListener {
 			String fileName = cellContents.trim();
 			fileName = fileName.substring(0, fileName.length() - 4);
 			
-			MechSummary ms = MechSummaryCache.getInstance().getMech(fileName);
+			MekSummary ms = MekSummaryCache.getInstance().getMech(fileName);
 			try {
-				entity = new MechFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
+				entity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
 				
                 JFrame infoWindow = new JFrame();
-                UnitDisplay unitdisplay = new MWUnitDisplay(null, client);
+                UnitDisplayPanel unitdisplay = new MWUnitDisplay(null, client);
                 entity.loadAllWeapons();
                 infoWindow.getContentPane().add(unitdisplay);
                 infoWindow.setSize(300, 400);

@@ -19,7 +19,7 @@ package mekwars.server.campaign.commands.mod;
 import java.util.StringTokenizer;
 
 import mekwars.common.Unit;
-import megamek.common.Infantry;
+import megamek.common.units.Infantry;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;

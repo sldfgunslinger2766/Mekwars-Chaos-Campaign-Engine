@@ -44,10 +44,10 @@ import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.ThreadManager;
 import mekwars.common.util.UnitUtils;
-import megamek.common.Entity;
-import megamek.common.IEntityRemovalConditions;
-import megamek.common.Infantry;
-import megamek.common.Mech;
+import megamek.common.units.Entity;
+import megamek.common.interfaces.IEntityRemovalConditions;
+import megamek.common.units.Infantry;
+import megamek.common.units.Mek;
 import mekwars.server.campaign.BuildTable;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
@@ -3713,7 +3713,7 @@ public class ShortResolver {
 
                         // if capture roll passes, set as salvageable
                         if (CampaignMain.cm.getRandomNumber(100) < captureChance) {
-                            currO.setRemovalReason(megamek.common.IEntityRemovalConditions.REMOVE_SALVAGEABLE);
+                            currO.setRemovalReason(megamek.common.interfaces.IEntityRemovalConditions.REMOVE_SALVAGEABLE);
                             salvagableUnits.put(currO.getID(), currO);
                         } else {// destroy the piece
                             if ((currO.getType() == Unit.MEK) || (currO.getType() == Unit.QUAD)) {
@@ -3830,7 +3830,7 @@ public class ShortResolver {
                         OperationEntity randomEntity = dropLivingUnits.remove(CampaignMain.cm.getRandomNumber(dropLivingUnits.size()));
 
                         // destroy the unit, killing pilot
-                        randomEntity.setRemovalReason(megamek.common.IEntityRemovalConditions.REMOVE_DEVASTATED);
+                        randomEntity.setRemovalReason(megamek.common.interfaces.IEntityRemovalConditions.REMOVE_DEVASTATED);
                         randomEntity.setSalvage(false);// for vehs
                         livingUnits.remove(randomEntity.getID());
                         destroyedUnits.put(randomEntity.getID(), randomEntity);
@@ -3850,7 +3850,7 @@ public class ShortResolver {
                         }
 
                         // make the unit salvageable
-                        randomEntity.setRemovalReason(megamek.common.IEntityRemovalConditions.REMOVE_SALVAGEABLE);
+                        randomEntity.setRemovalReason(megamek.common.interfaces.IEntityRemovalConditions.REMOVE_SALVAGEABLE);
                         randomEntity.setSalvage(true);// for vehs
                         livingUnits.remove(randomEntity.getID());
                         salvagableUnits.put(randomEntity.getID(), randomEntity);
@@ -4199,11 +4199,11 @@ public class ShortResolver {
 
             // see if the location containing the cockpit was obliterated (HD or
             // CT)
-            if ((currEntity.getHDint() <= 0) && (currEntity.getCockpitType() != Mech.COCKPIT_TORSO_MOUNTED) && (currEntity.getRemovalReason() != IEntityRemovalConditions.REMOVE_EJECTED)) {
+            if ((currEntity.getHDint() <= 0) && (currEntity.getCockpitType() != Mek.COCKPIT_TORSO_MOUNTED) && (currEntity.getRemovalReason() != IEntityRemovalConditions.REMOVE_EJECTED)) {
                 toReturn[1] = currUnit.getPilot().getName() + " died when the " + currUnit.getModelName() + "'s head was destroyed.";
                 toReturn[3] = "The pilot was killed.";
                 return toReturn;
-            } else if (((currEntity.getCTint() <= 0) || (currEntity.getRemovalReason() == IEntityRemovalConditions.REMOVE_DEVASTATED)) && (currEntity.getCockpitType() == Mech.COCKPIT_TORSO_MOUNTED)) {
+            } else if (((currEntity.getCTint() <= 0) || (currEntity.getRemovalReason() == IEntityRemovalConditions.REMOVE_DEVASTATED)) && (currEntity.getCockpitType() == Mek.COCKPIT_TORSO_MOUNTED)) {
                 toReturn[1] = currUnit.getPilot().getName() + " died when the " + currUnit.getModelName() + "'s center torso was destroyed.";
                 toReturn[3] = "The pilot was killed.";
                 return toReturn;
@@ -5015,7 +5015,7 @@ public class ShortResolver {
                         // remove the old unit *before* adding the new one,
                         // since they share a unit id.
                         if (cm.getType() == Unit.MEK) {
-                            ((Mech) cm.getEntity()).setAutoEject(((Mech) en).isAutoEject());
+                            ((Mek) cm.getEntity()).setAutoEject(((Mek) en).isAutoEject());
                         }
 
                        	cm.getEntity().setExternalSearchlight(en.hasSearchlight());

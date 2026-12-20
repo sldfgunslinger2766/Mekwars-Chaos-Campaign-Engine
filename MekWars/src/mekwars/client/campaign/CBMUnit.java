@@ -23,7 +23,7 @@ import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.util.TokenReader;
 import megamek.client.generator.RandomGenderGenerator;
-import megamek.common.CrewType;
+import megamek.common.units.CrewType;
 
 /**
  * Client-side market unit. The market uses the filenames and other data
@@ -102,7 +102,7 @@ public class CBMUnit {
 			 *
 			 * As such, we need to set the crew. See BlackMarketModel.java for usage.
 			 */
-			embeddedUnit.getEntity().setCrew(new megamek.common.Crew(CrewType.SINGLE, "Generic Pilot", 1, factionGunnery, factionGunnery, factionGunnery, factionPiloting, RandomGenderGenerator.generate(), null));
+			embeddedUnit.getEntity().setCrew(new megamek.common.units.Crew(CrewType.SINGLE, "Generic Pilot", 1, factionGunnery, factionGunnery, factionGunnery, factionPiloting, RandomGenderGenerator.generate(), null));
 		}
 	}
 

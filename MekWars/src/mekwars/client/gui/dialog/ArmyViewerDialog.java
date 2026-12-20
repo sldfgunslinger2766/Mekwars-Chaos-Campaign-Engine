@@ -66,7 +66,7 @@ import mekwars.client.campaign.CUnit;
 import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
-import megamek.common.Infantry;
+import megamek.common.units.Infantry;
 
 
 /* 

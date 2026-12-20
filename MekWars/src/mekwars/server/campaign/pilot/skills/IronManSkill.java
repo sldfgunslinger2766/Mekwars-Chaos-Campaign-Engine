@@ -24,8 +24,8 @@ import mekwars.common.MegaMekPilotOption;
 import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
-import megamek.common.Entity;
-import megamek.common.Mech;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
 import mekwars.server.campaign.pilot.SPilot;
@@ -89,8 +89,8 @@ public class IronManSkill extends SPilotSkill {
     	//The previous IM costs were 30 or 40 per ammo bin which is silly if you have no 
     	//CASE (mek gets gutted anyways). PainResistance and IM do not stack so this costs 0 if the pilot also has PR
         boolean b = false;
-        if (unit instanceof Mech) { //BK - this section of code is tested! ty STK9A
-        	Mech m = (Mech)unit; 
+        if (unit instanceof Mek) { //BK - this section of code is tested! ty STK9A
+        	Mek m = (Mek)unit; 
         	b = m.hasCASEIIAnywhere(); 
         }
         if(unit.hasCase() || b) {

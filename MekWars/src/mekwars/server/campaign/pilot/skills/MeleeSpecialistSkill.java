@@ -23,9 +23,9 @@ package mekwars.server.campaign.pilot.skills;
 import mekwars.common.MegaMekPilotOption;
 import mekwars.common.Unit;
 import mekwars.common.campaign.pilot.Pilot;
-import megamek.common.BattleArmor;
-import megamek.common.Entity;
-import megamek.common.Mech;
+import megamek.common.battleArmor.BattleArmor;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SHouse;
 import mekwars.server.campaign.pilot.SPilot;
@@ -79,7 +79,7 @@ public class MeleeSpecialistSkill extends SPilotSkill {
             baseBV = house.getDoubleConfig("MeleeSpecialistBaseBVMod");
         }
 
-        if (!(unit instanceof Mech) && !(unit instanceof BattleArmor)) {
+        if (!(unit instanceof Mek) && !(unit instanceof BattleArmor)) {
             return 0;
         }
 

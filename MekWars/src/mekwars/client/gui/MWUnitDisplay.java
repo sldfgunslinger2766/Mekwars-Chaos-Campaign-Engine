@@ -2,14 +2,14 @@ package mekwars.client.gui;
 
 import mekwars.client.FakePlayer;
 import mekwars.client.MWClient;
-import megamek.client.ui.swing.ClientGUI;
-import megamek.client.ui.swing.unitDisplay.UnitDisplay;
-import megamek.client.ui.swing.util.MegaMekController;
-import megamek.common.Entity;
-import megamek.common.IPlayer;
-import megamek.common.annotations.Nullable;
+import megamek.client.ui.clientGUI.ClientGUI;
+import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
+import megamek.client.ui.util.MegaMekController;
+import megamek.common.units.Entity;
+import megamek.common.Player;
+import jakarta.annotation.Nullable;
 
-public class MWUnitDisplay extends UnitDisplay {
+public class MWUnitDisplay extends UnitDisplayPanel {
 	MWClient client;
 	
 	public MWUnitDisplay(@Nullable ClientGUI clientgui, MWClient client) {
@@ -35,7 +35,7 @@ public class MWUnitDisplay extends UnitDisplay {
 	public void displayEntity(Entity theEntity) {
         if(theEntity.getGame() == null) {
         	if(client.getGame().getNoOfPlayers() == 0) {
-        		IPlayer p = new FakePlayer(client.getUsername(), client.getUser(client.getUsername()).getName());
+        		Player p = new FakePlayer(client.getUsername(), client.getUser(client.getUsername()).getName());
         		p.setTeam(0);
         		theEntity.setOwner(p);
         	}

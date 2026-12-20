@@ -19,7 +19,7 @@ package mekwars.server.campaign.commands.mod;
 import java.io.File;
 import java.util.StringTokenizer;
 
-import megamek.common.MechSummaryCache;
+import megamek.common.loaders.MekSummaryCache;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.commands.Command;
@@ -63,7 +63,7 @@ public class UpdateServerUnitsCacheCommand implements Command {
         if (cache.exists())
             cache.delete();
 
-        MechSummaryCache.getInstance();
+        MekSummaryCache.getInstance();
         
         CampaignMain.cm.doSendModMail("NOTE", Username + " has updated the servers unit cache.");
 

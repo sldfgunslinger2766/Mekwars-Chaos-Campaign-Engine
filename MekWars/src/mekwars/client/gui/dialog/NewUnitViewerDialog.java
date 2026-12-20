@@ -44,19 +44,19 @@ import mekwars.client.MWClient;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.client.Client;
-import megamek.client.ui.swing.AdvancedSearchDialog;
-import megamek.client.ui.swing.MechViewPanel;
-import megamek.client.ui.swing.UnitFailureDialog;
-import megamek.client.ui.swing.UnitLoadingDialog;
-import megamek.common.Entity;
-import megamek.common.EntityWeightClass;
-import megamek.common.MechFileParser;
-import megamek.common.MechSearchFilter;
-import megamek.common.MechSummary;
-import megamek.common.MechSummaryCache;
-import megamek.common.MechView;
+import megamek.client.ui.dialogs.advancedsearch.AdvancedSearchDialog;
+import megamek.client.ui.dialogs.unitSelectorDialogs.EntityReadoutPanel;
+import megamek.client.ui.dialogs.UnitFailureDialog;
+import megamek.client.ui.dialogs.UnitLoadingDialog;
+import megamek.common.units.Entity;
+import megamek.common.units.EntityWeightClass;
+import megamek.common.loaders.MekFileParser;
+import megamek.client.ui.dialogs.advancedsearch.MekSearchFilter;
+import megamek.common.loaders.MekSummary;
+import megamek.common.loaders.MekSummaryCache;
+import megamek.client.ui.entityreadout.EntityReadout;
 import megamek.common.TechConstants;
-import megamek.common.UnitType;
+import megamek.common.units.UnitType;
 import megamek.common.loaders.EntityLoadingException;
 
 	public class NewUnitViewerDialog extends JDialog implements Runnable,
@@ -87,7 +87,7 @@ import megamek.common.loaders.EntityLoadingException;
 	    private JScrollPane scrTableUnits;
 	    private JTable tableUnits;
 	    JTextField txtFilter;
-	    private MechViewPanel panelMekView;
+	    private EntityReadoutPanel panelMekView;
 
 	    private JPanel selectionPanel;
 	    private JSplitPane splitPane;
@@ -97,10 +97,10 @@ import megamek.common.loaders.EntityLoadingException;
 	    // how long after a key is typed does a new search begin
 	    private final static int KEY_TIMEOUT = 1000;
 
-	    private MechSummary[] mechs;
+	    private MekSummary[] mechs;
 
 	    private MechTableModel unitModel;
-	    private MechSearchFilter searchFilter;
+	    private MekSearchFilter searchFilter;
 
 	    MWClient client;
 	    private UnitLoadingDialog unitLoadingDialog;
@@ -165,7 +165,7 @@ import megamek.common.loaders.EntityLoadingException;
 	        tableUnits.addKeyListener(this);
 	        tableUnits.getInputMap(JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT).put(
 	                KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "");
-	        panelMekView = new MechViewPanel();
+	        panelMekView = new EntityReadoutPanel();
 	        panelMekView.setMinimumSize(new java.awt.Dimension(300, 500));
 	        panelMekView.setPreferredSize(new java.awt.Dimension(300, 600));
 
@@ -430,7 +430,7 @@ import megamek.common.loaders.EntityLoadingException;
 	                @Override
 	                public boolean include(Entry<? extends MechTableModel, ? extends Integer> entry) {
 	                    MechTableModel mechModel = entry.getModel();
-	                    MechSummary mech = mechModel.getMechSummary(entry.getIdentifier());
+	                    MekSummary mech = mechModel.getMechSummary(entry.getIdentifier());
 	                    if (/* Weight */
 	                            ((nClass == EntityWeightClass.SIZE) || (mech.getWeightClass() == nClass)) &&
 	                            /*Canon*/
@@ -458,7 +458,7 @@ import megamek.common.loaders.EntityLoadingException;
 	                                     || (mech.getType() == TechConstants.T_CLAN_UNOFFICIAL))))
 	                            && ((nUnit == -1) || mech.getUnitType().equals(UnitType.getTypeName(nUnit)))
 	                            /*Advanced Search*/
-	                            && ((searchFilter==null) || MechSearchFilter.isMatch(mech, searchFilter))
+	                            && ((searchFilter==null) || MekSearchFilter.isMatch(mech, searchFilter))
 	                            && !(mech.getYear() > Integer.parseInt(client.getserverConfigs("CampaignYear")))) {
 	                        if(txtFilter.getText().length() > 0) {
 	                            String text = txtFilter.getText();
@@ -486,9 +486,9 @@ import megamek.common.loaders.EntityLoadingException;
 	            return;
 	        }
 
-	        MechView mechView = null;
+	        EntityReadout mechView = null;
 	        try {
-	            mechView = new MechView(selectedUnit, false);
+	            mechView = new EntityReadout(selectedUnit, false);
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	            // error unit didn't load right. this is bad news.
@@ -511,11 +511,11 @@ import megamek.common.loaders.EntityLoadingException;
 	        }
 	        int selected = tableUnits.convertRowIndexToModel(view);
 	        // else
-	        MechSummary ms = mechs[selected];
+	        MekSummary ms = mechs[selected];
 	        try {
 	            // For some unknown reason the base path gets screwed up after you
 	            // print so this sets the source file to the full path.
-	            Entity entity = new MechFileParser(ms.getSourceFile(),
+	            Entity entity = new MekFileParser(ms.getSourceFile(),
 	                    ms.getEntryName()).getEntity();
 	            return entity;
 	        } catch (EntityLoadingException ex) {
@@ -526,7 +526,7 @@ import megamek.common.loaders.EntityLoadingException;
 	        }
 	    }
 
-	    public MechSummary getSelectedMechSummary() {
+	    public MekSummary getSelectedMechSummary() {
 	        int view = tableUnits.getSelectedRow();
 	        if (view < 0) {
 	            // selection got filtered away
@@ -542,7 +542,7 @@ import megamek.common.loaders.EntityLoadingException;
 	         // Loading mechs can take a while, so it will have its own thread.
 	         // This prevents the UI from freezing, and allows the
 	         // "Please wait..." dialog to behave properly on various Java VMs.
-	         MechSummaryCache mscInstance = MechSummaryCache.getInstance();
+	         MekSummaryCache mscInstance = MekSummaryCache.getInstance();
 	         mechs = mscInstance.getAllMechs();
 
 	         // break out if there are no units to filter
@@ -572,7 +572,7 @@ import megamek.common.loaders.EntityLoadingException;
 	         if (mscInstance.isInitialized())
 	         {
 	             final Map<String, String> hFailedFiles =
-	                 MechSummaryCache.getInstance().getFailedFiles();
+	                 MekSummaryCache.getInstance().getFailedFiles();
 	             if ((hFailedFiles != null) && (hFailedFiles.size() > 0)) {
 	                 // self-showing dialog
 	                 new UnitFailureDialog(client.getMainFrame(), hFailedFiles);
@@ -631,7 +631,7 @@ import megamek.common.loaders.EntityLoadingException;
 	            private final static int COL_LEVEL = 6;
 	            private final static int N_COL = 7;
 
-	            private MechSummary[] data = new MechSummary[0];
+	            private MekSummary[] data = new MekSummary[0];
 
 	            public int getRowCount() {
 	                return data.length;
@@ -673,12 +673,12 @@ import megamek.common.loaders.EntityLoadingException;
 	                return false;
 	            }
 
-	            public MechSummary getMechSummary(int i) {
+	            public MekSummary getMechSummary(int i) {
 	                return data[i];
 	            }
 
 	            //fill table with values
-	            public void setData(MechSummary[] ms) {
+	            public void setData(MekSummary[] ms) {
 	                data = ms;
 	                fireTableDataChanged();
 	            }
@@ -688,7 +688,7 @@ import megamek.common.loaders.EntityLoadingException;
 	                    return "?";
 	                }
 
-	                MechSummary ms = data[row];
+	                MekSummary ms = data[row];
 	                if(col == COL_MODEL) {
 	                    return ms.getModel();
 	                }
@@ -771,7 +771,7 @@ import megamek.common.loaders.EntityLoadingException;
 	            saveComboBoxSettings();
 	            if (viewerType == NewUnitViewerDialog.OMNI_VARIANT_SELECTOR) {
 	                try {
-	                    MechSummary ms = getSelectedMechSummary();
+	                    MekSummary ms = getSelectedMechSummary();
 	                    String unit = ms.getName();
 	                    setVisible(false);
 	                    String moneyMod = JOptionPane.showInputDialog(client.getMainFrame(), "Money Mod for " + unit, 0);
@@ -806,7 +806,7 @@ import megamek.common.loaders.EntityLoadingException;
 	            }// end omni selector if
 	            else if (viewerType == NewUnitViewerDialog.UNIT_SELECTOR) {
 	                try {
-	                    MechSummary ms = getSelectedMechSummary();
+	                    MekSummary ms = getSelectedMechSummary();
 	                    String unitFile = ms.getEntryName();
 	                    String unit = ms.getName();
 	                    setVisible(false);
@@ -856,7 +856,7 @@ import megamek.common.loaders.EntityLoadingException;
 	                    // actionPerformed in RepodDialog");
 	                }
 	            } else if (viewerType == NewUnitViewerDialog.UNIT_RESEARCH) {
-	                MechSummary ms = getSelectedMechSummary();
+	                MekSummary ms = getSelectedMechSummary();
 
 	                String unitFile;
 	                unitFile = UnitUtils.getMechSummaryFileName(ms);

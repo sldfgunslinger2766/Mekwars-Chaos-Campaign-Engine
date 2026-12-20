@@ -23,9 +23,9 @@ import java.util.StringTokenizer;
 import java.util.Vector;
 
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.EquipmentType;
-import megamek.common.Mounted;
+import megamek.common.units.Entity;
+import megamek.common.equipment.EquipmentType;
+import megamek.common.equipment.Mounted;
 import megamek.common.TechConstants;
 
 public class UnitComponents{

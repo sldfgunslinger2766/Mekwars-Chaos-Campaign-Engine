@@ -21,8 +21,8 @@ import java.util.Vector;
 
 import mekwars.common.Unit;
 import mekwars.common.util.MWLogger;
-import megamek.common.IEntityRemovalConditions;
-import megamek.common.Mech;
+import megamek.common.interfaces.IEntityRemovalConditions;
+import megamek.common.units.Mek;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;
@@ -42,7 +42,7 @@ public class OperationEntity {
 	private int gyrohits = 0;
 	private int pilothits = 0;
 	private int offBoardRange = 0;
-	private int cockpitType = Mech.COCKPIT_STANDARD;
+	private int cockpitType = Mek.COCKPIT_STANDARD;
     
 	private boolean isSalvage = false;
 	private boolean pilotUnconscious = false;

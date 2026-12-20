@@ -75,11 +75,11 @@ import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitUtils;
-import megamek.client.ui.swing.tileset.MechTileset;
-import megamek.client.ui.swing.unitDisplay.UnitDisplay;
-import megamek.common.Entity;
-import megamek.common.Infantry;
-import megamek.common.Mech;
+import megamek.client.ui.tileset.MekTileset;
+import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
+import megamek.common.units.Entity;
+import megamek.common.units.Infantry;
+import megamek.common.units.Mek;
 
 /**
  * Headquarters Panel
@@ -660,7 +660,7 @@ public class CHQPanel extends JPanel {
 
                 if (mek != null) {
                     JFrame infoWindow = new JFrame();
-                    UnitDisplay unitdisplay = new MWUnitDisplay(null, mwclient);
+                    UnitDisplayPanel unitdisplay = new MWUnitDisplay(null, mwclient);
                     Entity theEntity = mek.getEntity();
                     theEntity.loadAllWeapons();
                     infoWindow.getContentPane().add(unitdisplay);
@@ -1663,8 +1663,8 @@ public class CHQPanel extends JPanel {
                         popup.add(menuItem);
 
                         // Add Autoeject Option
-                        if (cm.getEntity() instanceof Mech) {
-                            Mech mech = (Mech) cm.getEntity();
+                        if (cm.getEntity() instanceof Mek) {
+                            Mek mech = (Mek) cm.getEntity();
                             if (mech.isAutoEject()) {
                                 menuItem = new JMenuItem("Disable Autoeject");
                                 menuItem.setActionCommand("DAE|" + row + "|" + col);
@@ -1778,8 +1778,8 @@ public class CHQPanel extends JPanel {
                         }
 
                         // Add Autoeject Option
-                        if (cm.getEntity() instanceof Mech) {
-                            Mech mech = (Mech) cm.getEntity();
+                        if (cm.getEntity() instanceof Mek) {
+                            Mek mech = (Mek) cm.getEntity();
                             if (mech.isAutoEject()) {
                                 menuItem = new JMenuItem("Disable Autoeject");
                                 menuItem.setActionCommand("DAE|" + row + "|" + col);
@@ -2593,7 +2593,7 @@ public class CHQPanel extends JPanel {
                 CUnit mek = MekTable.getMekAt(row, col);
                 Entity theEntity = mek.getEntity();
                 JFrame infoWindow = new JFrame();
-                UnitDisplay unitDisplay = new MWUnitDisplay(null, mwclient);
+                UnitDisplayPanel unitDisplay = new MWUnitDisplay(null, mwclient);
                 theEntity.loadAllWeapons();
                 infoWindow.getContentPane().add(unitDisplay);
                 infoWindow.setSize(300, 400);
@@ -2795,14 +2795,14 @@ public class CHQPanel extends JPanel {
                 int row = Integer.parseInt(st.nextToken());
                 int col = Integer.parseInt(st.nextToken());
                 CUnit mek = MekTable.getMekAt(row, col);
-                Mech mech = (Mech) mek.getEntity();
+                Mek mech = (Mek) mek.getEntity();
                 mech.setAutoEject(true);
                 mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mech.getExternalId() + "#" + true);
             } else if (command.equalsIgnoreCase("DAE")) {
                 int row = Integer.parseInt(st.nextToken());
                 int col = Integer.parseInt(st.nextToken());
                 CUnit mek = MekTable.getMekAt(row, col);
-                Mech mech = (Mech) mek.getEntity();
+                Mek mech = (Mek) mek.getEntity();
                 mech.setAutoEject(false);
                 mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mech.getExternalId() + "#" + false);
                 // exchange pilot
@@ -3179,7 +3179,7 @@ public class CHQPanel extends JPanel {
 
             int meknum;
 
-            MechTileset mt = new MechTileset(new File("data/images/units/"));
+            MekTileset mt = new MekTileset(new File("data/images/units/"));
             Color dcolor = new Color(220, 220, 220);
 
             public Renderer(MWClient client) {

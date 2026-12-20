@@ -28,8 +28,8 @@ import mekwars.common.campaign.pilot.skills.PilotSkill;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.UnitUtils;
 import megamek.common.CriticalSlot;
-import megamek.common.Mech;
-import megamek.common.Mounted;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
 
 public class SalvageManagmentThread extends Thread{
     
@@ -292,8 +292,8 @@ public class SalvageManagmentThread extends Thread{
                             data +=UnitUtils.techDescription(tech)+" tech queued for salavage of "+mounted.getName()+"("+ unit.getEntity().getLocationAbbr(locationid)+").";
                         }// end CS type if
                         else{
-                            if (unit.getEntity() instanceof Mech) 
-                                data += UnitUtils.techDescription(tech)+" tech queued for salavage of "+((Mech)unit.getEntity()).getSystemName(cs.getIndex())+"("+unit.getEntity().getLocationAbbr(locationid)+").";
+                            if (unit.getEntity() instanceof Mek) 
+                                data += UnitUtils.techDescription(tech)+" tech queued for salavage of "+((Mek)unit.getEntity()).getSystemName(cs.getIndex())+"("+unit.getEntity().getLocationAbbr(locationid)+").";
                         }//end CS type else
 
                     }

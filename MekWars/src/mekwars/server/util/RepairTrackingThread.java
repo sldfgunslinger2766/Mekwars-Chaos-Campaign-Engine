@@ -32,11 +32,11 @@ import mekwars.common.campaign.pilot.skills.PilotSkill;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
-import megamek.common.AmmoType;
+import megamek.common.equipment.AmmoType;
 import megamek.common.CriticalSlot;
-import megamek.common.Entity;
-import megamek.common.Mech;
-import megamek.common.Mounted;
+import megamek.common.units.Entity;
+import megamek.common.units.Mek;
+import megamek.common.equipment.Mounted;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SPlayer;
 import mekwars.server.campaign.SUnit;
@@ -208,8 +208,8 @@ public class RepairTrackingThread extends Thread{
                             results +="Repairing "+mounted.getName()+"("+ repairOrder.getUnit().getLocationAbbr(repairOrder.getLocation())+") ETA: "+output+".";
                         }// end CS type if
                         else{
-                            if (repairOrder.getUnit() instanceof Mech) {
-                                results += "Repairing "+((Mech)repairOrder.getUnit()).getSystemName(cs.getIndex())+"("+repairOrder.getUnit().getLocationAbbr(repairOrder.getLocation())+") ETA: "+output+".";
+                            if (repairOrder.getUnit() instanceof Mek) {
+                                results += "Repairing "+((Mek)repairOrder.getUnit()).getSystemName(cs.getIndex())+"("+repairOrder.getUnit().getLocationAbbr(repairOrder.getLocation())+") ETA: "+output+".";
                             }
                         }//end CS type else
                     }
@@ -459,7 +459,7 @@ class Repair{
                                 UnitUtils.repairDamagedEngine(entity);
                             }
                             else{
-                                if (entity instanceof Mech) {
+                                if (entity instanceof Mek) {
                                     //Fix both breached and damaged crits.
                                     UnitUtils.fixCriticalSlot(cs,entity,true);
                                     UnitUtils.fixCriticalSlot(cs,entity,false);
@@ -784,8 +784,8 @@ class Repair{
                                 repairMessage = "The salvage job on the engines for the "+unit.getShortNameRaw()+" was a complete failure and the engines are now completely destroyed.";
                                 UnitUtils.destroyAllEngineCrits(unit);
                             }
-                            else if (unit instanceof Mech) {
-                                repairMessage = "The salvage job for the "+((Mech)unit).getSystemName(cs.getIndex())+"("+unit.getLocationAbbr(location)+") of the "+unit.getShortName()+" was a complete failure and the part was lost.";
+                            else if (unit instanceof Mek) {
+                                repairMessage = "The salvage job for the "+((Mek)unit).getSystemName(cs.getIndex())+"("+unit.getLocationAbbr(location)+") of the "+unit.getShortName()+" was a complete failure and the part was lost.";
                                 UnitUtils.salvageSystemCrit(location, cs, unit);
                             }
                         }//end CS type else
@@ -801,8 +801,8 @@ class Repair{
                                 repairMessage = "The repair job on the engines for the "+unit.getShortNameRaw()+" was a complete failure.";
                             }
                             else{
-                                if (unit instanceof Mech) {
-                                    repairMessage = "The repair job for the "+((Mech)unit).getSystemName(cs.getIndex())+"("+unit.getLocationAbbr(location)+") of the "+unit.getShortName()+" was a complete failure.";
+                                if (unit instanceof Mek) {
+                                    repairMessage = "The repair job for the "+((Mek)unit).getSystemName(cs.getIndex())+"("+unit.getLocationAbbr(location)+") of the "+unit.getShortName()+" was a complete failure.";
                                 }
                             }
                         }//end CS type else
@@ -980,8 +980,8 @@ class Repair{
                                 repairMessage = "All viable engines parts on the "+unit.getShortNameRaw()+" have been successfully salvaged.";
                             }
                             else{
-                                if (unit instanceof Mech) {
-                                    repairMessage = "The "+((Mech)unit).getSystemName(cs.getIndex())+"("+unit.getLocationAbbr(location)+") of your "+unit.getShortName()+" has been salvaged.";
+                                if (unit instanceof Mek) {
+                                    repairMessage = "The "+((Mek)unit).getSystemName(cs.getIndex())+"("+unit.getLocationAbbr(location)+") of your "+unit.getShortName()+" has been salvaged.";
                                 }
                                 //UnitUtils.fixCriticalSlot(cs,unit);
                                 UnitUtils.salvageSystemCrit(location,cs,unit);
@@ -1007,8 +1007,8 @@ class Repair{
                                 repairMessage = "All engines on the "+unit.getShortNameRaw()+" are now fully functional.";
                             }
                             else{
-                                if (unit instanceof Mech) {
-                                    repairMessage = "The "+((Mech)unit).getSystemName(cs.getIndex())+"("+unit.getLocationAbbr(location)+") of the "+unit.getShortName()+" is now fully functional.";
+                                if (unit instanceof Mek) {
+                                    repairMessage = "The "+((Mek)unit).getSystemName(cs.getIndex())+"("+unit.getLocationAbbr(location)+") of the "+unit.getShortName()+" is now fully functional.";
                                 }
                                 //UnitUtils.fixCriticalSlot(cs,unit);
                                 UnitUtils.repairSystemCrit(location,cs,unit);

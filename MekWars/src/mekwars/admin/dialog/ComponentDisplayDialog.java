@@ -41,12 +41,12 @@ import mekwars.common.Equipment;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
-import megamek.common.AmmoType;
-import megamek.common.EquipmentType;
-import megamek.common.Mech;
-import megamek.common.MiscType;
+import megamek.common.equipment.AmmoType;
+import megamek.common.equipment.EquipmentType;
+import megamek.common.units.Mek;
+import megamek.common.equipment.MiscType;
 import megamek.common.TechConstants;
-import megamek.common.WeaponType;
+import megamek.common.equipment.WeaponType;
 
 public final class ComponentDisplayDialog extends JDialog implements ActionListener {
 
@@ -535,8 +535,8 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
         String tabPrefix = TechConstants.T_NAMES[tech] + "-";
 
         if (tech == TechConstants.T_ALL) {
-            String name = Mech.systemNames[Mech.SYSTEM_LIFE_SUPPORT];
-            String intName = Mech.systemNames[Mech.SYSTEM_LIFE_SUPPORT];
+            String name = Mek.systemNames[Mek.SYSTEM_LIFE_SUPPORT];
+            String intName = Mek.systemNames[Mek.SYSTEM_LIFE_SUPPORT];
 
             panel.add(new JLabel(name));
 
@@ -564,8 +564,8 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
             textField.setToolTipText("The max. number of items that will be on the BM");
             panel.add(textField);
 
-            name = Mech.systemNames[Mech.SYSTEM_SENSORS];
-            intName = Mech.systemNames[Mech.SYSTEM_SENSORS];
+            name = Mek.systemNames[Mek.SYSTEM_SENSORS];
+            intName = Mek.systemNames[Mek.SYSTEM_SENSORS];
 
             panel.add(new JLabel(name));
 
@@ -622,9 +622,9 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
             textField.setToolTipText("The max. number of items that will be on the BM");
             panel.add(textField);
 
-            for (int pos = 0; pos <= Mech.GYRO_HEAVY_DUTY; pos++) {
-                name = Mech.getGyroTypeString(pos);
-                intName = Mech.getGyroTypeString(pos);
+            for (int pos = 0; pos <= Mek.GYRO_HEAVY_DUTY; pos++) {
+                name = Mek.getGyroTypeString(pos);
+                intName = Mek.getGyroTypeString(pos);
 
                 panel.add(new JLabel(name));
 
@@ -653,9 +653,9 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
                 panel.add(textField);
             }
 
-            for (int pos = 0; pos <= Mech.COCKPIT_DUAL; pos++) {
-                name = Mech.getCockpitTypeString(pos);
-                intName = Mech.getCockpitTypeString(pos);
+            for (int pos = 0; pos <= Mek.COCKPIT_DUAL; pos++) {
+                name = Mek.getCockpitTypeString(pos);
+                intName = Mek.getCockpitTypeString(pos);
 
                 panel.add(new JLabel(name));
 

@@ -20,18 +20,18 @@ import java.util.Enumeration;
 
 import mekwars.common.Unit;
 import mekwars.common.util.UnitUtils;
-import megamek.common.Aero;
-import megamek.common.BattleArmor;
-import megamek.common.BipedMech;
+import megamek.common.units.Aero;
+import megamek.common.battleArmor.BattleArmor;
+import megamek.common.units.BipedMek;
 import megamek.common.CriticalSlot;
-import megamek.common.EjectedCrew;
-import megamek.common.Entity;
-import megamek.common.IEntityRemovalConditions;
-import megamek.common.Mech;
-import megamek.common.MechWarrior;
-import megamek.common.Protomech;
-import megamek.common.QuadMech;
-import megamek.common.Tank;
+import megamek.common.units.EjectedCrew;
+import megamek.common.units.Entity;
+import megamek.common.interfaces.IEntityRemovalConditions;
+import megamek.common.units.Mek;
+import megamek.common.units.MekWarrior;
+import megamek.common.units.ProtoMek;
+import megamek.common.units.QuadMek;
+import megamek.common.units.Tank;
 
 public class SerializeEntity{
 	public static String serializeEntity (Entity e, boolean fullStatus, boolean forceDevastate, boolean useRepairs) {
@@ -58,7 +58,7 @@ public class SerializeEntity{
 		}
 
 		if (fullStatus) {
-			if ( !(e instanceof MechWarrior) && !(e instanceof EjectedCrew))
+			if ( !(e instanceof MekWarrior) && !(e instanceof EjectedCrew))
 			{
 				result.append(externalID + "*");
 				result.append(e.getOwner().getName().trim() + "*");
@@ -69,13 +69,13 @@ public class SerializeEntity{
 				else
 					result.append(e.getRemovalCondition() + "*");
 				
-				if ( e instanceof BipedMech )
+				if ( e instanceof BipedMek )
 					result.append(Unit.MEK +"*");
-				else if ( e instanceof QuadMech )
+				else if ( e instanceof QuadMek )
 					result.append(Unit.QUAD + "*");
 				else if ( e instanceof Tank)
 					result.append(Unit.VEHICLE +"*");
-				else if ( e instanceof Protomech)
+				else if ( e instanceof ProtoMek)
 					result.append(Unit.PROTOMEK +"*");
 				else if ( e instanceof BattleArmor )
 					result.append(Unit.BATTLEARMOR+"*");
@@ -107,16 +107,16 @@ public class SerializeEntity{
 				}
 			}
 			
-			if (e instanceof Mech ) {
+			if (e instanceof Mek ) {
 				result.append(e.getCrew().isUnconscious() + "*");
-				result.append(e.getInternal(Mech.LOC_CT) + "*");
-				result.append(e.getInternal(Mech.LOC_HEAD) + "*");
-				result.append(e.getInternal(Mech.LOC_LLEG) + "*");
-				result.append(e.getInternal(Mech.LOC_RLEG) + "*");
-				result.append(e.getInternal(Mech.LOC_LARM) + "*");
-				result.append(e.getInternal(Mech.LOC_RARM) + "*");
-				result.append(e.getBadCriticals(CriticalSlot.TYPE_SYSTEM, Mech.SYSTEM_GYRO, Mech.LOC_CT) + "*");
-				result.append(((Mech)e).getCockpitType()+"*");
+				result.append(e.getInternal(Mek.LOC_CT) + "*");
+				result.append(e.getInternal(Mek.LOC_HEAD) + "*");
+				result.append(e.getInternal(Mek.LOC_LLEG) + "*");
+				result.append(e.getInternal(Mek.LOC_RLEG) + "*");
+				result.append(e.getInternal(Mek.LOC_LARM) + "*");
+				result.append(e.getInternal(Mek.LOC_RARM) + "*");
+				result.append(e.getBadCriticals(CriticalSlot.TYPE_SYSTEM, Mek.SYSTEM_GYRO, Mek.LOC_CT) + "*");
+				result.append(((Mek)e).getCockpitType()+"*");
 				if ( useRepairs ){
 					result.append(UnitUtils.unitBattleDamage(e, true)+"*");
 				}
@@ -135,8 +135,8 @@ public class SerializeEntity{
                 result.append(e.getCrew().isDead() + "*");
                 result.append(UnitUtils.getEntityFileName(e));
             }
-			else if (e instanceof MechWarrior) {
-				MechWarrior mw = (MechWarrior)e;
+			else if (e instanceof MekWarrior) {
+				MekWarrior mw = (MekWarrior)e;
 				result.append("MW*");
 				result.append(mw.getOriginalRideExternalId() + "*");
 				result.append(mw.getPickedUpByExternalId() + "*");
@@ -155,8 +155,8 @@ public class SerializeEntity{
 		else {
 			//if the entity is a mechwarrior, send an IPU command
 			//(InProgressUpdate) to the server.
-			if (e instanceof MechWarrior) {
-				MechWarrior mw = (MechWarrior)e;
+			if (e instanceof MekWarrior) {
+				MekWarrior mw = (MekWarrior)e;
 				result.append("MW*" + mw.getOriginalRideExternalId() + "*");
 				result.append(mw.getPickedUpByExternalId() + "*");
 				result.append(mw.isDestroyed()+"*");
@@ -172,9 +172,9 @@ public class SerializeEntity{
 				else
 					result.append(e.getRemovalCondition() + "*");
 				
-				if (e instanceof Mech ) {
-					result.append(e.getInternal(Mech.LOC_CT) + "*");
-					result.append(e.getInternal(Mech.LOC_HEAD) + "*");
+				if (e instanceof Mek ) {
+					result.append(e.getInternal(Mek.LOC_CT) + "*");
+					result.append(e.getInternal(Mek.LOC_HEAD) + "*");
 				} else {
 					result.append("1*");
 					result.append("1*");

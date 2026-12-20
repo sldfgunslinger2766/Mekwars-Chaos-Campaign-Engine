@@ -24,7 +24,7 @@ import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
 import mekwars.common.util.MWLogger;
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SUnit;
 

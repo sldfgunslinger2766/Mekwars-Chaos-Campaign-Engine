@@ -79,21 +79,21 @@ import mekwars.client.gui.MechInfo;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
-import megamek.client.ui.swing.UnitFailureDialog;
-import megamek.client.ui.swing.UnitLoadingDialog;
-import megamek.common.Entity;
-import megamek.common.EntityWeightClass;
-import megamek.common.EquipmentType;
-import megamek.common.MechFileParser;
-import megamek.common.MechSummary;
-import megamek.common.MechSummaryCache;
-import megamek.common.MechSummaryComparator;
-import megamek.common.MechView;
-import megamek.common.MiscType;
-import megamek.common.Mounted;
+import megamek.client.ui.dialogs.UnitFailureDialog;
+import megamek.client.ui.dialogs.UnitLoadingDialog;
+import megamek.common.units.Entity;
+import megamek.common.units.EntityWeightClass;
+import megamek.common.equipment.EquipmentType;
+import megamek.common.loaders.MekFileParser;
+import megamek.common.loaders.MekSummary;
+import megamek.common.loaders.MekSummaryCache;
+import megamek.common.comparators.MekSummaryComparator;
+import megamek.client.ui.entityreadout.EntityReadout;
+import megamek.common.equipment.MiscType;
+import megamek.common.equipment.Mounted;
 import megamek.common.TechConstants;
-import megamek.common.UnitType;
-import megamek.common.WeaponType;
+import megamek.common.units.UnitType;
+import megamek.common.equipment.WeaponType;
 import megamek.common.loaders.EntityLoadingException;
 
 /*
@@ -122,7 +122,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
     // frame which owns the dialog
     private CMainFrame clientgui;
 
-    private MechSummary[] mechsCurrent;
+    private MekSummary[] mechsCurrent;
     private UnitLoadingDialog unitLoadingDialog;
 
     private StringBuilder m_sbSearch = new StringBuilder();
@@ -312,7 +312,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
         filterMechs();
         unitLoadingDialog.setVisible(false);
 
-        final Map<String, String> hFailedFiles = MechSummaryCache.getInstance().getFailedFiles();
+        final Map<String, String> hFailedFiles = MekSummaryCache.getInstance().getFailedFiles();
         if ((hFailedFiles != null) && (hFailedFiles.size() > 0)) {
             new UnitFailureDialog(clientgui, hFailedFiles); // self-showing
             // dialog
@@ -431,13 +431,13 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
 
     private void filterMechs(boolean calledByAdvancedSearch) {
 
-        Vector<MechSummary> vMechs = new Vector<MechSummary>(1, 1);
+        Vector<MekSummary> vMechs = new Vector<MekSummary>(1, 1);
 
         int nType = chType.getSelectedIndex();
         int nUnitType = chUnitType.getSelectedIndex();
         int nClass = chWeightClass.getSelectedIndex();
 
-        MechSummary[] mechs = MechSummaryCache.getInstance().getAllMechs();
+        MekSummary[] mechs = MekSummaryCache.getInstance().getAllMechs();
 
         // break out if there are no units to filter
         if (mechs == null) {
@@ -473,7 +473,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             MWLogger.errLog(ex);
             System.err.println("mechs size: " + mechs.length);
         }
-        mechsCurrent = new MechSummary[vMechs.size()];
+        mechsCurrent = new MekSummary[vMechs.size()];
         m_count = vMechs.size();
 
         if (!calledByAdvancedSearch && ((m_old_nType != nType) || (m_old_nUnitType != nUnitType))) {
@@ -557,7 +557,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
     }
 
     private void sortMechs() {
-        Arrays.sort(mechsCurrent, new MechSummaryComparator(chSort.getSelectedIndex()));
+        Arrays.sort(mechsCurrent, new MekSummaryComparator(chSort.getSelectedIndex()));
         defaultModel.clear();
         try {
             mechList.setEnabled(false);
@@ -594,7 +594,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
         pack();
     }
 
-    private String formatMech(MechSummary ms) {
+    private String formatMech(MekSummary ms) {
 
         String result = "";
         result = makeLength(ms.getModel(), 12) + " " + makeLength(ms.getChassis(), 10) + " " + makeLength(Double.toString(ms.getTons()), 3) + " " + makeLength(Integer.toString(ms.getBV()), 5);
@@ -615,7 +615,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             saveComboBoxSettings();
             if (viewerType == UnitViewerDialog.OMNI_VARIANT_SELECTOR) {
                 try {
-                    MechSummary ms = mechsCurrent[mechList.getSelectedIndex()];
+                    MekSummary ms = mechsCurrent[mechList.getSelectedIndex()];
                     String unit = ms.getName();
                     setVisible(false);
                     String moneyMod = JOptionPane.showInputDialog(clientgui, "Money Mod for " + unit, 0);
@@ -650,7 +650,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             }// end omni selector if
             else if (viewerType == UnitViewerDialog.UNIT_SELECTOR) {
                 try {
-                    MechSummary ms = mechsCurrent[mechList.getSelectedIndex()];
+                    MekSummary ms = mechsCurrent[mechList.getSelectedIndex()];
                     String unitFile = ms.getEntryName();
                     String unit = ms.getName();
                     setVisible(false);
@@ -700,7 +700,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
                     // actionPerformed in RepodDialog");
                 }
             } else if (viewerType == UnitViewerDialog.UNIT_RESEARCH) {
-                MechSummary ms = mechsCurrent[mechList.getSelectedIndex()];
+                MekSummary ms = mechsCurrent[mechList.getSelectedIndex()];
 
                 String unitFile;
                 unitFile = UnitUtils.getMechSummaryFileName(ms);
@@ -735,11 +735,11 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             filterMechs(true);
         }
 
-        ArrayList<MechSummary> vMatches = new ArrayList<MechSummary>();
+        ArrayList<MekSummary> vMatches = new ArrayList<MekSummary>();
         for (int i = 0; i < mechsCurrent.length; i++) {
-            MechSummary ms = mechsCurrent[i];
+            MekSummary ms = mechsCurrent[i];
             try {
-                Entity entity = new MechFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
+                Entity entity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
                 if (isMatch(entity)) {
                     vMatches.add(ms);
                 }
@@ -747,7 +747,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
                 // do nothing, I guess
             }
         }
-        mechsCurrent = vMatches.toArray(new MechSummary[0]);
+        mechsCurrent = vMatches.toArray(new MekSummary[0]);
         clearMechPreview();
         sortMechs();
         paintScreen(false);
@@ -925,9 +925,9 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             return;
         }
         // else
-        MechSummary ms = mechsCurrent[selected];
+        MekSummary ms = mechsCurrent[selected];
         try {
-            Entity entity = new MechFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
+            Entity entity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
             previewMech(entity);
         } catch (EntityLoadingException ex) {
             System.out.println("Unable to load mech: " + ms.getSourceFile() + ": " + ms.getEntryName() + ": " + ex.getMessage());
@@ -987,9 +987,9 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             }
         }
 
-        MechView mechView = null;
+        EntityReadout mechView = null;
         try {
-            mechView = new MechView(currEntity, true);
+            mechView = new EntityReadout(currEntity, true);
         } catch (Exception e) {
             // error unit didn't load right. this is bad news.
             populateTextFields = false;

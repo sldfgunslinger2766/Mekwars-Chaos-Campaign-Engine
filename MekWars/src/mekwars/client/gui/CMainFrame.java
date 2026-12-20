@@ -81,7 +81,7 @@ import mekwars.common.campaign.pilot.Pilot;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.StringUtils;
 import megamek.MegaMek;
-import megamek.client.ui.swing.UnitLoadingDialog;
+import megamek.client.ui.dialogs.UnitLoadingDialog;
 
 public class CMainFrame extends JFrame {
     /**

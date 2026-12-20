@@ -30,7 +30,7 @@ import java.util.Vector;
 import mekwars.common.util.BinReader;
 import mekwars.common.util.BinWriter;
 import mekwars.common.util.Position;
-import megamek.common.PlanetaryConditions;
+import megamek.common.planetaryConditions.PlanetaryConditions;
 
 /**
  * @author Helge Richter

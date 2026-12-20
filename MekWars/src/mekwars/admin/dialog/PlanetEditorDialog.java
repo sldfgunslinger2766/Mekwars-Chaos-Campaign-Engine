@@ -53,7 +53,7 @@ import mekwars.common.Terrain;
 import mekwars.common.UnitFactory;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
-import megamek.common.PlanetaryConditions;
+import megamek.common.planetaryConditions.PlanetaryConditions;
 
 public final class PlanetEditorDialog implements ActionListener, KeyListener {
 

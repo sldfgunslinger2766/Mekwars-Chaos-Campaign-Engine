@@ -29,7 +29,7 @@ import mekwars.client.gui.dialog.NewUnitViewerDialog;
 import mekwars.client.gui.dialog.PlanetNameDialog;
 import mekwars.client.gui.dialog.PlayerNameDialog;
 import mekwars.common.UnitFactory;
-import megamek.client.ui.swing.UnitLoadingDialog;
+import megamek.client.ui.dialogs.UnitLoadingDialog;
 
 public class ModeratorMenu extends JMenu {
 

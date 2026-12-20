@@ -22,7 +22,7 @@ import java.util.StringTokenizer;
 import mekwars.client.MWClient;
 import mekwars.client.gui.dialog.RepodSelectorDialog;
 import mekwars.common.util.MWLogger;
-import megamek.client.ui.swing.UnitLoadingDialog;
+import megamek.client.ui.dialogs.UnitLoadingDialog;
 
 /**
  * @@author jtighe

@@ -20,7 +20,7 @@ import java.util.StringTokenizer;
 import java.util.concurrent.ConcurrentHashMap;
 
 import mekwars.common.util.StringUtils;
-import megamek.common.Entity;
+import megamek.common.units.Entity;
 import mekwars.server.MWChatServer.auth.IAuthenticator;
 import mekwars.server.campaign.BuildTable;
 import mekwars.server.campaign.CampaignMain;
