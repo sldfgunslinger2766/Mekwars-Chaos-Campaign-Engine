@@ -304,6 +304,45 @@ def megamekStagedData = { CopySpec spec, String root, List<String> dataExcludes 
 def megamekLooseData = "${mmDir}/megamek"
 def megamekAtlasedData = "${mmDir}/megamek/build/files"
 
+// MegaMek's unit list cache, data/mekfiles/units.cache, built from unit_files.zip and shipped in
+// both distributions so the first start reads the cache (a few seconds) rather than parsing every
+// unit (about a minute). MegaMek ignores the cache when unit_files.zip is newer than it, so the zip
+// is staged here first and the cache written after it, and both dists take the pair from here.
+def unitCacheDir = layout.buildDirectory.dir('unitcache')
+def unitFilesZip = "${megamekLooseData}/data/mekfiles/unit_files.zip"
+tasks.register('unitCache', JavaExec) {
+    description = 'Builds data/mekfiles/units.cache for the distributions.'
+    dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles')
+    inputs.dir(file(unitFilesZip).parentFile).withPropertyName('unitFiles')
+    inputs.files(sourceSets.main.runtimeClasspath)
+    outputs.dir(unitCacheDir)
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'mekwars.common.util.UnitCacheBuilder'
+    // Log as the dists do (into unitcache/logs, deleted afterwards) rather than log4j's fallback.
+    systemProperty 'log4j2.configurationFile', file('server-dist/mmconf/log4j2.xml').absolutePath
+    workingDir = unitCacheDir.get().asFile
+    doFirst {
+        project.delete(workingDir)
+        // The whole unit folder, so the unit verifier finds UnitVerifierOptions.xml while loading.
+        project.copy {
+            from file(unitFilesZip).parentFile
+            into new File(workingDir, 'data/mekfiles')
+            exclude '*.cache'
+        }
+        // Keep the cache strictly newer than the zip even on file systems with coarse timestamps.
+        new File(workingDir, 'data/mekfiles/unit_files.zip').setLastModified(System.currentTimeMillis() - 60_000)
+    }
+    doLast {
+        // Only the zip and the cache are shipped; drop the tool's logs.
+        project.delete(new File(workingDir, 'logs'))
+    }
+}
+def unitCacheFiles = { CopySpec spec ->
+    spec.from(tasks.named('unitCache')) {
+        include 'data/mekfiles/unit_files.zip', 'data/mekfiles/units.cache'
+    }
+}
+
 distributions {
     server {
         distributionBaseName = 'MekWarsServer'
@@ -319,7 +358,8 @@ distributions {
             from(tasks.named('serverExe')) { include '*.exe' }
             from(tasks.named('serverL4jIni'))
             // The server needs unit files, boards and the rest, but not MegaMek's art and sound.
-            megamekStagedData(delegate, megamekLooseData, ['images/**', 'sounds/**', 'fonts/**'])
+            megamekStagedData(delegate, megamekLooseData, ['images/**', 'sounds/**', 'fonts/**', 'mekfiles/unit_files.zip'])
+            unitCacheFiles(delegate)
             from('server-dist') {
                 // Libraries come from the build; the old launcher scripts are replaced by
                 // bin/ and MekWarsServer.exe.
@@ -345,7 +385,8 @@ distributions {
             from(tasks.named('clientStartScripts')) { into 'bin' }
             from(tasks.named('clientExe')) { include '*.exe' }
             from(tasks.named('clientL4jIni'))
-            megamekStagedData(delegate, megamekAtlasedData, [])
+            megamekStagedData(delegate, megamekAtlasedData, ['mekfiles/unit_files.zip'])
+            unitCacheFiles(delegate)
             from('client-dist') {
                 exclude 'lib/**', 'startClient.bat'
                 // MegaMek 0.49 unit images, tileset (mechset.txt) and image atlases; MegaMek 0.51
@@ -374,6 +415,14 @@ distributions {
 // The client ships MegaMek's atlased images (createImageAtlases + deleteAtlasedImages).
 ['installClientDist', 'clientDistTar'].each { name ->
     tasks.named(name) { dependsOn gradle.includedBuild('megamek').task(':megamek:deleteAtlasedImages') }
+}
+
+['installServerDist', 'installClientDist'].each { name ->
+    tasks.named(name) {
+        doLast {
+            destinationDir.with { new File(it, 'data/mekfiles/units.cache').setLastModified(System.currentTimeMillis()) }
+        }
+    }
 }
 
 tasks.named('serverDistTar') {
