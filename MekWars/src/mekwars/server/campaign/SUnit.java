@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign;
 
+import mekwars.common.util.MekSummaryLookup;
 import megamek.common.Configuration;
 import megamek.common.loaders.MULParser;
 import java.util.List;
@@ -1070,7 +1071,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
         if (Configuration.unitsDir().exists()) {
 
             try {
-                MekSummary ms = MekSummaryCache.getInstance().getMek(Filename.trim());
+                MekSummary ms = MekSummaryLookup.find(Filename);
                 if (ms == null) {
                     MekSummary[] units = MekSummaryCache.getInstance().getAllMeks();
                     // System.err.println("unit: "+getUnitFilename());

@@ -2528,7 +2528,7 @@ public class UnitUtils {
         // MMClient.mwClientLog.clientErrLog("Filename: " + getUnitFilename());
         Entity UnitEntity = null;
         try {
-            MekSummary ms = MekSummaryCache.getInstance().getMek(fileName);
+            MekSummary ms = MekSummaryLookup.find(fileName);
             if (ms == null) {
                 ms = MekSummaryCache.getInstance().getMek(fileName.trim());
                 if (ms == null) {
@@ -2583,7 +2583,7 @@ public class UnitUtils {
                         .equalsIgnoreCase(en.getModel().trim())
                         && unit.getChassis().trim()
                                 .equalsIgnoreCase(en.getChassis().trim())) {
-                    return unit.getEntryName();
+                    return MekSummaryLookup.fileName(unit.getEntryName());
                 }
             }
 
@@ -2600,7 +2600,7 @@ public class UnitUtils {
     public static String getMechSummaryFileName(MekSummary ms) {
         String unitFile = "";
 
-        unitFile = ms.getEntryName();
+        unitFile = MekSummaryLookup.fileName(ms.getEntryName());
         if ((unitFile == null) || unitFile.equals("null")) {
             unitFile = ms.getSourceFile().getName();
         }

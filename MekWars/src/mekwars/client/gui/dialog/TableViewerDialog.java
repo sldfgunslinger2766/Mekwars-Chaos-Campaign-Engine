@@ -16,6 +16,7 @@
 
 package mekwars.client.gui.dialog;
 
+import mekwars.common.util.MekSummaryLookup;
 import megamek.common.Configuration;
 import megamek.common.loaders.MULParser;
 import java.awt.Color;
@@ -1147,7 +1148,7 @@ public class TableViewerDialog extends JFrame implements ItemListener {
                 modfn = modfn.substring(0, modfn.length() - 4);
 
                 // get the unit from the summary cache
-                MekSummary ms = MekSummaryCache.getInstance().getMek(modfn);
+                MekSummary ms = MekSummaryLookup.find(modfn);
                 unitEntity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
 
             } catch (Exception e) {

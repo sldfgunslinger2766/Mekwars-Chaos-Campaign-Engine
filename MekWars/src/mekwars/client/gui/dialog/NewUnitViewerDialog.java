@@ -1,5 +1,6 @@
 package mekwars.client.gui.dialog;
 
+import mekwars.common.util.MekSummaryLookup;
 import megamek.client.ui.dialogs.abstractDialogs.BVDisplayDialog;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -798,7 +799,7 @@ import megamek.common.loaders.EntityLoadingException;
 	            else if (viewerType == NewUnitViewerDialog.UNIT_SELECTOR) {
 	                try {
 	                    MekSummary ms = getSelectedMechSummary();
-	                    String unitFile = ms.getEntryName();
+	                    String unitFile = MekSummaryLookup.fileName(ms.getEntryName());
 	                    String unit = ms.getName();
 	                    setVisible(false);
 	                    int weightClass = comboWeight.getSelectedIndex();

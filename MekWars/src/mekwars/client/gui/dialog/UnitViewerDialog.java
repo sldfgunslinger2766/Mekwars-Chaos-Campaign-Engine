@@ -34,6 +34,7 @@
 
 package mekwars.client.gui.dialog;
 
+import mekwars.common.util.MekSummaryLookup;
 import megamek.client.ui.util.ViewFormatting;
 import java.awt.BorderLayout;
 import java.awt.Cursor;
@@ -652,7 +653,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             else if (viewerType == UnitViewerDialog.UNIT_SELECTOR) {
                 try {
                     MekSummary ms = mechsCurrent[mechList.getSelectedIndex()];
-                    String unitFile = ms.getEntryName();
+                    String unitFile = MekSummaryLookup.fileName(ms.getEntryName());
                     String unit = ms.getName();
                     setVisible(false);
                     int weightClass = chWeightClass.getSelectedIndex();

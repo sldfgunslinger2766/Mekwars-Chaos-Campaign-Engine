@@ -16,6 +16,7 @@
  */
 package mekwars.client.gui.dialog.buildtableviewer;
 
+import mekwars.common.util.MekSummaryLookup;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.event.ActionEvent;
@@ -176,7 +177,7 @@ public class TablePanel extends JPanel implements ActionListener {
 			String fileName = cellContents.trim();
 			fileName = fileName.substring(0, fileName.length() - 4);
 			
-			MekSummary ms = MekSummaryCache.getInstance().getMek(fileName);
+			MekSummary ms = MekSummaryLookup.find(fileName);
 			try {
 				entity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
 				
