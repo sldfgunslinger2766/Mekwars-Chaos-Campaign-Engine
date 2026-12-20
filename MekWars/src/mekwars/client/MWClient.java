@@ -17,6 +17,7 @@ package mekwars.client;
 
 import megamek.logging.MMLogger;
 import megamek.common.Configuration;
+import megamek.common.loaders.MekSummaryCache;
 import megamek.server.totalWarfare.TWGameManager;
 import megamek.common.enums.GamePhase;
 import megamek.SuiteConstants;
@@ -284,6 +285,11 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
         
         MegaMek.initializeLogging("MekWars Client");
+        // Start reading the unit list now, on MegaMek's loader thread, so it is ready by the time
+        // the server sends the player's units. Otherwise the first unit blocks the connection
+        // until the whole list is loaded (about 4 s from data/mekfiles/units.cache, and nearly a
+        // minute on the first run, when every unit in unit_files.zip is parsed and the cache written).
+        MekSummaryCache.getInstance();
         /*
          * put StdErr and StdOut into ./logs/megameklog.txt, because MegaMek
          * uses StdOut and StdErr, but the part of MegaMek that sets that up
