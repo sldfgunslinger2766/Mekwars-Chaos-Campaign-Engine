@@ -1,0 +1,19 @@
+# Build output
+/classes/
+/dist/
+/docs/
+/timestamp
+/MekWarsServer.jar
+/MekWarsClient.jar
+/MekWarsAdmin.jar
+/MekWarsDed.jar
+/MekWarsTracker.jar
+/MekWarsOpEditor.jar
+/MekWarsAutoUpdate.jar
+/HPGNet.jar
+/PlanetDatConverter.jar
+# IDE / local
+/.idea/
+*.iml.local
+/.upgrade-backup/
+logs/
