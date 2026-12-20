@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands.mod;
 
+import megamek.common.Configuration;
 import java.io.File;
 import java.util.StringTokenizer;
 
@@ -59,7 +60,7 @@ public class UpdateServerUnitsCacheCommand implements Command {
          * start process. clearing @ each start ensures that updates take hold
          * properly.
          */
-        File cache = new File("./data/mechfiles/units.cache");
+        File cache = new File(Configuration.unitsDir(), "units.cache");
         if (cache.exists())
             cache.delete();
 

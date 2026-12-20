@@ -15,6 +15,7 @@ package mekwars.client;
 // This is the Client used for connecting to the master server.
 // @Author: Helge Richter (McWizard@gmx.de)
 
+import megamek.common.Configuration;
 import megamek.server.totalWarfare.TWGameManager;
 import megamek.common.enums.GamePhase;
 import megamek.SuiteConstants;
@@ -330,7 +331,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
              * start process. clearing @ each start ensures that updates take
              * hold properly.
              */
-            File cache = new File("./data/mechfiles/units.cache");
+            File cache = new File(Configuration.unitsDir(), "units.cache");
             if (cache.exists()) {
                 cache.delete();
             }

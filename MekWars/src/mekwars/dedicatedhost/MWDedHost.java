@@ -17,6 +17,7 @@
 
 package mekwars.dedicatedhost;
 
+import megamek.common.Configuration;
 import megamek.common.game.Game;
 import megamek.server.totalWarfare.TWGameManager;
 import megamek.common.enums.GamePhase;
@@ -165,7 +166,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
              * start process. clearing @ each start ensures that updates take
              * hold properly.
              */
-            File cache = new File("./data/mechfiles/units.cache");
+            File cache = new File(Configuration.unitsDir(), "units.cache");
             if (cache.exists()) {
                 cache.delete();
             }

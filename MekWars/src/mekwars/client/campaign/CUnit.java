@@ -17,6 +17,8 @@
 
 package mekwars.client.campaign;
 
+import java.io.File;
+import megamek.common.Configuration;
 import java.util.List;
 import megamek.common.equipment.AmmoMounted;
 import java.io.BufferedReader;
@@ -582,8 +584,7 @@ public class CUnit extends Unit {
 
         if ((getType() == Unit.VEHICLE) && !isOmni) {
             try {
-                FileInputStream fis = new FileInputStream(
-                        "./data/mechfiles/omnivehiclelist.txt");
+                FileInputStream fis = new FileInputStream(new File(Configuration.unitsDir(), "omnivehiclelist.txt"));
                 BufferedReader dis = new BufferedReader(new InputStreamReader(
                         fis));
                 while (dis.ready()) {

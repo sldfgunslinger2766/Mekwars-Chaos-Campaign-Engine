@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign;
 
+import megamek.common.Configuration;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -97,7 +98,7 @@ public class UnitCosts {
 
         String entityName = "";
 
-        if (new File("./data/mechfiles").exists()) {
+        if (Configuration.unitsDir().exists()) {
             try {
                 MekSummary[] units = MekSummaryCache.getInstance().getAllMeks();
                 for (MekSummary unit : units) {
@@ -114,7 +115,7 @@ public class UnitCosts {
             return;
         }
         try {
-            FileInputStream in = new FileInputStream("./data/mechfiles/Meks.zip");
+            FileInputStream in = new FileInputStream(new File(Configuration.unitsDir(), "Meks.zip"));
             ZipInputStream zipFile = new ZipInputStream(in);
 
             while (zipFile.available() == 1) {
@@ -151,7 +152,7 @@ public class UnitCosts {
         }
 
         try {
-            FileInputStream in = new FileInputStream("./data/mechfiles/Vehicles.zip");
+            FileInputStream in = new FileInputStream(new File(Configuration.unitsDir(), "Vehicles.zip"));
             ZipInputStream zipFile = new ZipInputStream(in);
 
             while (zipFile.available() == 1) {
@@ -184,7 +185,7 @@ public class UnitCosts {
         }
 
         try {
-            FileInputStream in = new FileInputStream("./data/mechfiles/Infantry.zip");
+            FileInputStream in = new FileInputStream(new File(Configuration.unitsDir(), "Infantry.zip"));
             ZipInputStream zipFile = new ZipInputStream(in);
 
             while (zipFile.available() == 1) {

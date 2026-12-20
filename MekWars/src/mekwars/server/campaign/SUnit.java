@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign;
 
+import megamek.common.Configuration;
 import megamek.common.loaders.MULParser;
 import java.util.List;
 import megamek.common.equipment.AmmoMounted;
@@ -1066,7 +1067,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 
         Entity ent = null;
 
-        if (new File("./data/mechfiles").exists()) {
+        if (Configuration.unitsDir().exists()) {
 
             try {
                 MekSummary ms = MekSummaryCache.getInstance().getMek(Filename.trim());
@@ -1102,17 +1103,17 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 
         // look for a mek first
         try {
-            ent = new MekFileParser(new File("./data/mechfiles/Meks.zip"), Filename).getEntity();
+            ent = new MekFileParser(new File(Configuration.unitsDir(), "Meks.zip"), Filename).getEntity();
         } catch (Exception ex) {
 
             // not a mek, see if file is a vehicle...
             try {
-                ent = new MekFileParser(new File("./data/mechfiles/Vehicles.zip"), Filename).getEntity();
+                ent = new MekFileParser(new File(Configuration.unitsDir(), "Vehicles.zip"), Filename).getEntity();
             } catch (Exception exe) {
 
                 // neither mek nor veh. look for infantry.
                 try {
-                    ent = new MekFileParser(new File("./data/mechfiles/Infantry.zip"), Filename).getEntity();
+                    ent = new MekFileParser(new File(Configuration.unitsDir(), "Infantry.zip"), Filename).getEntity();
                 } catch (Exception exei) {
 
                     /*

@@ -11,6 +11,7 @@
 
 package mekwars.server.campaign;
 
+import megamek.common.Configuration;
 import megamek.SuiteConstants;
 import java.io.BufferedReader;
 import java.io.File;
@@ -277,7 +278,7 @@ public final class CampaignMain implements Serializable {
          * start process. clearing @ each start ensures that updates take hold
          * properly.
          */
-        File cache = new File("./data/mechfiles/units.cache");
+        File cache = new File(Configuration.unitsDir(), "units.cache");
         if (cache.exists()) {
             cache.delete();
         }

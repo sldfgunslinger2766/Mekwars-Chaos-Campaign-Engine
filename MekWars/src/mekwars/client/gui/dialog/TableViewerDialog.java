@@ -16,6 +16,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.common.Configuration;
 import megamek.common.loaders.MULParser;
 import java.awt.Color;
 import java.awt.Component;
@@ -1216,13 +1217,13 @@ public class TableViewerDialog extends JFrame implements ItemListener {
 
             unitEntity = null;
             try {
-                unitEntity = new MekFileParser(new File("./data/mechfiles/Meks.zip"), fn).getEntity();
+                unitEntity = new MekFileParser(new File(Configuration.unitsDir(), "Meks.zip"), fn).getEntity();
             } catch (Exception e) {
                 try {
-                    unitEntity = new MekFileParser(new File("./data/mechfiles/Vehicles.zip"), fn).getEntity();
+                    unitEntity = new MekFileParser(new File(Configuration.unitsDir(), "Vehicles.zip"), fn).getEntity();
                 } catch (Exception ex) {
                     try {
-                        unitEntity = new MekFileParser(new File("./data/mechfiles/Infantry.zip"), fn).getEntity();
+                        unitEntity = new MekFileParser(new File(Configuration.unitsDir(), "Infantry.zip"), fn).getEntity();
                     } catch (Exception exc) {
                         try {
                             MWLogger.errLog("Error loading unit: " + fn + ". Try replacing with OMG.");
