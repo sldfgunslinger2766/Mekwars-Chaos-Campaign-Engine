@@ -443,7 +443,7 @@ class Repair{
                         entity.setArmor(entity.getOArmor(x,true),x,true);
                     }
                     entity.setInternal(entity.getOInternal(x),x);
-                    for (int y = 0; y < entity.getNumberOfCriticals(x); y++) {
+                    for (int y = 0; y < entity.getNumberOfCriticalSlots(x); y++) {
                         cs = entity.getCritical(x,y);
 
                         if ( cs == null ) {

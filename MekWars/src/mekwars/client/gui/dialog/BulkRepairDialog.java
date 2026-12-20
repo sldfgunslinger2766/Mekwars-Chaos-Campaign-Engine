@@ -469,7 +469,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
 
         if (UnitUtils.hasCriticalDamage(unit)) {
             for (int location = 0; location < unit.locations(); location++) {
-                for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+                for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                     CriticalSlot cs = unit.getCritical(location, slot);
                     if (cs == null) {
                         continue;
@@ -728,7 +728,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
         }
 
         for (int location = 0; location < unit.locations(); location++) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -774,7 +774,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
 
         for (int location = 0; location < unit.locations(); location++) {
             Mounted lastWeapon = null;
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -826,7 +826,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
 
         for (int location = 0; location < unit.locations(); location++) {
             Mounted lastEq = null;
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -1010,7 +1010,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
         }
 
         for (int location = 0; location < unit.locations(); location++) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -1087,7 +1087,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
 
         Mounted lastWeapon = null;
         for (int location = 0; location < unit.locations(); location++) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -1168,7 +1168,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
         }
 
         for (int location = 0; location < unit.locations(); location++) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -1250,7 +1250,7 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
         }
 
         top_loop: for (int x = UnitUtils.LOC_CT; x <= UnitUtils.LOC_LT; x++) {
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 cs = unit.getCritical(x, y);
 
                 if (cs == null) {

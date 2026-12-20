@@ -5,7 +5,6 @@ import java.util.Enumeration;
 import java.util.StringJoiner;
 
 import mekwars.common.util.MWLogger;
-import megamek.common.QuirksHandler;
 import megamek.common.options.IOption;
 import megamek.common.options.IOptionGroup;
 import mekwars.server.campaign.CampaignMain;
@@ -18,10 +17,8 @@ public class QuirkHandler
 	
 	protected QuirkHandler() throws IOException
 	{
-		if(CampaignMain.cm.getBooleanConfig("EnableQuirks"))
-		{
-			QuirksHandler.initQuirksList();
-		}
+		// MegaMek 0.51 stores canon quirks in the unit files themselves, so there is no
+		// separate quirks list to initialise any more.
 		
 	}
 	
@@ -45,7 +42,7 @@ public class QuirkHandler
 	{
 		if(CampaignMain.cm.getBooleanConfig("EnableQuirks"))
 		{
-			unit.getEntity().loadDefaultQuirks();
+			// Quirks are loaded with the entity from its unit file (MegaMek 0.51+).
 			MWLogger.debugLog(unit.getModelName() +" "+ unit.getId() +" Quirks: " + returnQuirkList(unit));			
 		}
 	}

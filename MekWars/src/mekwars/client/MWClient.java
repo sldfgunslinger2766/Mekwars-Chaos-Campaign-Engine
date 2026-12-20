@@ -15,6 +15,9 @@ package mekwars.client;
 // This is the Client used for connecting to the master server.
 // @Author: Helge Richter (McWizard@gmx.de)
 
+import megamek.server.totalWarfare.TWGameManager;
+import megamek.common.enums.GamePhase;
+import megamek.SuiteConstants;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FileDialog;
@@ -143,7 +146,7 @@ import megamek.common.equipment.EquipmentType;
 import megamek.common.game.Game;
 import megamek.common.game.IGame;
 //import megamek.common.IGame;
-//import megamek.common.IGame.Phase;
+//import megamek.common.GamePhase;
 import megamek.common.units.Mek;
 import megamek.common.units.MekWarrior;
 import megamek.common.event.GameCFREvent;
@@ -2485,7 +2488,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
         String MMVersion = getserverConfigs("AllowedMegaMekVersion");
         if (!MMVersion.equals("-1")
-                && !MMVersion.equalsIgnoreCase(MegaMek.VERSION)) {
+                && !MMVersion.equalsIgnoreCase(SuiteConstants.VERSION.toString())) {
             if (isDedicated()) {
                 MWLogger.errLog("You are using an invalid version of MegaMek. Please use version "
                                 + MMVersion);
@@ -2526,7 +2529,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
             gpassword = "";
         }
         try {
-            myServer = new Server(gpassword, myPort);
+            myServer = new Server(gpassword, myPort, new TWGameManager());
             if (loadSavegame) {
                 FileDialog f = new FileDialog(MainFrame, "Load Savegame");
                 f.setDirectory(System.getProperty("user.dir") + "/savegames");
@@ -2555,7 +2558,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         // Send the new game info to the Server
         serverSend("NG|"
                 + new MMGame(myUsername, ip, myPort, MaxPlayers,
-                        MegaMek.VERSION + " " + MegaMek.TIMESTAMP, comment)
+                        SuiteConstants.VERSION.toString(), comment)
                         .toString());
         if (!dedicated) {
 
@@ -2598,7 +2601,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
     public void resetGame() { // reset hosted game
         if (myServer != null) {
             myServer.resetGame();
-            myServer.getGame().purgeGameListeners();
+            myServer.getGame().removeGameListener(this);
             myServer.getGame().addGameListener(this);
         }
     }
@@ -3465,8 +3468,8 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         for (int critLocation = 0; critLocation < unit.locations(); critLocation++) {
             // These three location have rear armor so the user might be
             // selecting that armor instead of crit.
-            if ((critLocation == Mek.LOC_CT) || (critLocation == Mek.LOC_LT)
-                    || (critLocation == Mek.LOC_RT)) {
+            if ((critLocation == Mek.LOC_CENTER_TORSO) || (critLocation == Mek.LOC_LEFT_TORSO)
+                    || (critLocation == Mek.LOC_RIGHT_TORSO)) {
                 if (unit.getArmor(critLocation, false) != unit.getOArmor(
                         critLocation, false)) {
                     cost += CUnit.getArmorCost(unit, this, critLocation)
@@ -3502,7 +3505,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
             }// end armor
 
             for (int critSlot = 0; critSlot < unit
-                    .getNumberOfCriticals(critLocation); critSlot++) {
+                    .getNumberOfCriticalSlots(critLocation); critSlot++) {
 
                 CriticalSlot cs = unit.getCritical(critLocation, critSlot);
 
@@ -3559,8 +3562,8 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         for (int critLocation = 0; critLocation < unit.locations(); critLocation++) {
             // These three location have rear armor so the user might be
             // selecting that armor instead of crit.
-            if ((critLocation == Mek.LOC_CT) || (critLocation == Mek.LOC_LT)
-                    || (critLocation == Mek.LOC_RT)) {
+            if ((critLocation == Mek.LOC_CENTER_TORSO) || (critLocation == Mek.LOC_LEFT_TORSO)
+                    || (critLocation == Mek.LOC_RIGHT_TORSO)) {
                 if (unit.getArmor(critLocation, false) != unit.getOArmor(
                         critLocation, false)) {
                     cost += techCost;
@@ -3587,7 +3590,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
             // check for damage system crits.
             for (int critSlot = 0; critSlot < unit
-                    .getNumberOfCriticals(critLocation); critSlot++) {
+                    .getNumberOfCriticalSlots(critLocation); critSlot++) {
 
                 CriticalSlot cs = unit.getCritical(critLocation, critSlot);
 
@@ -3883,7 +3886,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         // Only send data for units currently on the board.
         // any units removed from play will have already sent thier final
         // update.
-        Iterator<Entity> en = myServer.getGame().getEntities();
+        Iterator<Entity> en = ((Game) myServer.getGame()).getEntitiesVector().iterator();
         while (en.hasNext()) {
             Entity ent = en.next();
             if (ent.getOwner().getName().startsWith("War Bot")
@@ -3895,7 +3898,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
                                 .hasEmptyAmmo(ent))) {
                 continue;
             }
-            if ((ent instanceof Mek) && (ent.getInternal(Mek.LOC_CT) <= 0)) {
+            if ((ent instanceof Mek) && (ent.getInternal(Mek.LOC_CENTER_TORSO) <= 0)) {
                 serverSend("IPU|"
                         + SerializeEntity.serializeEntity(ent, true, true,
                                 isUsingAdvanceRepairs()));
@@ -3913,7 +3916,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         }
 
         StringBuilder result = prepareReport(
-                new GameWrapper(myServer.getGame()), isUsingAdvanceRepairs(),
+                new GameWrapper((Game) myServer.getGame()), isUsingAdvanceRepairs(),
                 getBuildingTemplate());
 
         // send the autoreport

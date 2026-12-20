@@ -2994,7 +2994,7 @@ public class SHouse extends TimeUpdateHouse implements Comparable<Object>, ISell
 
         int techLevel = 1;
         switch (tech) {
-        case TechConstants.T_INTRO_BOXSET:
+        case TechConstants.T_INTRO_BOX_SET:
         case TechConstants.T_TW_ALL:
         case TechConstants.T_IS_TW_NON_BOX:
             techLevel = 1;

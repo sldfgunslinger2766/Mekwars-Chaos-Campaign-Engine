@@ -82,8 +82,8 @@ public class GunneryBallisticSkill extends SPilotSkill {
     	double sumWeaponBV = 0;
     	double effectedWeaponBV = 0;
         double bvSkillDelta = 
-        		megamek.common.units.Crew.getBVSkillMultiplier(unit.getCrew().getGunnery() - 1, unit.getCrew().getPiloting())
-        		/megamek.common.units.Crew.getBVSkillMultiplier(unit.getCrew().getGunnery() , unit.getCrew().getPiloting())
+        		megamek.common.battleValue.BVCalculator.bvSkillMultiplier(unit.getCrew().getGunnery() - 1, unit.getCrew().getPiloting())
+        		/megamek.common.battleValue.BVCalculator.bvSkillMultiplier(unit.getCrew().getGunnery() , unit.getCrew().getPiloting())
         		;
         for (Mounted weapon : unit.getWeaponList()) {
         	sumWeaponBV += weapon.getType().getBV(unit);

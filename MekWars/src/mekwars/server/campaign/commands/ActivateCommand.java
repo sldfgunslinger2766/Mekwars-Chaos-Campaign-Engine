@@ -342,26 +342,26 @@ public class ActivateCommand implements Command {
                 // check RL/LL on a standard mek
                 SUnit unit = (SUnit) units.next();
                 if (unit.getType() == Unit.MEK) {
-                    if (unit.getEntity().getInternal(Mek.LOC_LLEG) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_LEFT_LEG) <= 0) {
                         return true;
                     }
-                    if (unit.getEntity().getInternal(Mek.LOC_RLEG) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_RIGHT_LEG) <= 0) {
                         return true;
                     }
                 }
 
                 // check all 4 legs on a quad
                 else if (unit.getType() == Unit.QUAD) {
-                    if (unit.getEntity().getInternal(Mek.LOC_LLEG) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_LEFT_LEG) <= 0) {
                         return true;
                     }
-                    if (unit.getEntity().getInternal(Mek.LOC_RLEG) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_RIGHT_LEG) <= 0) {
                         return true;
                     }
-                    if (unit.getEntity().getInternal(Mek.LOC_LARM) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_LEFT_ARM) <= 0) {
                         return true;
                     }
-                    if (unit.getEntity().getInternal(Mek.LOC_RARM) <= 0) {
+                    if (unit.getEntity().getInternal(Mek.LOC_RIGHT_ARM) <= 0) {
                         return true;
                     }
                 }

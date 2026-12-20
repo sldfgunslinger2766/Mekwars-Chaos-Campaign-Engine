@@ -16,6 +16,7 @@
 
 package mekwars.client.gui.dialog;
 
+import mekwars.common.util.MountedUtil;
 import mekwars.common.util.MunitionsMapper;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -443,13 +444,13 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                             }
 
                             // Only Protos can use Proto-specific ammo
-                            if (atCheck.hasFlag(AmmoType.F_PROTOMECH) && !(unit instanceof ProtoMek)) {
+                            if (atCheck.hasFlag(AmmoType.F_PROTOMEK) && !(unit instanceof ProtoMek)) {
                                 continue;
                             }
 
                             // When dealing with machine guns, Protos can only
                             // use proto-specific machine gun ammo
-                            if ((unit instanceof ProtoMek) && atCheck.hasFlag(AmmoType.F_MG) && !atCheck.hasFlag(AmmoType.F_PROTOMECH)) {
+                            if ((unit instanceof ProtoMek) && atCheck.hasFlag(AmmoType.F_MG) && !atCheck.hasFlag(AmmoType.F_PROTOMEK)) {
                                 continue;
                             }
 
@@ -465,7 +466,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                                     info.setText(atCheck.getName() + " (" + m.getUsableShotsLeft() + "/1) " + mwclient.moneyOrFluMessage(true, true, cost));
                                 } else {
                                     int refillShots = at.getShots();
-                                    if (m.byShot()) {
+                                    if (MountedUtil.isByShot(m)) {
                                     	refillShots = m.getOriginalShots();
                                     }
                                     int shotsLeft = m.getUsableShotsLeft();
@@ -652,7 +653,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         ArmorSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_LARM:
+                case Mek.LOC_LEFT_ARM:
                     laArmorPanel.add(ArmorSlotList);
                     laArmorPanel.addMouseListener(this);
                     if (critDamage) {
@@ -663,7 +664,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         ArmorSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_RARM:
+                case Mek.LOC_RIGHT_ARM:
                     raArmorPanel.add(ArmorSlotList);
                     raArmorPanel.addMouseListener(this);
                     if (critDamage) {
@@ -674,7 +675,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         ArmorSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_CT:
+                case Mek.LOC_CENTER_TORSO:
                     ctArmorPanel.add(ArmorSlotList);
                     ctArmorPanel.addMouseListener(this);
                     if (critDamage) {
@@ -685,7 +686,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         ArmorSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_LT:
+                case Mek.LOC_LEFT_TORSO:
                     ltArmorPanel.add(ArmorSlotList);
                     ltArmorPanel.addMouseListener(this);
                     if (critDamage) {
@@ -696,7 +697,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         ArmorSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_RT:
+                case Mek.LOC_RIGHT_TORSO:
                     rtArmorPanel.add(ArmorSlotList);
                     rtArmorPanel.addMouseListener(this);
                     if (critDamage) {
@@ -707,7 +708,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         ArmorSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_LLEG:
+                case Mek.LOC_LEFT_LEG:
                     llArmorPanel.add(ArmorSlotList);
                     llArmorPanel.addMouseListener(this);
                     if (critDamage) {
@@ -718,7 +719,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         ArmorSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_RLEG:
+                case Mek.LOC_RIGHT_LEG:
                     rlArmorPanel.add(ArmorSlotList);
                     rlArmorPanel.addMouseListener(this);
                     if (critDamage) {
@@ -731,7 +732,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                     break;
                 }
 
-                for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+                for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                     CriticalSlot cs = unit.getCritical(location, slot);
                     if (cs == null) {
                         if (!(unit instanceof Tank) && (location == Mek.LOC_HEAD)) {
@@ -798,7 +799,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         CriticalSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_LARM:
+                case Mek.LOC_LEFT_ARM:
                     laPanel.add(CriticalSlotList);
                     laPanel.addMouseListener(this);
                     if (critDamage) {
@@ -809,7 +810,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         CriticalSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_RARM:
+                case Mek.LOC_RIGHT_ARM:
                     raPanel.add(CriticalSlotList);
                     raPanel.addMouseListener(this);
                     if (critDamage) {
@@ -820,7 +821,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         CriticalSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_CT:
+                case Mek.LOC_CENTER_TORSO:
                     ctPanel.add(CriticalSlotList);
                     ctPanel.addMouseListener(this);
                     if (critDamage) {
@@ -831,7 +832,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         CriticalSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_LT:
+                case Mek.LOC_LEFT_TORSO:
                     ltPanel.add(CriticalSlotList);
                     ltPanel.addMouseListener(this);
                     if (critDamage) {
@@ -842,7 +843,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         CriticalSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_RT:
+                case Mek.LOC_RIGHT_TORSO:
                     rtPanel.add(CriticalSlotList);
                     rtPanel.addMouseListener(this);
                     if (critDamage) {
@@ -853,7 +854,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         CriticalSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_LLEG:
+                case Mek.LOC_LEFT_LEG:
                     llPanel.add(CriticalSlotList);
                     llPanel.addMouseListener(this);
                     if (critDamage) {
@@ -864,7 +865,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                         CriticalSlotList.setBackground(Color.green);
                     }
                     break;
-                case Mek.LOC_RLEG:
+                case Mek.LOC_RIGHT_LEG:
                     rlPanel.add(CriticalSlotList);
                     rlPanel.addMouseListener(this);
                     if (critDamage) {

@@ -16,6 +16,8 @@
 
 package mekwars.common.util;
 
+import megamek.common.equipment.ArmorType;
+import megamek.common.enums.Gender;
 import java.util.Iterator;
 
 import mekwars.common.CampaignData;
@@ -111,7 +113,7 @@ public class UnitUtils {
         }
 
         // no cockpit no startup
-        if (unit.getBadCriticals(CriticalSlot.TYPE_SYSTEM, Mek.SYSTEM_COCKPIT,
+        if (unit.getBadCriticalSlots(CriticalSlot.TYPE_SYSTEM, Mek.SYSTEM_COCKPIT,
                 Mek.LOC_HEAD) > 0) {
             return false;
         }
@@ -151,7 +153,7 @@ public class UnitUtils {
 
         if ((unit instanceof Mek) || (unit instanceof Tank)) {
             for (int x = 0; x < unit.locations(); x++) {
-                for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+                for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                     CriticalSlot cs = unit.getCritical(x, y);
                     if ((cs != null) && (cs.isDamaged() || cs.isBreached())) {
                         return true;
@@ -165,7 +167,7 @@ public class UnitUtils {
     public static boolean hasUndamagedCriticals(Entity unit, int location) {
 
         if ((unit instanceof Mek) || (unit instanceof Tank)) {
-            for (int y = 0; y < unit.getNumberOfCriticals(location); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(location); y++) {
                 CriticalSlot cs = unit.getCritical(location, y);
                 if ((cs != null) && !cs.isDamaged()
                         && !UnitUtils.isNonRepairableCrit(unit, cs)) {
@@ -179,7 +181,7 @@ public class UnitUtils {
     public static boolean hasCriticalsUnderRepair(Entity unit, int location) {
 
         if ((unit instanceof Mek) || (unit instanceof Tank)) {
-            for (int y = 0; y < unit.getNumberOfCriticals(location); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(location); y++) {
                 CriticalSlot cs = unit.getCritical(location, y);
                 if ((cs != null) && cs.isRepairing()) {
                     return true;
@@ -209,7 +211,7 @@ public class UnitUtils {
                     return true;
                 }
 
-                for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+                for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                     CriticalSlot cs = unit.getCritical(x, y);
                     if ((cs != null) && cs.isRepairing()) {
                         return true;
@@ -232,7 +234,7 @@ public class UnitUtils {
         if (unit instanceof Mek) {
             // no reason to check for engines anywhere othen then the torso
             for (int x = LOC_CT; x <= LOC_LT; x++) {
-                for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+                for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                     CriticalSlot cs = unit.getCritical(x, y);
                     if (UnitUtils.isEngineCrit(cs)) {
                         engines++;
@@ -257,7 +259,7 @@ public class UnitUtils {
         if (unit instanceof Mek) {
             // no reason to check for engines anywhere othen then the torso
             for (int x = LOC_CT; x <= LOC_LT; x++) {
-                for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+                for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                     CriticalSlot cs = unit.getCritical(x, y);
                     if (UnitUtils.isEngineCrit(cs)) {
                         UnitUtils.salvageCriticalSlot(cs, unit);
@@ -310,7 +312,7 @@ public class UnitUtils {
         int engineHits = 0;
         // no reason to check for engines anywhere othen then the torso
         for (int x = LOC_CT; x <= LOC_LT; x++) {
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 CriticalSlot cs = unit.getCritical(x, y);
                 if (UnitUtils.isEngineCrit(cs)
                         && (cs.isBreached() || cs.isDamaged())) {
@@ -336,7 +338,7 @@ public class UnitUtils {
             return;
         }
 
-        for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+        for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
             CriticalSlot crit = unit.getCritical(location, slot);
             if (crit == null) {
                 continue;
@@ -388,7 +390,7 @@ public class UnitUtils {
             return;
         }
 
-        for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+        for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
             CriticalSlot crit = unit.getCritical(location, slot);
             if (crit == null) {
                 continue;
@@ -414,7 +416,7 @@ public class UnitUtils {
         // can only split weapons in toros and arms.
         for (int x = LOC_CT; x <= LOC_LARM; x++) {
 
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 CriticalSlot cs = unit.getCritical(x, y);
                 if (cs == null) {
                     continue;
@@ -438,7 +440,7 @@ public class UnitUtils {
 
         if ((cs.getIndex() >= Mek.SYSTEM_LIFE_SUPPORT)
                 && (cs.getIndex() <= Mek.SYSTEM_GYRO)) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot crit = unit.getCritical(location, slot);
 
                 if (crit == null) {
@@ -464,7 +466,7 @@ public class UnitUtils {
     public static void repairDamagedEngine(Entity unit) {
 
         for (int x = 0; x < unit.locations(); x++) {
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 CriticalSlot cs = unit.getCritical(x, y);
                 if (!UnitUtils.isEngineCrit(cs)) {
                     continue;
@@ -490,7 +492,7 @@ public class UnitUtils {
         // can only split weapons in toros and arms.
         for (int x = LOC_CT; x <= LOC_LARM; x++) {
 
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 CriticalSlot cs = unit.getCritical(x, y);
                 if (cs == null) {
                     continue;
@@ -514,7 +516,7 @@ public class UnitUtils {
 
         if ((cs.getIndex() >= Mek.SYSTEM_LIFE_SUPPORT)
                 && (cs.getIndex() <= Mek.SYSTEM_GYRO)) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot crit = unit.getCritical(location, slot);
 
                 if (crit == null) {
@@ -605,7 +607,7 @@ public class UnitUtils {
         // equipment ruturn all mounted crits;
         else if (cs.getType() == CriticalSlot.TYPE_EQUIPMENT) {
             Mounted mounted = cs.getMount();
-            numberOfCrits = mounted.getType().getCriticals(unit);
+            numberOfCrits = mounted.getType().getNumCriticalSlots(unit);
         } else {
             numberOfCrits = UnitUtils.getNumberOfSystemCriticals(unit, cs);
         }
@@ -618,8 +620,8 @@ public class UnitUtils {
     // Gyro Life support and Sensors.
     public static void setRepairingSystems(Entity unit, CriticalSlot cs) {
         if (cs.getIndex() == Mek.SYSTEM_GYRO) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(Mek.LOC_CT); slot++) {
-                CriticalSlot crit = unit.getCritical(Mek.LOC_CT, slot);
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(Mek.LOC_CENTER_TORSO); slot++) {
+                CriticalSlot crit = unit.getCritical(Mek.LOC_CENTER_TORSO, slot);
                 if ((crit == null)
                         || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
                     continue;
@@ -635,7 +637,7 @@ public class UnitUtils {
             if (((Mek) unit).getCockpitType() == Mek.COCKPIT_TORSO_MOUNTED) {
                 for (int location = LOC_CT; location <= LOC_LT; location++) {
                     for (int slot = 0; slot < unit
-                            .getNumberOfCriticals(location); slot++) {
+                            .getNumberOfCriticalSlots(location); slot++) {
                         CriticalSlot crit = unit.getCritical(location, slot);
                         if ((crit == null)
                                 || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
@@ -649,7 +651,7 @@ public class UnitUtils {
                 }
             }// Normal cockpit in the head.
             else {
-                for (int slot = 0; slot < unit.getNumberOfCriticals(LOC_HEAD); slot++) {
+                for (int slot = 0; slot < unit.getNumberOfCriticalSlots(LOC_HEAD); slot++) {
                     CriticalSlot crit = unit.getCritical(LOC_HEAD, slot);
                     if ((crit == null)
                             || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
@@ -675,8 +677,8 @@ public class UnitUtils {
         }
 
         if (cs.getIndex() == Mek.SYSTEM_GYRO) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(Mek.LOC_CT); slot++) {
-                CriticalSlot crit = unit.getCritical(Mek.LOC_CT, slot);
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(Mek.LOC_CENTER_TORSO); slot++) {
+                CriticalSlot crit = unit.getCritical(Mek.LOC_CENTER_TORSO, slot);
                 if ((crit == null)
                         || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
                     continue;
@@ -692,7 +694,7 @@ public class UnitUtils {
             if (((Mek) unit).getCockpitType() == Mek.COCKPIT_TORSO_MOUNTED) {
                 for (int location = LOC_CT; location <= LOC_LT; location++) {
                     for (int slot = 0; slot < unit
-                            .getNumberOfCriticals(location); slot++) {
+                            .getNumberOfCriticalSlots(location); slot++) {
                         CriticalSlot crit = unit.getCritical(location, slot);
                         if ((crit == null)
                                 || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
@@ -706,7 +708,7 @@ public class UnitUtils {
                 }
             }// Normal cockpit in the head.
             else {
-                for (int slot = 0; slot < unit.getNumberOfCriticals(LOC_HEAD); slot++) {
+                for (int slot = 0; slot < unit.getNumberOfCriticalSlots(LOC_HEAD); slot++) {
                     CriticalSlot crit = unit.getCritical(LOC_HEAD, slot);
                     if ((crit == null)
                             || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
@@ -739,8 +741,8 @@ public class UnitUtils {
         }
 
         if (cs.getIndex() == Mek.SYSTEM_GYRO) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(Mek.LOC_CT); slot++) {
-                CriticalSlot crit = unit.getCritical(Mek.LOC_CT, slot);
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(Mek.LOC_CENTER_TORSO); slot++) {
+                CriticalSlot crit = unit.getCritical(Mek.LOC_CENTER_TORSO, slot);
                 if ((crit == null)
                         || (crit.getType() != CriticalSlot.TYPE_SYSTEM)
                         || !crit.isDamaged()) {
@@ -757,7 +759,7 @@ public class UnitUtils {
             if (((Mek) unit).getCockpitType() == Mek.COCKPIT_TORSO_MOUNTED) {
                 for (int location = LOC_CT; location <= LOC_LT; location++) {
                     for (int slot = 0; slot < unit
-                            .getNumberOfCriticals(location); slot++) {
+                            .getNumberOfCriticalSlots(location); slot++) {
                         CriticalSlot crit = unit.getCritical(location, slot);
                         if ((crit == null)
                                 || (crit.getType() != CriticalSlot.TYPE_SYSTEM)
@@ -772,7 +774,7 @@ public class UnitUtils {
                 }
             }// Normal cockpit in the head.
             else {
-                for (int slot = 0; slot < unit.getNumberOfCriticals(LOC_HEAD); slot++) {
+                for (int slot = 0; slot < unit.getNumberOfCriticalSlots(LOC_HEAD); slot++) {
                     CriticalSlot crit = unit.getCritical(LOC_HEAD, slot);
                     if ((crit == null)
                             || (crit.getType() != CriticalSlot.TYPE_SYSTEM)
@@ -809,7 +811,7 @@ public class UnitUtils {
                 return;
             }
 
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot crit = unit.getCritical(location, slot);
                 if (crit == null) {
                     continue;
@@ -836,7 +838,7 @@ public class UnitUtils {
         // can only split weapons in toros and arms.
         for (int x = LOC_CT; x <= LOC_LARM; x++) {
 
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 CriticalSlot cs = unit.getCritical(x, y);
                 if (cs == null) {
                     continue;
@@ -1000,7 +1002,7 @@ public class UnitUtils {
     public static void setRepairingEngines(Entity unit) {
 
         for (int x = 0; x < unit.locations(); x++) {
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 CriticalSlot cs = unit.getCritical(x, y);
                 if (!UnitUtils.isEngineCrit(cs)) {
                     continue;
@@ -1106,10 +1108,10 @@ public class UnitUtils {
 
                 // has to replace the whole location.
                 if (unit.getInternal(location) <= 0) {
-                    if ((location == Mek.LOC_LARM)
-                            || (location == Mek.LOC_RARM)
-                            || (location == Mek.LOC_RLEG)
-                            || (location == Mek.LOC_LLEG)) {
+                    if ((location == Mek.LOC_LEFT_ARM)
+                            || (location == Mek.LOC_RIGHT_ARM)
+                            || (location == Mek.LOC_RIGHT_LEG)
+                            || (location == Mek.LOC_LEFT_LEG)) {
                         roll += 2;
                     } else if (location == Mek.LOC_HEAD) {
                         roll += 3;
@@ -1204,7 +1206,7 @@ public class UnitUtils {
                     }
                 } else {
                     if (cs.getIndex() == Mek.SYSTEM_SENSORS) {
-                        int crits = unit.getBadCriticals(
+                        int crits = unit.getBadCriticalSlots(
                                 CriticalSlot.TYPE_SYSTEM, Mek.SYSTEM_SENSORS,
                                 Mek.LOC_HEAD);
                         if ((crits >= 2) && !cs.isMissing()) {
@@ -1218,9 +1220,9 @@ public class UnitUtils {
                         if (cs.isMissing()) {
                             roll++;
                         } else {
-                            int crits = unit.getBadCriticals(
+                            int crits = unit.getBadCriticalSlots(
                                     CriticalSlot.TYPE_SYSTEM, Mek.SYSTEM_GYRO,
-                                    Mek.LOC_CT);
+                                    Mek.LOC_CENTER_TORSO);
                             if (crits == 0) {
                                 roll++;
                             } else if (crits == 1) {
@@ -1231,7 +1233,7 @@ public class UnitUtils {
                         }
                     } else if (cs.getIndex() == Mek.SYSTEM_LIFE_SUPPORT) {
                         if (!cs.isMissing()) {
-                            int crits = unit.getBadCriticals(
+                            int crits = unit.getBadCriticalSlots(
                                     CriticalSlot.TYPE_SYSTEM,
                                     Mek.SYSTEM_LIFE_SUPPORT, Mek.LOC_HEAD);
                             if (crits == 2) {
@@ -1295,7 +1297,7 @@ public class UnitUtils {
             return;
         }
 
-        for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+        for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
             CriticalSlot crit = unit.getCritical(location, slot);
             if (crit == null) {
                 continue;
@@ -1334,8 +1336,8 @@ public class UnitUtils {
     // Gyro Life support and Sensors.
     public static void removeRepairingSystems(Entity unit, CriticalSlot cs) {
         if (cs.getIndex() == Mek.SYSTEM_GYRO) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(Mek.LOC_CT); slot++) {
-                CriticalSlot crit = unit.getCritical(Mek.LOC_CT, slot);
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(Mek.LOC_CENTER_TORSO); slot++) {
+                CriticalSlot crit = unit.getCritical(Mek.LOC_CENTER_TORSO, slot);
                 if ((crit == null)
                         || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
                     continue;
@@ -1351,7 +1353,7 @@ public class UnitUtils {
             if (((Mek) unit).getCockpitType() == Mek.COCKPIT_TORSO_MOUNTED) {
                 for (int location = LOC_CT; location <= LOC_LT; location++) {
                     for (int slot = 0; slot < unit
-                            .getNumberOfCriticals(location); slot++) {
+                            .getNumberOfCriticalSlots(location); slot++) {
                         CriticalSlot crit = unit.getCritical(location, slot);
                         if ((crit == null)
                                 || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
@@ -1365,7 +1367,7 @@ public class UnitUtils {
                 }
             }// Normal cockpit in the head.
             else {
-                for (int slot = 0; slot < unit.getNumberOfCriticals(LOC_HEAD); slot++) {
+                for (int slot = 0; slot < unit.getNumberOfCriticalSlots(LOC_HEAD); slot++) {
                     CriticalSlot crit = unit.getCritical(LOC_HEAD, slot);
                     if ((crit == null)
                             || (crit.getType() != CriticalSlot.TYPE_SYSTEM)) {
@@ -1438,7 +1440,7 @@ public class UnitUtils {
     public static void removeRepairDamagedEngine(Entity unit) {
 
         for (int x = 0; x < unit.locations(); x++) {
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 CriticalSlot cs = unit.getCritical(x, y);
                 if (!UnitUtils.isEngineCrit(cs)) {
                     continue;
@@ -1467,7 +1469,7 @@ public class UnitUtils {
         // can only split weapons in toros and arms.
         for (int x = LOC_CT; x <= LOC_LARM; x++) {
 
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 CriticalSlot cs = unit.getCritical(x, y);
                 if (cs == null) {
                     continue;
@@ -1500,10 +1502,8 @@ public class UnitUtils {
 
             // External Armor
             if (slot < LOC_INTERNAL_ARMOR) {
-                double points = 16.0 * EquipmentType.getArmorPointMultiplier(
-                        unit.getArmorType(slot), unit.getArmorTechLevel(slot));
-                double costPerTon = EquipmentType.getArmorCost(unit
-                        .getArmorType(slot));
+                double points = ArmorType.forEntity(unit, slot).getPointsPerTon(unit);
+                double costPerTon = ArmorType.forEntity(unit, slot).getCost();
 
                 // just in case
                 if (points == 0) {
@@ -1654,7 +1654,7 @@ public class UnitUtils {
                 totalCost += UnitUtils.getPartCost(unit, location,
                         LOC_INTERNAL_ARMOR, true, year);
             }
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 totalCost += UnitUtils.getPartCost(unit, location, slot, false,
                         year);
             }
@@ -1766,7 +1766,7 @@ public class UnitUtils {
 
         if ((armor && (slot == UnitUtils.LOC_INTERNAL_ARMOR))) {
             if (((location == UnitUtils.LOC_RT) && (unit
-                    .getInternal(Mek.LOC_RARM) > 0))
+                    .getInternal(Mek.LOC_RIGHT_ARM) > 0))
                     || ((location == UnitUtils.LOC_LT) && (unit
                             .getInternal(UnitUtils.LOC_LARM) > 0))) {
                 salvageMessage = ("You may not salvage your "
@@ -1870,7 +1870,7 @@ public class UnitUtils {
     public static boolean hasTargettingComputer(Entity unit) {
         for (Mounted m : unit.getMisc()) {
             if ((m.getType() instanceof MiscType)
-                    && m.getType().hasFlag(MiscType.F_TARGCOMP)) {
+                    && m.getType().hasFlag(MiscType.F_TARGETING_COMPUTER)) {
                 return true;
             }
         }
@@ -1881,7 +1881,7 @@ public class UnitUtils {
 
         for (Mounted ammo : unit.getAmmo()) {
             int shots = 0;
-            if (ammo.byShot()) {
+            if (MountedUtil.isByShot(ammo)) {
                 shots = ammo.getOriginalShots();
             } else {
                 shots = ((AmmoType) ammo.getType()).getShots();
@@ -1902,7 +1902,7 @@ public class UnitUtils {
     }
 
     public static int getShots(Mounted m) {
-        if (m.byShot()) {
+        if (MountedUtil.isByShot(m)) {
             return m.getOriginalShots();
         } else {
             return ((AmmoType) m.getType()).getShots();
@@ -2033,7 +2033,7 @@ public class UnitUtils {
         if (mount.isSplit()) {
             int location = mount.getLocation();
 
-            int numberOfSlots = unit.getNumberOfCriticals(location);
+            int numberOfSlots = unit.getNumberOfCriticalSlots(location);
             for (int slot = 0; slot < numberOfSlots; slot++) {
                 CriticalSlot crit = unit.getCritical(location, slot);
                 try {
@@ -2048,7 +2048,7 @@ public class UnitUtils {
             }
 
             location = mount.getSecondLocation();
-            numberOfSlots = unit.getNumberOfCriticals(location);
+            numberOfSlots = unit.getNumberOfCriticalSlots(location);
             for (int slot = 0; slot < numberOfSlots; slot++) {
                 CriticalSlot crit = unit.getCritical(location, slot);
                 try {
@@ -2068,7 +2068,7 @@ public class UnitUtils {
             }
 
         } else {
-            int numberOfSlots = unit.getNumberOfCriticals(mount.getLocation());
+            int numberOfSlots = unit.getNumberOfCriticalSlots(mount.getLocation());
             for (int slot = 0; slot < numberOfSlots; slot++) {
                 CriticalSlot crit = unit.getCritical(mount.getLocation(), slot);
                 try {
@@ -2119,7 +2119,7 @@ public class UnitUtils {
             if ((mount != null) && mount.isSplit()) {
                 int location = mount.getLocation();
 
-                int numberOfSlots = unit.getNumberOfCriticals(location);
+                int numberOfSlots = unit.getNumberOfCriticalSlots(location);
                 for (int pos = 0; pos < numberOfSlots; pos++) {
                     CriticalSlot crit = unit.getCritical(location, pos);
                     try {
@@ -2133,7 +2133,7 @@ public class UnitUtils {
                 }
 
                 location = mount.getSecondLocation();
-                numberOfSlots = unit.getNumberOfCriticals(location);
+                numberOfSlots = unit.getNumberOfCriticalSlots(location);
                 for (int pos = 0; pos < numberOfSlots; pos++) {
                     CriticalSlot crit = unit.getCritical(location, pos);
                     try {
@@ -2147,7 +2147,7 @@ public class UnitUtils {
                 }
 
             } else {
-                int numberOfSlots = unit.getNumberOfCriticals(mount
+                int numberOfSlots = unit.getNumberOfCriticalSlots(mount
                         .getLocation());
                 for (int pos = 0; pos < numberOfSlots; pos++) {
                     CriticalSlot crit = unit.getCritical(mount.getLocation(),
@@ -2362,8 +2362,8 @@ public class UnitUtils {
                                 && (techLevel != TechConstants.T_IS_EXPERIMENTAL)) {
                             return false;
                         }
-                    case TechConstants.T_INTRO_BOXSET:
-                        if ((techLevel != TechConstants.T_INTRO_BOXSET)
+                    case TechConstants.T_INTRO_BOX_SET:
+                        if ((techLevel != TechConstants.T_INTRO_BOX_SET)
                                 && (techLevel != TechConstants.T_IS_TW_NON_BOX)
                                 && (techLevel != TechConstants.T_IS_TW_ALL)
                                 && (techLevel != TechConstants.T_IS_ADVANCED)
@@ -2382,22 +2382,22 @@ public class UnitUtils {
 
         if ((houseTechLevel >= TechConstants.T_ALL)
                 || (partTechLevel >= TechConstants.T_ALL)
-                || (partTechLevel < TechConstants.T_INTRO_BOXSET)
+                || (partTechLevel < TechConstants.T_INTRO_BOX_SET)
                 || (partTechLevel == houseTechLevel)) {
             return true;
         }
 
         switch (houseTechLevel) {
-            case TechConstants.T_INTRO_BOXSET:
+            case TechConstants.T_INTRO_BOX_SET:
                 switch (partTechLevel) {
-                    case TechConstants.T_INTRO_BOXSET:
+                    case TechConstants.T_INTRO_BOX_SET:
                         return true;
                     default:
                         return false;
                 }
             case TechConstants.T_IS_TW_NON_BOX:
                 switch (partTechLevel) {
-                    case TechConstants.T_INTRO_BOXSET:
+                    case TechConstants.T_INTRO_BOX_SET:
                     case TechConstants.T_IS_TW_NON_BOX:
                         return true;
                     default:
@@ -2405,7 +2405,7 @@ public class UnitUtils {
                 }
             case TechConstants.T_IS_TW_ALL:
                 switch (partTechLevel) {
-                    case TechConstants.T_INTRO_BOXSET:
+                    case TechConstants.T_INTRO_BOX_SET:
                     case TechConstants.T_IS_TW_NON_BOX:
                     case TechConstants.T_IS_TW_ALL:
                         return true;
@@ -2414,7 +2414,7 @@ public class UnitUtils {
                 }
             case TechConstants.T_IS_ADVANCED:
                 switch (partTechLevel) {
-                    case TechConstants.T_INTRO_BOXSET:
+                    case TechConstants.T_INTRO_BOX_SET:
                     case TechConstants.T_IS_TW_NON_BOX:
                     case TechConstants.T_IS_TW_ALL:
                     case TechConstants.T_IS_ADVANCED:
@@ -2424,7 +2424,7 @@ public class UnitUtils {
                 }
             case TechConstants.T_IS_EXPERIMENTAL:
                 switch (partTechLevel) {
-                    case TechConstants.T_INTRO_BOXSET:
+                    case TechConstants.T_INTRO_BOX_SET:
                     case TechConstants.T_IS_TW_NON_BOX:
                     case TechConstants.T_IS_TW_ALL:
                     case TechConstants.T_IS_ADVANCED:
@@ -2436,7 +2436,7 @@ public class UnitUtils {
             case TechConstants.T_IS_UNOFFICIAL:
             case TechConstants.T_ALL_IS:
                 switch (partTechLevel) {
-                    case TechConstants.T_INTRO_BOXSET:
+                    case TechConstants.T_INTRO_BOX_SET:
                     case TechConstants.T_IS_TW_NON_BOX:
                     case TechConstants.T_IS_TW_ALL:
                     case TechConstants.T_IS_ADVANCED:
@@ -2493,7 +2493,7 @@ public class UnitUtils {
         Mek entity = new BipedMek(Mek.GYRO_STANDARD, Mek.COCKPIT_STANDARD);
 
         entity.setYear(2075);
-        entity.setTechLevel(TechConstants.T_INTRO_BOXSET);
+        entity.setTechLevel(TechConstants.T_INTRO_BOX_SET);
         entity.setWeight(25);
         entity.setEngine(new Engine(325, Engine.NORMAL_ENGINE, 0));
         entity.setArmorType(EquipmentType.T_ARMOR_STANDARD);
@@ -2506,7 +2506,7 @@ public class UnitUtils {
                 .integralHeatSinkCapacity(false), MiscType.F_HEAT_SINK, false);
 
         entity.autoSetInternal();
-        for (int loc = 0; loc <= Mek.LOC_LLEG; loc++) {
+        for (int loc = 0; loc <= Mek.LOC_LEFT_LEG; loc++) {
             entity.initializeArmor(1, loc);
             if (entity.hasRearArmor(loc)) {
                 entity.initializeRearArmor(1, loc);
@@ -2528,12 +2528,12 @@ public class UnitUtils {
         // MMClient.mwClientLog.clientErrLog("Filename: " + getUnitFilename());
         Entity UnitEntity = null;
         try {
-            MekSummary ms = MekSummaryCache.getInstance().getMech(fileName);
+            MekSummary ms = MekSummaryCache.getInstance().getMek(fileName);
             if (ms == null) {
-                ms = MekSummaryCache.getInstance().getMech(fileName.trim());
+                ms = MekSummaryCache.getInstance().getMek(fileName.trim());
                 if (ms == null) {
                     MekSummary[] units = MekSummaryCache.getInstance()
-                            .getAllMechs();
+                            .getAllMeks();
                     // System.err.println("unit: "+getUnitFilename());
                     for (MekSummary unit : units) {
                         // System.err.println("Source file:
@@ -2569,10 +2569,10 @@ public class UnitUtils {
     public static String getEntityFileName(Entity en) {
         String unitFile = "";
 
-        MekSummary ms = MekSummaryCache.getInstance().getMech(
+        MekSummary ms = MekSummaryCache.getInstance().getMek(
                 en.getShortNameRaw());
         if (ms == null) {
-            MekSummary[] units = MekSummaryCache.getInstance().getAllMechs();
+            MekSummary[] units = MekSummaryCache.getInstance().getAllMeks();
             // System.err.println("unit: "+en.getShortNameRaw());
             for (MekSummary unit : units) {
                 // System.err.println("Source file:
@@ -2640,10 +2640,10 @@ public class UnitUtils {
         int location = Mek.LOC_HEAD;
 
         if (mek.getCockpitType() == Mek.COCKPIT_TORSO_MOUNTED) {
-            location = Mek.LOC_CT;
+            location = Mek.LOC_CENTER_TORSO;
         }
 
-        for (int y = 0; y < unit.getNumberOfCriticals(location); y++) {
+        for (int y = 0; y < unit.getNumberOfCriticalSlots(location); y++) {
             CriticalSlot cs = unit.getCritical(location, y);
             if ((cs != null) && (cs.getIndex() == Mek.SYSTEM_COCKPIT)) {
                 UnitUtils.salvageCriticalSlot(cs, unit);
@@ -2656,11 +2656,11 @@ public class UnitUtils {
         Crew pilot = null;
         if (mek.getPilot() == null) {
 			//when looking at a pilotless mek - we need a default pilot
-		    pilot = new Crew(CrewType.SINGLE, "No Pilot", 1, 4, 4, 4, 5, null, null);
+		    pilot = new Crew(CrewType.SINGLE, "No Pilot", 1, 4, 4, 4, false, false, 5, false, Gender.RANDOMIZE, false, null);
 		    return pilot;
 		} else {
             pilot = new Crew(CrewType.SINGLE, mek.getPilot().getName(), 1, mek.getPilot()
-                .getGunnery(), mek.getPilot().getPiloting());
+                .getGunnery(), mek.getPilot().getPiloting(), Gender.RANDOMIZE, false, null);
         }
         // Hits defaults to 0 so no reason to keep checking over and over again.
         pilot.setHits(mek.getPilot().getHits(), 0);

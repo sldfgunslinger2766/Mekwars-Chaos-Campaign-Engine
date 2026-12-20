@@ -17,6 +17,8 @@
 
 package mekwars.client.campaign;
 
+import java.util.List;
+import megamek.common.equipment.AmmoMounted;
 import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.InputStreamReader;
@@ -171,7 +173,7 @@ public class CUnit extends Unit {
                 || getModelName().startsWith("OMG")) {
             unitEntity.setExternalId(getId());
             unitEntity.setCrew(new megamek.common.units.Crew(CrewType.SINGLE, p.getName(), 1, p
-                    .getGunnery(), p.getPiloting()));
+                    .getGunnery(), p.getPiloting(), megamek.common.enums.Gender.RANDOMIZE, false, null));
             return true;
         }
 
@@ -185,7 +187,7 @@ public class CUnit extends Unit {
         {
             try {
                 int maxCrits = TokenReader.readInt(ST);
-                ArrayList<Mounted> e = unitEntity.getAmmo();
+                List<AmmoMounted> e = unitEntity.getAmmo();
                 for (int count = 0; count < maxCrits; count++) {
                     int weaponType = TokenReader.readInt(ST);
                     String ammoName = TokenReader.readString(ST);
@@ -195,7 +197,7 @@ public class CUnit extends Unit {
                     Mounted mWeapon = e.get(count);
 
                     AmmoType at = getEntityAmmo(weaponType, ammoName);
-                    mWeapon.changeAmmoType(at);
+                    ((AmmoMounted) mWeapon).changeAmmoType(at);
                     mWeapon.setShotsLeft(shots);
                     mWeapon.setHotLoad(hotloaded);
                 }
@@ -217,7 +219,7 @@ public class CUnit extends Unit {
 
                 Mounted mg = cs.getMount();
 
-                mg.setRapidfire(selection);
+                mg.setRapidFire(selection);
 
             }
         }// Machine Guns

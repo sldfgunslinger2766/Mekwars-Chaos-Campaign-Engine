@@ -17,6 +17,7 @@
 
 package mekwars.server.campaign.commands;
 
+import mekwars.common.util.MountedUtil;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
@@ -291,7 +292,7 @@ public class UseInfluenceCommand implements Command {
 
             Entity entity = unit.getEntity();
 
-            if ( entity.getInternal(Mek.LOC_CT) < 1 ){
+            if ( entity.getInternal(Mek.LOC_CENTER_TORSO) < 1 ){
                 CampaignMain.cm.toUser("AM:Sorry but cored units cannot be repaired with " + CampaignMain.cm.getConfig("RPLongName") + "!", Username);
                 return;
             }
@@ -301,7 +302,7 @@ public class UseInfluenceCommand implements Command {
                 if ( entity.hasRearArmor(x) )
                     entity.setArmor(entity.getOArmor(x,true),x,true);
                 entity.setInternal(entity.getOInternal(x),x);
-                for (int y = 0; y < entity.getNumberOfCriticals(x); y++) {
+                for (int y = 0; y < entity.getNumberOfCriticalSlots(x); y++) {
                     CriticalSlot cs = entity.getCritical(x,y);
 
                     if ( cs == null )
@@ -330,7 +331,7 @@ public class UseInfluenceCommand implements Command {
 
             //Fill up ammo.
             for (Mounted weap : entity.getAmmo()) {
-            	if (weap.byShot()) {
+            	if (MountedUtil.isByShot(weap)) {
             		weap.setShotsLeft(weap.getOriginalShots());
             	}else {
             		weap.setShotsLeft(((AmmoType)weap.getType()).getShots());

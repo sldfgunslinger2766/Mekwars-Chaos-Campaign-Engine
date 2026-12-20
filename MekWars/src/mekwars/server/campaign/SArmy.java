@@ -291,14 +291,14 @@ public class SArmy extends Army {
 
             // Arrow IV adjustments
             if (hasTAGHomingCombo) {
-                double temp = subTotal / Crew.getBVSkillMultiplier(u.getEntity().getCrew().getGunnery(), u.getEntity().getCrew().getPiloting());
+                double temp = subTotal / megamek.common.battleValue.BVCalculator.bvSkillMultiplier(u.getEntity().getCrew().getGunnery(), u.getEntity().getCrew().getPiloting());
                 if (u.hasTAG()) {
                     temp += 200;
                 }
                 if (u.hasHoming()) {
                     temp += 200;
                 }
-                temp *= Crew.getBVSkillMultiplier(u.getEntity().getCrew().getGunnery(), u.getEntity().getCrew().getPiloting());
+                temp *= megamek.common.battleValue.BVCalculator.bvSkillMultiplier(u.getEntity().getCrew().getGunnery(), u.getEntity().getCrew().getPiloting());
                 subTotal = (int) temp;
             }
             total += subTotal;

@@ -17,6 +17,8 @@
 package mekwars.server.campaign.commands;
 
 
+import megamek.common.equipment.AmmoMounted;
+import mekwars.common.util.MountedUtil;
 import java.util.StringTokenizer;
 
 import megamek.common.equipment.AmmoType;
@@ -68,7 +70,7 @@ public class ReloadAllAmmoCommand implements Command {
                 AmmoType baseAmmo = (AmmoType)ammo.getType();
 
                 refillShots = baseAmmo.getShots();
-                if(ammo.byShot()) {
+                if(MountedUtil.isByShot(ammo)) {
                 	// Capital Weapon
                 	refillShots = ammo.getOriginalShots();
                 }
@@ -106,14 +108,14 @@ public class ReloadAllAmmoCommand implements Command {
                 }
 
                 refillShots = baseAmmo.getShots();
-                if(ammo.byShot()) {
+                if(MountedUtil.isByShot(ammo)) {
                 	refillShots = ammo.getOriginalShots();
                 }
 
                 //Single shot weapons should only cost 1 short i.e. total shots = 10 then price is 1/10th minium 1.
                 if ( ammo.getLocation() == Entity.LOC_NONE ){
                     refillShots = 1 ;
-                }else if (baseAmmo.getAmmoType() == AmmoType.T_ROCKET_LAUNCHER){
+                }else if (baseAmmo.getAmmoType() == AmmoType.AmmoTypeEnum.ROCKET_LAUNCHER){
                     refillShots = 1 ;
                 }
                 ammo.setShotsLeft(refillShots);
@@ -121,15 +123,15 @@ public class ReloadAllAmmoCommand implements Command {
         }else {
             for (Mounted ammo : en.getAmmo()) {
                 AmmoType baseAmmo = (AmmoType)ammo.getType();
-                //ammo.changeAmmoType(baseAmmo);
+                //((AmmoMounted) ammo).changeAmmoType(baseAmmo);
                 refillShots = baseAmmo.getShots();
-                if(ammo.byShot()) {
+                if(MountedUtil.isByShot(ammo)) {
                 	refillShots = ammo.getOriginalShots();
                 }
                 int ammoAmount = 0;
 
                 if ( ((ammo.getLocation() == Entity.LOC_NONE) ||
-                        (baseAmmo.getAmmoType() == AmmoType.T_ROCKET_LAUNCHER))
+                        (baseAmmo.getAmmoType() == AmmoType.AmmoTypeEnum.ROCKET_LAUNCHER))
                         && (ammo.getUsableShotsLeft() != 1)) {
                     ammoAmount = 1;
                     refillShots = 1;

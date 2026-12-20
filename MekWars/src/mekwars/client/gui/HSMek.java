@@ -85,7 +85,7 @@ public class HSMek {
 		 * stringed CUnit BV. The server sends over units without pilot data, so we set
 		 * a faction-default crew. See CHSPanel.java for usage.
 		 */
-		embeddedUnit.getEntity().setCrew(new megamek.common.units.Crew(CrewType.SINGLE, "Generic Pilot", 1, factionGunnery, factionGunnery, factionGunnery, factionPiloting, RandomGenderGenerator.generate(), null));
+		embeddedUnit.getEntity().setCrew(new megamek.common.units.Crew(CrewType.SINGLE, "Generic Pilot", 1, factionGunnery, factionGunnery, factionGunnery, false, false, factionPiloting, false, RandomGenderGenerator.generate(), false, null));
 
 		//set type
 		Entity e = embeddedUnit.getEntity();

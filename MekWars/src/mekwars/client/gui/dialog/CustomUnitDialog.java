@@ -29,6 +29,8 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.common.equipment.AmmoMounted;
+import mekwars.common.util.MountedUtil;
 import mekwars.common.util.MunitionsMapper;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -315,7 +317,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
         /*
          * Loop through all ammo?
          */
-        Iterator<Mounted> e = entity.getAmmo().iterator();
+        Iterator<AmmoMounted> e = entity.getAmmo().iterator();
         while (e.hasNext()) {
 
             Mounted m = e.next();
@@ -348,7 +350,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 int techlvl = Arrays.binarySearch(TechConstants.T_SIMPLE_NAMES,
                         mmClient.getGame().getOptions().stringOption("techlevel")); //$NON-NLS-1$
                 techlvl = Math.max(0, techlvl);
-                int legalLevel = TechConstants.convertFromSimplelevel(techlvl,
+                int legalLevel = TechConstants.convertFromSimpleLevel(techlvl,
                         entity.isClan());
                 boolean bTechMatch = TechConstants.isLegal(legalLevel,
                         atCheck.getTechLevel(year), true, entity.isMixedTech());
@@ -398,7 +400,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 // munitions
 //                MWLogger.debugLog("Entity Tech Level: " + entity.getTechLevel());
 //                MWLogger.debugLog("Ammo tech level: " + atCheck.getTechLevel(year));
-//                if (!entity.isClan() && entity.getTechLevel() == TechConstants.T_INTRO_BOXSET && (atCheck.getTechLevel(year) == TechConstants.T_IS_TW_NON_BOX || atCheck.getTechLevel(year) == TechConstants.T_IS_ADVANCED)) {
+//                if (!entity.isClan() && entity.getTechLevel() == TechConstants.T_INTRO_BOX_SET && (atCheck.getTechLevel(year) == TechConstants.T_IS_TW_NON_BOX || atCheck.getTechLevel(year) == TechConstants.T_IS_ADVANCED)) {
 //                	bTechMatch = true;
 //                	MWLogger.debugLog("bTechMatch is true, because I said so");
 //                }
@@ -432,20 +434,20 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 // MWLogger.errLog("4.Ammo: "+atCheck.getInternalName()+" MType: "+atCheck.getMunitionType());
 
                 // Only Protos can use Proto-specific ammo
-                if (atCheck.hasFlag(AmmoType.F_PROTOMECH) && !(entity instanceof ProtoMek)) {
+                if (atCheck.hasFlag(AmmoType.F_PROTOMEK) && !(entity instanceof ProtoMek)) {
                     continue;
                 }
                 // MWLogger.errLog("5.Ammo: "+atCheck.getInternalName()+" MType: "+atCheck.getMunitionType());
 
                 // When dealing with machine guns, Protos can only
                 // use proto-specific machine gun ammo
-                if ((entity instanceof ProtoMek) && atCheck.hasFlag(AmmoType.F_MG) && !atCheck.hasFlag(AmmoType.F_PROTOMECH)) {
+                if ((entity instanceof ProtoMek) && atCheck.hasFlag(AmmoType.F_MG) && !atCheck.hasFlag(AmmoType.F_PROTOMEK)) {
                     continue;
                 }
                 // MWLogger.errLog("6.Ammo: "+atCheck.getInternalName()+" MType: "+atCheck.getMunitionType());
 
                 // Restrict Aero to ATM
-                if ((entity instanceof Aero) && !(atCheck.getAmmoType() == AmmoType.T_ATM)) {
+                if ((entity instanceof Aero) && !(atCheck.getAmmoType() == AmmoType.AmmoTypeEnum.ATM)) {
                 	continue;
                 }
 
@@ -528,8 +530,8 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
         int mgRows = 0;
         panMachineGuns.setLayout(new SpringLayout());
 
-        for (int location = Mek.LOC_HEAD; location <= Mek.LOC_LLEG; location++) {
-            for (int slot = 0; slot < entity.getNumberOfCriticals(location); slot++) {
+        for (int location = Mek.LOC_HEAD; location <= Mek.LOC_LEFT_LEG; location++) {
+            for (int slot = 0; slot < entity.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot crit = entity.getCritical(location, slot);
 
                 if ((crit == null) || (crit.getType() != CriticalSlot.TYPE_EQUIPMENT)) {
@@ -622,7 +624,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                     }
                 } else {
                     int refillShots = at.getShots();
-                    if(m.byShot()) {
+                    if(MountedUtil.isByShot(m)) {
                     	// Capital Weapon
                     	refillShots = m.getOriginalShots();
                     }
@@ -687,7 +689,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 return;
             }
             AmmoType at = m_vTypes.elementAt(n);
-            // m_mounted.changeAmmoType(at);
+            // ((AmmoMounted) m_mounted).changeAmmoType(at);
 
             int totalShots = at.getShots();
 
@@ -752,7 +754,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
             this.slot = slot;
 
             // restore previous setting
-            chBurst.setSelected(m_mounted.isRapidfire());
+            chBurst.setSelected(m_mounted.isRapidFire());
 
             // setup
             chBurst.setText("Rapid Fire MG (" + entity.getLocationAbbr(location) + ")");
@@ -767,7 +769,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
          */
 
         public void applyChoice() {
-            if (m_mounted.isRapidfire() != chBurst.isSelected()) {
+            if (m_mounted.isRapidFire() != chBurst.isSelected()) {
                 mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setunitburst#" + entity.getExternalId() + "#" + location + "#" + slot + "#" + chBurst.isSelected());
             }
         }

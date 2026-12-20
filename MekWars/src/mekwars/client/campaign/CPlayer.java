@@ -273,7 +273,7 @@ public class CPlayer extends Player {
             boolean selection = TokenReader.readBoolean(st);
 
             CriticalSlot crit = currUnit.getEntity().getCritical(location, slot);
-            crit.getMount().setRapidfire(selection);
+            crit.getMount().setRapidFire(selection);
 
             sortHangar();// properties have changes. sort. YARR!
         } catch (Exception e) {

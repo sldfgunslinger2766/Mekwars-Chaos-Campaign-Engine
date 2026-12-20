@@ -1272,7 +1272,7 @@ public class AdminMenu extends JMenu {
             return;
         }
 
-        JComboBox<String> techCombo = new JComboBox<String>(TechConstants.T_NAMES);
+        JComboBox<String> techCombo = new JComboBox<String>(java.util.stream.IntStream.range(0, TechConstants.SIZE).mapToObj(TechConstants::getLevelName).toArray(String[]::new));
         techCombo.setEditable(false);
 
         JOptionPane jop = new JOptionPane(techCombo, JOptionPane.QUESTION_MESSAGE, JOptionPane.OK_CANCEL_OPTION);

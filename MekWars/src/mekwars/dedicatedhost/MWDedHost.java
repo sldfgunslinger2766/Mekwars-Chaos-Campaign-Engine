@@ -17,6 +17,10 @@
 
 package mekwars.dedicatedhost;
 
+import megamek.common.game.Game;
+import megamek.server.totalWarfare.TWGameManager;
+import megamek.common.enums.GamePhase;
+import megamek.SuiteConstants;
 import java.awt.Dimension;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
@@ -64,7 +68,6 @@ import mekwars.dedicatedhost.protocol.DataFetchClient;
 import megamek.MegaMek;
 import megamek.common.units.Entity;
 import megamek.common.game.IGame;
-import megamek.common.game.IGame.Phase;
 import megamek.common.units.Mek;
 import megamek.common.units.MekWarrior;
 import megamek.common.event.GameCFREvent;
@@ -105,7 +108,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
     long LastPing = 0;
     int Status = 0;
 
-    private Phase currentPhase = IGame.Phase.PHASE_DEPLOYMENT;
+    private GamePhase currentPhase = GamePhase.DEPLOYMENT;
     private int turn = 0;
 
     Dimension MapSize;
@@ -1174,7 +1177,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
         }
 
         String MMVersion = getserverConfigs("AllowedMegaMekVersion");
-        if (!MMVersion.equals("-1") && !MMVersion.equalsIgnoreCase(MegaMek.VERSION)) {
+        if (!MMVersion.equals("-1") && !MMVersion.equalsIgnoreCase(SuiteConstants.VERSION.toString())) {
             MWLogger.errLog("You are using an invalid version of MegaMek. Please use version " + MMVersion);
             stopHost();
             updateDed();
@@ -1200,7 +1203,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
             gpassword = "";
         }
         try {
-            myServer = new Server(gpassword, myPort);
+            myServer = new Server(gpassword, myPort, new TWGameManager());
         } catch (Exception ex) {
             try {
                 if (myServer == null) {
@@ -1221,7 +1224,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
 
         myServer.getGame().addGameListener(this);
         // Send the new game info to the Server
-        serverSend("NG|" + new MMGame(myUsername, ip, myPort, MaxPlayers, MegaMek.VERSION + " " + MegaMek.TIMESTAMP, comment).toString());
+        serverSend("NG|" + new MMGame(myUsername, ip, myPort, MaxPlayers, SuiteConstants.VERSION.toString(), comment).toString());
         clearSavedGames();
         purgeOldLogs();
         ClientPreferences cs = PreferenceManager.getClientPreferences();
@@ -1246,7 +1249,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
     public void resetGame() { // reset hosted game
         if (myServer != null) {
             myServer.resetGame();
-            myServer.getGame().purgeGameListeners();
+            myServer.getGame().removeGameListener(this);
             myServer.getGame().addGameListener(this);
         }
     }
@@ -1645,7 +1648,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
         // Only send data for units currently on the board.
         // any units removed from play will have already sent thier final
         // update.
-        Iterator<Entity> en = myServer.getGame().getEntities();
+        Iterator<Entity> en = ((Game) myServer.getGame()).getEntitiesVector().iterator();
         while (en.hasNext()) {
             Entity ent = en.next();
             if (ent.getOwner().getName().startsWith("War Bot")
@@ -1657,7 +1660,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
                                 .hasEmptyAmmo(ent))) {
                 continue;
             }
-            if ((ent instanceof Mek) && (ent.getInternal(Mek.LOC_CT) <= 0)) {
+            if ((ent instanceof Mek) && (ent.getInternal(Mek.LOC_CENTER_TORSO) <= 0)) {
                 serverSend("IPU|"
                         + SerializeEntity.serializeEntity(ent, true, true,
                                 isUsingAdvanceRepairs()));
@@ -1772,7 +1775,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
         
         //GameReporter.prepareReport(myGame, usingAdvancedRepairs, buildingTemplate)
 
-        StringBuilder result = prepareReport(new GameWrapper(myServer.getGame()), isUsingAdvanceRepairs(), buildingTemplate);
+        StringBuilder result = prepareReport(new GameWrapper((Game) myServer.getGame()), isUsingAdvanceRepairs(), buildingTemplate);
         serverSend("CR|" + result.toString());
         
 /*        StringBuilder result = new StringBuilder();
@@ -1845,7 +1848,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
             result.append("#");
 
         }
-        en = myServer.getGame().getEntities();
+        en = ((Game) myServer.getGame()).getEntitiesVector().iterator();
         while (en.hasMoreElements()) {
             Entity ent = en.nextElement();
             if (ent.getOwner().getName().startsWith("War Bot")) {

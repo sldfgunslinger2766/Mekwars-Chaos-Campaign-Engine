@@ -16,6 +16,11 @@
 
 package mekwars.server.campaign;
 
+import megamek.common.loaders.MULParser;
+import java.util.List;
+import megamek.common.equipment.AmmoMounted;
+import mekwars.common.util.MountedUtil;
+import megamek.common.enums.Gender;
 import mekwars.common.util.MunitionsMapper;
 import java.io.BufferedReader;
 import java.io.File;
@@ -174,23 +179,25 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             AmmoType at = (AmmoType) mAmmo.getType();
             String munition = Long.toString(MunitionsMapper.toCode(at.getMunitionType()));
 
-            if (at.getAmmoType() == AmmoType.T_ATM) {
+            if (at.getAmmoType() == AmmoType.AmmoTypeEnum.ATM) {
                 continue;
             }
 
-            if (at.getAmmoType() == AmmoType.T_AC_LBX) {
+            if (at.getAmmoType() == AmmoType.AmmoTypeEnum.AC_LBX) {
                 continue;
             }
 
-            if (at.getAmmoType() == AmmoType.T_SRM_STREAK) {
+            if (at.getAmmoType() == AmmoType.AmmoTypeEnum.SRM_STREAK) {
                 continue;
             }
 
-            if (at.getAmmoType() == AmmoType.T_LRM_STREAK) {
+            if (at.getAmmoType() == AmmoType.AmmoTypeEnum.LRM_STREAK) {
                 continue;
             }
 
-            if (at.getAmmoType() == MunitionsMapper.M_STANDARD) {
+            // TODO: pre-existing bug kept as-is: this compared the ammo type with munition M_STANDARD (0),
+            // which matches no ammo type, so the check never skips anything.
+            if (at.getAmmoType().getIndex() == MunitionsMapper.M_STANDARD) {
                 continue;
             }
 
@@ -204,8 +211,8 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                     AmmoType currType = allTypes.nextElement();
 
                     if ((currType.getTechLevel(year) <= en.getTechLevel()) && (MunitionsMapper.toCode(currType.getMunitionType()) == MunitionsMapper.M_STANDARD) && (currType.getRackSize() == at.getRackSize())) {
-                        mAmmo.changeAmmoType(currType);
-                        if(mAmmo.byShot()) {
+                        ((AmmoMounted) mAmmo).changeAmmoType(currType);
+                        if(MountedUtil.isByShot(mAmmo)) {
                         	mAmmo.setShotsLeft(mAmmo.getOriginalShots());
                         } else {
                         	mAmmo.setShotsLeft(at.getShots());
@@ -477,7 +484,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             unitEntity = getEntity();
             msg.append(((Mek) unitEntity).isAutoEject());
         }
-        ArrayList<Mounted> en_Ammo = unitEntity.getAmmo();
+        List<AmmoMounted> en_Ammo = unitEntity.getAmmo();
         msg.append(en_Ammo.size());
         for (Mounted mAmmo : en_Ammo) {
 
@@ -487,7 +494,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             }
 
             AmmoType at = (AmmoType) mAmmo.getType();
-            msg.append(at.getAmmoType());
+            msg.append(at.getAmmoType().getIndex());
             msg.append(at.getInternalName());
             msg.append(mAmmo.getUsableShotsLeft());
             msg.append(hotloaded);
@@ -500,7 +507,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             if (mgCount > 0) {
 
                 for (int location = 0; location < unitEntity.locations(); location++) {
-                    for (int slot = 0; slot < unitEntity.getNumberOfCriticals(location); slot++) {
+                    for (int slot = 0; slot < unitEntity.getNumberOfCriticalSlots(location); slot++) {
                         CriticalSlot crit = unitEntity.getCritical(location, slot);
 
                         if ((crit == null) || (crit.getType() != CriticalSlot.TYPE_EQUIPMENT)) {
@@ -521,7 +528,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 
                         msg.append(location);
                         msg.append(slot);
-                        msg.append(m.isRapidfire());
+                        msg.append(m.isRapidFire());
                     }
                 }
             }
@@ -619,7 +626,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                 Entity en = getEntity();
                 int maxCrits = TokenReader.readInt(ST);
                 defaultField = TokenReader.readString(ST);
-                ArrayList<Mounted> e = en.getAmmo();
+                List<AmmoMounted> e = en.getAmmo();
                 for (int count = 0; count < maxCrits; count++) {
                     int weaponType = Integer.parseInt(defaultField);
                     String ammoName = TokenReader.readString(ST);
@@ -652,7 +659,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                         continue;
                     }
 
-                    mWeapon.changeAmmoType(at);
+                    ((AmmoMounted) mWeapon).changeAmmoType(at);
                     mWeapon.setShotsLeft(shots);
                     mWeapon.setHotLoad(hotloaded);
                 }
@@ -667,7 +674,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                 try {
                     CriticalSlot cs = en.getCritical(location, slot);
                     Mounted m = cs.getMount();
-                    m.setRapidfire(selection);
+                    m.setRapidFire(selection);
                 } catch (Exception ex) {
                 }
             }
@@ -823,8 +830,8 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 
         try {
             if (hasVacantPilot()) {
-                getEntity().getCrew().setGunnery(4);
-                getEntity().getCrew().setPiloting(5);
+                getEntity().getCrew().setGunnery(4, getEntity().getCrew().getCrewType().getGunnerPos());
+                getEntity().getCrew().setPiloting(5, getEntity().getCrew().getCrewType().getPilotPos());
             } else {
                 getEntity().setCrew(UnitUtils.createEntityPilot(this));
             }
@@ -855,8 +862,8 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
             calcedBV += getPilotSkillBV();
 
             if (hasVacantPilot()) {
-                getEntity().getCrew().setGunnery(99);
-                getEntity().getCrew().setPiloting(99);
+                getEntity().getCrew().setGunnery(99, getEntity().getCrew().getCrewType().getGunnerPos());
+                getEntity().getCrew().setPiloting(99, getEntity().getCrew().getCrewType().getPilotPos());
             }
             return calcedBV;
         } catch (Exception ex) {
@@ -902,14 +909,14 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
         }
 
         // any time the pilot changes set the unit commander flag to false.
-        Crew mPilot = new Crew(CrewType.SINGLE, p.getName(), 1, p.getGunnery(), p.getPiloting());
+        Crew mPilot = new Crew(CrewType.SINGLE, p.getName(), 1, p.getGunnery(), p.getPiloting(), Gender.RANDOMIZE, false, null);
         Entity entity = getEntity();
 
         // Lazy Bug report. non Anti-Mek BA should not have a Piloting skill
         // better/worse then 5
 		if ((getEntity() instanceof BattleArmor)
 				&& !((BattleArmor) getEntity()).canMakeAntiMekAttacks() && !hasVacantPilot()) {
-            mPilot.setPiloting(5);
+            mPilot.setPiloting(5, mPilot.getCrewType().getPilotPos());
         }
 
         entity.setCrew(mPilot);
@@ -1062,9 +1069,9 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
         if (new File("./data/mechfiles").exists()) {
 
             try {
-                MekSummary ms = MekSummaryCache.getInstance().getMech(Filename.trim());
+                MekSummary ms = MekSummaryCache.getInstance().getMek(Filename.trim());
                 if (ms == null) {
-                    MekSummary[] units = MekSummaryCache.getInstance().getAllMechs();
+                    MekSummary[] units = MekSummaryCache.getInstance().getAllMeks();
                     // System.err.println("unit: "+getUnitFilename());
                     for (MekSummary unit : units) {
                         // System.err.println("Source file:
@@ -1278,7 +1285,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
         File entityFile = new File("data/armies/" + filename);
 
         try {
-            loadedUnits = EntityListFile.loadFrom(entityFile);
+            loadedUnits = new MULParser(entityFile, null).getEntities();
             loadedUnits.trimToSize();
         } catch (Exception ex) {
             MWLogger.errLog("Unable to load file " + entityFile.getName());

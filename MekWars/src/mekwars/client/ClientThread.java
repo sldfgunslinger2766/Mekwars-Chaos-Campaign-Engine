@@ -12,6 +12,8 @@
 
 package mekwars.client;
 
+import megamek.common.enums.GamePhase;
+import megamek.common.enums.Gender;
 import mekwars.common.util.PlanetaryConditionsMapper;
 import java.awt.KeyboardFocusManager;
 import java.io.File;
@@ -51,7 +53,6 @@ import megamek.common.loaders.MapSettings;
 import megamek.common.OffBoardDirection;
 import megamek.common.planetaryConditions.PlanetaryConditions;
 import megamek.common.icons.Camouflage;
-import megamek.common.logging.LogLevel;
 import megamek.common.options.IBasicOption;
 import megamek.common.preference.ClientPreferences;
 import megamek.common.preference.PreferenceManager;
@@ -145,10 +146,10 @@ public class ClientThread extends Thread implements CloseClientListener {
         }
 
         if (swingGui != null) {
-                for (Client client2 : swingGui.getBots().values()) {
+                for (megamek.client.AbstractClient client2 : swingGui.getLocalBots().values()) {
                     client2.die();
                 }
-                swingGui.getBots().clear();
+                swingGui.getLocalBots().clear();
             }
 
             swingGui = new megamek.client.ui.clientGUI.ClientGUI(client, controller);
@@ -188,13 +189,13 @@ public class ClientThread extends Thread implements CloseClientListener {
 
             // if game is running, shouldn't do the following, so detect the
             // phase
-            for (int i = 0; (i < 1000) && (client.getGame().getPhase() == IGame.Phase.PHASE_UNKNOWN); i++) {
+            for (int i = 0; (i < 1000) && (client.getGame().getPhase() == GamePhase.UNKNOWN); i++) {
                 Thread.sleep(50);
             }
 
             // Lets start with the environment set first then do everything
             // else.
-            if ((mwclient.getCurrentEnvironment() != null) && (client.getGame().getPhase() == IGame.Phase.PHASE_LOUNGE)) {
+            if ((mwclient.getCurrentEnvironment() != null) && (client.getGame().getPhase() == GamePhase.LOUNGE)) {
                 // creates the playboard*/
                 MapSettings mySettings = MapSettings.getInstance();
                 mySettings.setBoardSize((int)mwclient.getMapSize().getWidth(), (int)mwclient.getMapSize().getHeight());
@@ -232,12 +233,12 @@ public class ClientThread extends Thread implements CloseClientListener {
                         /* Set the map-gen values */
                         mySettings.setElevationParams(env.getHillyness(), env.getHillElevationRange(), env.getHillInvertProb());
                         mySettings.setWaterParams(env.getWaterMinSpots(), env.getWaterMaxSpots(), env.getWaterMinHexes(), env.getWaterMaxHexes(), env.getWaterDeepProb());
-                        mySettings.setForestParams(env.getForestMinSpots(), env.getForestMaxSpots(), env.getForestMinHexes(), env.getForestMaxHexes(), env.getForestHeavyProb());
-                        mySettings.setRoughParams(env.getRoughMinSpots(), env.getRoughMaxSpots(), env.getRoughMinHexes(), env.getRoughMaxHexes());
+                        mySettings.setForestParams(env.getForestMinSpots(), env.getForestMaxSpots(), env.getForestMinHexes(), env.getForestMaxHexes(), env.getForestHeavyProb(), 0);
+                        mySettings.setRoughParams(env.getRoughMinSpots(), env.getRoughMaxSpots(), env.getRoughMinHexes(), env.getRoughMaxHexes(), 0);
                         mySettings.setSwampParams(env.getSwampMinSpots(), env.getSwampMaxSpots(), env.getSwampMinHexes(), env.getSwampMaxHexes());
                         mySettings.setPavementParams(env.getPavementMinSpots(), env.getPavementMaxSpots(), env.getPavementMinHexes(), env.getPavementMaxHexes());
                         mySettings.setIceParams(env.getIceMinSpots(), env.getIceMaxSpots(), env.getIceMinHexes(), env.getIceMaxHexes());
-                        mySettings.setRubbleParams(env.getRubbleMinSpots(), env.getRubbleMaxSpots(), env.getRubbleMinHexes(), env.getRubbleMaxHexes());
+                        mySettings.setRubbleParams(env.getRubbleMinSpots(), env.getRubbleMaxSpots(), env.getRubbleMinHexes(), env.getRubbleMaxHexes(), 0);
                         mySettings.setFortifiedParams(env.getFortifiedMinSpots(), env.getFortifiedMaxSpots(), env.getFortifiedMinHexes(), env.getFortifiedMaxHexes());
                         mySettings.setSpecialFX(env.getFxMod(), env.getProbForestFire(), env.getProbFreeze(), env.getProbFlood(), env.getProbDrought());
                         mySettings.setRiverParam(env.getRiverProb());
@@ -310,12 +311,12 @@ public class ClientThread extends Thread implements CloseClientListener {
                     /* Set the map-gen values */
                     mySettings.setElevationParams(env.getHillyness(), env.getHillElevationRange(), env.getHillInvertProb());
                     mySettings.setWaterParams(env.getWaterMinSpots(), env.getWaterMaxSpots(), env.getWaterMinHexes(), env.getWaterMaxHexes(), env.getWaterDeepProb());
-                    mySettings.setForestParams(env.getForestMinSpots(), env.getForestMaxSpots(), env.getForestMinHexes(), env.getForestMaxHexes(), env.getForestHeavyProb());
-                    mySettings.setRoughParams(env.getRoughMinSpots(), env.getRoughMaxSpots(), env.getRoughMinHexes(), env.getRoughMaxHexes());
+                    mySettings.setForestParams(env.getForestMinSpots(), env.getForestMaxSpots(), env.getForestMinHexes(), env.getForestMaxHexes(), env.getForestHeavyProb(), 0);
+                    mySettings.setRoughParams(env.getRoughMinSpots(), env.getRoughMaxSpots(), env.getRoughMinHexes(), env.getRoughMaxHexes(), 0);
                     mySettings.setSwampParams(env.getSwampMinSpots(), env.getSwampMaxSpots(), env.getSwampMinHexes(), env.getSwampMaxHexes());
                     mySettings.setPavementParams(env.getPavementMinSpots(), env.getPavementMaxSpots(), env.getPavementMinHexes(), env.getPavementMaxHexes());
                     mySettings.setIceParams(env.getIceMinSpots(), env.getIceMaxSpots(), env.getIceMinHexes(), env.getIceMaxHexes());
-                    mySettings.setRubbleParams(env.getRubbleMinSpots(), env.getRubbleMaxSpots(), env.getRubbleMinHexes(), env.getRubbleMaxHexes());
+                    mySettings.setRubbleParams(env.getRubbleMinSpots(), env.getRubbleMaxSpots(), env.getRubbleMinHexes(), env.getRubbleMaxHexes(), 0);
                     mySettings.setFortifiedParams(env.getFortifiedMinSpots(), env.getFortifiedMaxSpots(), env.getFortifiedMinHexes(), env.getFortifiedMaxHexes());
                     mySettings.setSpecialFX(env.getFxMod(), env.getProbForestFire(), env.getProbFreeze(), env.getProbFlood(), env.getProbDrought());
                     mySettings.setRiverParam(env.getRiverProb());
@@ -378,8 +379,8 @@ public class ClientThread extends Thread implements CloseClientListener {
              */
             if (mwclient.isUsingBots()) {
                 String name = "War Bot" + client.getLocalPlayer().getId();
-                bot = new Princess(name, client.getHost(), client.getPort(), LogLevel.ERROR);
-                bot.getGame().addGameListener(new BotGUI(bot));
+                bot = new Princess(name, client.getHost(), client.getPort());
+                bot.getGame().addGameListener(new BotGUI(swingGui.getFrame(), bot));
                 try {
                     bot.connect();
                     Thread.sleep(125);
@@ -388,7 +389,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                     }
                     // if game is running, shouldn't do the following, so detect
                     // the phase
-                    for (int i = 0; (i < 1000) && (bot.getGame().getPhase() == IGame.Phase.PHASE_UNKNOWN); i++) {
+                    for (int i = 0; (i < 1000) && (bot.getGame().getPhase() == GamePhase.UNKNOWN); i++) {
                         Thread.sleep(50);
                     }
                 } catch (Exception ex) {
@@ -398,7 +399,7 @@ public class ClientThread extends Thread implements CloseClientListener {
 //                bot.retrieveServerInfo();
                 Thread.sleep(125);
 
-                swingGui.getBots().put(name, bot);
+                swingGui.getLocalBots().put(name, bot);
 
                 if (mwclient.isBotsOnSameTeam()) {
                     bot.getLocalPlayer().setTeam(5);
@@ -410,7 +411,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                 Thread.sleep(125);
             }
 
-            if (((client.getGame() != null) && (client.getGame().getPhase() == IGame.Phase.PHASE_LOUNGE))) {
+            if (((client.getGame() != null) && (client.getGame().getPhase() == GamePhase.LOUNGE))) {
 
                 client.getGame().getOptions().loadOptions();
                 if ((mechs.size() > 0) && (xmlGameOptions.size() > 0)) {
@@ -490,7 +491,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                     // Add Pilot to entity
                     entity.setCrew(UnitUtils.createEntityPilot(mek));
                     // Add Mek to game
-                    client.sendAddEntity(entity);
+                    client.sendAddEntity(new java.util.ArrayList<>(java.util.List.of(entity)));
                     // Wait a few secs to not overuse bandwith
                     Thread.sleep(125);
                    /*the entity object ref was passed so release the ref to it- BarukKhazad!
@@ -532,7 +533,7 @@ public class ClientThread extends Thread implements CloseClientListener {
 
                     if (entity.getCrew().getName().equalsIgnoreCase("Unnamed") || entity.getCrew().getName().equalsIgnoreCase("vacant")) {
                         // set the pilot
-                        Crew pilot = new Crew(CrewType.SINGLE, "AutoArtillery", 1, 4, 5);
+                        Crew pilot = new Crew(CrewType.SINGLE, "AutoArtillery", 1, 4, 5, Gender.RANDOMIZE, false, null);
                         entity.setCrew(pilot);
                     } else {
                         entity.setCrew(UnitUtils.createEntityPilot(autoUnit));
@@ -542,9 +543,9 @@ public class ClientThread extends Thread implements CloseClientListener {
                     // direction "+entity.getOffBoardDirection());
                     // add the unit to the game.
                     if (bot != null) {
-                        bot.sendAddEntity(entity);
+                        bot.sendAddEntity(new java.util.ArrayList<>(java.util.List.of(entity)));
                     } else {
-                        client.sendAddEntity(entity);
+                        client.sendAddEntity(new java.util.ArrayList<>(java.util.List.of(entity)));
                     }
 
                     // Wait a few secs to not overuse bandwith
@@ -876,7 +877,7 @@ public class ClientThread extends Thread implements CloseClientListener {
             } catch (Exception ex) {
             } // someone entered a bad building type.
 
-            buildingList.add(new BuildingTemplate(type, coordList, totalCF, floors, -1));
+            buildingList.add(new BuildingTemplate(megamek.common.enums.BuildingType.getType(type), coordList, totalCF, floors, -1));
         }
 
         return buildingList;

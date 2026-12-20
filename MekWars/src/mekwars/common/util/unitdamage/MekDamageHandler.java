@@ -1,5 +1,8 @@
 package mekwars.common.util.unitdamage;
 
+import megamek.common.equipment.MiscMounted;
+import megamek.common.equipment.AmmoMounted;
+import mekwars.common.util.MountedUtil;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 
@@ -25,7 +28,7 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
 
         try {
             // External armor
-            for (int loc = Mek.LOC_HEAD; loc <= Mek.LOC_LLEG; loc++) {
+            for (int loc = Mek.LOC_HEAD; loc <= Mek.LOC_LEFT_LEG; loc++) {
 
                 if (unit.getArmor(loc) == unit.getOArmor(loc)) {
                     continue;
@@ -41,35 +44,35 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
                 result.append(delimiter2);
 
             }
-            if (unit.getArmor(Mek.LOC_CT, true) != unit.getOArmor(Mek.LOC_CT, true)) {
+            if (unit.getArmor(Mek.LOC_CENTER_TORSO, true) != unit.getOArmor(Mek.LOC_CENTER_TORSO, true)) {
                 result.append(UnitUtils.LOC_CTR);
                 result.append(delimiter2);
-                if (unit.getArmor(Mek.LOC_CT, true) < 0) {
+                if (unit.getArmor(Mek.LOC_CENTER_TORSO, true) < 0) {
                     result.append(0);
                 } else {
-                    result.append(unit.getArmor(Mek.LOC_CT, true));
+                    result.append(unit.getArmor(Mek.LOC_CENTER_TORSO, true));
                 }
                 result.append(delimiter2);
                 hasData = true;
             }
-            if (unit.getArmor(Mek.LOC_LT, true) != unit.getOArmor(Mek.LOC_LT, true)) {
+            if (unit.getArmor(Mek.LOC_LEFT_TORSO, true) != unit.getOArmor(Mek.LOC_LEFT_TORSO, true)) {
                 result.append(UnitUtils.LOC_LTR);
                 result.append(delimiter2);
-                if (unit.getArmor(Mek.LOC_LT, true) < 0) {
+                if (unit.getArmor(Mek.LOC_LEFT_TORSO, true) < 0) {
                     result.append(0);
                 } else {
-                    result.append(unit.getArmor(Mek.LOC_LT, true));
+                    result.append(unit.getArmor(Mek.LOC_LEFT_TORSO, true));
                 }
                 result.append(delimiter2);
                 hasData = true;
             }
-            if (unit.getArmor(Mek.LOC_RT, true) != unit.getOArmor(Mek.LOC_RT, true)) {
+            if (unit.getArmor(Mek.LOC_RIGHT_TORSO, true) != unit.getOArmor(Mek.LOC_RIGHT_TORSO, true)) {
                 result.append(UnitUtils.LOC_RTR);
                 result.append(delimiter2);
-                if (unit.getArmor(Mek.LOC_RT, true) < 0) {
+                if (unit.getArmor(Mek.LOC_RIGHT_TORSO, true) < 0) {
                     result.append(0);
                 } else {
-                    result.append(unit.getArmor(Mek.LOC_RT, true));
+                    result.append(unit.getArmor(Mek.LOC_RIGHT_TORSO, true));
                 }
                 result.append(delimiter2);
                 hasData = true;
@@ -81,7 +84,7 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
             result.append(delimiter);
             hasData = false;
             // Internal Armor
-            for (int loc = Mek.LOC_HEAD; loc <= Mek.LOC_LLEG; loc++) {
+            for (int loc = Mek.LOC_HEAD; loc <= Mek.LOC_LEFT_LEG; loc++) {
 
                 if (unit.getInternal(loc) == unit.getOInternal(loc)) {
                     continue;
@@ -114,7 +117,7 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
                 // be unmarked instead.
                 boolean hasISLeft = (unit.getInternal(x)>0);
                 
-                for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+                for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                     CriticalSlot cs = unit.getCritical(x, y);
 
                     
@@ -127,10 +130,10 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
                     }
 
                     Mounted m = cs.getMount();
-                    if ((m != null) && (m.getType() instanceof MiscType) && ((MiscType) m.getType()).isShield() && (m.getBaseDamageCapacity() != m.getCurrentDamageCapacity(unit, x)) && (shieldHitsLeft == -1) && ((x == Mek.LOC_LARM) || (x == Mek.LOC_RARM))) {
+                    if ((m != null) && (m.getType() instanceof MiscType) && m.getType().hasFlag(MiscType.F_SHIELD) && (((MiscMounted) m).getBaseDamageCapacity() != ((MiscMounted) m).getCurrentDamageCapacity(unit, x)) && (shieldHitsLeft == -1) && ((x == Mek.LOC_LEFT_ARM) || (x == Mek.LOC_RIGHT_ARM))) {
                         float shieldcrits = Math.max(1, UnitUtils.getNumberOfCrits(unit, cs));
-                        float basePoints = m.getBaseDamageCapacity();
-                        float currentPoints = m.getCurrentDamageCapacity(unit, x);
+                        float basePoints = ((MiscMounted) m).getBaseDamageCapacity();
+                        float currentPoints = ((MiscMounted) m).getCurrentDamageCapacity(unit, x);
                         float tempHits = 0;
 
                         tempHits = shieldcrits / basePoints;
@@ -183,7 +186,7 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
                         result.append("X");
                         result.append(delimiter2);
                         hasData = true;
-                    } else if ((m != null) && (m.getType() instanceof MiscType) && ((MiscType) m.getType()).isShield() && ((x == Mek.LOC_LARM) || (x == Mek.LOC_RARM)) && (shieldHitsLeft > 0)) {
+                    } else if ((m != null) && (m.getType() instanceof MiscType) && m.getType().hasFlag(MiscType.F_SHIELD) && ((x == Mek.LOC_LEFT_ARM) || (x == Mek.LOC_RIGHT_ARM)) && (shieldHitsLeft > 0)) {
                         result.append(x);
                         result.append(delimiter2);
                         result.append(y);
@@ -206,7 +209,7 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
                 int location = 0;
                 for (Mounted weap : unit.getAmmo()) {
                     int shots = 0;
-                    if (weap.byShot()) {
+                    if (MountedUtil.isByShot(weap)) {
                     	shots = weap.getOriginalShots();
                     } else {
                     	shots = ((AmmoType) weap.getType()).getShots();
@@ -350,7 +353,7 @@ public class MekDamageHandler extends AbstractUnitDamageHandler {
 
         if ((ammo != null) && ammo.hasMoreTokens()) {
             int locationCount = 0;
-            Iterator<Mounted> munitions = unit.getAmmo().iterator();
+            Iterator<AmmoMounted> munitions = unit.getAmmo().iterator();
 
             // make sure the unit actually has ammo.
             if (munitions.hasNext()) {

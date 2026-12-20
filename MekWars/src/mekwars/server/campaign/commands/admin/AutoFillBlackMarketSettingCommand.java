@@ -21,6 +21,7 @@
  */
 package mekwars.server.campaign.commands.admin;
 
+import megamek.common.equipment.ArmorType;
 import java.util.Enumeration;
 import java.util.StringTokenizer;
 
@@ -97,12 +98,12 @@ public class AutoFillBlackMarketSettingCommand implements Command {
             if (eq instanceof AmmoType) {
                 crits = ((AmmoType) eq).getRackSize();
             } else if (isArmor(eq)) {
-                crits = 16.0 * EquipmentType.getArmorPointMultiplier(EquipmentType.getArmorType(eq));
+                crits = ((ArmorType) eq).getPointsPerTon();
             } else if (isStructure(eq)) {
                 crits = 8;
             } else {
                 try {
-                    crits = eq.getCriticals(ent);
+                    crits = eq.getNumCriticalSlots(ent);
                 } catch (Exception ex) {
                     crits = 1;
                 }
@@ -112,7 +113,7 @@ public class AutoFillBlackMarketSettingCommand implements Command {
             baseCost = eq.getCost(ent, false, -1);
 
             if (isArmor(eq)) {
-                baseCost = EquipmentType.getArmorCost(EquipmentType.getArmorType(eq));
+                baseCost = ((ArmorType) eq).getCost();
             } else if (isStructure(eq)) {
                 baseCost = EquipmentType.getStructureCost(EquipmentType.getStructureType(eq));
             } else if (eq instanceof MiscType) {
@@ -421,12 +422,7 @@ public class AutoFillBlackMarketSettingCommand implements Command {
     }// end process
 
     private boolean isArmor(EquipmentType eq) {
-        for (String armor : EquipmentType.armorNames) {
-            if (eq.getName().equalsIgnoreCase(armor)) {
-                return true;
-            }
-        }
-        return false;
+        return EquipmentType.isArmorType(eq);
     }
 
     private boolean isStructure(EquipmentType eq) {

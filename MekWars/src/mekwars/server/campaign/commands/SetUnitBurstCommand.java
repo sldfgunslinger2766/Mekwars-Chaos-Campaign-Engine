@@ -119,10 +119,10 @@ public class SetUnitBurstCommand implements Command {
                 CampaignMain.cm.toUser("AM:" + mWeapon.getName() + " cannot be set to rapid fire!", Username, true);
                 return;
             }
-            if (mWeapon.isRapidfire() == selection) {
+            if (mWeapon.isRapidFire() == selection) {
                 return;
             }
-            mWeapon.setRapidfire(selection);
+            mWeapon.setRapidFire(selection);
         //} catch (Exception ex) {
 //            CampaignMain.cm.toUser("AM:SetBurstAmmo command failed. something else is wrong, you asked to set burst for" + unit.getId() + "|" + weaponLocation + "|" + weaponSlot + "|" + selection, Username, true);
         //    return;

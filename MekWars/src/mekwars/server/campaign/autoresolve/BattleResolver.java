@@ -1,6 +1,5 @@
 package mekwars.server.campaign.autoresolve;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Vector;
@@ -19,7 +18,7 @@ import megamek.common.Report;
 import megamek.common.ToHitData;
 import megamek.common.util.BoardUtilities;
 import megamek.common.weapons.Weapon;
-import megamek.server.Server;
+import megamek.server.totalWarfare.TWGameManager;
 import mekwars.server.campaign.CampaignMain;
 import mekwars.server.campaign.SArmy;
 import mekwars.server.campaign.SPlayer;
@@ -29,17 +28,12 @@ import mekwars.server.campaign.operations.ShortOperation;
 
 public class BattleResolver {
 	
-	private Server server;
+	private final TWGameManager gameManager = new TWGameManager();
 	
 	private static BattleResolver instance;
 	
 	private BattleResolver(){
-		try {
-			server = new Server("", 50000);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		// Damage is resolved through a game manager only; no network server is needed.
 	}
 	
 	public static BattleResolver getInstance(){
@@ -260,20 +254,21 @@ public class BattleResolver {
 		g.setBoard(BoardUtilities.generateRandom(mapsettings));
 		ent.setPosition(new Coords(0,0));
 		
-		g.addEntity(1, ent);
+		ent.setId(1);
+		g.addEntity(ent);
 		
-		server.setGame(g);
+		gameManager.setGame(g);
 		
 		
 		//Determine location
 		HitData hd = ent.rollHitLocation(ToHitData.HIT_NORMAL, ToHitData.SIDE_FRONT);
 		
 		//Do damage
-		Vector<Report> report = server.damageEntity(ent, hd, damage);
+		Vector<Report> report = gameManager.damageEntity(ent, hd, damage);
 		
 		//Prepare Output
 		for (Report r: report){
-			String text = r.getText();
+			String text = r.text();
 			bf.getBattleReport().addFireEvent(unit, text);
 		}
 	}

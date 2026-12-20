@@ -34,6 +34,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.client.ui.util.ViewFormatting;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -267,7 +268,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
     private void filterMechs() {
 
         Vector<MekSummary> vMechs = new Vector<MekSummary>(1, 1);
-        MekSummary[] mechs = MekSummaryCache.getInstance().getAllMechs();
+        MekSummary[] mechs = MekSummaryCache.getInstance().getAllMeks();
 
         // break out if there are no units to filter
         if (mechs == null) {
@@ -435,7 +436,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
         if (entity == null) {
             try {
                 // MechSummary ms =
-                // MechSummaryCache.getInstance().getMech("Error OMG-UR-FD");
+                // MechSummaryCache.getInstance().getMek("Error OMG-UR-FD");
                 currEntity = UnitUtils.createOMG();// new
                 // MechFileParser(ms.getSourceFile(),
                 // ms.getEntryName()).getEntity();
@@ -447,7 +448,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
 
         EntityReadout mechView = null;
         try {
-            mechView = new EntityReadout(currEntity, true);
+            mechView = EntityReadout.createReadout(currEntity, true);
         } catch (Exception e) {
             // error unit didn't load right. this is bad news.
             populateTextFields = false;
@@ -456,8 +457,8 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
         mechViewLeft.setEditable(false);
         mechViewRight.setEditable(false);
         if (populateTextFields && (mechView != null)) {
-            mechViewLeft.setText(mechView.getMechReadoutBasic());
-            mechViewRight.setText(mechView.getMechReadoutLoadout());
+            mechViewLeft.setText(mechView.getBasicSection(ViewFormatting.HTML));
+            mechViewRight.setText(mechView.getLoadoutSection(ViewFormatting.HTML));
         } else {
             mechViewLeft.setText("No unit selected");
             mechViewRight.setText("No unit selected");

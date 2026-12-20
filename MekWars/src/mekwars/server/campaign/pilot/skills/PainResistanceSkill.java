@@ -76,7 +76,7 @@ public class PainResistanceSkill extends SPilotSkill {
         boolean b = false;
         if (unit instanceof Mek) { //BK - this section of code is tested! ty STK9A
         	Mek m = (Mek)unit; 
-        	b = m.hasCASEIIAnywhere(); 
+        	b = m.hasCASEII(); 
         }
         if(unit.hasCase() || b) {
         	return (int) (2 * unit.calculateBattleValue(false, true) *  PainResistanceBVBaseMod/100);
@@ -93,7 +93,7 @@ public class PainResistanceSkill extends SPilotSkill {
         boolean b = false;
         if (unit instanceof Mek) { 
         	Mek m = (Mek)unit; 
-        	b = m.hasCASEIIAnywhere(); 
+        	b = m.hasCASEII(); 
         }
         if(unit.hasCase() || b) {
         	return (int) (2 * unit.calculateBattleValue(false, true) *  PainResistanceBVBaseMod/100);

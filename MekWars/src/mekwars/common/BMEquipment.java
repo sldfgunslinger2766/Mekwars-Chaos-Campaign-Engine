@@ -150,7 +150,7 @@ public class BMEquipment {
         } else {
             if ((eq.getTechLevel(year) == TechConstants.T_CLAN_ADVANCED) || (eq.getTechLevel(year) == TechConstants.T_CLAN_EXPERIMENTAL) || (eq.getTechLevel(year) == TechConstants.T_CLAN_TW) || (eq.getTechLevel(year) == TechConstants.T_CLAN_UNOFFICIAL)) {
                 tech = "Clan";
-            } else if ((eq.getTechLevel(year) == TechConstants.T_ALL) || (eq.getTechLevel(year) < TechConstants.T_INTRO_BOXSET)) {
+            } else if ((eq.getTechLevel(year) == TechConstants.T_ALL) || (eq.getTechLevel(year) < TechConstants.T_INTRO_BOX_SET)) {
                 tech = "All";
             } else {
                 tech = "IS";

@@ -110,7 +110,7 @@ public class CamoSelectionDialog extends JDialog implements ListSelectionListene
                 newEntity = toShow.getEntity();
             } else {
                 // MechSummary ms =
-                // MechSummaryCache.getInstance().getMech("Error OMG-UR-FD");
+                // MechSummaryCache.getInstance().getMek("Error OMG-UR-FD");
                 oldEntity = UnitUtils.createOMG();// new
                 // MechFileParser(ms.getSourceFile(),
                 // ms.getEntryName()).getEntity();

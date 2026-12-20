@@ -1,5 +1,8 @@
 package mekwars.common.campaign.clientutils;
 
+import megamek.common.units.IBuilding;
+import megamek.common.event.PostGameResolution;
+import megamek.common.enums.GamePhase;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -20,7 +23,6 @@ import mekwars.common.campaign.clientutils.protocol.commands.IProtCommand;
 import mekwars.common.util.MWLogger;
 import megamek.common.units.Building;
 import megamek.common.game.IGame;
-import megamek.common.game.IGame.Phase;
 import megamek.common.event.board.GameBoardChangeEvent;
 import megamek.common.event.board.GameBoardNewEvent;
 import megamek.common.event.GameCFREvent;
@@ -72,7 +74,7 @@ public abstract class GameHost implements GameListener, IGameHost {
     protected int savedGamesMaxDays = 30; // max number of days a save game can be before
     // its deleted.
     
-    protected Phase currentPhase = IGame.Phase.PHASE_DEPLOYMENT;
+    protected GamePhase currentPhase = GamePhase.DEPLOYMENT;
     protected int turn = 0;
     
 	@Override
@@ -229,7 +231,7 @@ public abstract class GameHost implements GameListener, IGameHost {
 
 	protected abstract void sendServerGameUpdate();
 
-	public void gameVictory(GameVictoryEvent e) {
+	public void gameVictory(PostGameResolution e) {
         sendGameReport();
         MWLogger.infoLog("GAME END");	
 	}
@@ -251,7 +253,7 @@ public abstract class GameHost implements GameListener, IGameHost {
     protected abstract IClientUser getUser(String name);
     
     public int getBuildingsLeft() {
-        Enumeration<Building> buildings = myServer.getGame().getBoard()
+        Enumeration<IBuilding> buildings = myServer.getGame().getBoard()
                 .getBuildings();
         int buildingCount = 0;
         while (buildings.hasMoreElements()) {

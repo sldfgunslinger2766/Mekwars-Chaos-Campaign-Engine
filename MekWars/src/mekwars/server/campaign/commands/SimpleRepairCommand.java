@@ -176,7 +176,7 @@ public class SimpleRepairCommand implements Command {
                 totalTime += calculateTime(unit,location,UnitUtils.LOC_INTERNAL_ARMOR,techType,baseRoll,true,house);
             }
             
-            for ( int slot = 0; slot < unit.getNumberOfCriticals(location); slot++ ){
+            for ( int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++ ){
                 CriticalSlot cs = unit.getCritical(location,slot);
                 if ( cs == null )
                     continue;

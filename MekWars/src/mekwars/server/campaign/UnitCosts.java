@@ -99,7 +99,7 @@ public class UnitCosts {
 
         if (new File("./data/mechfiles").exists()) {
             try {
-                MekSummary[] units = MekSummaryCache.getInstance().getAllMechs();
+                MekSummary[] units = MekSummaryCache.getInstance().getAllMeks();
                 for (MekSummary unit : units) {
                     Entity ent = new MekFileParser(unit.getSourceFile(), unit.getEntryName()).getEntity();
                     double cost = unit.getCost();

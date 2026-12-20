@@ -1,6 +1,5 @@
 package mekwars.client.gui;
 
-import mekwars.client.FakePlayer;
 import mekwars.client.MWClient;
 import megamek.client.ui.clientGUI.ClientGUI;
 import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
@@ -35,11 +34,11 @@ public class MWUnitDisplay extends UnitDisplayPanel {
 	public void displayEntity(Entity theEntity) {
         if(theEntity.getGame() == null) {
         	if(client.getGame().getNoOfPlayers() == 0) {
-        		Player p = new FakePlayer(client.getUsername(), client.getUser(client.getUsername()).getName());
+        		Player p = new Player(0, client.getUsername());
         		p.setTeam(0);
         		theEntity.setOwner(p);
         	}
-        	theEntity.setGame(client.getGame());
+        	theEntity.setGame((megamek.common.game.Game) client.getGame());
         }
 
         

@@ -829,7 +829,7 @@ public class CHSPanel extends JPanel {
         JFrame InfoWindow = new JFrame();
         UnitDisplayPanel unitDetailInfo = new MWUnitDisplay(null, mwclient);
         unitEntity.loadAllWeapons();
-        unitEntity.setCrew(new megamek.common.units.Crew(CrewType.SINGLE, "", 1, gunnery, gunnery, gunnery, piloting, RandomGenderGenerator.generate(), null));
+        unitEntity.setCrew(new megamek.common.units.Crew(CrewType.SINGLE, "", 1, gunnery, gunnery, gunnery, false, false, piloting, false, RandomGenderGenerator.generate(), false, null));
         if (battleDamage.trim().length() > 1) {
             UnitUtils.applyBattleDamage(unitEntity, battleDamage, false);
         }

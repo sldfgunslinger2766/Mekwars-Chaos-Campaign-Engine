@@ -34,6 +34,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.client.ui.util.ViewFormatting;
 import java.awt.BorderLayout;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -437,7 +438,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
         int nUnitType = chUnitType.getSelectedIndex();
         int nClass = chWeightClass.getSelectedIndex();
 
-        MekSummary[] mechs = MekSummaryCache.getInstance().getAllMechs();
+        MekSummary[] mechs = MekSummaryCache.getInstance().getAllMeks();
 
         // break out if there are no units to filter
         if (mechs == null) {
@@ -461,7 +462,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
                 /*
                  * Technology Level
                  */
-                ((nType == TechConstants.T_ALL) || (nType == mechs[x].getType()) || ((nType == TechConstants.T_IS_TW_ALL) && ((mechs[x].getType() <= TechConstants.T_IS_TW_NON_BOX) || (mechs[x].getType() == TechConstants.T_INTRO_BOXSET))) || ((nType == TechConstants.T_TW_ALL) && ((mechs[x].getType() <= TechConstants.T_IS_TW_NON_BOX) || (mechs[x].getType() <= TechConstants.T_INTRO_BOXSET) || (mechs[x].getType() <= TechConstants.T_CLAN_TW)))) &&
+                ((nType == TechConstants.T_ALL) || (nType == mechs[x].getType()) || ((nType == TechConstants.T_IS_TW_ALL) && ((mechs[x].getType() <= TechConstants.T_IS_TW_NON_BOX) || (mechs[x].getType() == TechConstants.T_INTRO_BOX_SET))) || ((nType == TechConstants.T_TW_ALL) && ((mechs[x].getType() <= TechConstants.T_IS_TW_NON_BOX) || (mechs[x].getType() <= TechConstants.T_INTRO_BOX_SET) || (mechs[x].getType() <= TechConstants.T_CLAN_TW)))) &&
                 /*
                  * Unit Type (Mek, Infantry, etc.)
                  */
@@ -977,7 +978,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
         if (entity == null) {
             try {
                 // MechSummary ms =
-                // MechSummaryCache.getInstance().getMech("Error OMG-UR-FD");
+                // MechSummaryCache.getInstance().getMek("Error OMG-UR-FD");
                 currEntity = UnitUtils.createOMG();// new
                 // MechFileParser(ms.getSourceFile(),
                 // ms.getEntryName()).getEntity();
@@ -989,7 +990,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
 
         EntityReadout mechView = null;
         try {
-            mechView = new EntityReadout(currEntity, true);
+            mechView = EntityReadout.createReadout(currEntity, true);
         } catch (Exception e) {
             // error unit didn't load right. this is bad news.
             populateTextFields = false;
@@ -998,8 +999,8 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
         mechViewLeft.setEditable(false);
         mechViewRight.setEditable(false);
         if (populateTextFields && (mechView != null)) {
-            mechViewLeft.setText(mechView.getMechReadoutBasic());
-            mechViewRight.setText(mechView.getMechReadoutLoadout());
+            mechViewLeft.setText(mechView.getBasicSection(ViewFormatting.HTML));
+            mechViewRight.setText(mechView.getLoadoutSection(ViewFormatting.HTML));
             if ((currEntity.getFluff() != null) && viewFluff) {
                 unitFluff.setEditable(false);
                 //unitFluff.setLineWrap(true);

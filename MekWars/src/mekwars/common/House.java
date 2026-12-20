@@ -584,7 +584,7 @@ public class House {
     }
 
     public void setTechLevel(int level) {
-        if (level < TechConstants.T_INTRO_BOXSET)
+        if (level < TechConstants.T_INTRO_BOX_SET)
             this.techLevel = TechConstants.T_ALL;
         else
             this.techLevel = level;

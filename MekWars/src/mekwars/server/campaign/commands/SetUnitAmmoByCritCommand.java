@@ -16,6 +16,8 @@
 
 package mekwars.server.campaign.commands;
 
+import megamek.common.equipment.AmmoMounted;
+import mekwars.common.util.MountedUtil;
 import mekwars.common.util.MunitionsMapper;
 import java.util.StringTokenizer;
 
@@ -95,7 +97,7 @@ public class SetUnitAmmoByCritCommand implements Command {
                 p.updatePartsCache(currAmmo.getInternalName(), mWeapon.getUsableShotsLeft());
             }
 
-            mWeapon.changeAmmoType(at);
+            ((AmmoMounted) mWeapon).changeAmmoType(at);
             mWeapon.setShotsLeft(0);
 
             unit.setEntity(en);
@@ -131,7 +133,7 @@ public class SetUnitAmmoByCritCommand implements Command {
                 refillShots = getWeaponRefillShots(unit, mWeapon);
             }
             
-            if (mWeapon.byShot()) {
+            if (MountedUtil.isByShot(mWeapon)) {
             	refillShots = mWeapon.getOriginalShots();
             }
 
@@ -191,7 +193,7 @@ public class SetUnitAmmoByCritCommand implements Command {
                 }
                 p.updatePartsCache(currAmmo.getInternalName(), mWeapon.getUsableShotsLeft());
                 p.updatePartsCache(at.getInternalName(), -newAmmoAmount);
-                mWeapon.changeAmmoType(at);
+                ((AmmoMounted) mWeapon).changeAmmoType(at);
                 mWeapon.setShotsLeft(newAmmoAmount);
                 unit.setEntity(en);
                 p.checkAndUpdateArmies(unit);
@@ -220,7 +222,7 @@ public class SetUnitAmmoByCritCommand implements Command {
             p.addMoney(-cost);
         }// end else(check for confirmation)
 
-        mWeapon.changeAmmoType(at);
+        ((AmmoMounted) mWeapon).changeAmmoType(at);
         unit.setEntity(en);
         p.checkAndUpdateArmies(unit);
         CampaignMain.cm.toUser("PL|UU|" + unit.getId() + "|" + unit.toString(true), Username, false);

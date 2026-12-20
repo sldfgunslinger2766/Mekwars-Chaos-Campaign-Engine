@@ -176,7 +176,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
     }
 
     private void loadWeaponPanel(int year) {
-        loadWeaponPanelType(TechConstants.T_INTRO_BOXSET, year);
+        loadWeaponPanelType(TechConstants.T_INTRO_BOX_SET, year);
         loadWeaponPanelType(TechConstants.T_IS_TW_NON_BOX, year);
         loadWeaponPanelType(TechConstants.T_IS_ADVANCED, year);
         loadWeaponPanelType(TechConstants.T_IS_EXPERIMENTAL, year);
@@ -188,7 +188,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
     }
 
     private void loadAmmoPanel(int year) {
-        loadAmmoPanelType(TechConstants.T_INTRO_BOXSET, year);
+        loadAmmoPanelType(TechConstants.T_INTRO_BOX_SET, year);
         loadAmmoPanelType(TechConstants.T_IS_TW_NON_BOX, year);
         loadAmmoPanelType(TechConstants.T_IS_ADVANCED, year);
         loadAmmoPanelType(TechConstants.T_IS_EXPERIMENTAL, year);
@@ -200,7 +200,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
     }
 
     private void loadAmmoCostPanel(int year) {
-        loadAmmoCostPanelType(TechConstants.T_INTRO_BOXSET, year);
+        loadAmmoCostPanelType(TechConstants.T_INTRO_BOX_SET, year);
         loadAmmoCostPanelType(TechConstants.T_IS_TW_NON_BOX, year);
         loadAmmoCostPanelType(TechConstants.T_IS_ADVANCED, year);
         loadAmmoCostPanelType(TechConstants.T_IS_EXPERIMENTAL, year);
@@ -233,7 +233,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
         panel.add(new JLabel("Min. Parts"));
         panel.add(new JLabel("Max. Parts"));
 
-        String tabPrefix = TechConstants.T_NAMES[tech] + "-";
+        String tabPrefix = TechConstants.getLevelName(tech) + "-";
 
         while (list.hasMoreElements()) {
             EquipmentType eq = list.nextElement();
@@ -339,7 +339,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
         panel.add(new JLabel("Component"));
         panel.add(new JLabel("Cost"));
 
-        String tabPrefix = TechConstants.T_NAMES[tech] + "-";
+        String tabPrefix = TechConstants.getLevelName(tech) + "-";
 
         while (list.hasMoreElements()) {
             EquipmentType eq = list.nextElement();
@@ -425,7 +425,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
         panel.add(new JLabel("Min. Parts"));
         panel.add(new JLabel("Max. Parts"));
 
-        String tabPrefix = TechConstants.T_NAMES[tech] + "-";
+        String tabPrefix = TechConstants.getLevelName(tech) + "-";
 
         while (list.hasMoreElements()) {
             EquipmentType eq = list.nextElement();
@@ -532,7 +532,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
         panel.add(new JLabel("Min. Parts"));
         panel.add(new JLabel("Max. Parts"));
 
-        String tabPrefix = TechConstants.T_NAMES[tech] + "-";
+        String tabPrefix = TechConstants.getLevelName(tech) + "-";
 
         if (tech == TechConstants.T_ALL) {
             String name = Mek.systemNames[Mek.SYSTEM_LIFE_SUPPORT];
@@ -867,7 +867,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
     }
 
     private void loadMiscPanel(int year) {
-        loadMiscPanelType(TechConstants.T_INTRO_BOXSET, year);
+        loadMiscPanelType(TechConstants.T_INTRO_BOX_SET, year);
         loadMiscPanelType(TechConstants.T_IS_TW_NON_BOX, year);
         loadMiscPanelType(TechConstants.T_IS_ADVANCED, year);
         loadMiscPanelType(TechConstants.T_IS_EXPERIMENTAL, year);

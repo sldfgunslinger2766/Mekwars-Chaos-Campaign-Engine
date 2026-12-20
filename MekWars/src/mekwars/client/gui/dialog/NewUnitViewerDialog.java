@@ -1,5 +1,6 @@
 package mekwars.client.gui.dialog;
 
+import megamek.client.ui.dialogs.abstractDialogs.BVDisplayDialog;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
@@ -440,14 +441,14 @@ import megamek.common.loaders.EntityLoadingException;
 	                                || (nType == mech.getType())
 	                                || ((nType == TechConstants.T_IS_TW_ALL)
 	                                    && ((mech.getType() <= TechConstants.T_IS_TW_NON_BOX)
-	                                     || (mech.getType() == TechConstants.T_INTRO_BOXSET)))
+	                                     || (mech.getType() == TechConstants.T_INTRO_BOX_SET)))
 	                                || ((nType == TechConstants.T_TW_ALL)
 	                                    && ((mech.getType() <= TechConstants.T_IS_TW_NON_BOX)
-	                                     || (mech.getType() <= TechConstants.T_INTRO_BOXSET)
+	                                     || (mech.getType() <= TechConstants.T_INTRO_BOX_SET)
 	                                     || (mech.getType() <= TechConstants.T_CLAN_TW)))
 	                                || ((nType == TechConstants.T_ALL_IS)
 	                                    && ((mech.getType() <= TechConstants.T_IS_TW_NON_BOX)
-	                                     || (mech.getType() == TechConstants.T_INTRO_BOXSET)
+	                                     || (mech.getType() == TechConstants.T_INTRO_BOX_SET)
 	                                     || (mech.getType() == TechConstants.T_IS_ADVANCED)
 	                                     || (mech.getType() == TechConstants.T_IS_EXPERIMENTAL)
 	                                     || (mech.getType() == TechConstants.T_IS_UNOFFICIAL)))
@@ -488,14 +489,14 @@ import megamek.common.loaders.EntityLoadingException;
 
 	        EntityReadout mechView = null;
 	        try {
-	            mechView = new EntityReadout(selectedUnit, false);
+	            mechView = EntityReadout.createReadout(selectedUnit, false);
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	            // error unit didn't load right. this is bad news.
 	            populateTextFields = false;
 	        }
 	        if (populateTextFields && (mechView != null)) {
-	            panelMekView.setMech(selectedUnit, mechView);
+	            panelMekView.showEntity(selectedUnit, mechView);
 	        } else {
 	            panelMekView.reset();
 	        }
@@ -543,7 +544,7 @@ import megamek.common.loaders.EntityLoadingException;
 	         // This prevents the UI from freezing, and allows the
 	         // "Please wait..." dialog to behave properly on various Java VMs.
 	         MekSummaryCache mscInstance = MekSummaryCache.getInstance();
-	         mechs = mscInstance.getAllMechs();
+	         mechs = mscInstance.getAllMeks();
 
 	         // break out if there are no units to filter
 	         if (mechs == null) {
@@ -592,7 +593,7 @@ import megamek.common.loaders.EntityLoadingException;
 	             comboWeight.setSelectedIndex(selectedUnitWeight);
 	             comboType.setSelectedIndex(selectedUnitRulesLevel);
 	         }
-	         asd.clearValues();
+	         asd.clearSearches();
 	         searchFilter=null;
 	         btnResetSearch.setEnabled(false);
 
@@ -742,28 +743,18 @@ import megamek.common.loaders.EntityLoadingException;
 	        } else if (ev.getSource().equals(btnClose)) {
 	            setVisible(false);
 	        } else if (ev.getSource().equals(btnShowBV)) {
-	            JEditorPane tEditorPane = new JEditorPane();
-	            tEditorPane.setContentType("text/html");
-	            tEditorPane.setEditable(false);
 	            Entity e = getSelectedEntity();
 	            if (null == e) {
 	                return;
 	            }
-	            e.calculateBattleValue();
-	            tEditorPane.setText(e.getBVText());
-	            tEditorPane.setCaretPosition(0);
-	            JScrollPane tScroll = new JScrollPane(tEditorPane,
-	                    ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
-	                    ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-	            Dimension size = new Dimension(550, 300);
-	            tScroll.setPreferredSize(size);
-	            JOptionPane.showMessageDialog(null, tScroll, "BV", JOptionPane.INFORMATION_MESSAGE, null);
+	            new BVDisplayDialog((getOwner() instanceof JFrame frame) ? frame : null, true, e).setVisible(true);
 	        } else if(ev.getSource().equals(btnAdvSearch)) {
-	            searchFilter = asd.showDialog();
+	            asd.setVisible(true);
+	            searchFilter = asd.getTWAdvancedSearch().getMekSearchFilter();
 	            btnResetSearch.setEnabled((searchFilter != null) && !searchFilter.isDisabled);
 	            filterUnits();
 	        } else if(ev.getSource().equals(btnResetSearch)) {
-	            asd.clearValues();
+	            asd.clearSearches();
 	            searchFilter=null;
 	            btnResetSearch.setEnabled(false);
 	            filterUnits();

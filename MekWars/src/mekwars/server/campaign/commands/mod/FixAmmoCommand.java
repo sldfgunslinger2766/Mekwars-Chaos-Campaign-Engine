@@ -16,6 +16,8 @@
 
 package mekwars.server.campaign.commands.mod;
 
+import megamek.common.equipment.AmmoMounted;
+import java.util.List;
 import java.util.ArrayList;
 import java.util.StringTokenizer;
 
@@ -96,8 +98,8 @@ public class FixAmmoCommand implements Command {
 		
 		baseLine = SUnit.loadMech(unit.getUnitFilename());
 		
-		ArrayList<Mounted> baseLineAmmo = baseLine.getAmmo();
-		ArrayList<Mounted> currentAmmo = en.getAmmo();
+		List<AmmoMounted> baseLineAmmo = baseLine.getAmmo();
+		List<AmmoMounted> currentAmmo = en.getAmmo();
 		
 		if ( baseLineAmmo.size() < 1)
 			unit.getEntity().getAmmo().clear();

@@ -3298,7 +3298,7 @@ public class CHQPanel extends JPanel {
                     	C3Text.append("Weight: "+cm.getEntity().getWeight()+" Tons ("+ cm.getEntity().getWeightClassName() +")<br>");
                     	C3Text.append("Armor: "+cm.getEntity().getArmorWeight()+" Tons ("+ cm.getEntity().getTotalArmor() + " Pts)<br>");
                     	int walk = cm.getEntity().getWalkMP();
-                    	int run = cm.getEntity().getRunMPwithoutMASC();
+                    	int run = cm.getEntity().getRunMPWithoutMASC();
                     	int jump = cm.getEntity().getJumpMP();
                     	int masc = cm.getEntity().getRunMP();
                     	C3Text.append("Movement: "+walk+"/"+run); 

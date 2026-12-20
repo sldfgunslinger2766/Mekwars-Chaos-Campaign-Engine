@@ -178,7 +178,7 @@ public class UnitComponents{
             IS += Math.max(0, mainUnit.getInternal(location) );
             armor += Math.max(0,mainUnit.getArmor(location));
             rear += Math.max(0, mainUnit.getArmor(location,true));
-            for ( int slot = 0; slot < mainUnit.getNumberOfCriticals(location); slot++ ) {
+            for ( int slot = 0; slot < mainUnit.getNumberOfCriticalSlots(location); slot++ ) {
                 CriticalSlot crit = mainUnit.getCritical(location, slot);
                 if ( (crit == null) || crit.isDamaged()) {
                     continue;
@@ -227,7 +227,7 @@ public class UnitComponents{
             IS += Math.max(0, repodUnit.getInternal(location) );
             armor += Math.max(0,repodUnit.getArmor(location));
             rear += Math.max(0, repodUnit.getArmor(location,true));
-            for ( int slot = 0; slot < repodUnit.getNumberOfCriticals(location); slot++ ) {
+            for ( int slot = 0; slot < repodUnit.getNumberOfCriticalSlots(location); slot++ ) {
                 CriticalSlot crit = repodUnit.getCritical(location, slot);
                 if ( crit == null ) {
                     continue;
@@ -328,7 +328,7 @@ public class UnitComponents{
             IS += Math.max(0, mainUnit.getInternal(location) );
             armor += Math.max(0,mainUnit.getArmor(location));
             rear += Math.max(0, mainUnit.getArmor(location,true));
-            for ( int slot = 0; slot < mainUnit.getNumberOfCriticals(location); slot++ ) {
+            for ( int slot = 0; slot < mainUnit.getNumberOfCriticalSlots(location); slot++ ) {
                 CriticalSlot crit = mainUnit.getCritical(location, slot);
                 if ( (crit == null) || crit.isDamaged()) {
                     continue;
@@ -362,7 +362,7 @@ public class UnitComponents{
             IS += Math.max(0, repodUnit.getInternal(location) );
             armor += Math.max(0,repodUnit.getArmor(location));
             rear += Math.max(0, repodUnit.getArmor(location,true));
-            for ( int slot = 0; slot < repodUnit.getNumberOfCriticals(location); slot++ ) {
+            for ( int slot = 0; slot < repodUnit.getNumberOfCriticalSlots(location); slot++ ) {
                 CriticalSlot crit = repodUnit.getCritical(location, slot);
                 if ( crit == null ) {
                     continue;

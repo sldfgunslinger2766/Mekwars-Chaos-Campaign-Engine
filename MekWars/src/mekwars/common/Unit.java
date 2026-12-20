@@ -573,7 +573,7 @@ public class Unit {
     }
 
     public AmmoType getEntityAmmo(int weaponType, String ammoName){
-        Vector<AmmoType> v_Ammo = AmmoType.getMunitionsFor(weaponType);
+        Vector<AmmoType> v_Ammo = AmmoType.getMunitionsFor(AmmoType.AmmoTypeEnum.fromIndex(weaponType));
         AmmoType at = null;
         for ( int count = 0; count < v_Ammo.size();count++){
             at = v_Ammo.elementAt(count);

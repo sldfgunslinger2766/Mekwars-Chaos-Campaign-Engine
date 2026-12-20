@@ -11,6 +11,7 @@
 
 package mekwars.server.campaign;
 
+import megamek.SuiteConstants;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -27,6 +28,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.Enumeration;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Hashtable;
 import java.util.Properties;
 import java.util.Random;
@@ -328,7 +330,7 @@ public final class CampaignMain implements Serializable {
         }
 
         if (!getConfig("AllowedMegaMekVersion").equals("-1")) {
-            getConfig().setProperty("AllowedMegaMekVersion", MegaMek.VERSION);
+            getConfig().setProperty("AllowedMegaMekVersion", SuiteConstants.VERSION.toString());
         }
 
         dso.createConfig(); // save the cofig file so any missed defaults are
@@ -2911,7 +2913,7 @@ public final class CampaignMain implements Serializable {
         return gamesCompleted;
     }
 
-    public int getMachineGunCount(ArrayList<Mounted> weaponList) {
+    public int getMachineGunCount(List<? extends Mounted<?>> weaponList) {
         int count = 0;
 
         for (Mounted weapons : weaponList) {
@@ -3350,7 +3352,7 @@ public final class CampaignMain implements Serializable {
         }
 
         for (int location = 0; location < unit.locations(); location++) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -3395,7 +3397,7 @@ public final class CampaignMain implements Serializable {
         }
 
         for (int location = 0; location < unit.locations(); location++) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -3445,7 +3447,7 @@ public final class CampaignMain implements Serializable {
         }
 
         for (int location = 0; location < unit.locations(); location++) {
-            for (int slot = 0; slot < unit.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < unit.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot cs = unit.getCritical(location, slot);
                 if (cs == null) {
                     continue;
@@ -3498,7 +3500,7 @@ public final class CampaignMain implements Serializable {
         }
 
         for (int x = UnitUtils.LOC_CT; x <= UnitUtils.LOC_LT; x++) {
-            for (int y = 0; y < unit.getNumberOfCriticals(x); y++) {
+            for (int y = 0; y < unit.getNumberOfCriticalSlots(x); y++) {
                 cs = unit.getCritical(x, y);
 
                 if (cs == null) {

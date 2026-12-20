@@ -27,6 +27,7 @@
 
 package mekwars.client.gui.dialog;
 
+import megamek.common.loaders.MULParser;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -626,7 +627,7 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
                                 File entityFile = new File("data/armies/" + Filename);
 
                                 try {
-                                    loadedUnits = EntityListFile.loadFrom(entityFile);
+                                    loadedUnits = new MULParser(entityFile, null).getEntities();
                                     loadedUnits.trimToSize();
                                     frequency /= loadedUnits.size();
                                 } catch (Exception ex) {
@@ -1200,7 +1201,7 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
                 modfn = modfn.substring(0, modfn.length() - 4);
 
                 // get the unit from the summary cache
-                MekSummary ms = MekSummaryCache.getInstance().getMech(modfn);
+                MekSummary ms = MekSummaryCache.getInstance().getMek(modfn);
                 unitEntity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
 
             } catch (Exception e) {

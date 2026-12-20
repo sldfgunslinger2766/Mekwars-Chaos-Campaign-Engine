@@ -150,7 +150,7 @@ public class AdminGetUnitComponentsCommand implements Command {
             IS += Math.max(0, ent.getInternal(location));
             armor += Math.max(0, ent.getArmor(location));
             rear += Math.max(0, ent.getArmor(location, true));
-            for (int slot = 0; slot < ent.getNumberOfCriticals(location); slot++) {
+            for (int slot = 0; slot < ent.getNumberOfCriticalSlots(location); slot++) {
                 CriticalSlot crit = ent.getCritical(location, slot);
                 if (crit == null) {
                     continue;

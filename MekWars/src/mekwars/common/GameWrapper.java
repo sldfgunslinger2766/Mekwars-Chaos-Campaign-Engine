@@ -7,15 +7,15 @@ import java.util.List;
 
 import mekwars.common.util.MWLogger;
 import megamek.common.units.Entity;
-import megamek.common.game.IGame;
+import megamek.common.game.Game;
 import megamek.common.Player;
 
 
 public class GameWrapper implements GameInterface {
 	
-	private final IGame game;
+	private final Game game;
 	
-	public GameWrapper(IGame game) {
+	public GameWrapper(Game game) {
 		this.game = game;
 	}
 
@@ -28,7 +28,7 @@ public class GameWrapper implements GameInterface {
 	}
 
 	public Iterator<Entity> getEntities() {
-		return game.getEntities();
+		return game.getEntitiesVector().iterator();
 	}
 
 	public Enumeration<Entity> getRetreatedEntities() {
@@ -40,7 +40,7 @@ public class GameWrapper implements GameInterface {
 		
 		//TODO: Winners sometimes coming up empty. Let's see why
 		
-		Enumeration<Player> en = game.getPlayers();
+		Enumeration<Player> en = java.util.Collections.enumeration(game.getPlayersList());
 		
 		MWLogger.errLog("  :: game.getPlayers(): " + en.toString());
 		MWLogger.errLog("  :: VictoryTeam: " + game.getVictoryTeam());

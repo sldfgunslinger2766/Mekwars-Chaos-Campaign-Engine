@@ -176,7 +176,7 @@ public class TablePanel extends JPanel implements ActionListener {
 			String fileName = cellContents.trim();
 			fileName = fileName.substring(0, fileName.length() - 4);
 			
-			MekSummary ms = MekSummaryCache.getInstance().getMech(fileName);
+			MekSummary ms = MekSummaryCache.getInstance().getMek(fileName);
 			try {
 				entity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
 				

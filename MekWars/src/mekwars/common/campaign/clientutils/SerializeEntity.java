@@ -109,13 +109,13 @@ public class SerializeEntity{
 			
 			if (e instanceof Mek ) {
 				result.append(e.getCrew().isUnconscious() + "*");
-				result.append(e.getInternal(Mek.LOC_CT) + "*");
+				result.append(e.getInternal(Mek.LOC_CENTER_TORSO) + "*");
 				result.append(e.getInternal(Mek.LOC_HEAD) + "*");
-				result.append(e.getInternal(Mek.LOC_LLEG) + "*");
-				result.append(e.getInternal(Mek.LOC_RLEG) + "*");
-				result.append(e.getInternal(Mek.LOC_LARM) + "*");
-				result.append(e.getInternal(Mek.LOC_RARM) + "*");
-				result.append(e.getBadCriticals(CriticalSlot.TYPE_SYSTEM, Mek.SYSTEM_GYRO, Mek.LOC_CT) + "*");
+				result.append(e.getInternal(Mek.LOC_LEFT_LEG) + "*");
+				result.append(e.getInternal(Mek.LOC_RIGHT_LEG) + "*");
+				result.append(e.getInternal(Mek.LOC_LEFT_ARM) + "*");
+				result.append(e.getInternal(Mek.LOC_RIGHT_ARM) + "*");
+				result.append(e.getBadCriticalSlots(CriticalSlot.TYPE_SYSTEM, Mek.SYSTEM_GYRO, Mek.LOC_CENTER_TORSO) + "*");
 				result.append(((Mek)e).getCockpitType()+"*");
 				if ( useRepairs ){
 					result.append(UnitUtils.unitBattleDamage(e, true)+"*");
@@ -173,7 +173,7 @@ public class SerializeEntity{
 					result.append(e.getRemovalCondition() + "*");
 				
 				if (e instanceof Mek ) {
-					result.append(e.getInternal(Mek.LOC_CT) + "*");
+					result.append(e.getInternal(Mek.LOC_CENTER_TORSO) + "*");
 					result.append(e.getInternal(Mek.LOC_HEAD) + "*");
 				} else {
 					result.append("1*");
