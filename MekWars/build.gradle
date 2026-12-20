@@ -297,6 +297,8 @@ def megamekStagedData = { CopySpec spec, String root, List<String> dataExcludes 
         // User settings that MegaMek creates at runtime.
         exclude 'clientsettings.xml', 'gameoptions.xml', '*.preferences', 'recent-advanced-searches.json',
                 'recent_boards.yml', 'searches/*.json'
+        // MekWars ships its own log4j2.xml (MegaMek's plus logs/mekwars*.log) in client-dist/server-dist.
+        exclude 'log4j2.xml'
     }
 }
 def megamekLooseData = "${mmDir}/megamek"
