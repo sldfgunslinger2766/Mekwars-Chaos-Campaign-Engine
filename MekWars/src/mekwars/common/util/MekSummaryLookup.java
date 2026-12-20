@@ -1,7 +1,9 @@
 package mekwars.common.util;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import megamek.common.loaders.MekSummary;
 import megamek.common.loaders.MekSummaryCache;
@@ -50,7 +52,41 @@ public final class MekSummaryLookup {
                 return summary;
             }
         }
-        return null;
+        // Case differences ("Battlemaster" vs "BattleMaster") and MegaMek's Mech -> Mek renames
+        // ("Anti-Mech Foot Platoon" -> "Anti-Mek Foot Platoon").
+        Map<String, MekSummary> index = caseInsensitiveIndex(cache);
+        summary = index.get(baseName.toLowerCase(Locale.ROOT));
+        if (summary == null) {
+            summary = index.get(mekSpelling(baseName).toLowerCase(Locale.ROOT));
+        }
+        return summary;
+    }
+
+    /** MegaMek 0.50 renamed "Mech" to "Mek" in unit and equipment names. */
+    static String mekSpelling(String name) {
+        return name.replace("Mech", "Mek").replace("mech", "mek").replace("MECH", "MEK");
+    }
+
+    private static Map<String, MekSummary> index;
+    private static MekSummary[] indexedSummaries;
+
+    /** Unit names and unit-file base names, lower case; rebuilt when the cache is reloaded. */
+    private static synchronized Map<String, MekSummary> caseInsensitiveIndex(MekSummaryCache cache) {
+        MekSummary[] summaries = cache.getAllMeks();
+        if ((index == null) || (indexedSummaries != summaries)) {
+            Map<String, MekSummary> newIndex = new HashMap<>();
+            for (MekSummary summary : summaries) {
+                newIndex.putIfAbsent(summary.getName().toLowerCase(Locale.ROOT), summary);
+                String file = fileName(summary.getEntryName());
+                if (file == null) {
+                    file = summary.getSourceFile().getName();
+                }
+                newIndex.putIfAbsent(stripUnitFileExtension(file).toLowerCase(Locale.ROOT), summary);
+            }
+            index = newIndex;
+            indexedSummaries = summaries;
+        }
+        return index;
     }
 
     /**

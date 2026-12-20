@@ -21,4 +21,9 @@ class MekSummaryLookupTest {
         assertEquals("Locust LCT-1S", MekSummaryLookup.stripUnitFileExtension("Locust LCT-1S.MTF"));
         assertEquals("Elemental (Laser) [Sqd5]", MekSummaryLookup.stripUnitFileExtension("Elemental (Laser) [Sqd5]"));
     }
+
+    @Test
+    void mekSpellingFollowsMegaMekRenames() {
+        assertEquals("Anti-Mek Foot Platoon (Laser)", MekSummaryLookup.mekSpelling("Anti-Mech Foot Platoon (Laser)"));
+    }
 }
