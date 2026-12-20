@@ -20,6 +20,7 @@
  */
 package mekwars.common;
 
+import mekwars.common.util.PlanetaryConditionsMapper;
 import java.awt.Dimension;
 import java.io.File;
 import java.io.IOException;
@@ -30,7 +31,6 @@ import java.util.Vector;
 import mekwars.common.util.BinReader;
 import mekwars.common.util.BinWriter;
 import mekwars.common.util.Position;
-import megamek.common.planetaryConditions.PlanetaryConditions;
 
 /**
  * @author Helge Richter
@@ -498,7 +498,7 @@ public class Planet implements Comparable<Object>, MutableSerializable {
                 result.append("<br>");
 
                 result.append("  Atmosphere: ");
-                result.append(PlanetaryConditions.getAtmosphereDisplayableName(pe.getAdvancedTerrain().getAtmosphere()));
+                result.append(PlanetaryConditionsMapper.getAtmosphereDisplayableName(pe.getAdvancedTerrain().getAtmosphere()));
                 result.append("<br>");
                 
                 result.append("  Gravity: " + pe.getAdvancedTerrain().getGravity() + "<br>");
@@ -676,7 +676,7 @@ public class Planet implements Comparable<Object>, MutableSerializable {
                 result.append(" " + pe.getEnvironment().getName());
                 result.append(" - " + pe.getAdvancedTerrain().getName());
                 result.append("<br>Atmosphere: ");
-                result.append(PlanetaryConditions.getAtmosphereDisplayableName(pe.getAdvancedTerrain().getAtmosphere()));
+                result.append(PlanetaryConditionsMapper.getAtmosphereDisplayableName(pe.getAdvancedTerrain().getAtmosphere()));
                 result.append("<br>");
                 result.append("Gravity: " + pe.getAdvancedTerrain().getGravity());
                 result.append("<br>Average Low: " + pe.getAdvancedTerrain().getLowTemp());

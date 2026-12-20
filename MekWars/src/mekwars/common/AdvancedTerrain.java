@@ -17,13 +17,13 @@
 
 package mekwars.common;
 
+import mekwars.common.util.PlanetaryConditionsMapper;
 import java.io.IOException;
 import java.util.StringTokenizer;
 
 import mekwars.common.util.BinReader;
 import mekwars.common.util.BinWriter;
 import mekwars.common.util.TokenReader;
-import megamek.common.planetaryConditions.PlanetaryConditions;
 
 /**
  * Advanced Environment for planets.
@@ -48,7 +48,7 @@ final public class AdvancedTerrain {
     private int nightTempMod = 0;
     private int minVisibility = 100;
     private int maxVisibility = 100;
-    private int atmosphere = PlanetaryConditions.ATMO_STANDARD;
+    private int atmosphere = PlanetaryConditionsMapper.ATMO_STANDARD;
 
     private int lightRainfallChance = 0;
     private int moderateRainfallChance = 0;
@@ -77,14 +77,14 @@ final public class AdvancedTerrain {
 
     // MegaMek Planetary Conditions
     // set up the specific conditions
-    private int lightConditions = PlanetaryConditions.L_DAY;
-    private int weatherConditions = PlanetaryConditions.WE_NONE;
-    private int windStrength = PlanetaryConditions.WI_NONE;
-    private int windDirection = PlanetaryConditions.WI_NONE;
-    private int maxWindStrength = PlanetaryConditions.WI_TORNADO_F4;
+    private int lightConditions = PlanetaryConditionsMapper.L_DAY;
+    private int weatherConditions = PlanetaryConditionsMapper.WE_NONE;
+    private int windStrength = PlanetaryConditionsMapper.WI_NONE;
+    private int windDirection = PlanetaryConditionsMapper.WI_NONE;
+    private int maxWindStrength = PlanetaryConditionsMapper.WI_TORNADO_F4;
     private boolean shiftWindDirection = false;
     private boolean shiftWindStrength = false;
-    private int fog = PlanetaryConditions.FOG_NONE;
+    private int fog = PlanetaryConditionsMapper.FOG_NONE;
     private int temperature = 25;
     private boolean emi = false;
     private boolean terrainAffected = true;
@@ -586,7 +586,7 @@ final public class AdvancedTerrain {
     }
 
     public void setLightConditions(int light) {
-        lightConditions = Math.min(Math.max(0, light), PlanetaryConditions.L_SIZE - 1);
+        lightConditions = Math.min(Math.max(0, light), PlanetaryConditionsMapper.L_SIZE - 1);
     }
 
     public int getLightConditions() {
@@ -594,7 +594,7 @@ final public class AdvancedTerrain {
     }
 
     public void setWeatherConditions(int weather) {
-        weatherConditions = Math.min(Math.max(0, weather), PlanetaryConditions.WE_SIZE - 1);
+        weatherConditions = Math.min(Math.max(0, weather), PlanetaryConditionsMapper.WE_SIZE - 1);
     }
 
     public int getWeatherConditions() {
@@ -702,8 +702,8 @@ final public class AdvancedTerrain {
 
     public void setAtmosphere(int atmo) {
 
-        if (atmo < 0 || atmo > PlanetaryConditions.ATMO_VHIGH) {
-            atmo = PlanetaryConditions.ATMO_STANDARD;
+        if (atmo < 0 || atmo > PlanetaryConditionsMapper.ATMO_VHIGH) {
+            atmo = PlanetaryConditionsMapper.ATMO_STANDARD;
         }
         atmosphere = atmo;
     }
@@ -784,11 +784,11 @@ final public class AdvancedTerrain {
         results.append("</TD><TD>");
         results.append("maxWindStrength");		
         results.append("</TD></TR><TR><TD>");
-        results.append(PlanetaryConditions.getLightDisplayableName(lightConditions));
+        results.append(PlanetaryConditionsMapper.getLightDisplayableName(lightConditions));
         results.append("</TD><TD>");
-        results.append(PlanetaryConditions.getWeatherDisplayableName(weatherConditions));
+        results.append(PlanetaryConditionsMapper.getWeatherDisplayableName(weatherConditions));
         results.append("</TD><TD>");
-        results.append(PlanetaryConditions.getWindDisplayableName(windStrength));
+        results.append(PlanetaryConditionsMapper.getWindDisplayableName(windStrength));
         results.append("</TD><TD>");
         results.append(windDirection);
         results.append("</TD><TD>");
@@ -796,7 +796,7 @@ final public class AdvancedTerrain {
         results.append("</TD><TD>");
         results.append(shiftWindStrength);
         results.append("</TD><TD>");
-        results.append(PlanetaryConditions.getFogDisplayableName(fog));
+        results.append(PlanetaryConditionsMapper.getFogDisplayableName(fog));
         results.append("</TD><TD>");
         results.append(temperature);
         results.append("</TD><TD>");
@@ -804,7 +804,7 @@ final public class AdvancedTerrain {
         results.append("</TD><TD>");
         results.append(terrainAffected);
         results.append("</TD><TD>");
-        results.append(PlanetaryConditions.getWindDisplayableName(maxWindStrength));	
+        results.append(PlanetaryConditionsMapper.getWindDisplayableName(maxWindStrength));	
         results.append("</TR><table>");
         
         
@@ -815,48 +815,48 @@ final public class AdvancedTerrain {
 
 	public String WeatherForcast()
 	{
-		int worstLight = PlanetaryConditions.L_DAY;
+		int worstLight = PlanetaryConditionsMapper.L_DAY;
 		float worstLightProb = 0;
-		int likelyLight = PlanetaryConditions.L_DAY;
+		int likelyLight = PlanetaryConditionsMapper.L_DAY;
 		float lightProb = 0;
-		int worstWeather = PlanetaryConditions.WE_NONE;
+		int worstWeather = PlanetaryConditionsMapper.WE_NONE;
 		float worstWeatherProb = 0;
-		int likelyWeather = PlanetaryConditions.WE_NONE;
+		int likelyWeather = PlanetaryConditionsMapper.WE_NONE;
 		float weatherProb = 0;
-		int worstWind = PlanetaryConditions.WI_NONE;
+		int worstWind = PlanetaryConditionsMapper.WI_NONE;
 		float worstWindProb = 0;
-		int likelyWind = PlanetaryConditions.WI_NONE;
+		int likelyWind = PlanetaryConditionsMapper.WI_NONE;
 		float windProb = 0;
 		
 		StringBuilder results = new StringBuilder();
 		
 		//find the worst light conditions and the most likely conditions (other than day)
 		if(duskChance > 0) {
-			likelyLight = worstLight = PlanetaryConditions.L_DUSK;
+			likelyLight = worstLight = PlanetaryConditionsMapper.L_DUSK;
 			lightProb = worstLightProb = duskChance;
 		}
 		if(fullMoonChance > 0) {
 			if(fullMoonChance > lightProb ) {
-				likelyLight = PlanetaryConditions.L_FULL_MOON;
+				likelyLight = PlanetaryConditionsMapper.L_FULL_MOON;
 				lightProb = fullMoonChance;
 			}
-			worstLight = PlanetaryConditions.L_FULL_MOON;
+			worstLight = PlanetaryConditionsMapper.L_FULL_MOON;
 			worstLightProb = fullMoonChance;
 		}
 		if(moonlessChance > 0) {
 			if(moonlessChance > lightProb ) {
-				likelyLight = PlanetaryConditions.L_MOONLESS;
+				likelyLight = PlanetaryConditionsMapper.L_MOONLESS;
 				lightProb = moonlessChance;
 			}
-			worstLight = PlanetaryConditions.L_MOONLESS;
+			worstLight = PlanetaryConditionsMapper.L_MOONLESS;
 			worstLightProb = moonlessChance;
 		}
 		if(pitchBlackChance > 0) {
 			if(pitchBlackChance > lightProb ) {
-				likelyLight = PlanetaryConditions.L_PITCH_BLACK;
+				likelyLight = PlanetaryConditionsMapper.L_PITCH_BLACK;
 				lightProb = pitchBlackChance ;
 			}
-			worstLight = PlanetaryConditions.L_PITCH_BLACK;
+			worstLight = PlanetaryConditionsMapper.L_PITCH_BLACK;
 			worstLightProb = pitchBlackChance ;
 		}
 
@@ -865,11 +865,11 @@ final public class AdvancedTerrain {
 		if(lightProb > 0){
 			results.append(lightProb/10);
 			results.append("% ");
-			results.append(PlanetaryConditions.getLightDisplayableName(likelyLight));
+			results.append(PlanetaryConditionsMapper.getLightDisplayableName(likelyLight));
 			results.append(" / ");
 			results.append(worstLightProb/10);
 			results.append("% ");
-			results.append(PlanetaryConditions.getLightDisplayableName(worstLight));
+			results.append(PlanetaryConditionsMapper.getLightDisplayableName(worstLight));
 			results.append("<br>");			
 		} else {
 			results.append("100% Daylight");			
@@ -877,55 +877,55 @@ final public class AdvancedTerrain {
 		}
 			
 		if(lightRainfallChance > 0) {
-			likelyWeather = worstWeather= PlanetaryConditions.WE_LIGHT_RAIN;
+			likelyWeather = worstWeather= PlanetaryConditionsMapper.WE_LIGHT_RAIN;
 			weatherProb = worstWeatherProb = lightRainfallChance;
 		}
 		if(lightSnowfallChance > 0) {
 			if(lightSnowfallChance > weatherProb ) {
-				likelyWeather= PlanetaryConditions.WE_LIGHT_SNOW;
+				likelyWeather= PlanetaryConditionsMapper.WE_LIGHT_SNOW;
 				weatherProb = lightSnowfallChance;
 			}
-			worstWeather = PlanetaryConditions.WE_LIGHT_SNOW;
+			worstWeather = PlanetaryConditionsMapper.WE_LIGHT_SNOW;
 			worstWeatherProb = lightSnowfallChance;
 		}	
 		if(moderateRainfallChance > 0) {
 			if(moderateRainfallChance > weatherProb ) {
-				likelyWeather= PlanetaryConditions.WE_MOD_RAIN;
+				likelyWeather= PlanetaryConditionsMapper.WE_MOD_RAIN;
 				weatherProb = moderateRainfallChance;
 			}
-			worstWeather = PlanetaryConditions.WE_MOD_RAIN;
+			worstWeather = PlanetaryConditionsMapper.WE_MOD_RAIN;
 			worstWeatherProb = moderateRainfallChance;
 		}	
 		if(moderateSnowfallChance > 0) {
 			if(moderateSnowfallChance > weatherProb ) {
-				likelyWeather= PlanetaryConditions.WE_MOD_SNOW;
+				likelyWeather= PlanetaryConditionsMapper.WE_MOD_SNOW;
 				weatherProb = moderateSnowfallChance;
 			}
-			worstWeather = PlanetaryConditions.WE_MOD_SNOW;
+			worstWeather = PlanetaryConditionsMapper.WE_MOD_SNOW;
 			worstWeatherProb = moderateSnowfallChance;
 		}	
 		if(heavyRainfallChance> 0) {
 			if(heavyRainfallChance> weatherProb ) {
-				likelyWeather = PlanetaryConditions.WE_HEAVY_RAIN;
+				likelyWeather = PlanetaryConditionsMapper.WE_HEAVY_RAIN;
 				weatherProb = heavyRainfallChance;
 			}
-			worstWeather = PlanetaryConditions.WE_HEAVY_RAIN;
+			worstWeather = PlanetaryConditionsMapper.WE_HEAVY_RAIN;
 			worstWeatherProb = heavyRainfallChance;
 		}	
 		if(heavySnowfallChance> 0) {
 			if(heavySnowfallChance > weatherProb ) {
-				likelyWeather = PlanetaryConditions.WE_HEAVY_SNOW;
+				likelyWeather = PlanetaryConditionsMapper.WE_HEAVY_SNOW;
 				weatherProb = heavySnowfallChance ;
 			}
-			worstWeather = PlanetaryConditions.WE_HEAVY_SNOW;
+			worstWeather = PlanetaryConditionsMapper.WE_HEAVY_SNOW;
 			worstWeatherProb = heavySnowfallChance ;
 		}	
 		if(downPourChance > 0) {
 			if(downPourChance > weatherProb ) {
-				likelyWeather = PlanetaryConditions.WE_DOWNPOUR;
+				likelyWeather = PlanetaryConditionsMapper.WE_DOWNPOUR;
 				weatherProb = downPourChance;
 			}
-			worstWeather = PlanetaryConditions.WE_DOWNPOUR;
+			worstWeather = PlanetaryConditionsMapper.WE_DOWNPOUR;
 			worstWeatherProb = downPourChance ;
 		}	
 
@@ -933,11 +933,11 @@ final public class AdvancedTerrain {
 		if(weatherProb > 0) {
 			results.append(weatherProb/10);
 			results.append("% ");
-			results.append(PlanetaryConditions.getWeatherDisplayableName(likelyWeather));
+			results.append(PlanetaryConditionsMapper.getWeatherDisplayableName(likelyWeather));
 			results.append(" / ");
 			results.append(worstWeatherProb/10);
 			results.append("% ");
-			results.append(PlanetaryConditions.getWeatherDisplayableName(worstWeather));
+			results.append(PlanetaryConditionsMapper.getWeatherDisplayableName(worstWeather));
 			if(lightHailChance > 0 || heavyHailChance > 0)
 				results.append(" (hail)");							
 			if(sleetChance > 0)
@@ -951,47 +951,47 @@ final public class AdvancedTerrain {
 		}
 		
 		if(lightWindsChance > 0) {
-			likelyWind = worstWind = PlanetaryConditions.WI_LIGHT_GALE;
+			likelyWind = worstWind = PlanetaryConditionsMapper.WI_LIGHT_GALE;
 			windProb = worstWindProb = lightWindsChance;
 		}
 		if(moderateWindsChance > 0) {
 			if(moderateWindsChance > weatherProb ) {
-				likelyWind = PlanetaryConditions.WI_MOD_GALE;
+				likelyWind = PlanetaryConditionsMapper.WI_MOD_GALE;
 				windProb = moderateWindsChance;
 			}
-			worstWind = PlanetaryConditions.WI_MOD_GALE;
+			worstWind = PlanetaryConditionsMapper.WI_MOD_GALE;
 			worstWindProb = moderateWindsChance;
 		}	
 		if(strongWindsChance > 0) {
 			if(strongWindsChance> weatherProb ) {
-				likelyWind = PlanetaryConditions.WI_STRONG_GALE;
+				likelyWind = PlanetaryConditionsMapper.WI_STRONG_GALE;
 				windProb = strongWindsChance;
 			}
-			worstWind = PlanetaryConditions.WI_STRONG_GALE;
+			worstWind = PlanetaryConditionsMapper.WI_STRONG_GALE;
 			worstWindProb = strongWindsChance;
 		}	
 		if(stormWindsChance > 0) {
 			if(stormWindsChance > weatherProb ) {
-				likelyWind = PlanetaryConditions.WI_STORM;
+				likelyWind = PlanetaryConditionsMapper.WI_STORM;
 				windProb = stormWindsChance ;
 			}
-			worstWind = PlanetaryConditions.WI_STORM;
+			worstWind = PlanetaryConditionsMapper.WI_STORM;
 			worstWindProb = stormWindsChance;
 		}	
 		if(tornadoF13WindsChance > 0) {
 			if(tornadoF13WindsChance > weatherProb ) {
-				likelyWind = PlanetaryConditions.WI_TORNADO_F13;
+				likelyWind = PlanetaryConditionsMapper.WI_TORNADO_F13;
 				windProb = tornadoF13WindsChance;
 			}
-			worstWind = PlanetaryConditions.WI_TORNADO_F13;
+			worstWind = PlanetaryConditionsMapper.WI_TORNADO_F13;
 			worstWindProb = tornadoF13WindsChance;
 		}	
 		if(tornadoF4WindsChance > 0) {
 			if(tornadoF4WindsChance > weatherProb ) {
-				likelyWind = PlanetaryConditions.WI_TORNADO_F4;
+				likelyWind = PlanetaryConditionsMapper.WI_TORNADO_F4;
 				windProb = tornadoF4WindsChance;
 			}
-			worstWind = PlanetaryConditions.WI_TORNADO_F4;
+			worstWind = PlanetaryConditionsMapper.WI_TORNADO_F4;
 			worstWindProb = tornadoF4WindsChance;
 		}	
 
@@ -999,11 +999,11 @@ final public class AdvancedTerrain {
 		if(windProb > 0) {
 			results.append(windProb/10);
 			results.append("% ");
-			results.append(PlanetaryConditions.getWindDisplayableName(likelyWind));
+			results.append(PlanetaryConditionsMapper.getWindDisplayableName(likelyWind));
 			results.append(" / ");
 			results.append(worstWindProb/10);
 			results.append("% ");
-			results.append(PlanetaryConditions.getWindDisplayableName(worstWind));
+			results.append(PlanetaryConditionsMapper.getWindDisplayableName(worstWind));
 			results.append("<br>");			
 		} else {
 			results.append("100% Calm");			
@@ -1026,18 +1026,18 @@ final public class AdvancedTerrain {
 		StringBuilder results = new StringBuilder();
 		int adverse = 0;
 		
-		results.append(PlanetaryConditions.getLightDisplayableName(lightConditions));
-		results.append("/" + PlanetaryConditions.getWeatherDisplayableName(weatherConditions));
-		results.append("/" + PlanetaryConditions.getWindDisplayableName(windStrength));
-		results.append("/" + PlanetaryConditions.getFogDisplayableName(fog));
-		results.append("/" + PlanetaryConditions.getAtmosphereDisplayableName(atmosphere));
+		results.append(PlanetaryConditionsMapper.getLightDisplayableName(lightConditions));
+		results.append("/" + PlanetaryConditionsMapper.getWeatherDisplayableName(weatherConditions));
+		results.append("/" + PlanetaryConditionsMapper.getWindDisplayableName(windStrength));
+		results.append("/" + PlanetaryConditionsMapper.getFogDisplayableName(fog));
+		results.append("/" + PlanetaryConditionsMapper.getAtmosphereDisplayableName(atmosphere));
 		results.append("/");
 		results.append(gravity);
-		if (lightConditions != PlanetaryConditions.L_DAY) adverse++;
-		if (weatherConditions != PlanetaryConditions.WE_NONE) adverse++;
-		if (windStrength != PlanetaryConditions.WI_NONE) adverse++;
-		if (fog != PlanetaryConditions.FOG_NONE) adverse++;
-		if (atmosphere != PlanetaryConditions.ATMO_STANDARD) adverse++;
+		if (lightConditions != PlanetaryConditionsMapper.L_DAY) adverse++;
+		if (weatherConditions != PlanetaryConditionsMapper.WE_NONE) adverse++;
+		if (windStrength != PlanetaryConditionsMapper.WI_NONE) adverse++;
+		if (fog != PlanetaryConditionsMapper.FOG_NONE) adverse++;
+		if (atmosphere != PlanetaryConditionsMapper.ATMO_STANDARD) adverse++;
 		if (gravity != 1.0) adverse++;
 		
 		results.append("/" + adverse);

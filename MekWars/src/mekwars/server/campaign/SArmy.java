@@ -15,6 +15,7 @@
  */
 package mekwars.server.campaign;
 
+import mekwars.common.util.MunitionsMapper;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 import java.util.TreeMap;
@@ -229,7 +230,7 @@ public class SArmy extends Army {
         for (Unit currU : getUnits()) {
             SUnit unit = (SUnit) currU;
             for (Mounted ammo : unit.getEntity().getAmmo()) {
-                if (((AmmoType) ammo.getType()).getMunitionType() == AmmoType.M_SEMIGUIDED) {
+                if (MunitionsMapper.toCode(((AmmoType) ammo.getType()).getMunitionType()) == MunitionsMapper.M_SEMIGUIDED) {
                     bv += ((AmmoType) ammo.getType()).getBV(unit.getEntity());
                 }
             }

@@ -24,6 +24,7 @@
 
 package mekwars.server.campaign.operations;
 
+import mekwars.common.util.PlanetaryConditionsMapper;
 import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -115,10 +116,10 @@ public class ShortOperation implements Comparable<Object> {
     private boolean doubleBlind = false;
     private double intelGravity = 0;
     private int intelTemp = 0;
-    private int intelTimeFrame = PlanetaryConditions.L_DAY;
+    private int intelTimeFrame = PlanetaryConditionsMapper.L_DAY;
     private int intelVisibility = 999;
-    private int intelWeather = PlanetaryConditions.WE_NONE;
-    private int intelWind = PlanetaryConditions.WI_NONE;
+    private int intelWeather = PlanetaryConditionsMapper.WE_NONE;
+    private int intelWind = PlanetaryConditionsMapper.WI_NONE;
 
     private TreeSet<String> cancellingPlayers = new TreeSet<String>();
     /*
@@ -1129,110 +1130,110 @@ public class ShortOperation implements Comparable<Object> {
 
             	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getDuskChance()) {
             		tempToSet -= Math.abs(aTerrain.getNightTempMod()) / 2;
-            		intelTimeFrame = PlanetaryConditions.L_DUSK;
-            		aTerrain.setLightConditions(PlanetaryConditions.L_DUSK);
+            		intelTimeFrame = PlanetaryConditionsMapper.L_DUSK;
+            		aTerrain.setLightConditions(PlanetaryConditionsMapper.L_DUSK);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getNightChance()) {
             		tempToSet -= Math.abs(aTerrain.getNightTempMod());
-            		intelTimeFrame = PlanetaryConditions.L_FULL_MOON;
-            		aTerrain.setLightConditions(PlanetaryConditions.L_FULL_MOON);
+            		intelTimeFrame = PlanetaryConditionsMapper.L_FULL_MOON;
+            		aTerrain.setLightConditions(PlanetaryConditionsMapper.L_FULL_MOON);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getMoonLessNightChance()) {
             		tempToSet -= Math.abs(aTerrain.getNightTempMod());
-            		intelTimeFrame = PlanetaryConditions.L_MOONLESS;
-            		aTerrain.setLightConditions(PlanetaryConditions.L_MOONLESS);
+            		intelTimeFrame = PlanetaryConditionsMapper.L_MOONLESS;
+            		aTerrain.setLightConditions(PlanetaryConditionsMapper.L_MOONLESS);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getPitchBlackNightChance()) {
             		tempToSet -= Math.abs(aTerrain.getNightTempMod());
-            		intelTimeFrame = PlanetaryConditions.L_PITCH_BLACK;
-            		aTerrain.setLightConditions(PlanetaryConditions.L_PITCH_BLACK);
+            		intelTimeFrame = PlanetaryConditionsMapper.L_PITCH_BLACK;
+            		aTerrain.setLightConditions(PlanetaryConditionsMapper.L_PITCH_BLACK);
             	}
             	// else normal daylight conditions
             	else {
-            		intelTimeFrame = PlanetaryConditions.L_DAY;
+            		intelTimeFrame = PlanetaryConditionsMapper.L_DAY;
             	}
 
             	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getLightRainfallChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_LIGHT_RAIN);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_LIGHT_RAIN);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getModerateRainFallChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_MOD_RAIN);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_MOD_RAIN);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getHeavyRainfallChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_HEAVY_RAIN);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_HEAVY_RAIN);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getDownPourChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_DOWNPOUR);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_DOWNPOUR);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getLightSnowfallChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_LIGHT_SNOW);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_LIGHT_SNOW);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getModerateSnowFallChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_MOD_SNOW);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_MOD_SNOW);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getHeavySnowfallChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_HEAVY_SNOW);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_HEAVY_SNOW);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getSleetChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_SLEET);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_SLEET);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getIceStormChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_ICE_STORM);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_ICE_STORM);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getLightHailChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_LIGHT_HAIL);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_LIGHT_HAIL);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getHeavyHailChance()) {
-            		aTerrain.setWeatherConditions(PlanetaryConditions.WE_HEAVY_HAIL);
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_HEAVY_HAIL);
             	}
 
             	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getLightWindsChance()) {
-            		aTerrain.setWindStrength(PlanetaryConditions.WI_LIGHT_GALE);
+            		aTerrain.setWindStrength(PlanetaryConditionsMapper.WI_LIGHT_GALE);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getModerateWindsChance()) {
-            		aTerrain.setWindStrength(PlanetaryConditions.WI_MOD_GALE);
+            		aTerrain.setWindStrength(PlanetaryConditionsMapper.WI_MOD_GALE);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getStrongWindsChance()) {
-            		aTerrain.setWindStrength(PlanetaryConditions.WI_STRONG_GALE);
+            		aTerrain.setWindStrength(PlanetaryConditionsMapper.WI_STRONG_GALE);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getStormWindsChance()) {
-            		aTerrain.setWindStrength(PlanetaryConditions.WI_STORM);
+            		aTerrain.setWindStrength(PlanetaryConditionsMapper.WI_STORM);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getTornadoF13WindsChance()) {
-            		aTerrain.setWindStrength(PlanetaryConditions.WI_TORNADO_F13);
+            		aTerrain.setWindStrength(PlanetaryConditionsMapper.WI_TORNADO_F13);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getTornadoF4WindsChance()) {
-            		aTerrain.setWindStrength(PlanetaryConditions.WI_TORNADO_F4);
+            		aTerrain.setWindStrength(PlanetaryConditionsMapper.WI_TORNADO_F4);
             	}
 
             	boolean wind = false;
 
             	if (aTerrain.getLightWindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditions.WI_LIGHT_GALE);
+            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_LIGHT_GALE);
             	}
 
             	if (aTerrain.getModerateWindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditions.WI_MOD_GALE);
+            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_MOD_GALE);
             	}
             	if (aTerrain.getStrongWindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditions.WI_STRONG_GALE);
+            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_STRONG_GALE);
             	}
             	if (aTerrain.getStormWindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditions.WI_STORM);
+            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_STORM);
             	}
             	if (aTerrain.getTornadoF13WindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditions.WI_TORNADO_F13);
+            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_TORNADO_F13);
             	}
             	if (aTerrain.getTornadoF4WindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditions.WI_TORNADO_F4);
+            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_TORNADO_F4);
             	}
 
             	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getLightFogChance()) {
-            		aTerrain.setFog(PlanetaryConditions.FOG_LIGHT);
+            		aTerrain.setFog(PlanetaryConditionsMapper.FOG_LIGHT);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getHeavyFogChance()) {
-            		aTerrain.setFog(PlanetaryConditions.FOG_HEAVY);
+            		aTerrain.setFog(PlanetaryConditionsMapper.FOG_HEAVY);
             	}
 
             	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getEMIChance()) {
             		aTerrain.setEMI(true);
             	}
 
-            	if (aTerrain.getAtmosphere() <= PlanetaryConditions.ATMO_TRACE) {
+            	if (aTerrain.getAtmosphere() <= PlanetaryConditionsMapper.ATMO_TRACE) {
             		gameOptions.append("|fire|false");
             		aTerrain.setShiftingWindDirection(false);
             		aTerrain.setShiftingWindStrength(false);
             	} else if (CampaignMain.cm.getMegaMekClient().getGame().getOptions().booleanOption("tacops_start_fire") && !wind) {
             		aTerrain.setShiftingWindDirection(true);
             		aTerrain.setShiftingWindStrength(true);
-            		aTerrain.setMaxWindStrength(PlanetaryConditions.WI_LIGHT_GALE);
+            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_LIGHT_GALE);
             	}
 
 
@@ -1243,17 +1244,17 @@ public class ShortOperation implements Comparable<Object> {
 
             PlanetaryConditions pc = new PlanetaryConditions();
 
-            pc.setAtmosphere(aTerrain.getAtmosphere());
-            pc.setFog(aTerrain.getFog());
-            pc.setLight(aTerrain.getLightConditions());
-            pc.setWindStrength(aTerrain.getWindStrength());
-            pc.setWeather(aTerrain.getWeatherConditions());
+            pc.setAtmosphere(PlanetaryConditionsMapper.toAtmosphere(aTerrain.getAtmosphere()));
+            pc.setFog(PlanetaryConditionsMapper.toFog(aTerrain.getFog()));
+            pc.setLight(PlanetaryConditionsMapper.toLight(aTerrain.getLightConditions()));
+            pc.setWind(PlanetaryConditionsMapper.toWind(aTerrain.getWindStrength()));
+            pc.setWeather(PlanetaryConditionsMapper.toWeather(aTerrain.getWeatherConditions()));
 
             intelWeather = aTerrain.getWeatherConditions();
             intelWind = aTerrain.getWindStrength();
         	intelTemp = aTerrain.getTemperature();
         	intelGravity = aTerrain.getGravity();
-        	intelVacuum = aTerrain.getAtmosphere() <= PlanetaryConditions.ATMO_TRACE;
+        	intelVacuum = aTerrain.getAtmosphere() <= PlanetaryConditionsMapper.ATMO_TRACE;
             intelVisibility = pc.getVisualRange(null, false);
 
 
@@ -2588,21 +2589,21 @@ public class ShortOperation implements Comparable<Object> {
         if (((intelTemp > 50) || (intelTemp < -30)) && (factionOwnerShip >= chanceTemp)) {
             result += "<b>Current Temp:</b> " + intelTemp + "<br>";
         }
-        if ((intelTimeFrame != PlanetaryConditions.L_DAY) && (factionOwnerShip >= chanceTime)) {
-            result += "<b>Current Time of Day:</b> " + PlanetaryConditions.getLightDisplayableName(intelTimeFrame) + "<br>";
+        if ((intelTimeFrame != PlanetaryConditionsMapper.L_DAY) && (factionOwnerShip >= chanceTime)) {
+            result += "<b>Current Time of Day:</b> " + PlanetaryConditionsMapper.getLightDisplayableName(intelTimeFrame) + "<br>";
         }
         if (doubleBlind && (factionOwnerShip >= chanceTime)) {
             result += "<b>Visibility is :</b> " + (intelVisibility * 30) + " meters<br>";
         }
 
-        if (intelWeather != PlanetaryConditions.WE_NONE) {
+        if (intelWeather != PlanetaryConditionsMapper.WE_NONE) {
             result += ("<b>Weather Condition: </b>");
-            result += (PlanetaryConditions.getWeatherDisplayableName(intelWeather));
+            result += (PlanetaryConditionsMapper.getWeatherDisplayableName(intelWeather));
         }
 
-        if (intelWind != PlanetaryConditions.WI_NONE) {
+        if (intelWind != PlanetaryConditionsMapper.WI_NONE) {
             result += ("<b>Wind Condition: </b>");
-            result += (PlanetaryConditions.getWindDisplayableName(intelWind));
+            result += (PlanetaryConditionsMapper.getWindDisplayableName(intelWind));
         }
 
         return result;

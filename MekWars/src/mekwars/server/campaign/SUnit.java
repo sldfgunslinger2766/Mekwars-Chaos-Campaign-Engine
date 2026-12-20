@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign;
 
+import mekwars.common.util.MunitionsMapper;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -171,7 +172,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
         for (Mounted mAmmo : en.getAmmo()) {
 
             AmmoType at = (AmmoType) mAmmo.getType();
-            String munition = Long.toString(at.getMunitionType());
+            String munition = Long.toString(MunitionsMapper.toCode(at.getMunitionType()));
 
             if (at.getAmmoType() == AmmoType.T_ATM) {
                 continue;
@@ -189,7 +190,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                 continue;
             }
 
-            if (at.getAmmoType() == AmmoType.M_STANDARD) {
+            if (at.getAmmoType() == MunitionsMapper.M_STANDARD) {
                 continue;
             }
 
@@ -202,7 +203,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                 while (allTypes.hasMoreElements() && !defaultFound) {
                     AmmoType currType = allTypes.nextElement();
 
-                    if ((currType.getTechLevel(year) <= en.getTechLevel()) && (currType.getMunitionType() == AmmoType.M_STANDARD) && (currType.getRackSize() == at.getRackSize())) {
+                    if ((currType.getTechLevel(year) <= en.getTechLevel()) && (MunitionsMapper.toCode(currType.getMunitionType()) == MunitionsMapper.M_STANDARD) && (currType.getRackSize() == at.getRackSize())) {
                         mAmmo.changeAmmoType(currType);
                         if(mAmmo.byShot()) {
                         	mAmmo.setShotsLeft(mAmmo.getOriginalShots());
@@ -644,7 +645,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                         // loaded --Torren.
                         continue;
                     }
-                    String munition = Long.toString(at.getMunitionType());
+                    String munition = Long.toString(MunitionsMapper.toCode(at.getMunitionType()));
 
                     // check banned ammo
                     if (CampaignMain.cm.getData().getServerBannedAmmo().get(munition) != null) {
@@ -1204,7 +1205,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
     public boolean hasHoming() {
 
         for (Mounted ammo : getEntity().getAmmo()) {
-            if (((AmmoType) ammo.getType()).getMunitionType() == AmmoType.M_HOMING) {
+            if (MunitionsMapper.toCode(((AmmoType) ammo.getType()).getMunitionType()) == MunitionsMapper.M_HOMING) {
                 return true;
             }
         }
@@ -1215,7 +1216,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
         for (Mounted ammo : getEntity().getAmmo()) {
             // MWLogger.errLog("ammo type:
             // "+((AmmoType)ammo.getType()).getMunitionType());
-            if (((AmmoType) ammo.getType()).getMunitionType() == AmmoType.M_SEMIGUIDED) {
+            if (MunitionsMapper.toCode(((AmmoType) ammo.getType()).getMunitionType()) == MunitionsMapper.M_SEMIGUIDED) {
                 return true;
             }
         }

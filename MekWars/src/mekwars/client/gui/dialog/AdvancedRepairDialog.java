@@ -16,6 +16,7 @@
 
 package mekwars.client.gui.dialog;
 
+import mekwars.common.util.MunitionsMapper;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -382,7 +383,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                                                                                                                     // ==
                                                                                                                     // atCheck.getTechLevel());
 
-                            String munition = Long.toString(atCheck.getMunitionType());
+                            String munition = Long.toString(MunitionsMapper.toCode(atCheck.getMunitionType()));
                             House faction = mwclient.getData().getHouseByName(mwclient.getPlayer().getHouse());
 
                             // check banned ammo
@@ -431,9 +432,9 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                             // N.B. play bit-shifting games to allow
                             // "incendiary"
                             // to be combined to other munition types.
-                            long muniType = atCheck.getMunitionType();
-                            muniType &= ~AmmoType.M_INCENDIARY_LRM;
-                            if (!mmClient.getGame().getOptions().booleanOption("clan_ignore_eq_limits") && unit.isClan() && ((muniType == AmmoType.M_SEMIGUIDED) || (muniType == AmmoType.M_THUNDER_AUGMENTED) || (muniType == AmmoType.M_THUNDER_INFERNO) || (muniType == AmmoType.M_THUNDER_VIBRABOMB) || (muniType == AmmoType.M_THUNDER_ACTIVE) || (muniType == AmmoType.M_INFERNO_IV) || (muniType == AmmoType.M_VIBRABOMB_IV))) {
+                            long muniType = MunitionsMapper.toCode(atCheck.getMunitionType());
+                            muniType &= ~MunitionsMapper.M_INCENDIARY_LRM;
+                            if (!mmClient.getGame().getOptions().booleanOption("clan_ignore_eq_limits") && unit.isClan() && ((muniType == MunitionsMapper.M_SEMIGUIDED) || (muniType == MunitionsMapper.M_THUNDER_AUGMENTED) || (muniType == MunitionsMapper.M_THUNDER_INFERNO) || (muniType == MunitionsMapper.M_THUNDER_VIBRABOMB) || (muniType == MunitionsMapper.M_THUNDER_ACTIVE) || (muniType == MunitionsMapper.M_INFERNO_IV) || (muniType == MunitionsMapper.M_VIBRABOMB_IV))) {
                                 bTechMatch = false;
                             }
 

@@ -16,6 +16,7 @@
 
 package mekwars.server.campaign.commands;
 
+import mekwars.common.util.MunitionsMapper;
 import java.util.StringTokenizer;
 
 import megamek.common.equipment.AmmoType;
@@ -107,7 +108,7 @@ public class SetUnitAmmoByCritCommand implements Command {
             return;
         }
 
-        String munitionType = Long.toString(at.getMunitionType());
+        String munitionType = Long.toString(MunitionsMapper.toCode(at.getMunitionType()));
         // dont make players confirm the command on a server which doesnt charge
         // for ammo
         double ammoCharge = CampaignMain.cm.getAmmoCost(currAmmo.getInternalName());

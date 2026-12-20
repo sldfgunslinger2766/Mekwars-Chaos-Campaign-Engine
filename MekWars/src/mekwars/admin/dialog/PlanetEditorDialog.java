@@ -17,6 +17,7 @@
 
 package mekwars.admin.dialog;
 
+import mekwars.common.util.PlanetaryConditionsMapper;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -53,7 +54,6 @@ import mekwars.common.Terrain;
 import mekwars.common.UnitFactory;
 import mekwars.common.util.MWLogger;
 import mekwars.common.util.SpringLayoutHelper;
-import megamek.common.planetaryConditions.PlanetaryConditions;
 
 public final class PlanetEditorDialog implements ActionListener, KeyListener {
 
@@ -188,7 +188,7 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
     private JComboBox factoryType = new JComboBox(factoryTypes);
     private JComboBox factoryOwners;
     private JComboBox ownerNames;
-    private JComboBox atmosphere = new JComboBox(PlanetaryConditions.atmoNames);
+    private JComboBox atmosphere = new JComboBox(PlanetaryConditionsMapper.atmosphereNames());
 
     public PlanetEditorDialog(MWClient c, String planetName, int planetID) {
 

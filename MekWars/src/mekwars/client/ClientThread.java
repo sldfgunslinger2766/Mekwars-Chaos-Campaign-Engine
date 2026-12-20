@@ -12,6 +12,7 @@
 
 package mekwars.client;
 
+import mekwars.common.util.PlanetaryConditionsMapper;
 import java.awt.KeyboardFocusManager;
 import java.io.File;
 import java.util.ArrayList;
@@ -284,21 +285,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                         mySettings.setBoardsSelectedVector(boardvec);
                     }
 
-                    PlanetaryConditions planetCondition = new PlanetaryConditions();
-
-                    planetCondition.setGravity((float) aTerrain.getGravity());
-                    planetCondition.setTemperature(aTerrain.getTemperature());
-                    planetCondition.setAtmosphere(aTerrain.getAtmosphere());
-                    planetCondition.setEMI(aTerrain.hasEMI());
-                    planetCondition.setFog(aTerrain.getFog());
-                    planetCondition.setLight(aTerrain.getLightConditions());
-                    planetCondition.setShiftingWindDirection(aTerrain.hasShifitingWindDirection());
-                    planetCondition.setShiftingWindStrength(aTerrain.hasShifitingWindStrength());
-                    planetCondition.setTerrainAffected(aTerrain.isTerrainAffected());
-                    planetCondition.setWeather(aTerrain.getWeatherConditions());
-                    planetCondition.setWindDirection(aTerrain.getWindDirection());
-                    planetCondition.setWindStrength(aTerrain.getWindStrength());
-                    planetCondition.setMaxWindStrength(aTerrain.getMaxWindStrength());
+                    PlanetaryConditions planetCondition = PlanetaryConditionsMapper.toPlanetaryConditions(aTerrain);
 
                     // Check for a night game and set nightGame Variable.
                     // This is needed to be done since it was possible that a
@@ -306,7 +293,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                     // would keep the client from getting an update from the
                     // server before the
                     // entities where added to the game.
-                    nightGame = aTerrain.getLightConditions() > PlanetaryConditions.L_DUSK;
+                    nightGame = aTerrain.getLightConditions() > PlanetaryConditionsMapper.L_DUSK;
 
                     client.sendPlanetaryConditions(planetCondition);
 
@@ -365,21 +352,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                     client.sendMapSettings(mySettings);
 
                     if (aTerrain != null) {
-                        PlanetaryConditions planetCondition = new PlanetaryConditions();
-
-                        planetCondition.setGravity((float) aTerrain.getGravity());
-                        planetCondition.setTemperature(aTerrain.getTemperature());
-                        planetCondition.setAtmosphere(aTerrain.getAtmosphere());
-                        planetCondition.setEMI(aTerrain.hasEMI());
-                        planetCondition.setFog(aTerrain.getFog());
-                        planetCondition.setLight(aTerrain.getLightConditions());
-                        planetCondition.setShiftingWindDirection(aTerrain.hasShifitingWindDirection());
-                        planetCondition.setShiftingWindStrength(aTerrain.hasShifitingWindStrength());
-                        planetCondition.setTerrainAffected(aTerrain.isTerrainAffected());
-                        planetCondition.setWeather(aTerrain.getWeatherConditions());
-                        planetCondition.setWindDirection(aTerrain.getWindDirection());
-                        planetCondition.setWindStrength(aTerrain.getWindStrength());
-                        planetCondition.setMaxWindStrength(aTerrain.getMaxWindStrength());
+                        PlanetaryConditions planetCondition = PlanetaryConditionsMapper.toPlanetaryConditions(aTerrain);
 
                         // Check for a night game and set nightGame Variable.
                         // This is needed to be done since it was possible that
@@ -387,7 +360,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                         // would keep the client from getting an update from the
                         // server before the
                         // entities where added to the game.
-                        nightGame = aTerrain.getLightConditions() > PlanetaryConditions.L_DUSK;
+                        nightGame = aTerrain.getLightConditions() > PlanetaryConditionsMapper.L_DUSK;
 
                         client.sendPlanetaryConditions(planetCondition);
                         /*the mysettings and planetCondition object refs were
