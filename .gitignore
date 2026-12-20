@@ -1,17 +1,17 @@
-# Build output
-/classes/
-/dist/
-/docs/
-/timestamp
-/MekWarsServer.jar
-/MekWarsClient.jar
-/MekWarsAdmin.jar
-/MekWarsDed.jar
-/MekWarsTracker.jar
-/MekWarsOpEditor.jar
-/MekWarsAutoUpdate.jar
-/HPGNet.jar
-/PlanetDatConverter.jar
+# Build output (Ant, inside the MekWars/ subproject)
+/MekWars/classes/
+/MekWars/dist/
+/MekWars/docs/
+/MekWars/timestamp
+/MekWars/MekWarsServer.jar
+/MekWars/MekWarsClient.jar
+/MekWars/MekWarsAdmin.jar
+/MekWars/MekWarsDed.jar
+/MekWars/MekWarsTracker.jar
+/MekWars/MekWarsOpEditor.jar
+/MekWars/MekWarsAutoUpdate.jar
+/MekWars/HPGNet.jar
+/MekWars/PlanetDatConverter.jar
 # IDE / local
 /.idea/
 *.iml.local
