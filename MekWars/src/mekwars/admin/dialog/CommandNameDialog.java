@@ -18,17 +18,14 @@
 
 package mekwars.admin.dialog;
 
+import java.awt.Container;
+import mekwars.client.gui.baseComponents.MWAbstractButtonDialog;
+
 //awt imports
-import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.TreeSet;
 
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -64,7 +61,7 @@ import mekwars.common.util.SpringLayoutHelper;
  * @Torren 11.8.05
  */
 
-public class CommandNameDialog extends JDialog implements ActionListener {
+public class CommandNameDialog extends MWAbstractButtonDialog {
 
 	/**
      * 
@@ -75,11 +72,10 @@ public class CommandNameDialog extends JDialog implements ActionListener {
 	private final TreeSet<String> CommandNames;
     
 	private JList<String> matchingCommandList;
+    
+	private JPanel centerPane;
 	private JScrollPane scrollPane;//holds the JList
 	private JTextField nameField;//input field
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");	
-	private final String okayCommand = "Okay";
 
 	private String commandName = null;
     private int accessLevel = 0;
@@ -93,7 +89,7 @@ public class CommandNameDialog extends JDialog implements ActionListener {
 		 */
         
 		//super, and variable saves
-		super(mwclient.getMainFrame(),boxText,true);//dummy frame as owner
+		super(mwclient.getMainFrame(), true, "CommandNameDialog", boxText);//dummy frame as owner
         loadCommands(mwclient);
         accessLevel = mwclient.getUser(mwclient.getPlayer().getName()).getUserlevel();
         commands = mwclient.getData().getCommandTable().keySet();
@@ -169,97 +165,50 @@ public class CommandNameDialog extends JDialog implements ActionListener {
 		scrollPane.setAlignmentX(LEFT_ALIGNMENT);
 		scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
-		//set up listeners for the buttons
-		okayButton.setActionCommand(okayCommand);
-		okayButton.addActionListener(this);
-		cancelButton.addActionListener(this);
+		centerPane = new JPanel(new SpringLayout());
+		centerPane.add(nameField);
+		centerPane.add(scrollPane);
+		SpringLayoutHelper.setupSpringGrid(centerPane, 2, 1);
 
-		//do some formatting. rawr.
-		JPanel springPanel = new JPanel(new SpringLayout());
-		springPanel.add(nameField);
-		springPanel.add(scrollPane);
-		SpringLayoutHelper.setupSpringGrid(springPanel,2,1);
-
-		JPanel buttonFlow = new JPanel();
-		buttonFlow.add(okayButton);
-		buttonFlow.add(cancelButton);
-
-		JPanel generalLayout = new JPanel();
-		generalLayout.setLayout(new BoxLayout(generalLayout, BoxLayout.Y_AXIS));
-		generalLayout.add(springPanel);
-		generalLayout.add(buttonFlow);
-		this.getContentPane().add(generalLayout);
-		this.pack();
-
-		this.checkMinimumSize();
-		this.setResizable(true);
-
-		//set a default button
-		this.getRootPane().setDefaultButton(okayButton);
-
-		//center the dialog.
-		this.setLocationRelativeTo(null);
+		setMinimumDialogSize(300, 150);
+		initialize();
    
 	}
 	
 	
-	/**
-	 * OK or CANCEL buttons pressed. Handle any
-	 * changes and then close the dialouge.
-	 */
-	public void actionPerformed(ActionEvent event) {
-		
-		String command = event.getActionCommand();
+    @Override
+    protected Container createCenterPane() {
+        return centerPane;
+    }
 
-		if (command.equals(okayCommand)) {
-			 String selectedCommand = (String)matchingCommandList.getSelectedValue();
-		        if (selectedCommand == null)
-		        	selectedCommand = nameField.getText();
-		        if (selectedCommand == null || selectedCommand.equals(""))
-		        	return;
-		        if (matchingCommandList.getModel().getSize() == 1)
-		        	selectedCommand = (String)matchingCommandList.getModel().getElementAt(0);
-		        for (String commandName : commands) {
-		        	if (selectedCommand.equalsIgnoreCase(commandName)) {
-		        	    this.setCommandName(commandName);
-		        	    this.setVisible(false);
-		        		//this.dispose();
-		        		return;
-		        	}
-		        }
-		        JOptionPane.showMessageDialog(null,"Unknown Command");
-		}
-		
-		//dispose of the dialog
-		this.dispose();
-		
-	}//end actionPerformed
-	
-	private void checkMinimumSize() {
+    private String typedOrSelectedCommand() {
+        String selectedCommand = matchingCommandList.getSelectedValue();
+        if (selectedCommand == null) {
+            selectedCommand = nameField.getText();
+        }
+        return selectedCommand;
+    }
 
-		Dimension curDim = this.getSize();
-		
-		int height = 0;
-		int width = 0;
-		boolean shouldRedraw = false;
-		
-		if (curDim.getWidth() < 300) {
-			width = 300;
-			shouldRedraw = true;
-		} else
-			width = (int)curDim.getWidth();
-		
-		if (curDim.getHeight() < 150) {
-			height = 150;
-			shouldRedraw = true;
-		} else
-			height = (int)curDim.getHeight();
+    @Override
+    protected boolean isOkAllowed() {
+        String selectedCommand = typedOrSelectedCommand();
+        return (selectedCommand != null) && !selectedCommand.equals("");
+    }
 
-		if (shouldRedraw) {
-			this.setSize(new Dimension(width, height));
-		}
-
-	}//end checkMinimumSize
+    @Override
+    protected void okAction() {
+        String selectedCommand = typedOrSelectedCommand();
+        if (matchingCommandList.getModel().getSize() == 1) {
+            selectedCommand = matchingCommandList.getModel().getElementAt(0);
+        }
+        for (String commandName : commands) {
+            if (selectedCommand.equalsIgnoreCase(commandName)) {
+                setCommandName(commandName);
+                return;
+            }
+        }
+        JOptionPane.showMessageDialog(null, "Unknown Command");
+    }
 
 	private void setCommandName(String name){
 	    this.commandName = name.substring(0,1)+name.toLowerCase().substring(1);

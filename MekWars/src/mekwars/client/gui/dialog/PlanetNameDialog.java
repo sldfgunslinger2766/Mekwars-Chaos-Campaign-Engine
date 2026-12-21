@@ -18,11 +18,11 @@
 
 package mekwars.client.gui.dialog;
 
+import java.awt.Container;
+import mekwars.client.gui.baseComponents.MWAbstractButtonDialog;
+
 //awt imports
 import megamek.logging.MMLogger;
-import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -30,9 +30,6 @@ import java.util.StringTokenizer;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -66,7 +63,7 @@ import mekwars.common.util.SpringLayoutHelper;
  * @Torren 5.6.05
  */
 
-public class PlanetNameDialog extends JDialog implements ActionListener {
+public class PlanetNameDialog extends MWAbstractButtonDialog {
     private static final MMLogger LOGGER = MMLogger.create(PlanetNameDialog.class);
 
 
@@ -79,11 +76,10 @@ public class PlanetNameDialog extends JDialog implements ActionListener {
 	private final Collection<Planet> planets;
 	
 	private JList<String> matchingPlanetsList;
+	
+	private JPanel centerPane;
 	private JScrollPane scrollPane;//holds the JList
 	private JTextField nameField;//input field
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");	
-	private final String okayCommand = "Okay";
 
 	private String planetName = null;
 	
@@ -96,7 +92,7 @@ public class PlanetNameDialog extends JDialog implements ActionListener {
 		 */
 		
 		//super, and variable saves
-		super(mwclient.getMainFrame(),boxText, true);//dummy frame as owner
+		super(mwclient.getMainFrame(), true, "PlanetNameDialog", boxText);//dummy frame as owner
 		this.planets = mwclient.getData().getAllPlanets();
 		//setup the a list of names to feed into a list
 		planetNames = new TreeSet<String>();//tree to alpha sort
@@ -308,98 +304,50 @@ public class PlanetNameDialog extends JDialog implements ActionListener {
 		scrollPane.setAlignmentX(LEFT_ALIGNMENT);
 		scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		
-		//set up listeners for the buttons
-		okayButton.setActionCommand(okayCommand);
-		okayButton.addActionListener(this);
-		cancelButton.addActionListener(this);
-		
-		//do some formatting. rawr.
-		JPanel springPanel = new JPanel(new SpringLayout());
-		springPanel.add(nameField);
-		springPanel.add(scrollPane);
-		SpringLayoutHelper.setupSpringGrid(springPanel,2,1);
-		
-		JPanel buttonFlow = new JPanel();
-		buttonFlow.add(okayButton);
-		buttonFlow.add(cancelButton);
-		
-		JPanel generalLayout = new JPanel();
-		generalLayout.setLayout(new BoxLayout(generalLayout, BoxLayout.Y_AXIS));
-		generalLayout.add(springPanel);
-		generalLayout.add(buttonFlow);
-		this.getContentPane().add(generalLayout);
-		this.pack();
-		
-		this.checkMinimumSize();
-		this.setResizable(true);
-		
-		//set a default button
-		this.getRootPane().setDefaultButton(okayButton);
-		
-		//center the dialog.
-		this.setLocationRelativeTo(null);
+		centerPane = new JPanel(new SpringLayout());
+		centerPane.add(nameField);
+		centerPane.add(scrollPane);
+		SpringLayoutHelper.setupSpringGrid(centerPane, 2, 1);
+
+		setMinimumDialogSize(300, 300);
+		initialize();
        
 	}
 	
 	
-	/**
-	 * OK or CANCEL buttons pressed. Handle any
-	 * changes and then close the dialouge.
-	 */
-	public void actionPerformed(ActionEvent event) {
-		
-		String command = event.getActionCommand();
-		
-		if (command.equals(okayCommand)) {
-			 String selectedPlanet = (String)matchingPlanetsList.getSelectedValue();
-		        if (selectedPlanet == null)
-		        	selectedPlanet = nameField.getText();
-		        if (selectedPlanet == null || selectedPlanet.equals(""))
-		        	return;
-		        if (matchingPlanetsList.getModel().getSize() == 1)
-		        	selectedPlanet = (String)matchingPlanetsList.getModel().getElementAt(0);
-		        for (Iterator<Planet> it = planets.iterator(); it.hasNext();) {
-		        	Planet planet = it.next();
-		        	if (selectedPlanet.equals(planet.getName())) {
-		        	    this.setPlanetName(planet.getName());
-		        		//this.dispose();
-		        	    this.setVisible(false);
-		        		return;
-		        	}
-		        }
-		        this.setPlanetName(null);
-		}
-		
-		//dispose of the dialog
-		this.dispose();
-		
-	}//end actionPerformed
-	
-	private void checkMinimumSize() {
-		
-		Dimension curDim = this.getSize();
-		
-		int height = 0;
-		int width = 0;
-		boolean shouldRedraw = false;
-		
-		if (curDim.getWidth() < 300) {
-			width = 300;
-			shouldRedraw = true;
-		} else
-			width = (int)curDim.getWidth();
-		
-		if (curDim.getHeight() < 300) {
-			height = 300;
-			shouldRedraw = true;
-		} else
-			height = (int)curDim.getHeight();
-		
-		if (shouldRedraw) {
-			this.setSize(new Dimension(width, height));
-		}
-		
-	}//end checkMinimumSize
+    @Override
+    protected Container createCenterPane() {
+        return centerPane;
+    }
+
+    private String typedOrSelectedPlanet() {
+        String selectedPlanet = matchingPlanetsList.getSelectedValue();
+        if (selectedPlanet == null) {
+            selectedPlanet = nameField.getText();
+        }
+        return selectedPlanet;
+    }
+
+    @Override
+    protected boolean isOkAllowed() {
+        String selectedPlanet = typedOrSelectedPlanet();
+        return (selectedPlanet != null) && !selectedPlanet.equals("");
+    }
+
+    @Override
+    protected void okAction() {
+        String selectedPlanet = typedOrSelectedPlanet();
+        if (matchingPlanetsList.getModel().getSize() == 1) {
+            selectedPlanet = matchingPlanetsList.getModel().getElementAt(0);
+        }
+        for (Planet planet : planets) {
+            if (selectedPlanet.equals(planet.getName())) {
+                setPlanetName(planet.getName());
+                return;
+            }
+        }
+        setPlanetName(null);
+    }
 
 	private void setPlanetName(String name){
 	    this.planetName = name;

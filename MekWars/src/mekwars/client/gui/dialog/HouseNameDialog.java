@@ -18,18 +18,15 @@
 
 package mekwars.client.gui.dialog;
 
+import java.awt.Container;
+import mekwars.client.gui.baseComponents.MWAbstractButtonDialog;
+
 //awt imports
-import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.TreeSet;
 
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -62,7 +59,7 @@ import mekwars.common.util.SpringLayoutHelper;
  * @Torren 5.6.05
  */
 
-public class HouseNameDialog extends JDialog implements ActionListener {
+public class HouseNameDialog extends MWAbstractButtonDialog {
 
 	/**
      * 
@@ -73,11 +70,10 @@ public class HouseNameDialog extends JDialog implements ActionListener {
 	private final TreeSet<String> factionNames;
 	
 	private JList<String> matchingHousesList;
+	
+	private JPanel centerPane;
 	private JScrollPane scrollPane;//holds the JList
 	private JTextField nameField;//input field
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");	
-	private final String okayCommand = "Okay";
 
 	private String factionName = null;
 	private boolean addblank = false;
@@ -91,7 +87,7 @@ public class HouseNameDialog extends JDialog implements ActionListener {
 		 */
 		
 		//super, and variable saves
-		super(mwclient.getMainFrame(),boxText, true);//dummy frame as owner
+		super(mwclient.getMainFrame(), true, "HouseNameDialog", boxText);//dummy frame as owner
 		this.factions = mwclient.getData().getAllHouses();
 		this.addblank = addblank;
 		
@@ -165,98 +161,50 @@ public class HouseNameDialog extends JDialog implements ActionListener {
 		scrollPane.setAlignmentX(LEFT_ALIGNMENT);
 		scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		
-		//set up listeners for the buttons
-		okayButton.setActionCommand(okayCommand);
-		okayButton.addActionListener(this);
-		cancelButton.addActionListener(this);
-		
-		//do some formatting. rawr.
-		JPanel springPanel = new JPanel(new SpringLayout());
-		springPanel.add(nameField);
-		springPanel.add(scrollPane);
-		SpringLayoutHelper.setupSpringGrid(springPanel,2,1);
-		
-		JPanel buttonFlow = new JPanel();
-		buttonFlow.add(okayButton);
-		buttonFlow.add(cancelButton);
-		
-		JPanel generalLayout = new JPanel();
-		generalLayout.setLayout(new BoxLayout(generalLayout, BoxLayout.Y_AXIS));
-		generalLayout.add(springPanel);
-		generalLayout.add(buttonFlow);
-		this.getContentPane().add(generalLayout);
-		this.pack();
-		
-		this.checkMinimumSize();
-		this.setResizable(true);
-		
-		//set a default button
-		this.getRootPane().setDefaultButton(okayButton);
-		
-		//center the dialog.
-		this.setLocationRelativeTo(null);
+		centerPane = new JPanel(new SpringLayout());
+		centerPane.add(nameField);
+		centerPane.add(scrollPane);
+		SpringLayoutHelper.setupSpringGrid(centerPane, 2, 1);
+
+		setMinimumDialogSize(300, 150);
+		initialize();
        
 	}
 	
 	
-	/**
-	 * OK or CANCEL buttons pressed. Handle any
-	 * changes and then close the dialouge.
-	 */
-	public void actionPerformed(ActionEvent event) {
-		
-		String command = event.getActionCommand();
-		
-		if (command.equals(okayCommand)) {
-			 String selectedHouse = (String)matchingHousesList.getSelectedValue();
-		        if (selectedHouse == null)
-		        	selectedHouse = nameField.getText();
-		        if (!addblank && (selectedHouse == null || selectedHouse.equals("")))
-		        	return;
-		        if (matchingHousesList.getModel().getSize() == 1)
-		        	selectedHouse = (String)matchingHousesList.getModel().getElementAt(0);
-		        for (Iterator<House> it = factions.iterator(); it.hasNext();) {
-		        	House faction = it.next();
-		        	if (selectedHouse.equals(faction.getName())) {
-		        	    this.setHouseName(faction.getName());
-		        	    this.setVisible(false);
-		        		//this.dispose();
-		        		return;
-		        	}
-		        }
-		        JOptionPane.showMessageDialog(null,"Unknown House");
-		}
-		
-		//dispose of the dialog
-		this.dispose();
-		
-	}//end actionPerformed
-	
-	private void checkMinimumSize() {
-		
-		Dimension curDim = this.getSize();
-		
-		int height = 0;
-		int width = 0;
-		boolean shouldRedraw = false;
-		
-		if (curDim.getWidth() < 300) {
-			width = 300;
-			shouldRedraw = true;
-		} else
-			width = (int)curDim.getWidth();
-		
-		if (curDim.getHeight() < 150) {
-			height = 150;
-			shouldRedraw = true;
-		} else
-			height = (int)curDim.getHeight();
-		
-		if (shouldRedraw) {
-			this.setSize(new Dimension(width, height));
-		}
-		
-	}//end checkMinimumSize
+    @Override
+    protected Container createCenterPane() {
+        return centerPane;
+    }
+
+    private String typedOrSelectedHouse() {
+        String selectedHouse = matchingHousesList.getSelectedValue();
+        if (selectedHouse == null) {
+            selectedHouse = nameField.getText();
+        }
+        return selectedHouse;
+    }
+
+    @Override
+    protected boolean isOkAllowed() {
+        String selectedHouse = typedOrSelectedHouse();
+        return addblank || ((selectedHouse != null) && !selectedHouse.equals(""));
+    }
+
+    @Override
+    protected void okAction() {
+        String selectedHouse = typedOrSelectedHouse();
+        if (matchingHousesList.getModel().getSize() == 1) {
+            selectedHouse = matchingHousesList.getModel().getElementAt(0);
+        }
+        for (House faction : factions) {
+            if (selectedHouse.equals(faction.getName())) {
+                setHouseName(faction.getName());
+                return;
+            }
+        }
+        JOptionPane.showMessageDialog(null, "Unknown House");
+    }
 
 	private void setHouseName(String name){
 	    this.factionName = name;

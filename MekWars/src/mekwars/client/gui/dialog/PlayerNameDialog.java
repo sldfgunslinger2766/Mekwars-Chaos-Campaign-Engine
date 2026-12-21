@@ -14,18 +14,15 @@
 
 package mekwars.client.gui.dialog;
 
+import java.awt.Container;
+import mekwars.client.gui.baseComponents.MWAbstractButtonDialog;
+
 //awt imports
-import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.Vector;
 
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -52,7 +49,7 @@ import mekwars.common.util.SpringLayoutHelper;
  * @urgru 6.17.05
  */
 
-public class PlayerNameDialog extends JDialog implements ActionListener {
+public class PlayerNameDialog extends MWAbstractButtonDialog {
 	
 	/**
      * 
@@ -60,12 +57,9 @@ public class PlayerNameDialog extends JDialog implements ActionListener {
     private static final long serialVersionUID = -2185532842152633162L;
     //variables
 	private JList<String> matchingPlayersList;
+	private JPanel centerPane;
 	private JScrollPane scrollPane;//holds the JList
 	private JTextField nameField;//input field
-	
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");	
-	private final String okayCommand = "Okay";
 	
     public static final int ANY_PLAYER = 0;
     public static final int FACTION_ONLY = 1;
@@ -83,7 +77,7 @@ public class PlayerNameDialog extends JDialog implements ActionListener {
 		 */
 		
 		//super, and variable saves
-		super(client.getMainFrame(),boxText, true);//dummy frame as owner
+		super(client.getMainFrame(), true, "PlayerNameDialog", boxText);//dummy frame as owner
 		
 		//loop through all players, checking faction, if needed
 		Vector<String> factionPlayers = new Vector<String>(1,1);
@@ -185,102 +179,44 @@ public class PlayerNameDialog extends JDialog implements ActionListener {
 		scrollPane.setAlignmentX(LEFT_ALIGNMENT);
 		scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		
-		//set up listeners for the buttons
-		okayButton.setActionCommand(okayCommand);
-		okayButton.addActionListener(this);
-		cancelButton.addActionListener(this);
-		
-		//do some formatting. rawr.
-		JPanel springPanel = new JPanel(new SpringLayout());
-		springPanel.add(nameField);
-		springPanel.add(scrollPane);
-		SpringLayoutHelper.setupSpringGrid(springPanel,2,1);
-		
-		JPanel buttonFlow = new JPanel();
-		buttonFlow.add(okayButton);
-		buttonFlow.add(cancelButton);
-		
-		JPanel generalLayout = new JPanel();
-		generalLayout.setLayout(new BoxLayout(generalLayout, BoxLayout.Y_AXIS));
-		generalLayout.add(springPanel);
-		generalLayout.add(buttonFlow);
-		this.getContentPane().add(generalLayout);
-		this.pack();
-		
-		this.checkMinimumSize();
-		this.setResizable(true);
-		
-		//set a default button
-		this.getRootPane().setDefaultButton(okayButton);
-		
-		//center the dialog.
-		this.setLocationRelativeTo(null);
+		centerPane = new JPanel(new SpringLayout());
+		centerPane.add(nameField);
+		centerPane.add(scrollPane);
+		SpringLayoutHelper.setupSpringGrid(centerPane, 2, 1);
+
+		setMinimumDialogSize(300, 150);
+		initialize();
 		
 	}
 	
 	
-	/**
-	 * OK or CANCEL buttons pressed. Handle any
-	 * changes and then close the dialouge.
-	 */
-	public void actionPerformed(ActionEvent event) {
-		
-		String command = event.getActionCommand();
-		
-		if (command.equals(okayCommand)) {
-			
-			String selectedPlayer = (String)matchingPlayersList.getSelectedValue();
-	        if (selectedPlayer == null)
-	        	selectedPlayer = nameField.getText();
-			
-	        if (matchingPlayersList.getModel().getSize() == 1)
-	        	selectedPlayer = (String)matchingPlayersList.getModel().getElementAt(0);
-			
-	        if (selectedPlayer == null || selectedPlayer.equals(""))
-	        	return;
-	        
-	        this.setPlayerName(selectedPlayer);
-/*			for (Iterator it = mwclient.getUsers().iterator(); it.hasNext();) {
-				CUser currUser = (CUser)it.next();
-				if (selectedPlayer.equals(currUser.getName())) {
-					this.setPlayerName(currUser.getName());*/
-					this.setVisible(false);
-					//this.dispose();
-					return;
-/*				}
-			}*/
-		}
-		
-		//dispose of the dialog
-		this.dispose();
-		
-	}//end actionPerformed
-	
-	private void checkMinimumSize() {
-		
-		Dimension curDim = this.getSize();
-		
-		int height = 0;
-		int width = 0;
-		boolean shouldRedraw = false;
-		
-		if (curDim.getWidth() < 300) {
-			width = 300;
-			shouldRedraw = true;
-		} else
-			width = (int)curDim.getWidth();
-		
-		if (curDim.getHeight() < 150) {
-			height = 150;
-			shouldRedraw = true;
-		} else
-			height = (int)curDim.getHeight();
-		
-		if (shouldRedraw) {
-			this.setSize(new Dimension(width, height));
-		}
-		
-	}//end checkMinimumSize
+    @Override
+    protected Container createCenterPane() {
+        return centerPane;
+    }
+
+    /** The list selection, or the typed text; the only match if just one is left. */
+    private String chosenPlayer() {
+        String selectedPlayer = matchingPlayersList.getSelectedValue();
+        if (selectedPlayer == null) {
+            selectedPlayer = nameField.getText();
+        }
+        if (matchingPlayersList.getModel().getSize() == 1) {
+            selectedPlayer = matchingPlayersList.getModel().getElementAt(0);
+        }
+        return selectedPlayer;
+    }
+
+    @Override
+    protected boolean isOkAllowed() {
+        String selectedPlayer = chosenPlayer();
+        return (selectedPlayer != null) && !selectedPlayer.equals("");
+    }
+
+    @Override
+    protected void okAction() {
+        setPlayerName(chosenPlayer());
+    }
 	
 	private void setPlayerName(String name){
 		this.toReturn = name;

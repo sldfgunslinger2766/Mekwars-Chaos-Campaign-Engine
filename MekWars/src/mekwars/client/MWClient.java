@@ -275,8 +275,16 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
         
         MegaMek.initializeLogging("MekWars Client");
-        // Fonts, FlatLaf themes and button order, as MegaMek, MegaMekLab and MekHQ set them up.
+        // Window sizes and positions (mm.preferences), then fonts, FlatLaf themes and button
+        // order, as MegaMek, MegaMekLab and MekHQ start up.
+        MegaMek.getMMPreferences().loadFromFile(SuiteConstants.MM_PREFERENCES_FILE);
         MegaMek.initializeSuiteGraphicalSetups("MekWars Client");
+        // The client exits through System.exit in many places; save MegaMek's preferences
+        // (window sizes and positions, theme and the other GUI settings) on every one of them.
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            MegaMek.getMMPreferences().saveToFile(SuiteConstants.MM_PREFERENCES_FILE);
+            PreferenceManager.getInstance().save();
+        }, "Save MegaMek preferences"));
         // Start reading the unit list now, on MegaMek's loader thread, so it is ready by the time
         // the server sends the player's units. Otherwise the first unit blocks the connection
         // until the whole list is loaded (about 4 s from data/mekfiles/units.cache, and nearly a
