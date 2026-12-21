@@ -15,8 +15,7 @@
         <RollingFile name="UnifiedLog"
                      fileName="logs/unified_log.log"
                      filePattern="logs/unified_log_%i.log.gz"
-                     append="true"
-                     bufferedIO="false">
+                     append="true">
             <PatternLayout pattern="${layout}" />
             <Policies>
                 <OnStartupTriggeringPolicy minSize="1" />
@@ -33,8 +32,7 @@
         <RollingFile name="BotLog"
                      fileName="logs/bot_path_ranker.log"
                      filePattern="logs/bot_path_ranker_%i.log.gz"
-                     append="true"
-                     bufferedIO="false">
+                     append="true">
             <PatternLayout pattern="${tsvLayout}" />
             <Policies>
                 <OnStartupTriggeringPolicy minSize="1" />
@@ -51,8 +49,7 @@
         <RollingFile name="PrincessLog"
                      fileName="logs/princess.log"
                      filePattern="logs/princess_%i.log.gz"
-                     append="true"
-                     bufferedIO="false">
+                     append="true">
             <PatternLayout pattern="${layout}" />
             <Policies>
                 <OnStartupTriggeringPolicy minSize="1" />
@@ -74,8 +71,7 @@
         <RollingFile name="MegaMekLog"
                      fileName="logs/megamek.log"
                      filePattern="logs/megamek_%i.log.gz"
-                     append="true"
-                     bufferedIO="false">
+                     append="true">
             <PatternLayout pattern="${layout}" />
             <Policies>
                 <OnStartupTriggeringPolicy minSize="1" />
@@ -108,8 +104,7 @@
         <RollingFile name="MekWarsLog"
                      fileName="logs/mekwars.log"
                      filePattern="logs/mekwars_%i.log.gz"
-                     append="true"
-                     bufferedIO="false">
+                     append="true">
             <PatternLayout pattern="${layout}" />
             <Policies>
                 <OnStartupTriggeringPolicy minSize="1" />
