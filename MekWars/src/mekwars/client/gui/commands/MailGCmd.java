@@ -33,6 +33,7 @@ package mekwars.client.gui.commands;
 
 import java.awt.event.ActionEvent;
 import java.util.StringTokenizer;
+import mekwars.client.gui.utilities.MekHQLook;
 
 import javax.swing.JPanel;
 
@@ -58,7 +59,7 @@ public class MailGCmd extends CGUICommand {
 		name = "mail";
 		alias = "m";
 		command = "comm\t";
-		fontcolor = Config.getParam("CHATFONTCOLOR");
+		fontcolor = MekHQLook.chatForegroundHtml(Config.getParam("CHATFONTCOLOR"));
 	}
 	
 	@Override
@@ -130,7 +131,7 @@ public class MailGCmd extends CGUICommand {
 		}
 		
 		//load and set chat font colour
-		String fontcolor = mwclient.getConfig().getParam("CHATFONTCOLOR");
+		String fontcolor = MekHQLook.chatForegroundHtml(mwclient.getConfig().getParam("CHATFONTCOLOR"));
         
 		if (Boolean.parseBoolean(mwclient.getConfigParam("INVERTCHATCOLOR"))) {
             factioncolor = StringUtils.color2html(StringUtils.invertColor(StringUtils.html2Color(factioncolor)));

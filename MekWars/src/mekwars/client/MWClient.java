@@ -1626,7 +1626,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
             s = "<font color=\"" + color + "\"><b>" + myUsername + addon
                     + "</b></font><b>:</b> " + input;
             if (Config.isParam("TIMESTAMP")) {
-                s = "<font color=\"" + Config.isParam("CHATFONTCOLOR") + "\">"
+                s = "<font color=\"" + MekHQLook.chatForegroundHtml(Config.getParam("CHATFONTCOLOR")) + "\">"
                         + getShortTime() + "</font>" + s;
 
             }
@@ -1820,8 +1820,8 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
     public void addToChat(String s, int channel, String tabName) {
 
-        s = "<BODY  TEXT=\"" + Config.getParam("CHATFONTCOLOR")
-                + "\" BGCOLOR=\"" + Config.getParam("BACKGROUNDCOLOR")
+        s = "<BODY  TEXT=\"" + MekHQLook.chatForegroundHtml(Config.getParam("CHATFONTCOLOR"))
+                + "\" BGCOLOR=\"" + MekHQLook.chatBackgroundHtml(Config.getParam("BACKGROUNDCOLOR"))
                 + "\"><font size=\"" + Config.getParam("CHATFONTSIZE") + "\">"
                 + s + "</font></BODY>";
         // MWLogger.infoLog("String: "+s);
@@ -1863,7 +1863,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
             }
         }
         CUser dummyUser = new CUser();
-        dummyUser.setColor(Config.getParam("CHATFONTCOLOR"));
+        dummyUser.setColor(MekHQLook.chatForegroundHtml(Config.getParam("CHATFONTCOLOR")));
         return dummyUser;
     }
 

@@ -33,9 +33,9 @@ package mekwars.client.gui.panels;
 
 import mekwars.client.gui.baseComponents.MyHTMLEditorKit;
 import mekwars.client.gui.utilities.MMNetHyperLinkListener;
+import mekwars.client.gui.utilities.MekHQLook;
 
 import megamek.logging.MMLogger;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -204,7 +204,7 @@ public class CPlayerPanel extends JScrollPane {
             setMaximumSize(new Dimension(140, height + 40));
         }
 
-        setBorder(new LineBorder(Color.black));
+        setBorder(new LineBorder(MekHQLook.borderColor()));
         setViewportView(PlayerPanel);
 
         Thread clockT = new TThread(this);

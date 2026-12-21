@@ -32,6 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.awt.Color;
+
 import javax.swing.LookAndFeel;
 import javax.swing.ToolTipManager;
 import javax.swing.UIManager;
@@ -81,5 +83,26 @@ class MekHQLookTest {
         MekHQLook.applyTooltipSettings();
         assertEquals(Integer.MAX_VALUE, ToolTipManager.sharedInstance().getDismissDelay());
         assertEquals(0, ToolTipManager.sharedInstance().getReshowDelay());
+    }
+
+    @Test
+    void defaultChatColorsFollowTheDarkTheme() throws Exception {
+        UIManager.setLookAndFeel(DARCULA);
+        assertEquals(UIManager.getColor("TextPane.background"), MekHQLook.chatBackground("#FFFFFF"));
+        assertEquals(UIManager.getColor("TextPane.foreground"), MekHQLook.chatForeground("black"));
+        assertEquals(UIManager.getColor("TextPane.background"), MekHQLook.chatBackground(""));
+        assertTrue(luminance(MekHQLook.chatBackground("white")) < 128);
+        assertTrue(luminance(MekHQLook.chatForeground("#000000")) >= 128);
+    }
+
+    @Test
+    void chosenChatColorsAreKept() throws Exception {
+        UIManager.setLookAndFeel(DARCULA);
+        assertEquals("#000080", MekHQLook.chatBackgroundHtml("#000080"));
+        assertEquals("#ffd700", MekHQLook.chatForegroundHtml("#FFD700"));
+    }
+
+    private static double luminance(Color color) {
+        return (0.2126 * color.getRed()) + (0.7152 * color.getGreen()) + (0.0722 * color.getBlue());
     }
 }

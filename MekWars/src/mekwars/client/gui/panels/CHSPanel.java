@@ -34,6 +34,7 @@ package mekwars.client.gui.panels;
 import mekwars.client.gui.baseComponents.MyHTMLEditorKit;
 import mekwars.client.gui.model.HSMek;
 import mekwars.client.gui.utilities.MMNetHyperLinkListener;
+import mekwars.client.gui.utilities.MekHQLook;
 
 import megamek.logging.MMLogger;
 import java.awt.Color;
@@ -556,7 +557,7 @@ public class CHSPanel extends JPanel {
     public void updateDisplay() {
 
         // Returns the Private Status for Members only
-        StringBuilder result = new StringBuilder("<BODY  TEXT=\"" + mwclient.getConfigParam("CHATFONTCOLOR") + "\" BGCOLOR=\"" + mwclient.getConfigParam("BACKGROUNDCOLOR") + "\">");
+        StringBuilder result = new StringBuilder("<BODY  TEXT=\"" + MekHQLook.chatForegroundHtml(mwclient.getConfigParam("CHATFONTCOLOR")) + "\" BGCOLOR=\"" + MekHQLook.chatBackgroundHtml(mwclient.getConfigParam("BACKGROUNDCOLOR")) + "\">");
         boolean usingAdvanceRepairs = mwclient.isUsingAdvanceRepairs();
         int playerAccessLevel = mwclient.getPlayer().getSubFactionAccess();
         result.append("<TABLE Border=\"1\"><TR><TH>" + HouseName + "</TH><TH>" + mwclient.getserverConfigs("LightFactoryTypeTitle") + "</TH><TH>" + mwclient.getserverConfigs("MediumFactoryTypeTitle") + "</TH><TH>" + mwclient.getserverConfigs("HeavyFactoryTypeTitle") + "</TH><TH>" + mwclient.getserverConfigs("AssaultFactoryTypeTitle") + "</TH></TR>");

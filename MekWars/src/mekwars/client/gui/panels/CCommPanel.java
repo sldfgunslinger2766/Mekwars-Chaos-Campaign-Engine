@@ -33,6 +33,7 @@ package mekwars.client.gui.panels;
 
 import mekwars.client.gui.baseComponents.MyHTMLEditorKit;
 import mekwars.client.gui.utilities.MMNetHyperLinkListener;
+import mekwars.client.gui.utilities.MekHQLook;
 
 import megamek.logging.MMLogger;
 import java.awt.BorderLayout;
@@ -241,7 +242,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         HMailEPane.addMouseListener(this);
         HMailEPane.setName(Integer.toString(CHANNEL_HMAIL));
         HMailSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        HMailSPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        HMailSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
         HMailSPane.setViewportView(HMailEPane);
         HMailPanel.setLayout(new BorderLayout());
         HMailPanel.add(HMailSPane, BorderLayout.CENTER);
@@ -272,7 +273,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         RPGChannelEPane.setName(Integer.toString(CHANNEL_RPG));
 
         RPGChannelSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        RPGChannelSPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        RPGChannelSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
         RPGChannelSPane.setViewportView(RPGChannelEPane);
         RPGChannelPanel.setLayout(new BorderLayout());
         RPGChannelPanel.add(RPGChannelSPane, BorderLayout.CENTER);
@@ -313,7 +314,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
             PMailEPane.addMouseListener(this);
             PMailEPane.setName(Integer.toString(CHANNEL_PMAIL));
             PMailSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-            PMailSPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+            PMailSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
             PMailSPane.setViewportView(PMailEPane);
             PMailPanel.setLayout(new BorderLayout());
             PMailPanel.add(PMailSPane, BorderLayout.CENTER);
@@ -344,7 +345,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         PLogEPane.addMouseListener(this);
         PLogEPane.setName(Integer.toString(CHANNEL_PLOG));
         PLogSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        PLogSPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        PLogSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
         PLogSPane.setViewportView(PLogEPane);
         PLogPanel.setLayout(new BorderLayout());
         PLogPanel.add(PLogSPane, BorderLayout.CENTER);
@@ -373,7 +374,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         SLogEPane.addMouseListener(this);
         SLogEPane.setName(Integer.toString(CHANNEL_SLOG));
         SLogSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        SLogSPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        SLogSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
         SLogSPane.setViewportView(SLogEPane);
         SLogPanel.setLayout(new BorderLayout());
         SLogPanel.add(SLogSPane, BorderLayout.CENTER);
@@ -403,7 +404,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         MiscChannelEPane.addMouseListener(this);
         MiscChannelEPane.setName(Integer.toString(CHANNEL_MISC));
         MiscChannelSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        MiscChannelSPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        MiscChannelSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
         MiscChannelSPane.setViewportView(MiscChannelEPane);
         MiscChannelPanel.setLayout(new BorderLayout());
         MiscChannelPanel.add(MiscChannelSPane, BorderLayout.CENTER);
@@ -434,7 +435,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         ModMailEPane.addMouseListener(this);
         ModMailEPane.setName(Integer.toString(CHANNEL_MOD));
         ModMailSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        ModMailSPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        ModMailSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
         ModMailSPane.setViewportView(ModMailEPane);
         ModMailPanel.setLayout(new BorderLayout());
         ModMailPanel.add(ModMailSPane, BorderLayout.CENTER);
@@ -446,7 +447,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         ErrorLogEPane.addMouseListener(this);
         ErrorLogEPane.setName(Integer.toString(CHANNEL_ERROR));
         ErrorLogSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        ErrorLogSPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        ErrorLogSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
         ErrorLogSPane.setViewportView(ErrorLogEPane);
         ErrorLogPanel.setLayout(new BorderLayout());
         ErrorLogPanel.add(ErrorLogSPane, BorderLayout.CENTER);
@@ -617,7 +618,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         newETab.addHyperlinkListener(chatHLL);
         newETab.setEditorKit(kit);
         newSTab.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        newSTab.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        newSTab.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
         newSTab.setViewportView(newETab);
         newPanel.setLayout(new BorderLayout());
         newPanel.add(newSTab, BorderLayout.CENTER);
@@ -1180,9 +1181,9 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
             this.addActionListener(this);
             this.addKeyListener(this);
             this.setFocusTraversalKeysEnabled(false);
-            this.setBackground(StringUtils.html2Color(mwclient.getConfigParam("BACKGROUNDCOLOR")));
-            this.setForeground(StringUtils.html2Color(mwclient.getConfigParam("CHATFONTCOLOR")));
-            this.setCaretColor(StringUtils.html2Color(mwclient.getConfigParam("CHATFONTCOLOR")));
+            this.setBackground(MekHQLook.chatBackground(mwclient.getConfigParam("BACKGROUNDCOLOR")));
+            this.setForeground(MekHQLook.chatForeground(mwclient.getConfigParam("CHATFONTCOLOR")));
+            this.setCaretColor(MekHQLook.chatForeground(mwclient.getConfigParam("CHATFONTCOLOR")));
         }
 
         public void setReceiver(IInputReceiver receiver) {

@@ -32,6 +32,7 @@
 package mekwars.client.cmd;
 
 import java.util.StringTokenizer;
+import mekwars.client.gui.utilities.MekHQLook;
 
 import javax.swing.JPanel;
 
@@ -75,7 +76,7 @@ public class PM extends Command {
                 String usercolor = mwclient.getUser(name).getColor();//preferred colour
                 String addon = mwclient.getUser(name).getAddon();//addon
                 String message = st.nextToken(); // Parse the message --Torren
-    			String factioncolor = mwclient.getConfig().getParam("CHATFONTCOLOR");
+    			String factioncolor = MekHQLook.chatForegroundHtml(mwclient.getConfig().getParam("CHATFONTCOLOR"));
                 String tabName = name;
         		String fontSize = mwclient.getConfig().getParam("CHATFONTSIZE");
 

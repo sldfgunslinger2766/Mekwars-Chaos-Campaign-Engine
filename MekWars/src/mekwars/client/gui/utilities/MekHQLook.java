@@ -38,6 +38,7 @@ import megamek.client.ui.util.FontRenderingDefaults;
 import megameklab.MegaMekLab;
 import mekhq.MekHQ;
 import mekhq.utilities.ReportingUtilities;
+import mekwars.common.util.StringUtils;
 
 /**
  * Sets the MekWars client up the way MekHQ sets itself up, so MekHQ's GUI classes (the
@@ -142,5 +143,54 @@ public final class MekHQLook {
     /** The message in an HTML span of the given hex color, as MekHQ writes colored report text. */
     public static String colored(String hexColor, String message) {
         return ReportingUtilities.messageSurroundedBySpanWithColor(hexColor, message);
+    }
+
+    /**
+     * The chat and user list background. BACKGROUNDCOLOR defaults to white, which predates themes;
+     * while it is still white (or empty) the theme's text background is used, so a dark theme
+     * gets dark chat. Any other color the player picked is kept.
+     *
+     * @param configured the BACKGROUNDCOLOR setting
+     */
+    public static Color chatBackground(String configured) {
+        return themedColor(configured, Color.WHITE, "TextPane.background", Color.WHITE);
+    }
+
+    /** {@link #chatBackground(String)} as an HTML color, for BODY BGCOLOR. */
+    public static String chatBackgroundHtml(String configured) {
+        return StringUtils.color2html(chatBackground(configured));
+    }
+
+    /**
+     * The chat text color. CHATFONTCOLOR defaults to black; while it is still black (or empty)
+     * the theme's text color is used. Any other color the player picked is kept.
+     *
+     * @param configured the CHATFONTCOLOR setting
+     */
+    public static Color chatForeground(String configured) {
+        return themedColor(configured, Color.BLACK, "TextPane.foreground", Color.BLACK);
+    }
+
+    /** {@link #chatForeground(String)} as an HTML color, for BODY TEXT and font tags. */
+    public static String chatForegroundHtml(String configured) {
+        return StringUtils.color2html(chatForeground(configured));
+    }
+
+    /** The theme's border color, for borders that used to be hardcoded black. */
+    public static Color borderColor() {
+        Color color = UIManager.getColor("Component.borderColor");
+        return (color != null) ? color : Color.GRAY;
+    }
+
+    static Color themedColor(String configured, Color lightDefault, String uiKey, Color fallback) {
+        if ((configured != null) && !configured.isBlank()) {
+            Color chosen = StringUtils.html2Color(configured.trim());
+            if (!chosen.equals(lightDefault)) {
+                return chosen;
+            }
+        }
+        Color themeColor = UIManager.getColor(uiKey);
+        // The theme's own UIResource color, so components given it follow later theme changes.
+        return (themeColor != null) ? themeColor : fallback;
     }
 }

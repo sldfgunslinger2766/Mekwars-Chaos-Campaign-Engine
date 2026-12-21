@@ -32,6 +32,7 @@
 package mekwars.client.cmd;
 
 import java.util.StringTokenizer;
+import mekwars.client.gui.utilities.MekHQLook;
 
 import mekwars.client.CUser;
 import mekwars.client.MWClient;
@@ -74,7 +75,7 @@ public class CH extends Command {
             String addon = "";
 
             String nextString = ST.nextToken();
-            String defaultColor = mwclient.getConfig().getParam("CHATFONTCOLOR");
+            String defaultColor = MekHQLook.chatForegroundHtml(mwclient.getConfig().getParam("CHATFONTCOLOR"));
             String fontSize = mwclient.getConfig().getParam("CHATFONTSIZE");
 
             boolean wasSystemMessage = false;

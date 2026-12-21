@@ -33,7 +33,6 @@ package mekwars.client.gui.panels;
 
 import megamek.logging.MMLogger;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -55,6 +54,8 @@ import java.util.Iterator;
 import java.util.SortedSet;
 import java.util.StringTokenizer;
 import java.util.TreeSet;
+import mekwars.client.gui.utilities.MekHQLook;
+import javax.swing.UIManager;
 
 import javax.swing.AbstractListModel;
 import javax.swing.BorderFactory;
@@ -158,11 +159,11 @@ public class CUserListPanel extends JPanel implements ActionListener{
 		UserListSP.setPreferredSize(new Dimension(180, 380));
 		UserListSP.setMinimumSize(new Dimension(180, 100));
 		UserListSP.setMaximumSize(new Dimension(180, 2000));
-		UserListSP.setBorder(new LineBorder(Color.black));
+		UserListSP.setBorder(new LineBorder(MekHQLook.borderColor()));
 		UserListSP.setViewportView(UserList);
 		add(UserListSP, BorderLayout.CENTER);
 
-		UserList.setBackground(StringUtils.html2Color(mwclient.getConfigParam("BACKGROUNDCOLOR")));
+		UserList.setBackground(MekHQLook.chatBackground(mwclient.getConfigParam("BACKGROUNDCOLOR")));
 		//set up the countlabel
 		CountLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 		CountLabel.setAlignmentY(Component.CENTER_ALIGNMENT);
@@ -355,7 +356,7 @@ public class CUserListPanel extends JPanel implements ActionListener{
 
 
 		linksPanel.setLayout(new FlowLayout(FlowLayout.TRAILING));
-		linksPanel.setBackground(Color.LIGHT_GRAY);
+		linksPanel.setBackground(UIManager.getColor("Panel.background"));
 		linksPanel.setPreferredSize(new Dimension(175,34));
 		linksPanel.setMinimumSize(new Dimension(175,34));
     	linksPanel.setMaximumSize(new Dimension(175,34));
@@ -1261,7 +1262,7 @@ public class CUserListPanel extends JPanel implements ActionListener{
 				else {
 					setBackground(list.getBackground());
 					if (TextColor && LoggedIn) {setForeground(user.getRGBColor());}
-					else {setForeground(Color.black);}
+					else {setForeground(list.getForeground());}
 				}
 
 				if (LoggedIn) {
