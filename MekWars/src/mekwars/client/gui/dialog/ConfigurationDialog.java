@@ -17,6 +17,10 @@
 
 package mekwars.client.gui.dialog;
 
+import java.util.Arrays;
+import javax.swing.UIManager;
+import megamek.client.ui.clientGUI.GUIPreferences;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -51,7 +55,6 @@ public final class ConfigurationDialog implements ActionListener {
     private final static String okayCommand = "Okay";
     private final static String cancelCommand = "Cancel";
     private final static String camoCommand = "Camo";
-    private final static String lookAndFeelCommand = "LAF";
 
     private final static String windowName = "MekWars Configuration";
 
@@ -146,8 +149,11 @@ public final class ConfigurationDialog implements ActionListener {
     private final String[] schemeChoices = { "Grey", "Tan", "Classic" };
     private final JComboBox schemeComboBox = new JComboBox(schemeChoices);
 
-    private final String[] lookandFeelChoices = { "Native", "CDE/Motif", "Java/Ocean", "Metouia", "Plastic (Desert)", "Plastic (Sky)", "Plastic XP", "Steel", "Windows - J", "Skins" };
-    private final JComboBox lookandfeelComboBox = new JComboBox(lookandFeelChoices);
+    // The installed look and feels (MegaMek's FlatLaf themes and the JDK's); the choice is
+    // MegaMek's UITheme preference, shared with the MegaMek game window.
+    private final UIManager.LookAndFeelInfo[] lookAndFeels = UIManager.getInstalledLookAndFeels();
+    private final JComboBox<String> lookandfeelComboBox = new JComboBox<>(
+            Arrays.stream(lookAndFeels).map(UIManager.LookAndFeelInfo::getName).toArray(String[]::new));
 
     private final String[] playerChatColorChoices = { "Player Defined", "Faction Colors", "Mixed (Faction Tag)", "Mixed (Faction Name)" };
     private final JComboBox playerChatColorComboBox = new JComboBox(playerChatColorChoices);
@@ -158,7 +164,6 @@ public final class ConfigurationDialog implements ActionListener {
     private final String[] playerMessageTabChoices = { "Main", "Misc", "System", "Personal" };
     private final JComboBox playerMessageTabComboBox = new JComboBox(playerMessageTabChoices);
 
-    private JComboBox skinComboBox = null;
     // CHECK BOXEN
     // tab visibility
     private final JCheckBox hqTabVisBox = new JCheckBox();
@@ -268,8 +273,7 @@ public final class ConfigurationDialog implements ActionListener {
         int originalColumns = Integer.parseInt(mwclient.getConfigParam("UNITAMOUNT"));
         String originalUnitHex = mwclient.getConfigParam("UNITHEX");
         String originalScheme = mwclient.getConfigParam("HQCOLORSCHEME").toLowerCase();
-        String originalLookAndFeel = mwclient.getConfigParam("LOOKANDFEEL").toLowerCase();
-        String originalSkin = mwclient.getConfigParam("LOOKANDFEELSKIN").toLowerCase();
+        String originalLookAndFeel = GUIPreferences.getInstance().getUITheme();
         // String originalMapBrightness =
         // mwclient.getConfigParam("DARKERMAP").toLowerCase();
         String originalBMPreview = mwclient.getConfigParam("BMPREVIEWIMAGE").toLowerCase();
@@ -417,8 +421,6 @@ public final class ConfigurationDialog implements ActionListener {
 
         Dimension comboDim = new Dimension();
         comboDim.setSize(lookandfeelComboBox.getMinimumSize().getWidth() * 1.6, uNameField.getMinimumSize().getHeight() + 2);
-        lookandfeelComboBox.addActionListener(this);
-        lookandfeelComboBox.setActionCommand(lookAndFeelCommand);
 
         JLabel schemeHeader = new JLabel("HQ Color Scheme:");
         schemeHeader.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -441,25 +443,6 @@ public final class ConfigurationDialog implements ActionListener {
         lookandfeelComboBox.setAlignmentX(Component.CENTER_ALIGNMENT);
         lookandfeelComboBox.setMaximumSize(comboDim);
 
-        File skinFiles = new File("./data/skins");
-
-        if (!skinFiles.exists()) {
-            skinFiles.mkdir();
-        }
-
-        skinComboBox = new JComboBox(skinFiles.list());
-
-        for (int pos = 0; pos < skinComboBox.getItemCount(); pos++) {
-            if (skinComboBox.getItemAt(pos).toString().equalsIgnoreCase(originalSkin)) {
-                skinComboBox.setSelectedIndex(pos);
-                break;
-            }
-        }
-        skinComboBox.setEnabled(false);
-        skinWrapper.add(new JLabel("Skins:", SwingConstants.CENTER));
-        skinWrapper.add(skinComboBox);
-        skinComboBox.setAlignmentX(Component.CENTER_ALIGNMENT);
-        skinComboBox.setMaximumSize(comboDim);
 
         // sys message combo box
         JPanel sysMessageWrapper = new JPanel();
@@ -1266,28 +1249,12 @@ public final class ConfigurationDialog implements ActionListener {
             sysMessageColorComboBox.setSelectedIndex(7);
         }
 
-        // Set the selected look and feel button
-        String skin = mwclient.getConfigParam("LOOKANDFEEL").toLowerCase();
-        if (skin.equals("motif")) {
-            lookandfeelComboBox.setSelectedIndex(1);
-        } else if (skin.equals("metal")) {// note: this is actually Ocean in 1.5
-            lookandfeelComboBox.setSelectedIndex(2);
-        } else if (skin.equals("metouia")) {
-            lookandfeelComboBox.setSelectedIndex(3);
-        } else if (skin.equals("plastic")) {
-            lookandfeelComboBox.setSelectedIndex(4);
-        } else if (skin.equals("plastic3d")) {
-            lookandfeelComboBox.setSelectedIndex(5);
-        } else if (skin.equals("plasticxp")) {
-            lookandfeelComboBox.setSelectedIndex(6);
-        } else if (skin.equals("steel")) {
-            lookandfeelComboBox.setSelectedIndex(7);
-        } else if (skin.equals("jwindows")) {
-            lookandfeelComboBox.setSelectedIndex(8);
-        } else if (skin.equals("skins")) {
-            lookandfeelComboBox.setSelectedIndex(9);
-        } else {// scheme is system
-            lookandfeelComboBox.setSelectedIndex(0);
+        // Select the current theme.
+        for (int pos = 0; pos < lookAndFeels.length; pos++) {
+            if (lookAndFeels[pos].getClassName().equals(originalLookAndFeel)) {
+                lookandfeelComboBox.setSelectedIndex(pos);
+                break;
+            }
         }
 
         // set the chat name color button
@@ -1532,33 +1499,10 @@ public final class ConfigurationDialog implements ActionListener {
                 mwclient.getConfig().setParam("HQCOLORSCHEME", "classic");
             }
 
-            // set the LOOKANDFEEL based on selected button.
-            if (lookandfeelComboBox.getSelectedIndex() == 1) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "motif");
-            } else if (lookandfeelComboBox.getSelectedIndex() == 2) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "metal");// note:
-                // this is
-                // actually
-                // "Ocean"
-                // in Java
-                // 1.5
-            } else if (lookandfeelComboBox.getSelectedIndex() == 3) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "metouia");
-            } else if (lookandfeelComboBox.getSelectedIndex() == 4) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "plastic");
-            } else if (lookandfeelComboBox.getSelectedIndex() == 5) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "plastic3d");
-            } else if (lookandfeelComboBox.getSelectedIndex() == 6) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "plasticxp");
-            } else if (lookandfeelComboBox.getSelectedIndex() == 7) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "steel");
-            } else if (lookandfeelComboBox.getSelectedIndex() == 8) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "jwindows");
-            } else if (lookandfeelComboBox.getSelectedIndex() == 9) {
-                mwclient.getConfig().setParam("LOOKANDFEEL", "skins");
-                mwclient.getConfig().setParam("LOOKANDFEELSKIN", skinComboBox.getSelectedItem().toString());
-            } else {// skin is system
-                mwclient.getConfig().setParam("LOOKANDFEEL", "system");
+            // Store the theme in MegaMek's preferences.
+            int lookAndFeel = lookandfeelComboBox.getSelectedIndex();
+            if (lookAndFeel >= 0) {
+                GUIPreferences.getInstance().setUITheme(lookAndFeels[lookAndFeel].getClassName());
             }
 
             // set the SYSMESSAGECOLOR based on selected button
@@ -1773,7 +1717,7 @@ public final class ConfigurationDialog implements ActionListener {
             boolean unitHexChanged = false;
             boolean mapBrightnessChanged = false;
 
-            if (!mwclient.getConfigParam("LOOKANDFEEL").equalsIgnoreCase(originalLookAndFeel) || (mwclient.getConfigParam("LOOKANDFEEL").equalsIgnoreCase("skins") && !mwclient.getConfigParam("LOOKANDFEELSKIN").equalsIgnoreCase(originalSkin))) {
+            if (!GUIPreferences.getInstance().getUITheme().equals(originalLookAndFeel)) {
                 mwclient.setLookAndFeel(true);
             }
 
@@ -1826,12 +1770,6 @@ public final class ConfigurationDialog implements ActionListener {
         } else if (command.equals(camoCommand)) {
             CamoSelectionDialog camoDialog = new CamoSelectionDialog(mwclient.getMainFrame(), mwclient);
             camoDialog.setVisible(true);
-        } else if (command.equals(lookAndFeelCommand)) {
-            if (lookandfeelComboBox.getSelectedIndex() == 9) {
-                skinComboBox.setEnabled(true);
-            } else {
-                skinComboBox.setEnabled(false);
-            }
         }
     }
 

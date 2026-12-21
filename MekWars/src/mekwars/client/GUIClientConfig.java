@@ -141,7 +141,6 @@ public class GUIClientConfig implements IClientConfig {
         defaults.setProperty("AUTOCONNECT", "NO");
         defaults.setProperty("TIMEOUT", "180");
         // GUI properties
-        defaults.setProperty("LOOKANDFEEL", "system"); // look and feel type
         defaults.setProperty("TIMESTAMP", "YES");
         // dedicated properties
         defaults.setProperty("DEDICATED", "NO");

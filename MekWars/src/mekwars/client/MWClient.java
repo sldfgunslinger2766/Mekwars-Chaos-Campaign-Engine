@@ -16,6 +16,7 @@ package mekwars.client;
 // @Author: Helge Richter (McWizard@gmx.de)
 
 import megamek.logging.MMLogger;
+import megamek.client.ui.clientGUI.MegaMekGUI;
 import megamek.common.Configuration;
 import megamek.common.loaders.MekSummaryCache;
 import megamek.server.totalWarfare.TWGameManager;
@@ -79,20 +80,10 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.LookAndFeel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
-import javax.swing.plaf.metal.MetalLookAndFeel;
 
 
-import com.jgoodies.looks.plastic.Plastic3DLookAndFeel;
-import com.jgoodies.looks.plastic.PlasticLookAndFeel;
-import com.jgoodies.looks.plastic.PlasticXPLookAndFeel;
-import com.jgoodies.looks.plastic.theme.DesertGreen;
-import com.jgoodies.looks.plastic.theme.SkyBlue;
-import com.l2fprod.gui.plaf.skin.Skin;
-import com.l2fprod.gui.plaf.skin.SkinLookAndFeel;
 //import server.campaign.SHouse;
 //import server.campaign.CampaignMain;
 import mekwars.client.campaign.CCampaign;
@@ -161,7 +152,6 @@ import megamek.common.options.IBasicOption;
 import megamek.common.preference.ClientPreferences;
 import megamek.common.preference.PreferenceManager;
 import megamek.server.Server;
-import net.sourceforge.mlf.metouia.MetouiaLookAndFeel;
 
 
 public final class MWClient extends GameHost implements IClient, IGameHost {
@@ -285,6 +275,8 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
         
         MegaMek.initializeLogging("MekWars Client");
+        // Fonts, FlatLaf themes and button order, as MegaMek, MegaMekLab and MekHQ set them up.
+        MegaMek.initializeSuiteGraphicalSetups("MekWars Client");
         // Start reading the unit list now, on MegaMek's loader thread, so it is ready by the time
         // the server sends the player's units. Otherwise the first unit blocks the connection
         // until the whole list is loaded (about 4 s from data/mekfiles/units.cache, and nearly a
@@ -1986,63 +1978,13 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
      * @urgru 2.21.05
      */
     public void setLookAndFeel(boolean isRedraw) {
-
-        LookAndFeel LAF = new com.incors.plaf.kunststoff.KunststoffLookAndFeel();
-        if (Config.getParam("LOOKANDFEEL").equals("metal")) {
-            LAF = new MetalLookAndFeel();
-        } else if (Config.getParam("LOOKANDFEEL").equals("metouia")) {
-            LAF = new MetouiaLookAndFeel();
-        } else if (Config.getParam("LOOKANDFEEL").equals("plastic")) {
-            PlasticLookAndFeel.setMyCurrentTheme(new DesertGreen());
-            LAF = new Plastic3DLookAndFeel();
-        } else if (Config.getParam("LOOKANDFEEL").equals("plasticxp")) {
-            LAF = new PlasticXPLookAndFeel();
-        } else if (Config.getParam("LOOKANDFEEL").equals("plastic3d")) {
-            PlasticLookAndFeel.setMyCurrentTheme(new SkyBlue());
-            LAF = new Plastic3DLookAndFeel();
-        } else if (Config.getParam("LOOKANDFEEL").equals("skins")) {
-            try {
-                Skin theSkinToUse = SkinLookAndFeel
-                        .loadThemePack("./data/skins/"
-                                + Config.getParam("LOOKANDFEELSKIN"));
-                SkinLookAndFeel.setSkin(theSkinToUse);
-                LAF = new SkinLookAndFeel();
-            } catch (Exception ex) {
-                LOGGER.error("", ex);
-                LAF = UIManager.getLookAndFeel();
-            }
+        // The theme (GUIPreferences UITheme, FlatLaf by default) and GUI scale are shared with
+        // MegaMek, so the client and its MegaMek games look the same. This also refreshes every
+        // open window.
+        MegaMekGUI.updateGuiScaling();
+        if (isRedraw && (MainFrame != null)) {
+            getMainFrame().getMainPanel().getUserListPanel().resetActivityButton();
         }
-
-        try {
-            if (isRedraw) {
-                MainFrame.setVisible(false);
-            }
-
-            if (Config.getParam("LOOKANDFEEL").equalsIgnoreCase("system")) {
-                UIManager.setLookAndFeel(UIManager
-                        .getSystemLookAndFeelClassName());
-            } else {
-                UIManager.setLookAndFeel(LAF);
-            }
-
-            if (isRedraw) {
-                SwingUtilities.updateComponentTreeUI(MainFrame);
-                // MainFrame.setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
-                MainFrame.setVisible(true);
-                getMainFrame().getMainPanel().getUserListPanel()
-                        .resetActivityButton();
-            }
-
-        } catch (Exception ex) {
-            LOGGER.error("", ex);
-            try {
-                UIManager.setLookAndFeel(UIManager
-                        .getSystemLookAndFeelClassName());
-            } catch (Exception e) {
-                LOGGER.error("", e);
-            }
-        }// end catch
-
     }// end setLookAndFeel
 
     protected class CRefreshGUI implements Runnable {
