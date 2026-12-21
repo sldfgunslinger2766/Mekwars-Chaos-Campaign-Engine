@@ -1,0 +1,67 @@
+# MekWars Licensing Information
+
+This document describes the licensing of the MekWars project. It follows the licensing of the
+MegaMek project (MegaMek, MegaMekLab and MekHQ), which MekWars is built on and ships with.
+
+## License Overview
+
+1. **GNU General Public License v3.0 or later (GPLv3+)** for all MekWars code
+2. **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC-BY-NC-SA-4.0)** for the
+   MegaMek game data and assets included in the MekWars distributions, as licensed by the MegaMek project
+
+## Code License Details
+
+All MekWars source code is licensed under the GNU General Public License, version 3 or (at your option)
+any later version. Full license text: [LICENSE.code](LICENSE.code)
+
+MekWars was previously distributed under the GNU General Public License, version 2 or (at your option)
+any later version. As that grant permits, it is now distributed under version 3 or later, the license of
+MegaMek, MegaMekLab and MekHQ, which MekWars is built and distributed with.
+
+**What this means:**
+
+- You can use, modify, and distribute the code
+- Any modifications or derivative works must also be licensed under GPLv3 or later
+- You must provide source code for any distributed modifications
+- Full license text: [LICENSE.code](LICENSE.code)
+
+**Applies to:**
+
+- All `.java` files, except the third-party files listed below
+- Build scripts and configuration files
+- MekWars' own data and configuration files (`MekWars/client-dist`, `MekWars/server-dist`,
+  `MekWars/hpg-dist`), which have always been distributed as part of MekWars under the GPL
+
+**Third-party code under its own terms** (see the notice in each file):
+
+- `mekwars/server/MWChatServer/translator/Translator.java`, `mekwars/server/util/MWPasswd.java` and
+  `mekwars/server/util/MWPasswdRecord.java`: Copyright (c) 2000 Lyrisoft Solutions, Inc., used by permission
+- `mekwars/updaters/utils/VoidFunction.java`: from the ARMI project
+
+## MegaMek Data and Assets
+
+The MekWars client and server distributions include game data and assets from MegaMek and mm-data (the
+`data/` and `mmconf/` folders, unit files, images, boards and the like). These are licensed by the MegaMek
+project under CC-BY-NC-SA-4.0. Full license text: [LICENSE.assets](LICENSE.assets)
+
+**What this means:**
+
+- You can share and adapt the materials
+- You must give appropriate credit to the MegaMek project
+- You cannot use the materials for commercial purposes
+- Adaptations must be shared under the same license
+
+## Libraries
+
+The distributions include MegaMek, MegaMekLab and MekHQ (GPLv3) and other open-source libraries in `lib/`,
+each under its own license.
+
+## Intellectual Property Notices
+
+MekWars is an unofficial, fan-created digital adaptation and is not affiliated with, endorsed by, or
+licensed by Microsoft Corporation, The Topps Company, Inc., or Catalyst Game Labs.
+
+MechWarrior, BattleMech, 'Mech and AeroTech are registered trademarks of The Topps Company, Inc. All Rights Reserved.
+Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of InMediaRes Productions, LLC.
+
+The BattleTech name for electronic games is a trademark of Microsoft Corporation.

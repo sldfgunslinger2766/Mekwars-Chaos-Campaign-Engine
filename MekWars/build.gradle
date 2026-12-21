@@ -422,6 +422,8 @@ distributions {
     server {
         distributionBaseName = 'MekWarsServer'
         contents {
+            // LICENSE, LICENSE.code (GPLv3) and LICENSE.assets (CC-BY-NC-SA-4.0), as MegaMek ships them.
+            from(rootDir) { include 'LICENSE', 'LICENSE.code', 'LICENSE.assets' }
             // Program jars and MegaMek.jar sit next to data/ and mmconf/ for java -jar, and
             // in lib/ for the bin/ scripts and the .exe launcher (same layout as MegaMek).
             from(serverJars.collect { tasks.named(it) })
@@ -450,6 +452,8 @@ distributions {
     client {
         distributionBaseName = 'MekWarsClient'
         contents {
+            // LICENSE, LICENSE.code (GPLv3) and LICENSE.assets (CC-BY-NC-SA-4.0), as MegaMek ships them.
+            from(rootDir) { include 'LICENSE', 'LICENSE.code', 'LICENSE.assets' }
             // Program jars and MegaMek.jar sit next to data/ and mmconf/ for java -jar, and
             // in lib/ for the bin/ scripts and the .exe launcher (same layout as MegaMek).
             from(clientJars.collect { tasks.named(it) })
