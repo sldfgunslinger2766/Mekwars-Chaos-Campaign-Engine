@@ -102,6 +102,19 @@ class MekHQLookTest {
         assertEquals("#ffd700", MekHQLook.chatForegroundHtml("#FFD700"));
     }
 
+    @Test
+    void lightCellColorsCarryOverToADarkBase() {
+        Color lightBase = new Color(220, 220, 220);
+        Color darkBase = new Color(69, 73, 74);
+        assertEquals(darkBase, MekHQLook.forDarkTheme(lightBase, lightBase, darkBase));
+        Color lighter = MekHQLook.forDarkTheme(new Color(200, 200, 200), lightBase, darkBase);
+        Color darker = MekHQLook.forDarkTheme(new Color(150, 150, 150), lightBase, darkBase);
+        assertTrue(luminance(lighter) > luminance(darker));
+        Color locked = MekHQLook.forDarkTheme(new Color(235, 225, 5), lightBase, darkBase);
+        assertTrue(luminance(locked) < 128);
+        assertTrue(locked.getRed() > locked.getBlue());
+    }
+
     private static double luminance(Color color) {
         return (0.2126 * color.getRed()) + (0.7152 * color.getGreen()) + (0.0722 * color.getBlue());
     }

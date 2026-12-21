@@ -71,6 +71,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.SpringLayout;
+import javax.swing.UIManager;
 import javax.swing.event.MouseInputAdapter;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.TableCellRenderer;
@@ -87,6 +88,7 @@ import mekwars.client.gui.dialog.CustomUnitDialog;
 import mekwars.client.gui.dialog.PromotePilotDialog;
 //@Salient
 import mekwars.client.gui.dialog.SolFreeBuildDialog;
+import mekwars.client.gui.utilities.MekHQLook;
 //import client.gui.dialog.TableViewerDialog; //for testing/debug
 import mekwars.common.Army;
 import mekwars.common.Unit;
@@ -223,8 +225,8 @@ public class CHQPanel extends JPanel {
         // pnlMeks.setLayout(new BoxLayout(pnlMeks, BoxLayout.Y_AXIS));
         pnlMeks.setLayout(new GridBagLayout());
         spMeks.setPreferredSize(new Dimension(300, 400));
-        tblMeks.setBackground(new Color(255, 255, 255));
-        tblMeks.setForeground(new Color(0, 0, 0));
+        tblMeks.setBackground(UIManager.getColor("Table.background"));
+        tblMeks.setForeground(UIManager.getColor("Table.foreground"));
         tblMeks.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
         tblMeks.setDoubleBuffered(true);
         tblMeks.setMaximumSize(new Dimension(2147483647, 10000));
@@ -3206,6 +3208,15 @@ public class CHQPanel extends JPanel {
             }
 
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+                Component c = lightThemeCell(table, row, column);
+                if (MekHQLook.isDarkTheme()) {
+                    // The colors below are tuned for a light base; carry them over to the dark theme.
+                    c.setBackground(MekHQLook.forDarkTheme(c.getBackground(), dcolor, table.getBackground()));
+                }
+                return c;
+            }
+
+            private Component lightThemeCell(JTable table, int row, int column) {
 
                 Component c = this;
                 setOpaque(true);

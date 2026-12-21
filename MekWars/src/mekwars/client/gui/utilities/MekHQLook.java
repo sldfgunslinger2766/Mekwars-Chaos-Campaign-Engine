@@ -193,4 +193,27 @@ public final class MekHQLook {
         // The theme's own UIResource color, so components given it follow later theme changes.
         return (themeColor != null) ? themeColor : fallback;
     }
+
+    /**
+     * Carries a color picked for a light background over to a dark theme, for renderers whose
+     * status colors are tuned for a light base (the headquarters unit table). The light base
+     * itself becomes the dark base; other colors keep their hue and saturation and scale their
+     * brightness by the same ratio, so lighter and darker shades keep their order and light theme
+     * text stays readable on them.
+     *
+     * @param color     the color chosen for the light theme
+     * @param lightBase the light theme's base background
+     * @param darkBase  the dark theme's base background (for example the table background)
+     */
+    public static Color forDarkTheme(Color color, Color lightBase, Color darkBase) {
+        if ((color == null) || color.equals(lightBase)) {
+            return darkBase;
+        }
+        float[] hsb = Color.RGBtoHSB(color.getRed(), color.getGreen(), color.getBlue(), null);
+        float lightBrightness = Color.RGBtoHSB(lightBase.getRed(), lightBase.getGreen(), lightBase.getBlue(), null)[2];
+        float darkBrightness = Color.RGBtoHSB(darkBase.getRed(), darkBase.getGreen(), darkBase.getBlue(), null)[2];
+        float brightness = hsb[2] * (darkBrightness / Math.max(lightBrightness, 0.01f));
+        brightness = Math.max(0.12f, Math.min(0.6f, brightness));
+        return Color.getHSBColor(hsb[0], hsb[1], brightness);
+    }
 }
