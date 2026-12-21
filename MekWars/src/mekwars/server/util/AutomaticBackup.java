@@ -39,10 +39,12 @@
 package mekwars.server.util;
 
 import megamek.logging.MMLogger;
+import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.zip.ZipEntry;
@@ -102,7 +104,7 @@ public class AutomaticBackup extends Thread{
         
     	try{
         	out = new FileOutputStream(factionZipFileName);
-        	zipFile = new ZipOutputStream(out);
+        	zipFile = new ZipOutputStream(new BufferedOutputStream(out));
         	zipBackupFactions();
         	zipFile.close();
     	}
@@ -113,7 +115,7 @@ public class AutomaticBackup extends Thread{
 
     	try{
         	out = new FileOutputStream(planetZipFileName);
-        	zipFile = new ZipOutputStream(out);
+        	zipFile = new ZipOutputStream(new BufferedOutputStream(out));
         	zipBackupPlanets();
         	zipFile.close();
     	}
@@ -123,7 +125,7 @@ public class AutomaticBackup extends Thread{
     	}
         try{
 	        out = new FileOutputStream(playerZipFileName);
-	        zipFile = new ZipOutputStream(out);
+	        zipFile = new ZipOutputStream(new BufferedOutputStream(out));
 	        zipBackupPlayers();
 	        zipFile.close();
         }
@@ -134,7 +136,7 @@ public class AutomaticBackup extends Thread{
 
         try{
             out = new FileOutputStream(dataZipFileName);
-            zipFile = new ZipOutputStream(out);
+            zipFile = new ZipOutputStream(new BufferedOutputStream(out));
             zipBackupData();
             zipFile.close();
         }
@@ -162,15 +164,7 @@ public class AutomaticBackup extends Thread{
 
             for ( int i = 0; i < files.length; i++ ){
                 try {
-                    FileInputStream in = new FileInputStream(files[i]);
-                    ZipEntry entry = new ZipEntry(files[i].getName());
-                    
-                    zipFile.putNextEntry(entry);
-                    int c;
-                    while ((c = in.read()) != -1)
-                        zipFile.write(c);
-                    zipFile.closeEntry();
-                    in.close();
+                    writeEntry(files[i], files[i].getName());
                 }
                 catch ( FileNotFoundException fnfe ){
                     LOGGER.error("Unable to backup faction file: "+files[i].getName());
@@ -190,15 +184,7 @@ public class AutomaticBackup extends Thread{
 
         try {
             for ( int i = 0; i < files.length; i++ ){
-                FileInputStream in = new FileInputStream(files[i]);
-                ZipEntry entry = new ZipEntry(files[i].getName());
-                
-                zipFile.putNextEntry(entry);
-                int c;
-                while ((c = in.read()) != -1)
-                    zipFile.write(c);
-                zipFile.closeEntry();
-                in.close();
+                writeEntry(files[i], files[i].getName());
             }
         }
         catch (Exception ex){
@@ -215,15 +201,7 @@ public class AutomaticBackup extends Thread{
 
         try {
 	        for ( int i = 0; i < files.length; i++ ){
-	            FileInputStream in = new FileInputStream(files[i]);
-				ZipEntry entry = new ZipEntry(files[i].getName());
-				
-				zipFile.putNextEntry(entry);
-				int c;
-				while ((c = in.read()) != -1)
-				    zipFile.write(c);
-	            zipFile.closeEntry();
-	            in.close();
+	            writeEntry(files[i], files[i].getName());
 	        }
         }
         catch (Exception ex){
@@ -252,21 +230,27 @@ public class AutomaticBackup extends Thread{
                     continue;
                 }
                 
-                FileInputStream in = new FileInputStream(files[i]);
-               	entry = new ZipEntry(path+"/"+files[i].getName());
-
-                zipFile.putNextEntry(entry);
-                int c;
-                while ((c = in.read()) != -1)
-                    zipFile.write(c);
-                zipFile.closeEntry();
-                in.close();
+                writeEntry(files[i], path+"/"+files[i].getName());
             }
         }
         catch (Exception ex){
             LOGGER.error("Unable to backup server data files: "+path);
             LOGGER.error("", ex);
         }
-        
+
+    }
+
+    /**
+     * Copies one file into the current zip as a new entry. The copy is
+     * buffered: the old byte-at-a-time read/write took over an hour for the
+     * server's ./data folder, and the tick holds the CampaignMain lock while
+     * it runs, which stalls every player command and gets players dropped.
+     */
+    private void writeEntry(File file, String entryName) throws IOException {
+        try (FileInputStream in = new FileInputStream(file)) {
+            zipFile.putNextEntry(new ZipEntry(entryName));
+            in.transferTo(zipFile);
+            zipFile.closeEntry();
+        }
     }
 }
