@@ -320,10 +320,8 @@ programs.each { key, p ->
 // MegaMek ships). They are copied before the MekWars dist folders so that, with
 // duplicatesStrategy 'exclude', current MegaMek files win over stale copies of MegaMek data in
 // client-dist/server-dist; MekWars-only files are still added.
-//  - megamek/data           : loose data (stageDataFiles). Used by the server, which needs no images.
-//  - megamek/build/files    : MegaMek's distribution staging (deleteAtlasedImages): unit and hex images
-//                             packed into image atlases plus data/images/imgFileAtlasMap.yml, exactly
-//                             as MegaMek ships them. Used by the client.
+//  - megamek/data and megamek/mmconf: MegaMek's loose data (stageDataFiles) and settings, used by both
+//    dists. The client takes its unit and hex images from the clientImageAtlases task instead.
 def megamekStagedData = { CopySpec spec, String root, List<String> dataExcludes ->
     spec.from("${root}/data") {
         into 'data'
@@ -340,7 +338,46 @@ def megamekStagedData = { CopySpec spec, String root, List<String> dataExcludes 
     }
 }
 def megamekLooseData = "${mmDir}/megamek"
-def megamekAtlasedData = "${mmDir}/megamek/build/files"
+
+// The client's unit and hex images packed into image atlases plus data/images/imgFileAtlasMap.yml,
+// as MegaMek ships them, made with MegaMek's own CreateImageAtlases. MegaMek's build has the same
+// steps (copyFiles, createImageAtlases, deleteAtlasedImages) but they are not safe to run twice in a
+// row: the delete step removes staged files Gradle does not know about, so the next build can skip
+// copyFiles, find no images to atlas and, with an empty list of atlased images, delete the whole
+// staging folder. This task declares its inputs and outputs and refuses an empty list.
+def clientAtlasDir = layout.buildDirectory.dir('clientatlases')
+def atlasSourceDirs = ['data/images/units', 'data/images/hexes']
+tasks.register('clientImageAtlases', JavaExec) {
+    description = 'Packs the client unit and hex images into MegaMek image atlases.'
+    dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles')
+    atlasSourceDirs.each { inputs.dir("${megamekLooseData}/${it}").withPropertyName(it.replace('/', '_')) }
+    inputs.files(sourceSets.main.runtimeClasspath).withPropertyName('megamekClasspath')
+    outputs.dir(clientAtlasDir)
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'megamek.utilities.CreateImageAtlases'
+    args = ['atlasedImages.txt']
+    systemProperty 'log4j2.configurationFile', file('server-dist/mmconf/log4j2.xml').absolutePath
+    workingDir = clientAtlasDir.get().asFile
+    doFirst {
+        project.delete(workingDir)
+        atlasSourceDirs.each { dir ->
+            project.copy {
+                from "${megamekLooseData}/${dir}"
+                into new File(workingDir, dir)
+            }
+        }
+    }
+    doLast {
+        File list = new File(workingDir, 'atlasedImages.txt')
+        List<String> atlased = list.exists() ? list.readLines().findAll { it.trim() } : []
+        if (atlased.isEmpty()) {
+            throw new GradleException("CreateImageAtlases packed no images into atlases (see ${list}).")
+        }
+        // Images inside an atlas are not shipped loose; images it skipped (wrong size) are.
+        atlased.each { new File(workingDir, it.trim().replace('\\', '/')).delete() }
+        project.delete(list, new File(workingDir, 'logs'))
+    }
+}
 
 // MegaMek's unit list cache, data/mekfiles/units.cache, built from unit_files.zip and shipped in
 // both distributions so the first start reads the cache (a few seconds) rather than parsing every
@@ -424,7 +461,10 @@ distributions {
             from(tasks.named('clientStartScripts')) { into 'bin' }
             from(tasks.named('clientExe')) { include '*.exe' }
             from(tasks.named('clientL4jIni'))
-            megamekStagedData(delegate, megamekAtlasedData, ['mekfiles/unit_files.zip'])
+            // Unit and hex images come atlased from clientImageAtlases, not loose from MegaMek's data.
+            megamekStagedData(delegate, megamekLooseData,
+                    ['mekfiles/unit_files.zip', 'images/units/**', 'images/hexes/**', 'images/imgFileAtlasMap.yml'])
+            from(tasks.named('clientImageAtlases'))
             unitCacheFiles(delegate)
             from('client-dist') {
                 exclude 'lib/**', 'startClient.bat'
@@ -450,10 +490,6 @@ distributions {
 // dependency, so add it to every task that assembles a distribution.
 ['installServerDist', 'serverDistTar', 'installClientDist', 'clientDistTar'].each { name ->
     tasks.named(name) { dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles') }
-}
-// The client ships MegaMek's atlased images (createImageAtlases + deleteAtlasedImages).
-['installClientDist', 'clientDistTar'].each { name ->
-    tasks.named(name) { dependsOn gradle.includedBuild('megamek').task(':megamek:deleteAtlasedImages') }
 }
 
 ['installServerDist', 'installClientDist'].each { name ->
