@@ -91,6 +91,7 @@ import mekwars.client.campaign.CPlayer;
 import mekwars.client.campaign.CUnit;
 import mekwars.client.cmd.Command;
 import mekwars.client.gui.utilities.Browser;
+import mekwars.client.gui.utilities.MekHQLook;
 import mekwars.client.gui.panels.CCommPanel;
 import mekwars.client.gui.CMainFrame;
 import mekwars.client.gui.baseComponents.SplashWindow;
@@ -274,15 +275,21 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         int i;
 
         
+        // Font rendering defaults before anything touches Swing, as MekHQ does.
+        MekHQLook.prepareRendering();
         MegaMek.initializeLogging("MekWars Client");
         // Window sizes and positions (mm.preferences), then fonts, FlatLaf themes and button
         // order, as MegaMek, MegaMekLab and MekHQ start up.
         MegaMek.getMMPreferences().loadFromFile(SuiteConstants.MM_PREFERENCES_FILE);
         MegaMek.initializeSuiteGraphicalSetups("MekWars Client");
+        // MegaMekLab's and MekHQ's preferences and MekHQ's tooltip timing, so their GUI classes
+        // work in the client as in MekHQ.
+        MekHQLook.initialize();
         // The client exits through System.exit in many places; save MegaMek's preferences
         // (window sizes and positions, theme and the other GUI settings) on every one of them.
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             MegaMek.getMMPreferences().saveToFile(SuiteConstants.MM_PREFERENCES_FILE);
+            MekHQLook.save();
             PreferenceManager.getInstance().save();
         }, "Save MegaMek preferences"));
         // Start reading the unit list now, on MegaMek's loader thread, so it is ready by the time

@@ -1,0 +1,118 @@
+package mekwars.client.gui.utilities;
+
+import java.awt.Color;
+
+import javax.swing.ToolTipManager;
+import javax.swing.UIManager;
+
+import megamek.SuiteConstants;
+import megamek.client.ui.util.FontRenderingDefaults;
+import megameklab.MegaMekLab;
+import mekhq.MekHQ;
+import mekhq.utilities.ReportingUtilities;
+
+/**
+ * Sets the MekWars client up the way MekHQ sets itself up, so MekHQ's GUI classes (the
+ * {@code mekhq.gui.baseComponents} panes and dialogs, the rounded buttons, the Immersive controls and
+ * dialogs) look and behave in MekWars as they do in MekHQ.
+ *
+ * <p>MekHQ's themes are MegaMek's: the FlatLaf themes {@code MegaMek.initializeSuiteGraphicalSetups}
+ * installs. MekWars keeps applying the theme from MegaMek's GUIPreferences (see
+ * {@code MWClient.setLookAndFeel}), so the client, its MegaMek games and these components share one
+ * theme and GUI scale. MekHQ's own theme setting ({@code selectedTheme} in mhq.preferences) is only
+ * set up by MekHQ's startup, so MekWars does not use {@link MekHQ#getSelectedTheme()} or
+ * {@link MekHQ#updateGuiScaling()}; both fail outside MekHQ.</p>
+ *
+ * <p>What MekHQ adds at startup, and what this class repeats:</p>
+ * <ul>
+ *     <li>{@link #prepareRendering()}: MegaMek's font rendering defaults, before any Swing use.</li>
+ *     <li>{@link #initialize()}: MegaMekLab's and MekHQ's preferences (window sizes and positions of
+ *     their dialogs and panes) and MekHQ's tooltip timing.</li>
+ *     <li>{@link #save()}: writes those preferences back.</li>
+ * </ul>
+ *
+ * <p>MekHQ's components need no campaign except the Immersive dialogs with speakers or MekHQ links, and
+ * the nag dialogs. They load images from data/images (misc, universe/factions) and fonts from data/fonts
+ * relative to the working directory, all of which the client distribution ships.</p>
+ */
+public final class MekHQLook {
+
+    private MekHQLook() {
+    }
+
+    /**
+     * Sets MegaMek's font rendering defaults, as MekHQ does first thing in main. Call before anything
+     * touches fonts or Swing. The launchers already pass the same setting as a JVM option; this covers
+     * {@code java -jar}.
+     */
+    public static void prepareRendering() {
+        FontRenderingDefaults.apply();
+    }
+
+    /**
+     * Loads MegaMekLab's and MekHQ's preferences and applies MekHQ's tooltip timing. Call after
+     * {@code MegaMek.initializeSuiteGraphicalSetups}, as MekHQ does.
+     */
+    public static void initialize() {
+        MegaMekLab.getMMLPreferences().loadFromFile(SuiteConstants.MML_PREFERENCES_FILE);
+        MekHQ.getMHQPreferences().loadFromFile(SuiteConstants.MHQ_PREFERENCES_FILE);
+        applyTooltipSettings();
+    }
+
+    /**
+     * Saves MegaMekLab's and MekHQ's preferences.
+     */
+    public static void save() {
+        MegaMekLab.getMMLPreferences().saveToFile(SuiteConstants.MML_PREFERENCES_FILE);
+        MekHQ.getMHQPreferences().saveToFile(SuiteConstants.MHQ_PREFERENCES_FILE);
+    }
+
+    /**
+     * MekHQ's tooltip timing: a tooltip stays until the mouse leaves, and reappears at once when the
+     * mouse moves to another component. The initial delay is left as it is (MegaMek's setting).
+     */
+    public static void applyTooltipSettings() {
+        ToolTipManager tooltipManager = ToolTipManager.sharedInstance();
+        tooltipManager.setDismissDelay(Integer.MAX_VALUE);
+        tooltipManager.setReshowDelay(0);
+    }
+
+    /**
+     * Whether the current theme is dark, judged as MekHQ does: by the luminance of the panel
+     * background. MekHQ picks its default text colors with this.
+     */
+    public static boolean isDarkTheme() {
+        Color background = UIManager.getColor("Panel.background");
+        if (background == null) {
+            return false;
+        }
+        double luminance = (0.2126 * background.getRed()) + (0.7152 * background.getGreen())
+                + (0.0722 * background.getBlue());
+        return luminance < 128;
+    }
+
+    /** MekHQ's text color for good results, as a hex color for HTML (theme-aware, user-adjustable). */
+    public static String positiveColor() {
+        return ReportingUtilities.getPositiveColor();
+    }
+
+    /** MekHQ's text color for bad results, as a hex color for HTML. */
+    public static String negativeColor() {
+        return ReportingUtilities.getNegativeColor();
+    }
+
+    /** MekHQ's text color for warnings, as a hex color for HTML. */
+    public static String warningColor() {
+        return ReportingUtilities.getWarningColor();
+    }
+
+    /** MekHQ's text color for exceptional results, as a hex color for HTML. */
+    public static String amazingColor() {
+        return ReportingUtilities.getAmazingColor();
+    }
+
+    /** The message in an HTML span of the given hex color, as MekHQ writes colored report text. */
+    public static String colored(String hexColor, String message) {
+        return ReportingUtilities.messageSurroundedBySpanWithColor(hexColor, message);
+    }
+}
