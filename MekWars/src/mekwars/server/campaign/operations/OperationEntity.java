@@ -90,7 +90,7 @@ public class OperationEntity {
     			}
     		}
     		
-    		//if mech, load internals
+    		//if mek, load internals
     		if (MMUnitType == Unit.MEK || MMUnitType == Unit.QUAD) {
     			pilotUnconscious = Boolean.parseBoolean(ST.nextToken());
     			CTint = Integer.parseInt(ST.nextToken());
@@ -319,7 +319,7 @@ public class OperationEntity {
 	}
 	
 	/**
-	 * @return true if this is a Mech with one or more missing legs
+	 * @return true if this is a Mek with one or more missing legs
 	 */
 	public boolean isLegged() {
 		if (MMUnitType == Unit.MEK) {
@@ -338,7 +338,7 @@ public class OperationEntity {
 	}
 	
 	/**
-	 * @return true if this is a Mech with a missing gyro, or an immobile vehicle
+	 * @return true if this is a Mek with a missing gyro, or an immobile vehicle
 	 */
 	public boolean isGyroed() {
 		if (MMUnitType == Unit.MEK || MMUnitType == Unit.QUAD) {

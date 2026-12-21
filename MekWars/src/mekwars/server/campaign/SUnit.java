@@ -75,7 +75,7 @@ import mekwars.server.util.QuirkHandler;
  *
  * @author Helge Richter (McWizard) Jun 10/04 - Dave Poole added an overloaded
  *         constructor to allow creation of a new SUnit with the same UnitID as
- *         an existing Mech to facilitate repodding
+ *         an existing Mek to facilitate repodding
  */
 
 public final class SUnit extends Unit implements Comparable<SUnit> {
@@ -270,7 +270,9 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
 
             // check types
             boolean isFoot = model.startsWith("Foot");
-            boolean isAMFoot = model.startsWith("Anti-Mech Foot");
+            // MegaMek 0.50 renamed these units "Anti-Mek Foot ..."; units saved before keep the old name.
+            // CHECKSTYLE IGNORE ForbiddenWords FOR 1 LINES
+            boolean isAMFoot = model.startsWith("Anti-Mek Foot") || model.startsWith("Anti-Mech Foot");
 
             if (isFoot || isAMFoot) {
                 return 0;
@@ -862,7 +864,7 @@ public final class SUnit extends Unit implements Comparable<SUnit> {
                 }
             }
 
-            // Increase BV if the pilot has MaxTech/MechWarrior skills.
+            // Increase BV if the pilot has MaxTech/MekWarrior skills.
             calcedBV += getPilotSkillBV();
 
             if (hasVacantPilot()) {

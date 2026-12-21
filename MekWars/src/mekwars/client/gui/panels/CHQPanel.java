@@ -1209,7 +1209,7 @@ public class CHQPanel extends JPanel {
                             Vector<Vector<JMenuItem>> SubMenus = new Vector<Vector<JMenuItem>>(1, 1);
 
                             /*
-                             * 6 entries Weights: 0-3 Protomech: 4 Infantry: 5
+                             * 6 entries Weights: 0-3 ProtoMek: 4 Infantry: 5
                              */
                             for (int i = 0; i < 6; i++) {
                                 SubMenus.add(new Vector<JMenuItem>(1, 1));
@@ -1437,19 +1437,19 @@ public class CHQPanel extends JPanel {
                         if ((mwclient.getPlayer().getHangar().size() > 0) && !l.isLocked()) {
                             JMenu jm = new JMenu("Exchange");
                             popup.add(jm);
-                            Object[] mechs = mwclient.getPlayer().getHangar().toArray();
-                            if (mechs.length > 0) {
+                            Object[] meks = mwclient.getPlayer().getHangar().toArray();
+                            if (meks.length > 0) {
                                 Vector<Vector<JMenuItem>> SubMenus = new Vector<Vector<JMenuItem>>();
 
                                 /*
-                                 * 6 entries Weights: 0-3 Protomech: 4 Infantry: 5
+                                 * 6 entries Weights: 0-3 ProtoMek: 4 Infantry: 5
                                  */
                                 for (int i = 0; i < 6; i++) {
                                     SubMenus.add(new Vector<JMenuItem>(1, 1));
                                 }
 
-                                for (Object mech : mechs) {
-                                    CUnit mm = (CUnit) mech;
+                                for (Object hangarUnit : meks) {
+                                    CUnit mm = (CUnit) hangarUnit;
                                     if ((mm.getStatus() == Unit.STATUS_UNMAINTAINED) || (mm.getStatus() == Unit.STATUS_FORSALE)) {
                                         continue;
                                     }
@@ -1587,8 +1587,8 @@ public class CHQPanel extends JPanel {
 
                                 }
                             } else {
-                                for (Object mech : mechs) {
-                                    CUnit mm = (CUnit) mech;
+                                for (Object hangarUnit : meks) {
+                                    CUnit mm = (CUnit) hangarUnit;
                                     if ((mm.getStatus() == Unit.STATUS_UNMAINTAINED) || (mm.getStatus() == Unit.STATUS_FORSALE)) {
                                         continue;
                                     }
@@ -1665,8 +1665,8 @@ public class CHQPanel extends JPanel {
 
                         // Add Autoeject Option
                         if (cm.getEntity() instanceof Mek) {
-                            Mek mech = (Mek) cm.getEntity();
-                            if (mech.isAutoEject()) {
+                            Mek mekEntity = (Mek) cm.getEntity();
+                            if (mekEntity.isAutoEject()) {
                                 menuItem = new JMenuItem("Disable Autoeject");
                                 menuItem.setActionCommand("DAE|" + row + "|" + col);
                                 menuItem.addActionListener(this);
@@ -1780,8 +1780,8 @@ public class CHQPanel extends JPanel {
 
                         // Add Autoeject Option
                         if (cm.getEntity() instanceof Mek) {
-                            Mek mech = (Mek) cm.getEntity();
-                            if (mech.isAutoEject()) {
+                            Mek mekEntity = (Mek) cm.getEntity();
+                            if (mekEntity.isAutoEject()) {
                                 menuItem = new JMenuItem("Disable Autoeject");
                                 menuItem.setActionCommand("DAE|" + row + "|" + col);
                                 menuItem.addActionListener(this);
@@ -2231,7 +2231,7 @@ public class CHQPanel extends JPanel {
 
                             CUnit currUnit = (CUnit) e.nextElement();
 
-                            // mechs
+                            // meks
                             if ((currUnit.getType() == Unit.MEK) || (currUnit.getType() == Unit.QUAD)) {
                                 if (currUnit.getWeightclass() == Unit.ASSAULT) {
                                     assaultM++;
@@ -2796,16 +2796,16 @@ public class CHQPanel extends JPanel {
                 int row = Integer.parseInt(st.nextToken());
                 int col = Integer.parseInt(st.nextToken());
                 CUnit mek = MekTable.getMekAt(row, col);
-                Mek mech = (Mek) mek.getEntity();
-                mech.setAutoEject(true);
-                mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mech.getExternalId() + "#" + true);
+                Mek mekEntity = (Mek) mek.getEntity();
+                mekEntity.setAutoEject(true);
+                mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mekEntity.getExternalId() + "#" + true);
             } else if (command.equalsIgnoreCase("DAE")) {
                 int row = Integer.parseInt(st.nextToken());
                 int col = Integer.parseInt(st.nextToken());
                 CUnit mek = MekTable.getMekAt(row, col);
-                Mek mech = (Mek) mek.getEntity();
-                mech.setAutoEject(false);
-                mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mech.getExternalId() + "#" + false);
+                Mek mekEntity = (Mek) mek.getEntity();
+                mekEntity.setAutoEject(false);
+                mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mekEntity.getExternalId() + "#" + false);
                 // exchange pilot
             } else if (command.equalsIgnoreCase("EXP")) {
                 int uid = Integer.parseInt(st.nextToken());
@@ -2899,7 +2899,7 @@ public class CHQPanel extends JPanel {
             // return this.columnNames.length;
         }
 
-        // should be based on the number of mechs you can own
+        // should be based on the number of meks you can own
         public int getRowCount() {
             int hangarRows = getRowsForHangar();
             int armyRows = getRowsForArmies();
@@ -2985,10 +2985,10 @@ public class CHQPanel extends JPanel {
             if (col != 0) {
                 if (row < getRowsForArmies()) {
                     CArmy army = getArmyAt(row);
-                    Vector<Unit> mechs = new Vector<Unit>(army.getUnits());
+                    Vector<Unit> meks = new Vector<Unit>(army.getUnits());
                     int offset = (getOffset(row) + col) - 1;
-                    if (offset < mechs.size()) {
-                        return (CUnit) mechs.elementAt(offset);
+                    if (offset < meks.size()) {
+                        return (CUnit) meks.elementAt(offset);
                     }
                     return null;
                 }

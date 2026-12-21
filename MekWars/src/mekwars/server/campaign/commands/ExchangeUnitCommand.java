@@ -135,7 +135,7 @@ public class ExchangeUnitCommand implements Command {
 				}
 				else
 					oldID = mechid;
-				//Exchange the old and the new mech
+				//Exchange the old and the new mek
 				//changeMech.setID(oldID);
 				if ( position > -1){
 				    a.addUnit(changeMech,position);

@@ -1,3 +1,17 @@
+/*
+ * MekWars - Copyright (C) 2004-2026
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+ * for more details.
+ */
+
 package mekwars.common.util;
 
 import org.apache.logging.log4j.LogManager;
@@ -7,7 +21,7 @@ import org.apache.logging.log4j.MarkerManager;
 
 /**
  * The MekWars server's audit logs: moderator actions, IPs, private messages, black market,
- * results, games, ticks and one log per faction. They are kept apart from the program log
+ * results, games, ticks, player commands and one log per faction. They are kept apart from the program log
  * (logs/mekwars.log) because server admins read them as records rather than diagnostics.
  *
  * <p>All entries go to the logger {@value #LOGGER_NAME} with a marker naming the channel; the
@@ -26,8 +40,14 @@ public final class AuditLog {
     private static final Marker RESULTS = MarkerManager.getMarker("results");
     private static final Marker GAME = MarkerManager.getMarker("game");
     private static final Marker TICK = MarkerManager.getMarker("tick");
+    private static final Marker COMMAND = MarkerManager.getMarker("cmd");
 
     private AuditLog() {
+    }
+
+    /** Commands players send to the server, and the tick slices they run in (logs/mekwars_cmd.log). */
+    public static void command(String message) {
+        LOGGER.info(COMMAND, message);
     }
 
     public static void mod(String message) {

@@ -51,11 +51,11 @@ public class BlackMarketModel extends AbstractTableModel {
     private static final long serialVersionUID = -783116408720137035L;
     public MWClient mwclient;
     CCampaign theCampaign;
-    public TreeMap<Integer,CBMUnit> mechs; //this collection is backed by the main map, so it should always be good
+    public TreeMap<Integer,CBMUnit> meks; //this collection is backed by the main map, so it should always be good
     //public TreeMap bids;
     public Object[] sortedMechs; //not really though, sort is handled elsewhere...
 
-    public final static int MECH = 0;
+    public final static int MEK = 0;
     public final static int BV = 1;
     public final static int MIN = 2;
     public final static int TICKS = 3;
@@ -88,16 +88,16 @@ public class BlackMarketModel extends AbstractTableModel {
     {
         this.mwclient = client;
         theCampaign = mwclient.getCampaign();
-        this.mechs = theCampaign.getBlackMarket();
+        this.meks = theCampaign.getBlackMarket();
         hiddenUnits = hideBMUnits;
         //    this.bids = client.getMyBids();
 
-        this.sortedMechs = this.mechs.values().toArray();
+        this.sortedMechs = this.meks.values().toArray();
     }
 
     public void refreshModel() {
         //do a resort
-        this.sortedMechs = this.mechs.values().toArray();
+        this.sortedMechs = this.meks.values().toArray();
         this.fireTableDataChanged();
     }
 
@@ -145,7 +145,7 @@ public class BlackMarketModel extends AbstractTableModel {
         if (row >= sortedMechs.length) return "";
         CBMUnit mm = (CBMUnit)this.sortedMechs[row];
         switch (col) {
-            case MECH:
+            case MEK:
             	if (hiddenUnits) {
             		return mm.getHiddenUnitDescription();
             	} else {
@@ -190,13 +190,13 @@ public class BlackMarketModel extends AbstractTableModel {
 
             JLabel c = new JLabel(); //use a new label for everything (should be made better later)
             c.setOpaque(true);
-            if (mechs.size() < row || row < 0) return c;
+            if (meks.size() < row || row < 0) return c;
             if (table.getModel().getValueAt(row, column) != null) {
                 c.setText(table.getModel().getValueAt(row, column).toString());
             }
             c.setToolTipText("");
 
-            CBMUnit mm = (CBMUnit)mechs.get(table.getModel().getValueAt(row, BlackMarketModel.AUCTION_ID));
+            CBMUnit mm = (CBMUnit)meks.get(table.getModel().getValueAt(row, BlackMarketModel.AUCTION_ID));
             String description = "";
             if (!hiddenUnits) {
             	description="<html><body>#" + mm.getAuctionID() + " " + mm.getEmbeddedUnit().getEntity().getChassis()

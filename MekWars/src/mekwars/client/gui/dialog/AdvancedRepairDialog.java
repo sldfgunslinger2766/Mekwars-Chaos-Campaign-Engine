@@ -422,7 +422,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
                                 bTechMatch = false;
                             }
 
-                            // allow mixed Tech Mechs to use both IS and Clan
+                            // allow mixed Tech Meks to use both IS and Clan
                             // Ammo
                             if (unit.isMixedTech()) {
                                 bTechMatch = true;

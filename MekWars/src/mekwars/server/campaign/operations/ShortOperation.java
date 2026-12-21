@@ -2862,7 +2862,7 @@ public class ShortOperation implements Comparable<Object> {
         /*
          * Try every factory on the world, at random, until we've taken what we
          * can. This may mean getting inf or vehs on a planet than can produce
-         * assault mechs.
+         * assault meks.
          */
         ArrayList<UnitFactory> factoriesSearched = new ArrayList<UnitFactory>(target.getUnitFactories());
         ArrayList<SUnit> capturedUnits = new ArrayList<SUnit>();

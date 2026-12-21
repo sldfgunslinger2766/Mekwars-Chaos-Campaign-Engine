@@ -817,7 +817,7 @@ public class OperationsDialog extends JFrame implements ActionListener, KeyListe
         attackerCBoxPanel.add(BaseCheckBox);
 
         BaseCheckBox = new JCheckBox("OmniMeks Only");
-        BaseCheckBox.setToolTipText("Attackers mechs must be OmniMeks");
+        BaseCheckBox.setToolTipText("Attackers' Meks must be OmniMeks");
         BaseCheckBox.setName("AttackerOmniMeksOnly");
         attackerCBoxPanel.add(BaseCheckBox);
 
@@ -1094,7 +1094,7 @@ public class OperationsDialog extends JFrame implements ActionListener, KeyListe
         defenderCBoxPanel.add(BaseCheckBox);
 
         BaseCheckBox = new JCheckBox("OmniMeks Only");
-        BaseCheckBox.setToolTipText("Defenders mechs must be OmniMeks");
+        BaseCheckBox.setToolTipText("Defenders' Meks must be OmniMeks");
         BaseCheckBox.setName("DefenderOmniMeksOnly");
         defenderCBoxPanel.add(BaseCheckBox);
 

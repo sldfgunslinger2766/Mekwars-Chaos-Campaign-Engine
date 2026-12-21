@@ -1191,7 +1191,9 @@ public class CPlayer extends Player {
 
             // check types
             boolean isFoot = model.startsWith("Foot");
-            boolean isAMFoot = model.startsWith("Anti-Mech Foot");
+            // MegaMek 0.50 renamed these units "Anti-Mek Foot ..."; units saved before keep the old name.
+            // CHECKSTYLE IGNORE ForbiddenWords FOR 1 LINES
+            boolean isAMFoot = model.startsWith("Anti-Mek Foot") || model.startsWith("Anti-Mech Foot");
 
             if (isFoot || isAMFoot) {
                 return 0;

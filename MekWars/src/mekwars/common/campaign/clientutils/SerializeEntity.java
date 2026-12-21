@@ -153,7 +153,7 @@ public class SerializeEntity{
 		 * sends less information, is used for InProgressUpdates.
 		 */
 		else {
-			//if the entity is a mechwarrior, send an IPU command
+			//if the entity is a mekwarrior, send an IPU command
 			//(InProgressUpdate) to the server.
 			if (e instanceof MekWarrior) {
 				MekWarrior mw = (MekWarrior)e;

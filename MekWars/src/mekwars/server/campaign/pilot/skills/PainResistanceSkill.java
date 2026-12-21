@@ -35,7 +35,7 @@ public class PainResistanceSkill extends SPilotSkill {
 
     public PainResistanceSkill(int id) {
         super(id, "Pain Resistance", "PR");
-        setDescription("When making consciousness rolls, 1 is added to all rolls. Also, damage received from ammo explosions is reduced to 1. Note: This ability is only used for BattleMechs.");
+        setDescription("When making consciousness rolls, 1 is added to all rolls. Also, damage received from ammo explosions is reduced to 1. Note: This ability is only used for BattleMeks.");
     }
 
     @Override

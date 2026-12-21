@@ -83,7 +83,7 @@ import mekwars.client.campaign.CUnit;
  				Integer unit2PK = unit2.getPilot().getKills();
  				return unit1PK.compareTo(unit2PK);
  				
- 			case HQSORT_TYPE : //type as in Mech, Veh, Inf, etc.
+ 			case HQSORT_TYPE : //type as in Mek, Veh, Inf, etc.
  				Integer unit1Type = unit1.getType();
  				Integer unit2Type = unit2.getType();
  				return unit1Type.compareTo(unit2Type);	

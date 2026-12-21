@@ -60,6 +60,9 @@ public class XMLPlanetDataParser implements XMLResponder {
 
     String buildTableFolder = "0";
 
+    // Old planets.xml files have a TIMEZONE on every planet; report it once per file.
+    boolean timezoneReported = false;
+
     int accessLevel = 0;
 
     HashMap<Integer, Integer> Influence = new HashMap<Integer, Integer>();// House
@@ -214,8 +217,9 @@ public class XMLPlanetDataParser implements XMLResponder {
 
     public void recordElementEnd(String name) throws ParseException {
 
-        if (name.equalsIgnoreCase("TIMEZONE")) {
-            LOGGER.error("planets.xml contains TIMEZONE field. No longer necessary!");
+        if (name.equalsIgnoreCase("TIMEZONE") && !timezoneReported) {
+            LOGGER.warn("planets.xml contains TIMEZONE fields, which are no longer used and are ignored.");
+            timezoneReported = true;
         }
 
         if (name.equalsIgnoreCase("UNITFACTORY")) {

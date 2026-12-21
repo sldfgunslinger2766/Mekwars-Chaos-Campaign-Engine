@@ -486,7 +486,7 @@ public class SArmy extends Army {
     			if (items > 0) {
     				toReturn.append(", ");
     			}
-    			toReturn.append(numProtos + " Protomechs");
+    			toReturn.append(numProtos + " ProtoMeks");
     			items++;
     		}
     		if (numAero > 0) {

@@ -263,7 +263,7 @@ public class RepodCommand implements Command {
                             // Omni
                             if (Filename.toLowerCase().startsWith(targetChassis.toLowerCase())) {
 
-                                // now, check actual mech in this file, to see
+                                // now, check actual mek in this file, to see
                                 // if it is Omni & same Chassis
                                 SUnit cm = new SUnit(unitid, m.getProducer(), Filename);
 

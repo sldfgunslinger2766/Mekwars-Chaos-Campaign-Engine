@@ -122,7 +122,7 @@ public class UnitLimitsPanel extends JPanel {
         bmLimitsPanel.add(new JLabel("Heavy"));
         bmLimitsPanel.add(new JLabel("Assault"));
         
-        bmLimitsPanel.add(new JLabel("Mechs: "));
+        bmLimitsPanel.add(new JLabel("Meks: "));
         
         BaseCheckBox = new JCheckBox();
         BaseCheckBox.setName("CanBuyBMLightMeks");

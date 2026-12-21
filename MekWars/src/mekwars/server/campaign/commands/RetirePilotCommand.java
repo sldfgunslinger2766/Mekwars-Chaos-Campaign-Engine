@@ -49,7 +49,7 @@ public class RetirePilotCommand implements Command {
 			//load the player issuing the command
 			SPlayer p = CampaignMain.cm.getPlayer(Username);
 			
-			//try to load the mech whose pilot is being retired
+			//try to load the mek whose pilot is being retired
 			int mechid = -1;
 			try {
 				mechid = Integer.parseInt((String)command.nextElement());

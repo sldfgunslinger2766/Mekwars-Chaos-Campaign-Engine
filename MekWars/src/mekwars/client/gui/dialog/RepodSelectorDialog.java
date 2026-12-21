@@ -242,7 +242,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
 
     public void run() {
 
-        // Loading mechs can take a while, so it will have its own thread.
+        // Loading meks can take a while, so it will have its own thread.
         // This prevents the UI from freezing, and allows the
         // "Please wait..." dialog to behave properly on various Java VMs.
 
@@ -270,28 +270,28 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
     private void filterMechs() {
 
         Vector<MekSummary> vMechs = new Vector<MekSummary>(1, 1);
-        MekSummary[] mechs = MekSummaryCache.getInstance().getAllMeks();
+        MekSummary[] meks = MekSummaryCache.getInstance().getAllMeks();
 
         // break out if there are no units to filter
-        if (mechs == null) {
+        if (meks == null) {
             System.err.println("No units to filter!");
             return;
         }
 
         int x = 0;
         try {
-            for (; x < mechs.length; x++) {
+            for (; x < meks.length; x++) {
 
-                // String chassis = mechs[x].getChassis();
-                String model = UnitUtils.getMechSummaryFileName(mechs[x]);
+                // String chassis = meks[x].getChassis();
+                String model = UnitUtils.getMechSummaryFileName(meks[x]);
 
-                if ((chassieList.get(model) != null) && !vMechs.contains(mechs[x].getModel())) {
-                    vMechs.addElement(mechs[x]);
+                if ((chassieList.get(model) != null) && !vMechs.contains(meks[x].getModel())) {
+                    vMechs.addElement(meks[x]);
                 }// end if(chassie)
-            }// end for(all mechs)
+            }// end for(all meks)
         } catch (Exception ex) {
             LOGGER.error("", ex);
-            System.err.println("mechs size: " + mechs.length + " x: " + x);
+            System.err.println("meks size: " + meks.length + " x: " + x);
         }
         mechsCurrent = new MekSummary[vMechs.size()];
         vMechs.copyInto(mechsCurrent);
@@ -399,7 +399,7 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
             Entity entity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
             previewMech(entity);
         } catch (EntityLoadingException ex) {
-            System.out.println("Unable to load mech: " + ms.getSourceFile() + ": " + ms.getEntryName() + ": " + ex.getMessage());
+            System.out.println("Unable to load mek: " + ms.getSourceFile() + ": " + ms.getEntryName() + ": " + ex.getMessage());
             LOGGER.error("", ex);
             clearMechPreview();
             return;

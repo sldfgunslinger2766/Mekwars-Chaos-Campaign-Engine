@@ -1,3 +1,17 @@
+/*
+ * MekWars - Copyright (C) 2004-2026
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+ * for more details.
+ */
+
 package mekwars.common.util;
 
 import java.util.HashMap;
@@ -52,6 +66,7 @@ public final class MekSummaryLookup {
                 return summary;
             }
         }
+        // CHECKSTYLE IGNORE ForbiddenWords FOR 2 LINES
         // Case differences ("Battlemaster" vs "BattleMaster") and MegaMek's Mech -> Mek renames
         // ("Anti-Mech Foot Platoon" -> "Anti-Mek Foot Platoon").
         Map<String, MekSummary> index = caseInsensitiveIndex(cache);
@@ -62,6 +77,7 @@ public final class MekSummaryLookup {
         return summary;
     }
 
+    // CHECKSTYLE IGNORE ForbiddenWords FOR 3 LINES
     /** MegaMek 0.50 renamed "Mech" to "Mek" in unit and equipment names. */
     static String mekSpelling(String name) {
         return name.replace("Mech", "Mek").replace("mech", "mek").replace("MECH", "MEK");

@@ -308,7 +308,7 @@ public final class CampaignMain implements Serializable {
             Vector<String> keysToRemove = new Vector<String>();
             for (Object key : config.keySet()) {
             	if (!dso.getServerDefaults().keySet().contains(key) && !((String)key).endsWith("RewardPointMultiplier")) {
-            		LOGGER.error("Key " + (String)key + " does not exist in DefaultServerConfig.  Pruning from configs.");
+            		LOGGER.warn("Key " + (String)key + " does not exist in DefaultServerConfig.  Pruning from configs.");
             		keysToRemove.add((String)key);
             	}
             }
@@ -321,8 +321,14 @@ public final class CampaignMain implements Serializable {
             // Now, in theory, there is no cruft for next boot.  Let's test.
 
         } catch (Exception ex) {
-            LOGGER.error("Problems with loading campaign config");
-            LOGGER.error("", ex);
+            if (ex instanceof FileNotFoundException) {
+                // First start of a new server: there is no campaignconfig.txt yet.
+                LOGGER.info("No " + myServer.getConfigParam("CAMPAIGNCONFIG")
+                        + " yet; creating it from the server defaults.");
+            } else {
+                LOGGER.error("Problems with loading campaign config");
+                LOGGER.error("", ex);
+            }
             dso.createConfig();
             try {
                 config.load(new FileInputStream(myServer.getConfigParam("CAMPAIGNCONFIG")));
@@ -405,7 +411,7 @@ public final class CampaignMain implements Serializable {
             // MWLogger.errLog(unitCostLists.displayUnitCostsLists());
         }
 
-        // Load the Mech-Statistics
+        // Load the Mek-Statistics
         try {
             MekwarsFileReader dis = new MekwarsFileReader("./campaign/mechstat.dat");
             while (dis.ready()) {
@@ -417,7 +423,7 @@ public final class CampaignMain implements Serializable {
         } catch (Exception ex) {
             LOGGER.error("Problems reading unit statistics data");
             LOGGER.error("", ex);
-            LOGGER.info("No Mech Statistic Data found");
+            LOGGER.info("No Mek Statistic Data found");
         }
 
         if (Boolean.parseBoolean(getConfig("HTMLOUTPUT"))) {
@@ -538,7 +544,7 @@ public final class CampaignMain implements Serializable {
             // Save omni variant mods
             cm.saveOmniVariantMods();
 
-            // Save Mech-Stats
+            // Save Mek-Stats
             FileOutputStream out = new FileOutputStream("./campaign/mechstat.dat");
             PrintStream p = new PrintStream(out);
             for (MechStatistics currStats : MechStats.values()) {
@@ -711,7 +717,8 @@ public final class CampaignMain implements Serializable {
                 } catch (Exception ex) {
                     if (!Username.startsWith("[Dedicated]")) {
                         // commands
-                        LOGGER.error("Command received from a null player (" + Username + ")?");
+                        // Players who have not enrolled yet have no player record.
+                        LOGGER.debug("Command received from a player with no player record (" + Username + ")");
                     }
                 }
             }
@@ -723,7 +730,7 @@ public final class CampaignMain implements Serializable {
                 if (task.equals("MAIL") || task.equals("HOUSEMAIL") || task.equals("HM") || task.equals("MODERATORMAIL") || task.equals("MM") || task.equals("INCHARACTER") || task.equals("IC")) {
                     // do nothing
                 } else {
-                    LOGGER.error(Username + ": " + text);
+                    AuditLog.command(Username + ": " + text);
                 }
 
                 Command c = Commands.get(task);
@@ -901,7 +908,7 @@ public final class CampaignMain implements Serializable {
 
             String test = report2.nextToken();
 
-            // dont bother trying to process auto army or MechWarriors.
+            // dont bother trying to process auto army or MekWarriors.
             if (test.equals("MW") || test.equals("-1")) {
                 continue;
             }
@@ -1816,7 +1823,7 @@ public final class CampaignMain implements Serializable {
             }
             dis.close();
         } catch (Exception ex) {
-            LOGGER.error("Unable to find commands.dat. Continuing with defaults in place");
+            LOGGER.info("Unable to read commands.dat (" + ex.getMessage() + "). Continuing with defaults in place");
             TreeMap<String, Command> commandTable = new TreeMap<String, Command>(cm.getServerCommands());
             PrintStream p = null;
             try {
@@ -2081,7 +2088,7 @@ public final class CampaignMain implements Serializable {
 
         // write log header
         LOGGER.info("Slice #" + sliceID + " Started");
-        LOGGER.error("Slice #" + sliceID + " Started");
+        AuditLog.command("Slice #" + sliceID + " Started");
         LOGGER.info("Slice #" + sliceID + " Started: " + System.currentTimeMillis());
 
         WhoToHTML who = new WhoToHTML(CampaignMain.cm.getConfig("HTMLWhoPath"));
@@ -2178,7 +2185,7 @@ public final class CampaignMain implements Serializable {
 
         // write log header
         LOGGER.info("Slice #" + sliceID + " Finished");
-        LOGGER.error("Slice #" + sliceID + " Finished");
+        AuditLog.command("Slice #" + sliceID + " Finished");
         LOGGER.info("Slice #" + sliceID + " Finished: " + System.currentTimeMillis());
 
     }// end the slice...
@@ -2899,7 +2906,7 @@ public final class CampaignMain implements Serializable {
             dis.close();
         } catch (FileNotFoundException FNFE) {
             // Do nothing.
-            LOGGER.error("Unable to fine/open ./campaign/topserverid.dat. moving on.");
+            LOGGER.info("No ./campaign/topserverid.dat yet; starting unit and pilot IDs from the beginning.");
         } catch (Exception ex) {
             LOGGER.error("", ex);
         }
@@ -3741,7 +3748,7 @@ public final class CampaignMain implements Serializable {
     public void loadPlanetOpFlags() {
         File configFile = new File("./campaign/planetOpFlags.dat");
         if (!configFile.exists()) {
-            LOGGER.error("No planetOpFlags.dat. Skipping.");
+            LOGGER.info("No planetOpFlags.dat. Skipping.");
             return;
         }
 
@@ -3751,7 +3758,7 @@ public final class CampaignMain implements Serializable {
 
             String nextLine = dis.readLine();
             if (nextLine == null) {
-                LOGGER.error("Timestamp-only planetOpFlags.dat. Skipping.");
+                LOGGER.info("Timestamp-only planetOpFlags.dat. Skipping.");
                 return;
             }
 
@@ -3792,8 +3799,7 @@ public final class CampaignMain implements Serializable {
 
         // Check for new faction save location
         if (!factionFile.exists() || factionFile.listFiles().length < 1) {
-            LOGGER.error("Unable to find and load faction data");
-            LOGGER.error("Going to create from XML");
+            LOGGER.info("No saved faction data; creating factions from XML.");
             return;
         }
 
@@ -3973,8 +3979,7 @@ public final class CampaignMain implements Serializable {
 
         // Check for faction save dir & ensure dat files exist therein
         if (!planetFile.exists() || planetFile.listFiles(filter).length == 0) {
-            LOGGER.error("Unable to find and load /planets, or /planets is empty.");
-            LOGGER.error("Planets will be read from XML during init().");
+            LOGGER.info("No saved planets (/planets missing or empty); planets will be read from XML during init().");
             return;
         }
         // dir and files exist. read them.

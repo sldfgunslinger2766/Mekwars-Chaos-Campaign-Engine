@@ -46,7 +46,7 @@ public class SetEdgeSkillsCommand implements Command {
 		
 		SPlayer p = CampaignMain.cm.getPlayer(Username);
 		
-		int unitid= 0;//ID# of the mech which is to set autoeject;
+		int unitid= 0;//ID# of the mek which is to set autoeject;
         SPilot pilot = null;
         boolean edge_when_tac = true;
         boolean edge_when_ko = true;

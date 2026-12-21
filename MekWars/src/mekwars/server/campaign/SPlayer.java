@@ -379,11 +379,11 @@ public final class SPlayer extends Player implements Comparable<Object>, IBuyer,
      *            the ID of the unit to remove
      */
     public void removeUnit(int unitid, boolean sendArmyUpdate) {
-        SUnit Mech = null;
+        SUnit unit = null;
         synchronized (units) {
         	for (int i = 0; i < units.size(); i++) {
-        		Mech = units.elementAt(i);
-        		if (Mech.getId() == unitid) {
+        		unit = units.elementAt(i);
+        		if (unit.getId() == unitid) {
         			units.removeElementAt(i);
         		}
             }
@@ -814,7 +814,7 @@ public final class SPlayer extends Player implements Comparable<Object>, IBuyer,
                     if (myHouse.isNewbieHouse()) {
                         CampaignMain.cm.toUser("Your " + currUnit.getModelName() + " is badly maintained and failed a survival roll. In a normal faction, " + "failing these rolls <b>destroys</b> the unit. In the training faction you simply get this warning. Take heed.", name, true);
                         return;
-                    }// break out if trying to scrap a SOL mech
+                    }// break out if trying to scrap a SOL mek
 
                     // if scrapping costs bills, subtract the appropriate
                     // amount.
@@ -1692,7 +1692,7 @@ public final class SPlayer extends Player implements Comparable<Object>, IBuyer,
     /**
      * @author Jason Tighe aka Torren
      * @return if the player is eligible for welfare light meks from faction
-     *         bays. due to lack of mechs in bay and they are all light
+     *         bays. due to lack of meks in bay and they are all light
      */
     public boolean mayAcquireWelfareUnits() {
 

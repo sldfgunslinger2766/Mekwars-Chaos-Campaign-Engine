@@ -1218,7 +1218,7 @@ public class SHouse extends TimeUpdateHouse implements Comparable<Object>, ISell
         if ((getShowProductionCountNext() - 1) <= 0) {
             setShowProductionCountNext((Integer.parseInt(this.getConfig("ShowComponentGainEvery"))));
 
-            // report how many mechs of each weight class the faction can
+            // report how many meks of each weight class the faction can
             // produce.
             int MekComponents = getComponentsProduced(Unit.MEK);
             int VehComponents = getComponentsProduced(Unit.VEHICLE);
@@ -1255,10 +1255,10 @@ public class SHouse extends TimeUpdateHouse implements Comparable<Object>, ISell
                 }
             }// end if(UseInfantry)
             if (Boolean.parseBoolean(this.getConfig("UseProtoMek"))) {
-                result += myFormatter.format(ProtoComponents / (Double.parseDouble(this.getConfig("LightProtoMekPP")))) + " Light protomechs<br>";
-                result += myFormatter.format(ProtoComponents / (Double.parseDouble(this.getConfig("MediumProtoMekPP")))) + " Medium protomechs<br>";
-                result += myFormatter.format(ProtoComponents / (Double.parseDouble(this.getConfig("HeavyProtoMekPP")))) + " Heavy protomechs<br>";
-                result += myFormatter.format(ProtoComponents / (Double.parseDouble(this.getConfig("AssaultProtoMekPP")))) + " Assault protomechs<br>";
+                result += myFormatter.format(ProtoComponents / (Double.parseDouble(this.getConfig("LightProtoMekPP")))) + " Light ProtoMeks<br>";
+                result += myFormatter.format(ProtoComponents / (Double.parseDouble(this.getConfig("MediumProtoMekPP")))) + " Medium ProtoMeks<br>";
+                result += myFormatter.format(ProtoComponents / (Double.parseDouble(this.getConfig("HeavyProtoMekPP")))) + " Heavy ProtoMeks<br>";
+                result += myFormatter.format(ProtoComponents / (Double.parseDouble(this.getConfig("AssaultProtoMekPP")))) + " Assault ProtoMeks<br>";
             }
             if (Boolean.parseBoolean(this.getConfig("UseBattleArmor"))) {
                 result += myFormatter.format(BAComponents / (Double.parseDouble(this.getConfig("LightBattleArmorPP")))) + " Light battle armor<br>";
@@ -1865,9 +1865,9 @@ public class SHouse extends TimeUpdateHouse implements Comparable<Object>, ISell
     }// end getPriceForUnit()
 
     /**
-     * A method which returns the influence cost of a specified campaign mech.
+     * A method which returns the influence cost of a specified campaign mek.
      * 
-     * @return int - # of PP it takes to buy a mech of the given units weight
+     * @return int - # of PP it takes to buy a mek of the given units weight
      *         class
      */
     public int getInfluenceForUnit(int weightclass, int type_id) {
@@ -2266,7 +2266,7 @@ public class SHouse extends TimeUpdateHouse implements Comparable<Object>, ISell
         doLogout(p);
 
         removeLeader(p.getName());
-        // Never send the newbie mechs back to the house bays.
+        // Never send the newbie meks back to the house bays.
         if (isNewbieHouse()) {
             donateMechs = false;
         }

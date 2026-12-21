@@ -181,7 +181,7 @@ public class CUnit extends Unit {
             return true;
         }
 
-        // set autoeject if its a mech
+        // set autoeject if its a mek
         if ((unitEntity instanceof Mek) && ST.hasMoreElements()) {
             ((Mek) unitEntity).setAutoEject(Boolean.parseBoolean(TokenReader
                     .readString(ST)));
@@ -657,9 +657,9 @@ public class CUnit extends Unit {
     }// end getPriceForCUnit()
 
     /**
-     * A method which returns the influence cost of a specified campaign mech.
+     * A method which returns the influence cost of a specified campaign mek.
      *
-     * @return int - # if IP it takes to buy a mech of the given units weight
+     * @return int - # if IP it takes to buy a mek of the given units weight
      *         class
      */
     public static int getInfluenceForUnit(MWClient mwclient, int weightclass,

@@ -266,7 +266,7 @@ public class NewbieHouse extends NonConqHouse {
 		int numHInf = CampaignMain.cm.getIntegerConfig("SOLHeavyInf");
 		int numAInf = CampaignMain.cm.getIntegerConfig("SOLAssaultInf");
 		
-		//protomechs
+		//ProtoMeks
 		int numLPM = CampaignMain.cm.getIntegerConfig("SOLLightProtoMek");
 		int numMPM = CampaignMain.cm.getIntegerConfig("SOLMediumProtoMek");
 		int numHPM = CampaignMain.cm.getIntegerConfig("SOLHeavyProtoMek");

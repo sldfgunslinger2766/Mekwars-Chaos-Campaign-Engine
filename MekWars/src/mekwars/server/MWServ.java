@@ -159,12 +159,12 @@ public class MWServ {
 		LOGGER.info("Initializing log subsystem. Touching log files.");
 		LOGGER.info("Main channel log touched.");
 		AuditLog.game("Game log touched.");
-		LOGGER.error("Command log touched.");
+		AuditLog.command("Command log touched.");
 		AuditLog.pm("Private messages (PM) log touched.");
 		AuditLog.blackMarket("Black Market (BM) log touched.");
 		LOGGER.info("Server info log touched.");
 		LOGGER.warn("Server warnings log touched.");
-		LOGGER.error("Server errors log touched.");
+		LOGGER.info("Server errors log touched.");
 		AuditLog.mod("Moderators log touched.");
 		AuditLog.tick("Tick report log touched.");
 

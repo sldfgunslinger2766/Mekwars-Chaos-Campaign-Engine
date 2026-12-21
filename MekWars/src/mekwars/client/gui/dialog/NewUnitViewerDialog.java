@@ -1,3 +1,17 @@
+/*
+ * MekWars - Copyright (C) 2004-2026
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+ * for more details.
+ */
+
 package mekwars.client.gui.dialog;
 
 import megamek.logging.MMLogger;
@@ -101,7 +115,7 @@ import megamek.common.loaders.EntityLoadingException;
 	    // how long after a key is typed does a new search begin
 	    private final static int KEY_TIMEOUT = 1000;
 
-	    private MekSummary[] mechs;
+	    private MekSummary[] meks;
 
 	    private MechTableModel unitModel;
 	    private MekSearchFilter searchFilter;
@@ -434,39 +448,39 @@ import megamek.common.loaders.EntityLoadingException;
 	                @Override
 	                public boolean include(Entry<? extends MechTableModel, ? extends Integer> entry) {
 	                    MechTableModel mechModel = entry.getModel();
-	                    MekSummary mech = mechModel.getMechSummary(entry.getIdentifier());
+	                    MekSummary mek = mechModel.getMechSummary(entry.getIdentifier());
 	                    if (/* Weight */
-	                            ((nClass == EntityWeightClass.SIZE) || (mech.getWeightClass() == nClass)) &&
+	                            ((nClass == EntityWeightClass.SIZE) || (mek.getWeightClass() == nClass)) &&
 	                            /*Canon*/
-	                            (!mmClient.getGame().getOptions().booleanOption("canon_only") || mech.isCanon()) &&
+	                            (!mmClient.getGame().getOptions().booleanOption("canon_only") || mek.isCanon()) &&
 	                            /*Technology Level*/
 	                            ((nType == TechConstants.T_ALL)
-	                                || (nType == mech.getType())
+	                                || (nType == mek.getType())
 	                                || ((nType == TechConstants.T_IS_TW_ALL)
-	                                    && ((mech.getType() <= TechConstants.T_IS_TW_NON_BOX)
-	                                     || (mech.getType() == TechConstants.T_INTRO_BOX_SET)))
+	                                    && ((mek.getType() <= TechConstants.T_IS_TW_NON_BOX)
+	                                     || (mek.getType() == TechConstants.T_INTRO_BOX_SET)))
 	                                || ((nType == TechConstants.T_TW_ALL)
-	                                    && ((mech.getType() <= TechConstants.T_IS_TW_NON_BOX)
-	                                     || (mech.getType() <= TechConstants.T_INTRO_BOX_SET)
-	                                     || (mech.getType() <= TechConstants.T_CLAN_TW)))
+	                                    && ((mek.getType() <= TechConstants.T_IS_TW_NON_BOX)
+	                                     || (mek.getType() <= TechConstants.T_INTRO_BOX_SET)
+	                                     || (mek.getType() <= TechConstants.T_CLAN_TW)))
 	                                || ((nType == TechConstants.T_ALL_IS)
-	                                    && ((mech.getType() <= TechConstants.T_IS_TW_NON_BOX)
-	                                     || (mech.getType() == TechConstants.T_INTRO_BOX_SET)
-	                                     || (mech.getType() == TechConstants.T_IS_ADVANCED)
-	                                     || (mech.getType() == TechConstants.T_IS_EXPERIMENTAL)
-	                                     || (mech.getType() == TechConstants.T_IS_UNOFFICIAL)))
+	                                    && ((mek.getType() <= TechConstants.T_IS_TW_NON_BOX)
+	                                     || (mek.getType() == TechConstants.T_INTRO_BOX_SET)
+	                                     || (mek.getType() == TechConstants.T_IS_ADVANCED)
+	                                     || (mek.getType() == TechConstants.T_IS_EXPERIMENTAL)
+	                                     || (mek.getType() == TechConstants.T_IS_UNOFFICIAL)))
 	                                || ((nType == TechConstants.T_ALL_CLAN)
-	                                    && ((mech.getType() == TechConstants.T_CLAN_TW)
-	                                     || (mech.getType() == TechConstants.T_CLAN_ADVANCED)
-	                                     || (mech.getType() == TechConstants.T_CLAN_EXPERIMENTAL)
-	                                     || (mech.getType() == TechConstants.T_CLAN_UNOFFICIAL))))
-	                            && ((nUnit == -1) || mech.getUnitType().equals(UnitType.getTypeName(nUnit)))
+	                                    && ((mek.getType() == TechConstants.T_CLAN_TW)
+	                                     || (mek.getType() == TechConstants.T_CLAN_ADVANCED)
+	                                     || (mek.getType() == TechConstants.T_CLAN_EXPERIMENTAL)
+	                                     || (mek.getType() == TechConstants.T_CLAN_UNOFFICIAL))))
+	                            && ((nUnit == -1) || mek.getUnitType().equals(UnitType.getTypeName(nUnit)))
 	                            /*Advanced Search*/
-	                            && ((searchFilter==null) || MekSearchFilter.isMatch(mech, searchFilter))
-	                            && !(mech.getYear() > Integer.parseInt(client.getserverConfigs("CampaignYear")))) {
+	                            && ((searchFilter==null) || MekSearchFilter.isMatch(mek, searchFilter))
+	                            && !(mek.getYear() > Integer.parseInt(client.getserverConfigs("CampaignYear")))) {
 	                        if(txtFilter.getText().length() > 0) {
 	                            String text = txtFilter.getText();
-	                            return mech.getName().toLowerCase().contains(text.toLowerCase());
+	                            return mek.getName().toLowerCase().contains(text.toLowerCase());
 	                    }
 	                    return true;
 	                }
@@ -515,7 +529,7 @@ import megamek.common.loaders.EntityLoadingException;
 	        }
 	        int selected = tableUnits.convertRowIndexToModel(view);
 	        // else
-	        MekSummary ms = mechs[selected];
+	        MekSummary ms = meks[selected];
 	        try {
 	            // For some unknown reason the base path gets screwed up after you
 	            // print so this sets the source file to the full path.
@@ -523,7 +537,7 @@ import megamek.common.loaders.EntityLoadingException;
 	                    ms.getEntryName()).getEntity();
 	            return entity;
 	        } catch (EntityLoadingException ex) {
-	            System.out.println("Unable to load mech: " + ms.getSourceFile()
+	            System.out.println("Unable to load mek: " + ms.getSourceFile()
 	                    + ": " + ms.getEntryName() + ": " + ex.getMessage());
 	            ex.printStackTrace();
 	            return null;
@@ -538,22 +552,22 @@ import megamek.common.loaders.EntityLoadingException;
 	        }
 	        int selected = tableUnits.convertRowIndexToModel(view);
 	        // else
-	        return  mechs[selected];
+	        return  meks[selected];
 	        
 	    }
 	    
 	     public void run() {
-	         // Loading mechs can take a while, so it will have its own thread.
+	         // Loading meks can take a while, so it will have its own thread.
 	         // This prevents the UI from freezing, and allows the
 	         // "Please wait..." dialog to behave properly on various Java VMs.
 	         MekSummaryCache mscInstance = MekSummaryCache.getInstance();
-	         mechs = mscInstance.getAllMeks();
+	         meks = mscInstance.getAllMeks();
 
 	         // break out if there are no units to filter
-	         if (mechs == null) {
+	         if (meks == null) {
 	             System.err.println("No units to filter!");
 	         } else {
-	             unitModel.setData(mechs);
+	             unitModel.setData(meks);
 	         }
 	         filterUnits();
 
@@ -872,8 +886,8 @@ import megamek.common.loaders.EntityLoadingException;
 	    }
 
 	    private void searchFor(String search) {
-	        for (int i = 0; i < mechs.length; i++) {
-	            if (mechs[i].getName().toLowerCase().startsWith(search)) {
+	        for (int i = 0; i < meks.length; i++) {
+	            if (meks[i].getName().toLowerCase().startsWith(search)) {
 	                int selected = tableUnits.convertRowIndexToView(i);
 	                if (selected > -1) {
 	                    tableUnits.changeSelection(selected, 0, false, false);

@@ -309,7 +309,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
 
     public void run() {
 
-        // Loading mechs can take a while, so it will have its own thread.
+        // Loading meks can take a while, so it will have its own thread.
         // This prevents the UI from freezing, and allows the
         // "Please wait..." dialog to behave properly on various Java VMs.
 
@@ -441,41 +441,41 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
         int nUnitType = chUnitType.getSelectedIndex();
         int nClass = chWeightClass.getSelectedIndex();
 
-        MekSummary[] mechs = MekSummaryCache.getInstance().getAllMeks();
+        MekSummary[] meks = MekSummaryCache.getInstance().getAllMeks();
 
         // break out if there are no units to filter
-        if (mechs == null) {
+        if (meks == null) {
             System.err.println("No units to filter!");
             return;
         }
 
         try {
-            for (int x = 0; x < mechs.length; x++) {
+            for (int x = 0; x < meks.length; x++) {
                 /*
                  * A hacky check which prevents errors units from being added to
                  * the unit viewer lists, leaving only "valid" units from the
                  * dataset.
                  */
-                if (mechs[x].getName().startsWith("Error")) {
+                if (meks[x].getName().startsWith("Error")) {
                     continue;
                 }
 
                 if (/* Weight */
-                ((nClass == EntityWeightClass.SIZE) || (mechs[x].getWeightClass() == nClass)) &&
+                ((nClass == EntityWeightClass.SIZE) || (meks[x].getWeightClass() == nClass)) &&
                 /*
                  * Technology Level
                  */
-                ((nType == TechConstants.T_ALL) || (nType == mechs[x].getType()) || ((nType == TechConstants.T_IS_TW_ALL) && ((mechs[x].getType() <= TechConstants.T_IS_TW_NON_BOX) || (mechs[x].getType() == TechConstants.T_INTRO_BOX_SET))) || ((nType == TechConstants.T_TW_ALL) && ((mechs[x].getType() <= TechConstants.T_IS_TW_NON_BOX) || (mechs[x].getType() <= TechConstants.T_INTRO_BOX_SET) || (mechs[x].getType() <= TechConstants.T_CLAN_TW)))) &&
+                ((nType == TechConstants.T_ALL) || (nType == meks[x].getType()) || ((nType == TechConstants.T_IS_TW_ALL) && ((meks[x].getType() <= TechConstants.T_IS_TW_NON_BOX) || (meks[x].getType() == TechConstants.T_INTRO_BOX_SET))) || ((nType == TechConstants.T_TW_ALL) && ((meks[x].getType() <= TechConstants.T_IS_TW_NON_BOX) || (meks[x].getType() <= TechConstants.T_INTRO_BOX_SET) || (meks[x].getType() <= TechConstants.T_CLAN_TW)))) &&
                 /*
                  * Unit Type (Mek, Infantry, etc.)
                  */
-                ((nUnitType == UnitType.SIZE) || mechs[x].getUnitType().equals(UnitType.getTypeName(nUnitType)))) {
-                    vMechs.add(mechs[x]);
+                ((nUnitType == UnitType.SIZE) || meks[x].getUnitType().equals(UnitType.getTypeName(nUnitType)))) {
+                    vMechs.add(meks[x]);
                 }
             }
         } catch (Exception ex) {
             LOGGER.error("", ex);
-            System.err.println("mechs size: " + mechs.length);
+            System.err.println("meks size: " + meks.length);
         }
         mechsCurrent = new MekSummary[vMechs.size()];
         m_count = vMechs.size();
@@ -934,7 +934,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
             Entity entity = new MekFileParser(ms.getSourceFile(), ms.getEntryName()).getEntity();
             previewMech(entity);
         } catch (EntityLoadingException ex) {
-            System.out.println("Unable to load mech: " + ms.getSourceFile() + ": " + ms.getEntryName() + ": " + ex.getMessage());
+            System.out.println("Unable to load mek: " + ms.getSourceFile() + ": " + ms.getEntryName() + ": " + ex.getMessage());
             LOGGER.error("", ex);
             clearMechPreview();
             return;

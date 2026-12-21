@@ -80,7 +80,7 @@ public class CombatPanel extends JPanel {
 
         BaseCheckBox = new JCheckBox("Use Force Salvage");
 
-        BaseCheckBox.setToolTipText("Count Mechs without a leg or 2 gyro hits as salvage?");
+        BaseCheckBox.setToolTipText("Count Meks without a leg or 2 gyro hits as salvage?");
         BaseCheckBox.setName("ForceSalvage");
         combatCBoxGrid.add(BaseCheckBox);
 

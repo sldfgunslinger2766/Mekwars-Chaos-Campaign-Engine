@@ -48,7 +48,7 @@ public class ReloadAllAmmoCommand implements Command {
 
         SPlayer p = CampaignMain.cm.getPlayer(Username);
 
-        int unitid= 0;//ID# of the mech which is to set ammo change
+        int unitid= 0;//ID# of the mek which is to set ammo change
 
         try {
             unitid= Integer.parseInt(command.nextToken());

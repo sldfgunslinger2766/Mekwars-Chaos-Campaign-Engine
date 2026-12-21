@@ -679,11 +679,11 @@ public class MechInfo extends JPanel {
             try {
                 pgMech.grabPixels();
             } catch (InterruptedException e) {
-                LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mech image." + e.getMessage());
+                LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mek image." + e.getMessage());
                 return image;
             }
             if ((pgMech.getStatus() & ImageObserver.ABORT) != 0) {
-                LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mech image. ImageObserver aborted.");
+                LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mek image. ImageObserver aborted.");
                 return image;
             }
 
@@ -696,7 +696,7 @@ public class MechInfo extends JPanel {
                     return image;
                 }
                 if ((pgCamo.getStatus() & ImageObserver.ABORT) != 0) {
-                    LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mech image. ImageObserver aborted.");
+                    LOGGER.error("EntityImage.applyColor(): Failed to grab pixels for mek image. ImageObserver aborted.");
                     return image;
                 }
             }

@@ -544,9 +544,10 @@ checkstyle {
     configProperties = [
             'suppressionFile': file("${rootDir}/config/checkstyle/checkstyle-suppressions.xml")
     ]
-    // Report only for now: the legacy MekWars sources predate this style. Reports are in
-    // build/reports/checkstyle. Tighten to maxWarnings = 0 once the tree is cleaned up.
-    ignoreFailures = true
+    // Same rules and settings as MegaMek's build (config/checkstyle is MegaMek's): any violation
+    // fails the build. Reports are in build/reports/checkstyle.
+    maxWarnings = 0
+    maxErrors = 0
 }
 
 tasks.withType(Checkstyle).configureEach {

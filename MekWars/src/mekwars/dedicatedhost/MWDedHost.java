@@ -1644,7 +1644,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
     }
 
     protected void sendServerGameUpdate() {
-        // Report the mech stat
+        // Report the mek stat
 
         // Only send data for units currently on the board.
         // any units removed from play will have already sent thier final
@@ -1715,7 +1715,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
 
         result.append(winnerName);
 
-        // Report the mech stat
+        // Report the mek stat
         Enumeration<Entity> en = myGame.getDevastatedEntities();
         while (en.hasMoreElements()) {
             Entity ent = en.nextElement();
@@ -1822,7 +1822,7 @@ public final class MWDedHost extends GameHost implements IClient, IGameHost {
 
         result.append(winnerName);
 
-        // Report the mech stat
+        // Report the mek stat
         Enumeration<Entity> en = myServer.getGame().getDevastatedEntities();
         while (en.hasMoreElements()) {
             Entity ent = en.nextElement();

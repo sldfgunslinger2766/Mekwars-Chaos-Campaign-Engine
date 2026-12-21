@@ -1419,7 +1419,7 @@ public class CMainFrame extends JFrame {
 
         /*
          * Only add the trait viewer if the server allows traits. We'll use
-         * BattleMech traits as a proxy for ALL trait types when deciding
+         * BattleMek traits as a proxy for ALL trait types when deciding
          * whether or not to show.
          */
         if (Integer.parseInt(mwclient.getserverConfigs("chanceforTNforMek")) > 0) {

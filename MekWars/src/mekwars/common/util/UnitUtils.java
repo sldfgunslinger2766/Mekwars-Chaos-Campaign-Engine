@@ -98,14 +98,14 @@ public class UnitUtils {
 
     /**
      * Method which determines whether or not a unit can succesfully start its
-     * engine/reactor. Non-mech units always have working engines. Mechs with
+     * engine/reactor. Non-mek units always have working engines. Meks with
      * fewer than 3 engine criticals have working fusion reactors. Also a
      * missing cockpit or head will mean you cannot startup either.
      */
     public static boolean canStartUp(Entity unit) {
         int engineHits = 0;
 
-        // non-mechs may always start engines
+        // non-meks may always start engines
         if (!(unit instanceof Mek)) {
             return true;
         }
@@ -282,7 +282,7 @@ public class UnitUtils {
     public static int getEngineType(Entity unit) {
         int engineNumber = UnitUtils.getNumberOfEngineCrits(unit);
 
-        // only check mechs everyone else gets STD engine returned
+        // only check meks everyone else gets STD engine returned
         if (unit instanceof Mek) {
             // Check to see if its a clan unit.
             if (unit.isClan()) {
@@ -411,7 +411,7 @@ public class UnitUtils {
 
     public static void salvageSplitEquipment(Mounted eq, Entity unit) {
 
-        // Only mechs should have split weapons crits.
+        // Only meks should have split weapons crits.
         if (!(unit instanceof Mek)) {
             return;
         }
@@ -481,13 +481,13 @@ public class UnitUtils {
     }
 
     /**
-     * Repairs weapons that are split between locations Used for mechs Only.
+     * Repairs weapons that are split between locations Used for meks Only.
      *
      * @param unit
      */
     public static void repairSplitEquipment(Mounted eq, Entity unit) {
 
-        // Only mechs should have split weapons crits.
+        // Only meks should have split weapons crits.
         if (!(unit instanceof Mek)) {
             return;
         }
@@ -833,7 +833,7 @@ public class UnitUtils {
 
     public static void setRepairingSplit(Mounted eq, Entity unit) {
 
-        // Only mechs should have split weapons crits.
+        // Only meks should have split weapons crits.
         if (!(unit instanceof Mek)) {
             return;
         }
@@ -1458,13 +1458,13 @@ public class UnitUtils {
     }
 
     /**
-     * Repairs weapons that are split between locations Used for mechs Only.
+     * Repairs weapons that are split between locations Used for meks Only.
      *
      * @param unit
      */
     public static void removeRepairSplitEquipment(Mounted eq, Entity unit) {
 
-        // Only mechs should have split weapons crits.
+        // Only meks should have split weapons crits.
         if (!(unit instanceof Mek)) {
             return;
         }

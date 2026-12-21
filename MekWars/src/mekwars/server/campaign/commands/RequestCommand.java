@@ -64,7 +64,7 @@ public class RequestCommand implements Command {
         }
 
         /*
-         * A command which builds a new mech for a player if: 1)he has enough
+         * A command which builds a new mek for a player if: 1)he has enough
          * money and influence, and the room in which to place a new unit 2)the
          * given factory is open to make that weight unit, and the PP to do so
          *
@@ -384,16 +384,16 @@ public class RequestCommand implements Command {
 
             SPilot pilot = playerHouse.getNewPilot(type_id);
 
-            Vector<SUnit> mechs = factory.getMechProduced(type_id, pilot);
+            Vector<SUnit> meks = factory.getMechProduced(type_id, pilot);
             StringBuffer results = new StringBuffer();
             if (playerHouse.getBooleanConfig("UseCalculatedCosts")) {
                 mechCbills = 0;
             }
-            for (SUnit mech : mechs) {
+            for (SUnit mek : meks) {
                 if (playerHouse.getBooleanConfig("UseCalculatedCosts")) {
-                    double unitCost = mech.getEntity().getCost(false);
+                    double unitCost = mek.getEntity().getCost(false);
                     if (unitCost < 1) {
-                        unitCost = playerHouse.getPriceForUnit(mech.getWeightclass(), mech.getType());
+                        unitCost = playerHouse.getPriceForUnit(mek.getWeightclass(), mek.getType());
                     }
                     double costMod = playerHouse.getDoubleConfig("CostModifier");
 
@@ -404,18 +404,18 @@ public class RequestCommand implements Command {
                     }
                 }
 
-                if (CampaignMain.cm.getBooleanConfig("AllowPersonalPilotQueues") && mech.isSinglePilotUnit()) {
-                    SPilot pilot1 = (SPilot) mech.getPilot();
+                if (CampaignMain.cm.getBooleanConfig("AllowPersonalPilotQueues") && mek.isSinglePilotUnit()) {
+                    SPilot pilot1 = (SPilot) mek.getPilot();
                     SPilot pilot2 = new SPilot("Vacant", 99, 99);
-                    mech.setPilot(pilot2);
+                    mek.setPilot(pilot2);
 
                     if (!pilot1.getName().equalsIgnoreCase("Vacant")) {
-                        playerHouse.getPilotQueues().addPilot(mech.getType(), pilot1, true);
+                        playerHouse.getPilotQueues().addPilot(mek.getType(), pilot1, true);
                     }
                 }
 
-                p.addUnit(mech, true);// give the actual unit...
-                results.append(mech.getModelName());
+                p.addUnit(mek, true);// give the actual unit...
+                results.append(mek.getModelName());
                 results.append(", ");
             }
 

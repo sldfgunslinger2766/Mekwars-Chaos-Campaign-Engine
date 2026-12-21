@@ -77,7 +77,7 @@ import megamek.common.TechConstants;
 import megamek.common.equipment.WeaponType;
 
 /**
- * A dialog that a player can use to customize his mech before battle.
+ * A dialog that a player can use to customize his mek before battle.
  * Currently, only changing pilots is supported.
  *
  * @author Ben
@@ -187,12 +187,12 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
         int boxRows = 0;
         boxPanel = new JPanel(new SpringLayout());
 
-        // only show autoeject for mechs
+        // only show autoeject for meks
         if (entity instanceof Mek) {
 
-            // load mech and set ejection status from entity
-            Mek mech = (Mek) entity;
-            chAutoEject.setSelected(!mech.isAutoEject());
+            // load mek and set ejection status from entity
+            Mek mekEntity = (Mek) entity;
+            chAutoEject.setSelected(!mekEntity.isAutoEject());
 
             // add autoeject label and cbox
             boxPanel.add(labAutoEject);
@@ -414,7 +414,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
 //                }
 
                 
-                // allow mixed Tech Mechs to use both IS and Clan Ammo
+                // allow mixed Tech Meks to use both IS and Clan Ammo
                 if (entity.isMixedTech()) {
                     bTechMatch = true;
                 }
@@ -461,7 +461,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                 }
             }
 
-            // Protomechs need special choice panels.
+            // ProtoMeks need special choice panels.
             if (entity instanceof ProtoMek) {
                 mcp = new ProtomechMunitionChoicePanel(m, vTypes, location);
             } else if (!(entity instanceof Aero)) {
@@ -551,7 +551,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
                     continue;
                 }
 
-                // Protomechs need special choice panels.
+                // ProtoMeks need special choice panels.
                 MachineGunChoicePanel mgcp = new MachineGunChoicePanel(m, location, slot);
                 panMachineGuns.add(mgcp);
                 m_vMachineGuns.addElement(mgcp);
@@ -830,7 +830,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
     }
 
     /**
-     * When a Protomech selects ammo, you need to adjust the shots on the unit
+     * When a ProtoMek selects ammo, you need to adjust the shots on the unit
      * for the weight of the selected munition.
      */
     class ProtomechMunitionChoicePanel extends MunitionChoicePanel {
@@ -899,13 +899,13 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
 
             // change entity
             if (entity instanceof Mek) {
-                Mek mech = (Mek) entity;
-                if (mech.isAutoEject() == autoEject) {
-                    mech.setAutoEject(!autoEject);
-                    mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mech.getExternalId() + "#" + !autoEject);
+                Mek mekEntity = (Mek) entity;
+                if (mekEntity.isAutoEject() == autoEject) {
+                    mekEntity.setAutoEject(!autoEject);
+                    mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setautoeject#" + mekEntity.getExternalId() + "#" + !autoEject);
                 }
                 if (pilot.getSkills().has(PilotSkill.EdgeSkillID)) {
-                    mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setedgeSkills#" + mech.getExternalId() + "#" + tacCB.isSelected() + "#" + koCB.isSelected() + "#" + headHitsCB.isSelected() + "#" + explosionsCB.isSelected());
+                    mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setedgeSkills#" + mekEntity.getExternalId() + "#" + tacCB.isSelected() + "#" + koCB.isSelected() + "#" + headHitsCB.isSelected() + "#" + explosionsCB.isSelected());
 
                 }
             }

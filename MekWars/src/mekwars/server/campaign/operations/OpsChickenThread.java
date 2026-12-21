@@ -381,7 +381,7 @@ public class OpsChickenThread extends Thread {
                     // set foundComponents, so we don't take lighter things
                     foundComponents = true;
                 }
-            }// end for(mech wieght classes)
+            }// end for(mek wieght classes)
         }// end prodPenalty
 
         // send the announcement to everyone, if there was actual loss.

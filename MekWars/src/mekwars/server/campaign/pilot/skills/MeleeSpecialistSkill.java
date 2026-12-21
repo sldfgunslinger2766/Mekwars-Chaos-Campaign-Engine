@@ -37,7 +37,7 @@ public class MeleeSpecialistSkill extends SPilotSkill {
 
     public MeleeSpecialistSkill(int id) {
         super(id, "Melee Specialist", "MS");
-        setDescription("Enables the unit to do 1 additional point of damage with physical attacks and subtracts one from the attacker movement modifier (to a minimum of zero). Note: This ability is only used for BattleMechs.");
+        setDescription("Enables the unit to do 1 additional point of damage with physical attacks and subtracts one from the attacker movement modifier (to a minimum of zero). Note: This ability is only used for BattleMeks.");
     }
 
     public MeleeSpecialistSkill() {

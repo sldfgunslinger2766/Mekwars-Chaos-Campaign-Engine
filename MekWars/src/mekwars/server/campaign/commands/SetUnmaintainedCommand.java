@@ -43,7 +43,7 @@ public class SetUnmaintainedCommand implements Command {
 		}
 		
 		SPlayer p = CampaignMain.cm.getPlayer(Username);
-		int numtoset = 0;//ID# of the mech which is to get set as unmaintained
+		int numtoset = 0;//ID# of the mek which is to get set as unmaintained
 		
 		try {
 			numtoset = Integer.parseInt(command.nextToken());

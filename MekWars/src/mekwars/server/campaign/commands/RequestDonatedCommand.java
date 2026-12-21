@@ -58,7 +58,7 @@ public class RequestDonatedCommand implements Command {
 
         /*
          * A command which checks qualifications for a request for a DONATED
-         * mech (XP/Cbills/IP, etc) and generates a string which describes the
+         * mek (XP/Cbills/IP, etc) and generates a string which describes the
          * outcome of the request. Note that donated units cost HALF as much as
          * new units in terms of Cbills and influence.
          * 
@@ -142,7 +142,7 @@ public class RequestDonatedCommand implements Command {
         // boot the player's request if he has unmaintained units
         if (p.hasUnmaintainedUnit()) {
             result.append("AM:Your faction refuses to assign additional units to you force while existing resources are not being properly maintained!");
-            house.addUnit(u, false);// add the retrieved mech back to the pool
+            house.addUnit(u, false);// add the retrieved mek back to the pool
             CampaignMain.cm.toUser(result.toString(), Username, true);
             return;
         }// end if(has an unmaintained unit)
@@ -184,7 +184,7 @@ public class RequestDonatedCommand implements Command {
         }
         
         if (unitCbills > p.getMoney() || unitInfluence > p.getInfluence()) {
-            house.addUnit(u, false);// add the retrieved mech back to the pool
+            house.addUnit(u, false);// add the retrieved mek back to the pool
             CampaignMain.cm.toUser("AM:You cannot afford to purchase " + StringUtils.aOrAn(Unit.getWeightClassDesc(u.getWeightclass()), true) + " " + Unit.getTypeClassDesc(u.getType()) + " from the faction bay (Requires " + CampaignMain.cm.moneyOrFluMessage(true, false, unitCbills) + ", " + CampaignMain.cm.moneyOrFluMessage(false, true, unitInfluence) + ").", Username, true);
             return;
         }
@@ -217,7 +217,7 @@ public class RequestDonatedCommand implements Command {
                     result.append(".");
                 }
                 house.addUnit(u, false);// couldnt afford, so add the retrieved
-                // mech back to the pool
+                // mek back to the pool
                 CampaignMain.cm.toUser(result.toString(), Username, true);
                 return;
             }
@@ -259,7 +259,7 @@ public class RequestDonatedCommand implements Command {
             }
 
             house.addUnit(u, false);// didnt complete the buy, so add the
-            // retrieved mech back to the pool
+            // retrieved mek back to the pool
             CampaignMain.cm.toUser(result.toString(), Username, true);
             return;// break out ...
         }// end if (needsMoreTechs)

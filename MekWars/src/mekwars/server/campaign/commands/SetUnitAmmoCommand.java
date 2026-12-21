@@ -59,7 +59,7 @@ public class SetUnitAmmoCommand implements Command {
 
         SPlayer p = CampaignMain.cm.getPlayer(Username);
 
-        int unitid = 0;// ID# of the mech which is to set ammo change
+        int unitid = 0;// ID# of the mek which is to set ammo change
         int weaponType = 0;// Standard weapon
         String ammoName = ""; // Standard Ammo
         int weaponLocation = 0; // starting position for weapon

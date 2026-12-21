@@ -129,7 +129,7 @@ public class DirectSellUnitCommand implements Command {
             CampaignMain.cm.toUser(pBuyer.getName() + " has no room for another " + Unit.getWeightClassDesc(m.getWeightclass()) + " " + Unit.getTypeClassDesc(m.getType()), Username, true);
             return;
         } else if (m.getStatus() == Unit.STATUS_UNMAINTAINED) {
-            CampaignMain.cm.toUser("AM:You may not sell unmaintained mechs.", Username, true);
+            CampaignMain.cm.toUser("AM:You may not sell unmaintained Meks.", Username, true);
             return;
         } else if (pSeller.getAmountOfTimesUnitExistsInArmies(m.getId()) > 0 && pSeller.getDutyStatus() == SPlayer.STATUS_ACTIVE) {
             CampaignMain.cm.toUser("AM:You may not sell units which are in active armies.", Username, true);

@@ -1,3 +1,17 @@
+/*
+ * MekWars - Copyright (C) 2004-2026
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+ * for more details.
+ */
+
 package mekwars.server.util;
 
 import megamek.logging.MMLogger;
@@ -110,7 +124,7 @@ public class StringUtil {
 		}
         
 		for(String tag : allowedTags) {
-			LOGGER.error("Adding to whitelist: " + tag);
+			LOGGER.debug("Adding to whitelist: " + tag);
 			whitelist.addTags(tag);
 		}
 		
@@ -121,7 +135,7 @@ public class StringUtil {
 				whitelist.addAttributes(att, attribute);
 			}
 		}
-LOGGER.error(whitelist.toString());
+		LOGGER.debug(whitelist.toString());
 		Cleaner c = new Cleaner(whitelist);
 		HTMLCleaner = c;
 	}

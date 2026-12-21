@@ -1935,7 +1935,7 @@ public class ShortValidator {
          */
         case SFAIL_COMMON_PROTOGROUPS: // "MaxAttackerBV" - BV ceiling,
             // contruction prop
-            return " the army includes an illegal number of protomechs. Protos must deploy in 5-unit points.";
+            return " the army includes an illegal number of ProtoMeks. Protos must deploy in 5-unit points.";
 
         case SFAIL_COMMON_ELODIFFERENCE:
             return " Difference in ELO was too high.";

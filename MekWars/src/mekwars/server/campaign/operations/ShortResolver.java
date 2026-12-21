@@ -3115,7 +3115,7 @@ public class ShortResolver {
                              * Try every factory on the world, at random, until
                              * we've taken what we can. This may mean getting
                              * inf or vehs on a planet than can produce assault
-                             * mechs.
+                             * meks.
                              */
                             factoriesSearched.clear();
                             factoriesSearched.addAll(target.getUnitFactories());
@@ -3560,7 +3560,7 @@ public class ShortResolver {
                     errorUnit = currentUnit;
                     //MWLogger.errLog("Testing unit: " + currentUnit);
 
-                    // MechWarrior
+                    // MekWarrior
                     if (currentUnit.startsWith("MW*")) {
 
                         StringTokenizer mwTokenizer = new StringTokenizer(currentUnit, "*");
@@ -3847,7 +3847,7 @@ public class ShortResolver {
 
                         OperationEntity randomEntity = dropLivingUnits.remove(CampaignMain.cm.getRandomNumber(dropLivingUnits.size()));
 
-                        // if the entity if a mech, eject the pilot
+                        // if the entity if a mek, eject the pilot
                         if ((randomEntity.getType() == Unit.MEK) || (randomEntity.getType() == Unit.QUAD)) {
                             pilots.put(randomEntity.getID(), SPilot.getMekWarrior(randomEntity.getID(), -1));
                         }
@@ -4116,7 +4116,7 @@ public class ShortResolver {
              * unit simply doesn't have an ejectable pilot (proto, BA).
              */
 
-            // pilots of non-mech units cannot survive destruction
+            // pilots of non-mek units cannot survive destruction
             if (currEntity.getType() == Unit.PROTOMEK) {
                 toReturn[1] = currUnit.getPilot().getName() + " died when the unit was destroyed.";
                 toReturn[3] = "The pilot was killed.";
@@ -4252,7 +4252,7 @@ public class ShortResolver {
             }
 
             /*
-             * Unique to in-mech pilots (engine kills). Penalty for being in a
+             * Unique to in-mek pilots (engine kills). Penalty for being in a
              * stationary unit when the capture crews come around and sweep the
              * field.
              */
@@ -4643,7 +4643,7 @@ public class ShortResolver {
                 }
 
                 // if the owner doesnt have it, its probably an autoassigned
-                // unit or mechwarrior.
+                // unit or mekwarrior.
                 SUnit killedUnit = currEntity.getOwner().getUnit(currEntity.getID());
                 if (killedUnit == null) {
                     continue;
@@ -4974,7 +4974,7 @@ public class ShortResolver {
                                     // type of our Omni
                                     if (unitFile.toLowerCase().startsWith(repodChassie.toLowerCase())) {
 
-                                        // now, check actual mech in this file,
+                                        // now, check actual mek in this file,
                                         // to see if it is Omni & same Chassis
                                         SUnit cm = new SUnit(unit.getId(), unit.getProducer(), unitFile);
 
