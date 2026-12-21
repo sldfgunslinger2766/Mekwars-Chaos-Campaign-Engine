@@ -1,11 +1,110 @@
 rootProject.name = 'MekWarsRoot'
 
-// Same composite-build layout as MekHQ and MegaMekLab: MegaMek and its data are
-// sibling source checkouts, built together with MekWars.
-//   ../megamek  - https://github.com/MegaMek/megamek
-//   ../mm-data  - https://github.com/MegaMek/mm-data
-includeBuild('../mm-data')
-includeBuild('../megamek')
+// Same composite-build layout as MekHQ and MegaMekLab: the MegaMek suite projects are sibling
+// source checkouts, built together with MekWars.
+//   ../mm-data     - https://github.com/MegaMek/mm-data
+//   ../megamek     - https://github.com/MegaMek/megamek
+//   ../megameklab  - https://github.com/MegaMek/megameklab
+//   ../mekhq       - https://github.com/MegaMek/mekhq
+//
+// The repositories and commits are pinned in suite-sources.properties. Before the build is
+// configured, each checkout is brought to its pinned commit:
+//  - a missing checkout is cloned from GitHub (partial clone: full history, file contents
+//    downloaded only for the commits checked out);
+//  - an existing checkout on another commit is moved to the pinned commit (detached HEAD), after
+//    fetching it from the pinned URL if needed. A checkout with uncommitted changes to tracked
+//    files is never moved: the build stops and says so.
+//
+// -PsuiteSources=local (or suiteSources=local in ~/.gradle/gradle.properties) leaves existing
+// checkouts on whatever they have checked out, for working on MegaMek or MekHQ alongside MekWars;
+// missing ones are still cloned at the pinned commit. With --offline nothing is downloaded.
+
+def suiteOrder = ['mm-data', 'megamek', 'megameklab', 'mekhq']
+def suiteParent = rootDir.parentFile
+def suiteMode = providers.gradleProperty('suiteSources').getOrElse('pinned')
+if (!(suiteMode in ['pinned', 'local'])) {
+    throw new GradleException("suiteSources must be 'pinned' or 'local', not '${suiteMode}'")
+}
+def offline = gradle.startParameter.offline
+
+Properties suitePins = new Properties()
+file('suite-sources.properties').withInputStream { suitePins.load(it) }
+
+// Runs git in dir. Returns [exitCode, stdout, stderr].
+def git = { File dir, List<String> args ->
+    def result
+    try {
+        result = providers.exec {
+            commandLine(['git'] + args)
+            workingDir = dir
+            ignoreExitValue = true
+        }
+        [result.result.get().exitValue, result.standardOutput.asText.get().trim(), result.standardError.asText.get().trim()]
+    } catch (Exception e) {
+        throw new GradleException('Running git failed; git must be on the PATH to fetch the MegaMek suite sources.', e)
+    }
+}
+def gitOrFail = { File dir, List<String> args, String what ->
+    def (code, out, err) = git(dir, args)
+    if (code != 0) {
+        throw new GradleException("${what} failed (git ${args.join(' ')} in ${dir}, exit code ${code}):\n${err ?: out}")
+    }
+}
+
+suiteOrder.each { String name ->
+    String url = suitePins.getProperty("${name}.url")
+    String commit = suitePins.getProperty("${name}.commit")
+    if (!url || !commit) {
+        throw new GradleException("suite-sources.properties needs ${name}.url and ${name}.commit")
+    }
+    File dir = new File(suiteParent, name)
+
+    if (!dir.exists()) {
+        if (offline) {
+            throw new GradleException("${dir} is missing and the build is offline; run once without --offline to clone ${url}.")
+        }
+        logger.lifecycle("Cloning ${name} from ${url} into ${dir} ...")
+        gitOrFail(suiteParent, ['clone', '--filter=blob:none', '--no-checkout', url, dir.absolutePath], "Cloning ${name}")
+    } else {
+        def (code, top) = git(dir, ['rev-parse', '--show-toplevel'])
+        if (code != 0 || new File(top).canonicalFile != dir.canonicalFile) {
+            throw new GradleException("${dir} exists but is not a git checkout of ${name}. Move it aside so the build can clone ${url}.")
+        }
+    }
+
+    def (headCode, head) = git(dir, ['rev-parse', '--verify', '--quiet', 'HEAD'])
+    boolean fresh = headCode != 0 || !new File(dir, 'settings.gradle').exists()
+    if (!fresh && head == commit) {
+        return
+    }
+    if (!fresh && suiteMode == 'local') {
+        logger.warn("suiteSources=local: using ${name} at ${head.take(10)} rather than the pinned ${commit.take(10)}.")
+        return
+    }
+    if (!fresh) {
+        def (statusCode, status) = git(dir, ['status', '--porcelain', '--untracked-files=no'])
+        if (statusCode != 0 || status) {
+            throw new GradleException("${dir} has uncommitted changes and is at ${head.take(10)}, not the pinned " +
+                    "${commit.take(10)}. Commit or stash them, or build with -PsuiteSources=local.")
+        }
+    }
+
+    def (hasCode, ignored) = git(dir, ['cat-file', '-e', "${commit}^{commit}".toString()])
+    if (hasCode != 0) {
+        if (offline) {
+            throw new GradleException("${name} commit ${commit.take(10)} is not in ${dir} and the build is offline.")
+        }
+        logger.lifecycle("Fetching ${name} ${commit.take(10)} from ${url} ...")
+        gitOrFail(dir, ['fetch', '--filter=blob:none', url, commit], "Fetching ${name} ${commit.take(10)}")
+    }
+    def (branchCode, branch) = git(dir, ['branch', '--show-current'])
+    if (!fresh) {
+        logger.lifecycle("Moving ${name} from ${branch ?: head.take(10)} to the pinned ${commit.take(10)}.")
+    }
+    gitOrFail(dir, ['-c', 'advice.detachedHead=false', 'checkout', '--detach', commit], "Checking out ${name} ${commit.take(10)}")
+}
+
+suiteOrder.each { includeBuild("../${it}") }
 
 include 'MekWars'
 

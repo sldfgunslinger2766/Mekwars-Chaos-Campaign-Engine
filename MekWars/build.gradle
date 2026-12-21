@@ -95,9 +95,37 @@ ext {
             Integer.parseInt(mmVersionProperties.getProperty('patch')))
 }
 
+// MegaMekLab and MekHQ are compiled against by all MekWars code but shipped with the client only:
+//   suiteApplications       - declares them
+//   compileOnly / tests     - see them through suiteApplications
+//   clientRuntimeClasspath  - the normal runtime classpath plus them and their libraries; used for
+//                             the client distribution's lib/, MekWarsClient.jar's Class-Path and
+//                             the client start scripts. The server keeps runtimeClasspath.
+configurations {
+    suiteApplications {
+        canBeConsumed = false
+        canBeResolved = false
+    }
+    compileOnly.extendsFrom suiteApplications
+    testImplementation.extendsFrom suiteApplications
+    clientRuntimeClasspath {
+        canBeConsumed = false
+        canBeResolved = true
+        extendsFrom implementation, runtimeOnly, suiteApplications
+        // Resolve the same jar variants as runtimeClasspath.
+        def runtimeAttributes = configurations.runtimeClasspath.attributes
+        attributes {
+            runtimeAttributes.keySet().each { key -> attribute(key, runtimeAttributes.getAttribute(key)) }
+        }
+    }
+}
+
 dependencies {
-    // Resolved from the ../megamek included build (see settings.gradle).
+    // Resolved from the ../megamek, ../megameklab and ../mekhq included builds (see settings.gradle
+    // and suite-sources.properties). The whole suite shares MegaMek's version number.
     implementation "org.megamek:megamek:${megamekVersion}"
+    suiteApplications "org.megamek:megameklab:${megamekVersion}"
+    suiteApplications "org.megamek:MekHQ:${megamekVersion}"
 
     // Used directly by MekWars code; same versions as MegaMek's build.
     implementation 'com.thoughtworks.xstream:xstream:1.4.21'
@@ -152,11 +180,16 @@ FileCollection runtimeLibs() {
 FileCollection megamekJar() {
     return sourceSets.main.runtimeClasspath.filter { it.name == 'MegaMek.jar' }
 }
+// The client's lib/: runtimeLibs() plus MegaMekLab.jar, MekHQ.jar and their libraries.
+FileCollection clientRuntimeLibs() {
+    return configurations.clientRuntimeClasspath.filter { it.name.endsWith('.jar') && it.name != 'MegaMek.jar' }
+}
 
 // Defines a jar cut from the compiled classes by package.
 //   classPathPrefix: jars listed before lib/* in the manifest Class-Path (null: no Class-Path)
+//   libs: the lib/ jars for the Class-Path (default runtimeLibs())
 def mekwarsJar(String taskName, String fileName, String mainClassName, List<String> classPathPrefix,
-               List<String> includePatterns, List<String> excludePatterns = []) {
+               List<String> includePatterns, List<String> excludePatterns = [], FileCollection jarLibs = null) {
     tasks.register(taskName, Jar) {
         group = 'mekwars'
         description = "Builds ${fileName}"
@@ -165,7 +198,7 @@ def mekwarsJar(String taskName, String fileName, String mainClassName, List<Stri
             include includePatterns
             exclude excludePatterns
         }
-        def libs = runtimeLibs()
+        def libs = jarLibs ?: runtimeLibs()
         inputs.files(libs)
         manifest {
             if (mainClassName != null) {
@@ -196,7 +229,7 @@ mekwarsJar('hpgNetJar', 'HPGNet.jar', 'mekwars.hpgnet.HPGNet', [],
 mekwarsJar('clientJar', 'MekWarsClient.jar', 'mekwars.client.MWClient',
         ['MegaMek.jar', 'MekWarsAdmin.jar', 'MekWarsOpEditor.jar'],
         ['mekwars/client/**', 'mekwars/common/**'],
-        ['mekwars/server/**', 'mekwars/admin/**', 'mekwars/dedicatedhost/**'])
+        ['mekwars/server/**', 'mekwars/admin/**', 'mekwars/dedicatedhost/**'], clientRuntimeLibs())
 mekwarsJar('adminJar', 'MekWarsAdmin.jar', null, null,
         ['mekwars/admin/**', 'mekwars/common/**'],
         ['mekwars/server/**', 'mekwars/client/**', 'mekwars/dedicatedhost/**'])
@@ -227,9 +260,9 @@ assemble {
 // Start scripts (bin/) and Windows launchers for the two main programs.
 def programs = [
         server: [name: 'MekWarsServer', mainClass: 'mekwars.server.MWServ', jarTask: 'serverJar',
-                 headerType: 'console', distDir: 'server-dist'],
+                 headerType: 'console', distDir: 'server-dist', libs: runtimeLibs()],
         client: [name: 'MekWarsClient', mainClass: 'mekwars.client.MWClient', jarTask: 'clientJar',
-                 headerType: 'gui', distDir: 'client-dist'],
+                 headerType: 'gui', distDir: 'client-dist', libs: clientRuntimeLibs()],
 ]
 
 programs.each { key, p ->
@@ -240,7 +273,7 @@ programs.each { key, p ->
         mainClass = p.mainClass
         defaultJvmOpts = mwJvmOptions
         outputDir = layout.buildDirectory.dir("scripts/${key}").get().asFile
-        classpath = files(tasks.named(p.jarTask)) + megamekJar() + runtimeLibs()
+        classpath = files(tasks.named(p.jarTask)) + megamekJar() + p.libs
     }
 
     tasks.register("${key}Exe", edu.sc.seis.launch4j.tasks.Launch4jLibraryTask) {
@@ -251,6 +284,11 @@ programs.each { key, p ->
         outputDir = "launch4j/${key}"
         mainClassName = p.mainClass
         jarTask = tasks.named(p.jarTask).get()
+        // The exe's classpath: the same jars as the bin/ start scripts, in the dist's lib/. The
+        // plugin's default is runtimeClasspath, which lacks the client's MegaMekLab and MekHQ.
+        // (Only the .exe is taken from this task; the dist's lib/ is assembled below.)
+        def exeJars = files(tasks.named(p.jarTask)) + megamekJar() + p.libs
+        classpath = provider { exeJars.files.collect { "lib/${it.name}".toString() } as LinkedHashSet }
         headerType = p.headerType
         icon = "${projectDir}/client-dist/data/images/misc/megamek.ico"
         windowTitle = p.name
@@ -381,7 +419,8 @@ distributions {
             from(megamekJar())
             from(clientJars.collect { tasks.named(it) }) { into 'lib' }
             from(megamekJar()) { into 'lib' }
-            from(runtimeLibs()) { into 'lib' }
+            // Includes MegaMekLab.jar, MekHQ.jar and their libraries (clientRuntimeClasspath).
+            from(clientRuntimeLibs()) { into 'lib' }
             from(tasks.named('clientStartScripts')) { into 'bin' }
             from(tasks.named('clientExe')) { include '*.exe' }
             from(tasks.named('clientL4jIni'))
@@ -515,8 +554,10 @@ jacocoTestReport {
 }
 
 tasks.register('cleanAll') {
-    description = 'Cleans MekWars and the included MegaMek build.'
+    description = 'Cleans MekWars and the included MegaMek, MegaMekLab and MekHQ builds.'
     group = 'build'
     dependsOn gradle.includedBuild('megamek').task(':megamek:clean')
+    dependsOn gradle.includedBuild('megameklab').task(':megameklab:clean')
+    dependsOn gradle.includedBuild('mekhq').task(':MekHQ:clean')
     dependsOn clean
 }
