@@ -35,6 +35,7 @@ package mekwars.server;
 import megamek.MegaMek;
 import megamek.logging.MMLogger;
 import mekwars.common.util.AuditLog;
+import mekwars.common.util.WorkingDirectoryCheck;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
 import java.io.File;
@@ -116,6 +117,7 @@ public class MWServ {
 	 */
 
 	public static void main(String[] argv) {
+		WorkingDirectoryCheck.require("MekWars/build/install/MekWarsServer");
 		new MWServ(argv);
 	}
 

@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <!-- Runs from the installed distribution, so the working directory holds data/ and mmconf/.
+       Build it first with: gradlew :MekWars:installServerDist (or the runServer/runClient tasks). -->
+  <configuration default="false" name="MekWars Server" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="mekwars.server.MWServ" />
+    <module name="MekWarsRoot.MekWars.main" />
+    <option name="INCLUDE_PROVIDED_SCOPE" value="true" />
+    <option name="VM_PARAMETERS" value="-Xmx4096m --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED -Dsun.awt.disablegrab=true -Dsun.java2d.font.scaler=jdk -XX:-UseBASE64Intrinsics" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/MekWars/build/install/MekWarsServer" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

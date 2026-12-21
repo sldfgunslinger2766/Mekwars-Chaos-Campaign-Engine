@@ -149,6 +149,7 @@ import mekwars.common.campaign.clientutils.protocol.commands.PongPCmd;
 import mekwars.common.util.ThreadManager;
 import mekwars.common.util.TokenReader;
 import mekwars.common.util.UnitUtils;
+import mekwars.common.util.WorkingDirectoryCheck;
 import megamek.MegaMek;
 import megamek.client.ui.dialogs.buttonDialogs.GameOptionsDialog;
 import megamek.common.CriticalSlot;
@@ -287,6 +288,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
     // Main-Method
     public static void main(String[] args) {
+        WorkingDirectoryCheck.require("MekWars/build/install/MekWarsClient");
 
         GUIClientConfig config;
         boolean dedicated = false;
