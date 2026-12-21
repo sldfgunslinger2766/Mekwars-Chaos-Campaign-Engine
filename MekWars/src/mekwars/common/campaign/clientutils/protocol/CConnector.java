@@ -35,7 +35,7 @@ import megamek.logging.MMLogger;
 import java.io.IOException;
 import java.net.Socket;
 
-import mekwars.client.gui.SplashWindow;
+import mekwars.client.gui.baseComponents.SplashWindow;
 
 /**
  *

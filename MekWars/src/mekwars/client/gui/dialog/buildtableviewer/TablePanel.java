@@ -35,7 +35,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 
 import mekwars.client.MWClient;
-import mekwars.client.gui.MWUnitDisplay;
+import mekwars.client.gui.panels.MWUnitDisplay;
 import mekwars.common.House;
 import mekwars.common.Unit;
 import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;

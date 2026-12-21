@@ -23,7 +23,7 @@ import javax.swing.JPanel;
 
 import mekwars.client.CUser;
 import mekwars.client.MWClient;
-import mekwars.client.gui.CCommPanel;
+import mekwars.client.gui.panels.CCommPanel;
 import mekwars.common.util.StringUtils;
 
 /**

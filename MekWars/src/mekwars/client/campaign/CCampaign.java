@@ -23,7 +23,7 @@ import java.util.StringTokenizer;
 import java.util.TreeMap;
 
 import mekwars.client.MWClient;
-import mekwars.client.gui.CCommPanel;
+import mekwars.client.gui.panels.CCommPanel;
 import mekwars.client.gui.dialog.ArmyViewerDialog;
 import mekwars.common.BMEquipment;
 import mekwars.common.util.ComponentToCritsConverter;

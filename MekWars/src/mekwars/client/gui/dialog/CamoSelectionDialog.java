@@ -47,7 +47,7 @@ import javax.swing.event.ListSelectionListener;
 import mekwars.client.GUIClientConfig;
 import mekwars.client.MWClient;
 import mekwars.client.campaign.CUnit;
-import mekwars.client.gui.MechInfo;
+import mekwars.client.gui.panels.MechInfo;
 import mekwars.common.util.UnitUtils;
 import megamek.common.units.Entity;
 import megamek.common.Player;

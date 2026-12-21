@@ -17,6 +17,10 @@
 
 package mekwars.client.gui;
 
+import mekwars.client.gui.menus.AttackMenu;
+import mekwars.client.gui.panels.CMainPanel;
+import mekwars.client.gui.utilities.Browser;
+
 import megamek.logging.MMLogger;
 import megamek.SuiteConstants;
 import java.awt.AWTEvent;
@@ -391,7 +395,7 @@ public class CMainFrame extends JFrame {
                 // assume mod
                 try {
                     URLClassLoader loader = new URLClassLoader(new URL[] { loadJar.toURI().toURL() });
-                    Class<?> c = loader.loadClass("mekwars.admin.ModeratorMenu");
+                    Class<?> c = loader.loadClass("mekwars.admin.menus.ModeratorMenu");
                     Object o = c.newInstance();
                     c.getDeclaredMethod("createMenu", new Class[] { MWClient.class }).invoke(o, new Object[] { mwclient });
                     jMenuBar1.remove(jMenuMod);
@@ -407,7 +411,7 @@ public class CMainFrame extends JFrame {
                 }
                 try {
                     URLClassLoader loader = new URLClassLoader(new URL[] { loadJar.toURI().toURL() });
-                    Class<?> c = loader.loadClass("mekwars.admin.AdminMenu");
+                    Class<?> c = loader.loadClass("mekwars.admin.menus.AdminMenu");
                     Object o = c.newInstance();
                     c.getDeclaredMethod("createMenu", new Class[] { MWClient.class }).invoke(o, new Object[] { mwclient });
                     jMenuBar1.remove(jMenuAdmin);

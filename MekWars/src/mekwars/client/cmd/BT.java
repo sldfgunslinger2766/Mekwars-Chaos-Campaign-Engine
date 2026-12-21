@@ -26,7 +26,7 @@ import java.io.PrintStream;
 import java.util.StringTokenizer;
 
 import mekwars.client.MWClient;
-import mekwars.client.gui.CCommPanel;
+import mekwars.client.gui.panels.CCommPanel;
 
 /**
  * @author Spork

@@ -42,7 +42,7 @@ import javax.swing.event.CaretEvent;
 import javax.swing.event.CaretListener;
 
 import mekwars.client.MWClient;
-import mekwars.client.gui.InnerStellarMap;
+import mekwars.client.gui.panels.InnerStellarMap;
 import mekwars.common.Planet;
 import mekwars.common.util.SpringLayoutHelper;
 //util imports

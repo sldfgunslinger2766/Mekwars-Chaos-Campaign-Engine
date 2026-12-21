@@ -63,8 +63,8 @@ import javax.swing.table.DefaultTableCellRenderer;
 
 import mekwars.client.MWClient;
 import mekwars.client.campaign.CUnit;
-import mekwars.client.gui.MWUnitDisplay;
-import mekwars.client.gui.TableSorter;
+import mekwars.client.gui.panels.MWUnitDisplay;
+import mekwars.client.gui.model.TableSorter;
 import mekwars.client.util.CUnitComparator;
 import mekwars.common.House;
 import mekwars.common.Unit;

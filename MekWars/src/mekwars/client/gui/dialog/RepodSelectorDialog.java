@@ -35,7 +35,7 @@
 package mekwars.client.gui.dialog;
 
 import megamek.logging.MMLogger;
-import mekwars.client.gui.MekSummarySorts;
+import mekwars.client.gui.utilities.MekSummarySorts;
 import megamek.client.ui.util.ViewFormatting;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -68,7 +68,7 @@ import javax.swing.event.ListSelectionListener;
 
 import mekwars.client.MWClient;
 import mekwars.client.gui.CMainFrame;
-import mekwars.client.gui.MechInfo;
+import mekwars.client.gui.panels.MechInfo;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
 import megamek.client.ui.dialogs.UnitFailureDialog;
