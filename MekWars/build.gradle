@@ -542,6 +542,22 @@ tasks.register('runClient', JavaExec) {
     jvmArgs = mwJvmOptions
 }
 
+// IntelliJ, when set to build and run with Gradle, starts the shared "MekWars Client" run
+// configuration (and gutter launches of MWClient.main) as a generated JavaExec task on
+// sourceSets.main.runtimeClasspath. That lacks MegaMekLab and MekHQ, which are compile-only here
+// and added to the client alone, so the client fails with ClassNotFoundException
+// megameklab.MegaMekLab. Give any such task the client's runtime classpath, as the client
+// distribution has. The task is registered by an init script after this script runs, so this
+// waits until the task graph is ready.
+gradle.taskGraph.whenReady { graph ->
+    graph.allTasks.findAll { task ->
+        task instanceof JavaExec && task.project == project && task.name != 'runClient'
+                && task.mainClass.getOrNull() == 'mekwars.client.MWClient'
+    }.each { task ->
+        task.classpath = files(sourceSets.main.output, configurations.clientRuntimeClasspath)
+    }
+}
+
 checkstyle {
     toolVersion = '13.4.0'
     configFile = file("${rootDir}/config/checkstyle/checkstyle.xml")
