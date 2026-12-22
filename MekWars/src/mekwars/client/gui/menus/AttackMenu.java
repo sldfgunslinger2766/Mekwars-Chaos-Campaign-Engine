@@ -273,7 +273,7 @@ public class AttackMenu extends JMenu implements ActionListener {
                                 continue;
                             if ( tp.getPlanetFlags().containsKey(key)){
                                 allowOp = false;
-                                LOGGER.error(tp.getName()+" has flag: "+key);
+                                LOGGER.debug(tp.getName()+" has flag: "+key);
                                 break;
                             }
                         }
@@ -317,7 +317,7 @@ public class AttackMenu extends JMenu implements ActionListener {
 						StringBuilder allOpsList = new StringBuilder("allOps contains: ");
 						for(String currO : allOps.keySet())
 							allOpsList.append(currO + " ");
-						LOGGER.error(allOpsList.toString());
+						LOGGER.debug(allOpsList.toString());
 						
 						//don't want to stop building because of one bad apple - continue to next element.
 		                continue;
@@ -373,7 +373,7 @@ public class AttackMenu extends JMenu implements ActionListener {
     					String allOpsList = "allOps contains: ";
     					for(String currO : allOps.keySet())
     						allOpsList += currO + " ";
-    					LOGGER.error(allOpsList);
+    					LOGGER.debug(allOpsList);
     					
     	                //don't stop building the list just because of one bad apple...
     	                continue;

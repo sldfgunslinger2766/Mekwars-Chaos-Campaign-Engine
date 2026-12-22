@@ -408,7 +408,7 @@ public class InnerStellarMap extends JComponent implements MouseListener, MouseM
 
                     File loadJar = new File("./MekWarsAdmin.jar");
                     if (!loadJar.exists()) {
-                        LOGGER.error("AdminMapPopupMenu creation skipped. No MekWarsAdmin.jar present.");
+                        LOGGER.info("AdminMapPopupMenu creation skipped. No MekWarsAdmin.jar present.");
                     } else {
                         loader = new URLClassLoader(new URL[] { loadJar.toURI().toURL() });
                         Class<?> c = loader.loadClass("mekwars.admin.menus.AdminMapPopupMenu");

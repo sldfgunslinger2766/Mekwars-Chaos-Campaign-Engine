@@ -326,7 +326,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
         panMunitions.setLayout(new SpringLayout());
         MunitionChoicePanel mcp = null;// replaced repeatedly w/i while loop
         int year = Integer.parseInt(mwclient.getserverConfigs("CampaignYear"));
-        LOGGER.error("Year: " + year);
+        LOGGER.debug("Year: " + year);
         // int row = 0;
         int location = -1;// also repeatedly replaced
 
@@ -936,7 +936,7 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
 
             // Targeting
             int newTargetSystem = unit.getTargetSystem().getTypeByName(targetSelection.getSelectedItem().toString());
-            LOGGER.error("Targeting Selected: " + newTargetSystem);
+            LOGGER.debug("Targeting Selected: " + newTargetSystem);
             if (newTargetSystem != unit.getTargetSystem().getCurrentType()) {
             	// Change in targeting - send server notification
             	mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c setTargetSystem#" + unit.getId() + "#" + newTargetSystem);

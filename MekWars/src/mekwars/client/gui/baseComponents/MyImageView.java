@@ -847,7 +847,7 @@ public class MyImageView extends View implements ImageObserver, MouseListener, M
 		
 		buffer = out.toByteArray();
 		if (buffer.length == 0) {
-			LOGGER.error("warning: " + gifFile +
+			LOGGER.warn("warning: " + gifFile +
 			" is zero-length");
 			return null;
 		}

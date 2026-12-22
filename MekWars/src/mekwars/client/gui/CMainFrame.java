@@ -404,7 +404,7 @@ public class CMainFrame extends JFrame {
 
             // dont print an entire trace if the jar is missing.
             if (!loadJar.exists()) {
-                LOGGER.error("Player/Server menu creation skipped. No MekWarsAdmin.jar present.");
+                LOGGER.info("Player/Server menu creation skipped. No MekWarsAdmin.jar present.");
             } else {
                 // assume mod
                 try {

@@ -253,7 +253,7 @@ public class TableSorter extends TableMap {
 
     public void checkModel() {
         if (indexes.length != model.getRowCount()) {
-            LOGGER.error("Sorter not informed of a change in model.");
+            LOGGER.warn("Sorter not informed of a change in model.");
         }
     }
 

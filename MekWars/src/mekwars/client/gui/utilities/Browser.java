@@ -446,7 +446,7 @@ public class Browser {
                         }
                     } catch (IOException x){
                         // the command was not a valid command.
-                    	LOGGER.error(labels.getString("warning") + " " + x.getMessage());
+                    	LOGGER.warn(labels.getString("warning") + " " + x.getMessage());
                     }
                 }
                 if (!found){

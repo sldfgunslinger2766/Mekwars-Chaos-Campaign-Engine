@@ -510,7 +510,7 @@ public class CUserListPanel extends JPanel implements ActionListener{
                         try {
                             File loadJar = new File("./MekWarsAdmin.jar");
                             if (!loadJar.exists())
-                                LOGGER.error("StaffUserlistPopupMenu creation skipped. No MekWarsAdmin.jar present.");
+                                LOGGER.info("StaffUserlistPopupMenu creation skipped. No MekWarsAdmin.jar present.");
                             else {
                                 loader = new URLClassLoader(new URL[] {loadJar.toURI().toURL()});
                                 Class<?> c = loader.loadClass("mekwars.admin.menus.StaffUserlistPopupMenu");

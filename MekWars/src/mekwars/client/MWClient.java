@@ -413,7 +413,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
         try {
             RuntimeMXBean rt = ManagementFactory.getRuntimeMXBean();
-            LOGGER.error("RT Info: " + rt.getName());
+            LOGGER.info("RT Info: " + rt.getName());
         } catch (Exception ex) {
             LOGGER.error("", ex);
         }
@@ -2117,9 +2117,9 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
             dialog.setVisible(true);
 
         } else {
-            LOGGER.error("-----------");
-            LOGGER.error(Text);
-            LOGGER.error("-----------");
+            LOGGER.info("-----------");
+            LOGGER.info(Text);
+            LOGGER.info("-----------");
         }
     }
 
@@ -2343,7 +2343,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
     public void connectionEstablished() {
 
         LastPing = System.currentTimeMillis() / 1000;
-        LOGGER.error("Connected. Signing on.");
+        LOGGER.info("Connected. Signing on.");
 
         String VersionSubID = new java.rmi.dgc.VMID().toString();
         StringTokenizer ST = new StringTokenizer(VersionSubID, ":");
@@ -2490,7 +2490,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
 
         if (servers.get(myUsername) != null) {
             if (isDedicated()) {
-                LOGGER.error("Attempted to start a second host while host was already running.");
+                LOGGER.warn("Attempted to start a second host while host was already running.");
             } else {
                 String toUser = "CH|CLIENT: You already have a host open.";
                 doParseDataInput(toUser);
@@ -3924,8 +3924,8 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
             List<String> winners = myGame.getWinners();
 
             // TODO: Winners is sometimes coming up empty. Let's see why
-            LOGGER.error("Finding winners:");
-            LOGGER.error(winners.toString());
+            LOGGER.debug("Finding winners:");
+            LOGGER.debug(winners.toString());
 
             for (String winner : winners) {
                 StringTokenizer st = new StringTokenizer(winner, "~");
@@ -4081,9 +4081,12 @@ class AePlayWave extends Thread {
     @Override
     public synchronized void run() {
 
+        if ((filename == null) || filename.isBlank()) {
+            return; // no sound set for this event
+        }
         File soundFile = new File(filename);
         if (!soundFile.exists()) {
-            LOGGER.error("Wave file not found: " + filename);
+            LOGGER.warn("Wave file not found: " + filename);
             return;
         }
 
@@ -4144,10 +4147,12 @@ class AePlayWave extends Thread {
     }
 
     public static void AePlayWaveNonThreaded(String filename) {
-
+        if ((filename == null) || filename.isBlank()) {
+            return; // no sound set for this event
+        }
         File soundFile = new File(filename);
         if (!soundFile.exists()) {
-            LOGGER.error("Wave file not found: " + filename);
+            LOGGER.warn("Wave file not found: " + filename);
             return;
         }
 

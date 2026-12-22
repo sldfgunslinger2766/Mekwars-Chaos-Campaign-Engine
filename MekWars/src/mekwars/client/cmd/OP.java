@@ -255,7 +255,7 @@ public class OP extends Command {
 			}			
 			break;
 		default:
-			LOGGER.error("Default case reached in OP command");
+			LOGGER.warn("Default case reached in OP command");
 			break;
 		}
 

@@ -132,7 +132,7 @@ public class MMNetHyperLinkListener implements HyperlinkListener {
 						command = command.substring(7);
 						StringTokenizer commandStr = new StringTokenizer(command,"*");
 						command = commandStr.nextToken() +", "+commandStr.nextToken(); 
-						LOGGER.error("Command "+command);	
+						LOGGER.debug("Command "+command);	
 						mwclient.sendChat("/mail "+command);
 					}
 					else if (e.getDescription().startsWith("MEKINFO")) {

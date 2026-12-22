@@ -124,23 +124,23 @@ public class CConnector implements IConnectionListener
 
       try {
         if (_connected) {
-            LOGGER.error("already connected...");
+            LOGGER.warn("already connected...");
             return;
         }
 
         if (_host.equals("") || _port == -1)
         {
-            LOGGER.error("no host or port set...");
+            LOGGER.warn("no host or port set...");
             return;
         }
 
         IOException ioexception = null;
 
-        LOGGER.error("Opening socket connection to " + _host + ":" + _port);
+        LOGGER.info("Opening socket connection to " + _host + ":" + _port);
         Socket s = null;
         try {
           s = new Socket(_host, _port);
-          LOGGER.error("CConnector: connected to " + _host + ":" + _port);
+          LOGGER.info("CConnector: connected to " + _host + ":" + _port);
           //MWLogger.errLog("setting NO_DELAY = true");
           s.setTcpNoDelay(true);
           _connectionHandler = new ConnectionHandlerLocal(s);

@@ -211,7 +211,7 @@ public class ReaderThread extends Thread {
                     LOGGER.error("Null listener: " + newLine);
                 }
             }
-            LOGGER.error("ReaderThread: stopping gracefully.");
+            LOGGER.info("ReaderThread: stopping gracefully.");
             
         } catch (IOException e) {
             if (keepGoing) {

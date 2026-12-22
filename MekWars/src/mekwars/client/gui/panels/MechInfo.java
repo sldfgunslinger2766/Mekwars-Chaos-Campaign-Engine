@@ -582,11 +582,11 @@ public class MechInfo extends JPanel {
         	    File pathToFile = new File("./data/images/ImageMissing.png");
         	    unit = ImageIO.read(pathToFile);
         	    unit = unit.getScaledInstance(84, 72, Image.SCALE_DEFAULT);
-        	    LOGGER.error("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
+        	    LOGGER.warn("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
         	} 
         	catch (IOException ex2) 
         	{
-        	    LOGGER.error("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
+        	    LOGGER.warn("incorrect image filename in mekset.txt for " + cm.getModelName() + " " + CUnit.getTypeClassDesc(cm.getType()));
         	    LOGGER.error("", ex2);
         	}
         }

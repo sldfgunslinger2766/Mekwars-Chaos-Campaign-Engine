@@ -78,7 +78,7 @@ public class AckSignonPCmd extends CProtCommand {
 	@Override
 	protected void echo(String input) {
 		LOGGER.info("Signon acknowledged");
-		LOGGER.error("Signon acknowledged");
+		LOGGER.info("Signon acknowledged");
 	}
 
 }

@@ -146,7 +146,7 @@ public class DataFetchClient {
                 LOGGER.error("Problems connecting to server to get config timestamp.");
             }
 
-            LOGGER.error("Local Config: " + localConfigTimestamp + " Server Config: " + serverConfigTimestamp);
+            LOGGER.debug("Local Config: " + localConfigTimestamp + " Server Config: " + serverConfigTimestamp);
             if (localConfigTimestamp.equals(serverConfigTimestamp)) {
                 timestampMatch = true;
                 try {
@@ -279,7 +279,7 @@ public class DataFetchClient {
                 BinReader binreader = openConnection("BannedAmmoTimeStamp");
                 String serverTimeStamp = binreader.readLine("BannedAmmoTimeStamp");
 
-                LOGGER.error("Local Ban: " + localListTimestamp + " Server Ban: " + serverTimeStamp);
+                LOGGER.debug("Local Ban: " + localListTimestamp + " Server Ban: " + serverTimeStamp);
                 if (localListTimestamp.equals(serverTimeStamp)) {
                     timestampMatch = true;
                 }
@@ -343,7 +343,7 @@ public class DataFetchClient {
                 BinReader binreader = openConnection("BanTargetingTimeStamp");
                 String serverTimeStamp = binreader.readLine("BanTargetingTimeStamp");
 
-                LOGGER.error("Local BanT: " + localListTimestamp + " Server BanT: " + serverTimeStamp);
+                LOGGER.debug("Local BanT: " + localListTimestamp + " Server BanT: " + serverTimeStamp);
                 if (localListTimestamp.equals(serverTimeStamp)) {
                     timestampMatch = true;
                 }
@@ -394,7 +394,7 @@ public class DataFetchClient {
 
         serverVersion = serverVersion.substring(0, serverVersion.lastIndexOf("."));
 
-        LOGGER.error("Client Version: " + clientVersion + " Server Version: " + serverVersion);
+        LOGGER.info("Client Version: " + clientVersion + " Server Version: " + serverVersion);
         mustUpdate = !serverVersion.equalsIgnoreCase(clientVersion);
 
         // If the versions dont match then the client has to update anyways
@@ -403,7 +403,7 @@ public class DataFetchClient {
             String forceUpdateKey = binreader.readLine("ForceUpdateKey");
             String clientUpdateKey = mwclient.getConfigParam("UPDATEKEY");
 
-            LOGGER.error("Server Key: " + forceUpdateKey);
+            LOGGER.debug("Server Key: " + forceUpdateKey);
             // the server update key starts out blank. So the update only works
             // after a key is set server side.
             if (forceUpdateKey.trim().length() > 1) {
@@ -422,7 +422,7 @@ public class DataFetchClient {
                         Runtime runtime = Runtime.getRuntime();
                         String[] call = { "java", "-jar", "./MekWarsAutoUpdate.jar", "PLAYER" };
                         runtime.exec(call);
-                        LOGGER.error("Starting Update!");
+                        LOGGER.info("Starting Update!");
                     } catch (Exception ex) {
                         LOGGER.error("", ex);
                     }
@@ -481,7 +481,7 @@ public class DataFetchClient {
             // now get the server list's timestamp ...
             BinReader in = openConnection("OpListTimestamp");
             String serverListTimestamp = in.readLine("OpListTimestamp");
-            LOGGER.error("Local OpList: " + localListTimestamp + " Server OpList: " + serverListTimestamp);
+            LOGGER.debug("Local OpList: " + localListTimestamp + " Server OpList: " + serverListTimestamp);
             if (localListTimestamp.equals(serverListTimestamp)) {
                 timestampMatch = true;
             }

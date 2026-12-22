@@ -128,7 +128,7 @@ public class ConnectionHandlerLocal implements IConnectionHandler {
 
     public static final void DEBUG(String s) {
         if (DEBUG) {
-            LOGGER.error(s);
+            LOGGER.debug(s);
         }
     }
 }
@@ -158,10 +158,10 @@ class WriterThread extends Thread {
                 // wait until there are more messages
                 wait(1000);
             }
-            LOGGER.error("WriterThread: stopping gracefully.");
+            LOGGER.info("WriterThread: stopping gracefully.");
         }
         catch (InterruptedException e) {
-            LOGGER.error("ConnectionHandlerLocal$WriterThread.run(): Interrupted!");
+            LOGGER.warn("ConnectionHandlerLocal$WriterThread.run(): Interrupted!");
         }
     }
 

@@ -103,7 +103,7 @@ public class WholeNumberField extends JTextField {
                     result[j++] = source[i];
                 else {
                     toolkit.beep();
-                    LOGGER.error("insertString: " + source[i]);
+                    LOGGER.debug("insertString: " + source[i]);
                 }
             }
             super.insertString(offs, new String(result, 0, j), a);
