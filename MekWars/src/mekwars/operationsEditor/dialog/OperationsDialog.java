@@ -3796,6 +3796,13 @@ public class OperationsDialog extends JFrame implements ActionListener, KeyListe
         BaseCheckBox.setName("RandomDeployment");
         checkBoxBox.add(BaseCheckBox);
 
+        BaseCheckBox = new JCheckBox("Walk On Deployment");
+        BaseCheckBox.setToolTipText("<html>If checked MegaMek's walk-on deployment is used:<br>"
+              + "units skip the deployment phase and enter the map<br>"
+              + "from their home edge with their first move.</html>");
+        BaseCheckBox.setName("WalkOnDeployment");
+        checkBoxBox.add(BaseCheckBox);
+
         SpringLayoutHelper.setupSpringGrid(checkBoxBox, 3);
 
         BaseTextField = new JTextField(5);

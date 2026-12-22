@@ -922,6 +922,9 @@ public class DefaultOperation {
          *
          * [Begin Deployment]
          * RandomDeployment            - Operation picks the map edge for the attackers and defenders
+         * WalkOnDeployment            - [defaults to false] Turns on MegaMek's walk-on deployment: units are not
+         *                               placed in a deployment phase, they enter from their home edge with their
+         *                               first move. Leaving it unchecked keeps the server's MegaMek game option.
          * DeployNorthwest				- Chance to deploy Northwest
          * DeployNorth					- Chance to deploy North
          * DeployNortheast				- Chance to deploy Northeast
@@ -1476,6 +1479,7 @@ public class DefaultOperation {
 
         // Deployment
         operationsDefaults.put("RandomDeployment", "false");
+        operationsDefaults.put("WalkOnDeployment", "false");
         operationsDefaults.put("DeployNorthwest", "1");
         operationsDefaults.put("DeployNorth", "1");
         operationsDefaults.put("DeployNortheast", "1");

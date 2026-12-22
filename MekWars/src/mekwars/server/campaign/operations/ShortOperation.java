@@ -67,6 +67,7 @@ import mekwars.common.campaign.Buildings;
 import mekwars.common.campaign.operations.Operation;
 import mekwars.common.util.StringUtils;
 import mekwars.common.util.UnitUtils;
+import megamek.common.options.OptionsConstants;
 import megamek.common.planetaryConditions.PlanetaryConditions;
 import mekwars.server.campaign.AutoArmy;
 import mekwars.server.campaign.CampaignMain;
@@ -1126,6 +1127,12 @@ public class ShortOperation implements Comparable<Object> {
             // autoset offboard arty to homeedge. always.
             gameOptions.append("|set_arty_player_homeedge|");
             gameOptions.append(true);
+
+            // MegaMek's walk-on deployment: units enter from their home edge with their first move. Only
+            // turned on here, so an op without it keeps whatever the server's MegaMek options say.
+            if (o.getBooleanValue("WalkOnDeployment")) {
+                gameOptions.append("|" + OptionsConstants.BASE_WALK_ON_DEPLOYMENT + "|true");
+            }
 
             boolean useWeather = !CampaignMain.cm.getBooleanConfig("DisableWeather");
 
