@@ -37,6 +37,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.util.Hashtable;
+import java.util.Locale;
 import java.util.StringTokenizer;
 
 import mekwars.common.AdvancedTerrain;
@@ -53,57 +54,11 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
     private static final MMLogger LOGGER = MMLogger.create(XMLAdvancedTerrainDataParser.class);
 
     private String prefix;
-    String Name = "";
-
     String lastElement = "";
-    String name;
     String filename;
-	
-    int lowtemp = 25;
-    int hitemp = 25;
-    double gravity = 1.0;
-    boolean vacuum = false;
-    int nightchance = 0;
-    int nightmod = 0;
-    int blizzardChance = 0;
-    int blowingSandChance = 0;
-    int heavySnowfallChance = 0;
-    int lightRainfallChance = 0;
-    int heavyRainfallChance = 0;
-    int moderateWindsChance = 0;
-    int highWindsChance = 0;
-    int downPourChance = 0;
-    int duskChance = 0;
-    int atmo = 0;
-    int emiChance = 0;
-    boolean emi = false;
-	private int windStrength;
-	private int windDir;
-	private int tornadoF4WindChance;
-	private int tornadoF13WindChance;
-	private boolean effectTerrain;
-	private int stormWindsChance;
-	private int strongWindsChance;
-	private int temp;
-	private int sleetChance;
-	private boolean shiftingWindStrength;
-	private boolean shiftingWindDirection;
-	private int pitchBlackChance;
-	private int moonlessNightChance;
-	private int moderateSnowFallChance;
-	private int moderateRainFallChance;
-	private int maxWindStrength;
-	private int lightWindChance;
-	private int lightSnowfallChance;
-	private int lightHailChance;
-	private int lightFogChance;
-	private int lightConditions;
-	private int iceStormChance;
-	private int heavyHailChance;
-	private int heavyFogChance;
-	private int fogChance; 
-	
-	private AdvancedTerrain planetTerrain;
+
+    /** The terrain being read: a fresh one per ADVANCEDTERRAIN, so no value carries over to the next. */
+    private AdvancedTerrain planetTerrain = new AdvancedTerrain();
     
     public XMLAdvancedTerrainDataParser(String filename) {
         this.filename = filename;
@@ -179,56 +134,16 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
 	public void recordElementStart(String name, Hashtable attr) throws ParseException {
         // MWLogger.mainLog(prefix+"Element: "+name);
         lastElement = name;
+        if (name.equalsIgnoreCase("ADVANCEDTERRAIN")) {
+            planetTerrain = new AdvancedTerrain();
+        }
     }
 
     public void recordElementEnd(String tagName) throws ParseException {
         LOGGER.info("Advanced Terrain READ");
         if (tagName.equals("ADVANCEDTERRAIN")) {
-            planetTerrain = new AdvancedTerrain();
-        	planetTerrain.setAtmosphere(atmo);
-        	planetTerrain.setDownPourChance(downPourChance);
-        	planetTerrain.setDuskChance(duskChance);
-        	planetTerrain.setEMI(emi);
-        	planetTerrain.setEMIChance(emiChance);
-        	planetTerrain.setFog(fogChance);
-        	planetTerrain.setGravity(gravity);
-        	planetTerrain.setHeavyfogChance(heavyFogChance);
-        	planetTerrain.setHeavyHailChance(heavyHailChance);
-        	planetTerrain.setHeavyRainfallChance(heavyRainfallChance);
-        	planetTerrain.setHeavySnowfallChance(heavySnowfallChance);
-        	planetTerrain.setHighTemp(hitemp);
-        	planetTerrain.setIceStormChance(iceStormChance);
-        	planetTerrain.setLightConditions(lightConditions);
-        	planetTerrain.setLightFogChance(lightFogChance);
-        	planetTerrain.setLightHailChance(lightHailChance);
-        	planetTerrain.setLightRainfallChance(lightRainfallChance);
-        	planetTerrain.setLightSnowfallChance(lightSnowfallChance);
-        	planetTerrain.setLightWindChance(lightWindChance);
-        	planetTerrain.setLowTemp(lowtemp);
-        	planetTerrain.setMaxWindStrength(maxWindStrength);
-        	planetTerrain.setModerateRainFallChance(moderateRainFallChance);
-        	planetTerrain.setModerateSnowFallChance(moderateSnowFallChance);
-        	planetTerrain.setModerateWindsChance(moderateWindsChance);
-        	planetTerrain.setMoonLessNightChance(moonlessNightChance);
-        	planetTerrain.setNightChance(nightchance);
-        	planetTerrain.setNightTempMod(nightmod);
-        	planetTerrain.setPitchBlackNightChance(pitchBlackChance);
-        	planetTerrain.setShiftingWindDirection(shiftingWindDirection);
-        	planetTerrain.setShiftingWindStrength(shiftingWindStrength);
-        	planetTerrain.setSleetChance(sleetChance);
-        	planetTerrain.setStormWindsChance(stormWindsChance);
-        	planetTerrain.setStrongWindsChance(strongWindsChance);
-        	planetTerrain.setTemperature(temp);
-        	planetTerrain.setTerrainAffected(effectTerrain);
-        	planetTerrain.setTornadoF13WindChance(tornadoF13WindChance);
-        	planetTerrain.setTornadoF4WindsChance(tornadoF4WindChance);
-        	planetTerrain.setWindDirection(windDir);
-        	planetTerrain.setWindStrength(windStrength);
-        	planetTerrain.setName(name);
-        	planetTerrain.setDisplayName(name);
-        	LOGGER.info("ADVTERRAIN: adding " + planetTerrain.getName());
+            LOGGER.info("ADVTERRAIN: adding " + planetTerrain.getName());
             CampaignMain.cm.getData().addAdvancedTerrain(planetTerrain);
-            name = "reset";
         }
         if (tagName.equals("ADVTERRAIN")) {
         }
@@ -252,98 +167,82 @@ public class XMLAdvancedTerrainDataParser implements XMLResponder{
             lastElement = "";
         }
 
+        String value = charData.trim();
+        if (lastElement.isEmpty() || value.isEmpty()) {
+            return;
+        }
         if (lastElement.equalsIgnoreCase("NAME")) {
-            name = charData;
-            LOGGER.info(name);
-        }  else if (lastElement.equalsIgnoreCase("lowtemp")) {
-        	lowtemp =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("hitemp")) {
-        	hitemp =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("gravity")) {
-        	gravity =  Double.parseDouble(charData);        
-        } else if (lastElement.equalsIgnoreCase("vacuum")) {
-        	vacuum =  Boolean.parseBoolean(charData);
-        } else if (lastElement.equalsIgnoreCase("nightchance")) {
-        	nightchance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("nightmod")) {
-        	nightmod =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("blizzardchance")) {
-        	blizzardChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("blowingsandchance")) {
-        	blowingSandChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("heavysnowfallchance")) {
-        	heavySnowfallChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("lightRainfallChance")) {
-        	lightRainfallChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("heavyRainfallChance")) {
-        	heavyRainfallChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("moderateWindsChance")) {
-        	moderateWindsChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("highWindsChance")) {
-        	highWindsChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("downPourChance")) {
-        	downPourChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("duskChance")) {
-        	duskChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("atmosphere")) {
-        	atmo =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("emiChance")) {
-        	emiChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("emi")) {
-        	emi =  Boolean.parseBoolean(charData);
-        } else if (lastElement.equalsIgnoreCase("windStrength")) {
-        	windStrength =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("windDir")) {
-        	windDir =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("tornadoF4WindChance")) {
-        	tornadoF4WindChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("tornadoF13WindChance")) {
-        	tornadoF13WindChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("effectTerrain")) {
-        	effectTerrain =  Boolean.parseBoolean(charData);
-        } else if (lastElement.equalsIgnoreCase("stormWindsChance")) {
-        	stormWindsChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("strongWindsChance")) {
-        	strongWindsChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("temp")) {
-        	temp =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("sleetchance")) {
-        	sleetChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("shiftingwindstrength")) {
-        	shiftingWindStrength =  Boolean.parseBoolean(charData);
-        } else if (lastElement.equalsIgnoreCase("shiftingWindDirection")) {
-        	shiftingWindDirection =  Boolean.parseBoolean(charData);
-        } else if (lastElement.equalsIgnoreCase("pitchBlackChance")) {
-        	pitchBlackChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("moonlessNightChance")) {
-        	moonlessNightChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("moderateSnowFallChance")) {
-        	moderateSnowFallChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("moderateRainFallChance")) {
-        	moderateRainFallChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("maxWindsStrength")) {
-        	maxWindStrength =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("lightWindChance")) {
-        	lightWindChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("ligthSnowfallChance")) {
-        	lightSnowfallChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("lightHailChance")) {
-        	lightHailChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("lightFogChance")) {
-        	lightFogChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("lightConditions")) {
-        	lightConditions =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("iceStormChance")) {
-        	iceStormChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("HeavyHailChance")) {
-        	heavyHailChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("HeavyFogChance")) {
-        	heavyFogChance =  Integer.parseInt(charData);
-        } else if (lastElement.equalsIgnoreCase("fogChance")) {
-        	fogChance=  Integer.parseInt(charData);
-        } 
+            planetTerrain.setName(charData);
+            return;
+        }
+        try {
+            readValue(lastElement.toLowerCase(Locale.ROOT), value);
+        } catch (NumberFormatException ex) {
+            LOGGER.error("advterr.xml: " + planetTerrain.getName() + ": bad value for " + lastElement + ": " + value);
+        }
 	}
 
+    /** Applies one advterr.xml element (lower-cased name) to the terrain being read. */
+    private void readValue(String element, String value) {
+        AdvancedTerrain t = planetTerrain;
+        switch (element) {
+            case "lowtemp" -> t.setLowTemp(Integer.parseInt(value));
+            case "hitemp" -> t.setHighTemp(Integer.parseInt(value));
+            case "temp" -> t.setTemperature(Integer.parseInt(value));
+            case "gravity" -> t.setGravity(Double.parseDouble(value));
+            case "atmosphere" -> t.setAtmosphere(Integer.parseInt(value));
+            case "atmospherictaint" -> t.setAtmosphericTaint(Integer.parseInt(value));
+            case "effectterrain" -> t.setTerrainAffected(Boolean.parseBoolean(value));
+            case "emi" -> t.setEMI(Boolean.parseBoolean(value));
+            case "emichance" -> t.setEMIChance(Integer.parseInt(value));
+            // light
+            case "lightconditions" -> t.setLightConditions(Integer.parseInt(value));
+            case "nightchance" -> t.setNightChance(Integer.parseInt(value));
+            case "nightmod" -> t.setNightTempMod(Integer.parseInt(value));
+            case "duskchance" -> t.setDuskChance(Integer.parseInt(value));
+            case "moonlessnightchance" -> t.setMoonLessNightChance(Integer.parseInt(value));
+            case "pitchblackchance" -> t.setPitchBlackNightChance(Integer.parseInt(value));
+            case "glarechance" -> t.setGlareChance(Integer.parseInt(value));
+            case "solarflarechance" -> t.setSolarFlareChance(Integer.parseInt(value));
+            // weather
+            case "lightrainfallchance" -> t.setLightRainfallChance(Integer.parseInt(value));
+            case "moderaterainfallchance" -> t.setModerateRainFallChance(Integer.parseInt(value));
+            case "heavyrainfallchance" -> t.setHeavyRainfallChance(Integer.parseInt(value));
+            case "downpourchance" -> t.setDownPourChance(Integer.parseInt(value));
+            case "gustingrainchance" -> t.setGustingRainChance(Integer.parseInt(value));
+            case "ligthsnowfallchance", "lightsnowfallchance" -> t.setLightSnowfallChance(Integer.parseInt(value));
+            case "moderatesnowfallchance" -> t.setModerateSnowFallChance(Integer.parseInt(value));
+            case "heavysnowfallchance" -> t.setHeavySnowfallChance(Integer.parseInt(value));
+            case "snowflurrieschance" -> t.setSnowFlurriesChance(Integer.parseInt(value));
+            case "blizzardchance" -> t.setBlizzardChance(Integer.parseInt(value));
+            case "sleetchance" -> t.setSleetChance(Integer.parseInt(value));
+            case "icestormchance" -> t.setIceStormChance(Integer.parseInt(value));
+            case "lighthailchance" -> t.setLightHailChance(Integer.parseInt(value));
+            case "heavyhailchance" -> t.setHeavyHailChance(Integer.parseInt(value));
+            case "lightningstormchance" -> t.setLightningStormChance(Integer.parseInt(value));
+            case "blowingsandchance" -> t.setBlowingSandChance(Integer.parseInt(value));
+            // wind
+            case "lightwindchance" -> t.setLightWindChance(Integer.parseInt(value));
+            case "moderatewindschance" -> t.setModerateWindsChance(Integer.parseInt(value));
+            case "strongwindschance" -> t.setStrongWindsChance(Integer.parseInt(value));
+            case "stormwindschance" -> t.setStormWindsChance(Integer.parseInt(value));
+            case "tornadof13windchance" -> t.setTornadoF13WindChance(Integer.parseInt(value));
+            case "tornadof4windchance" -> t.setTornadoF4WindsChance(Integer.parseInt(value));
+            case "windstrength" -> t.setWindStrength(Integer.parseInt(value));
+            case "minwindstrength" -> t.setMinWindStrength(Integer.parseInt(value));
+            case "maxwindsstrength", "maxwindstrength" -> t.setMaxWindStrength(Integer.parseInt(value));
+            case "winddir", "winddirection" -> t.setWindDirection(Integer.parseInt(value));
+            case "shiftingwinddirection" -> t.setShiftingWindDirection(Boolean.parseBoolean(value));
+            case "shiftingwindstrength" -> t.setShiftingWindStrength(Boolean.parseBoolean(value));
+            // fog
+            case "fogchance" -> t.setFog(Integer.parseInt(value));
+            case "lightfogchance" -> t.setLightFogChance(Integer.parseInt(value));
+            case "heavyfogchance" -> t.setHeavyfogChance(Integer.parseInt(value));
+            // vacuum is the old form of atmosphere 0; highWindsChance has no MegaMek wind level
+            default -> {
+            }
+        }
+    }
 	@Override
     public void recordComment(String comment) {
         LOGGER.info(prefix + "*Comment: " + comment);

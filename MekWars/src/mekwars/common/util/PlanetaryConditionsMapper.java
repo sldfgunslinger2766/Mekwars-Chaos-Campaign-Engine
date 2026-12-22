@@ -29,6 +29,8 @@
 package mekwars.common.util;
 
 import megamek.common.planetaryConditions.Atmosphere;
+import megamek.common.planetaryConditions.AtmosphericTaint;
+import megamek.common.planetaryConditions.BlowingSand;
 import megamek.common.planetaryConditions.EMI;
 import megamek.common.planetaryConditions.Fog;
 import megamek.common.planetaryConditions.Light;
@@ -58,7 +60,10 @@ public final class PlanetaryConditionsMapper {
     public static final int L_FULL_MOON = 2;
     public static final int L_MOONLESS = 3;
     public static final int L_PITCH_BLACK = 4;
-    public static final int L_SIZE = 5;
+    // Newer MegaMek daylight conditions, appended so the older codes keep their meaning
+    public static final int L_GLARE = 5;
+    public static final int L_SOLAR_FLARE = 6;
+    public static final int L_SIZE = 7;
 
     // Weather (former PlanetaryConditions.WE_*)
     public static final int WE_NONE = 0;
@@ -101,6 +106,15 @@ public final class PlanetaryConditionsMapper {
     public static final int ATMO_VHIGH = 5;
     public static final int ATMO_SIZE = 6;
 
+    // Atmospheric taint (advterr.xml atmosphericTaint)
+    public static final int TAINT_BREATHABLE = 0;
+    public static final int TAINT_TAINTED_CAUSTIC = 1;
+    public static final int TAINT_TAINTED_POISON = 2;
+    public static final int TAINT_TAINTED_FLAME = 3;
+    public static final int TAINT_TOXIC_CAUSTIC = 4;
+    public static final int TAINT_TOXIC_POISON = 5;
+    public static final int TAINT_TOXIC_FLAME = 6;
+
     // Fog (former PlanetaryConditions.FOG_*)
     public static final int FOG_NONE = 0;
     public static final int FOG_LIGHT = 1;
@@ -108,7 +122,7 @@ public final class PlanetaryConditionsMapper {
     public static final int FOG_SIZE = 3;
 
     private static final Light[] LIGHT = {
-            Light.DAY, Light.DUSK, Light.FULL_MOON, Light.MOONLESS, Light.PITCH_BLACK
+            Light.DAY, Light.DUSK, Light.FULL_MOON, Light.MOONLESS, Light.PITCH_BLACK, Light.GLARE, Light.SOLAR_FLARE
     };
     private static final Weather[] WEATHER = {
             Weather.CLEAR, Weather.LIGHT_RAIN, Weather.MOD_RAIN, Weather.HEAVY_RAIN, Weather.GUSTING_RAIN,
@@ -123,6 +137,12 @@ public final class PlanetaryConditionsMapper {
             Atmosphere.VACUUM, Atmosphere.TRACE, Atmosphere.THIN, Atmosphere.STANDARD, Atmosphere.HIGH,
             Atmosphere.VERY_HIGH
     };
+    private static final AtmosphericTaint[] TAINT = {
+            AtmosphericTaint.BREATHABLE, AtmosphericTaint.TAINTED_CAUSTIC, AtmosphericTaint.TAINTED_POISON,
+            AtmosphericTaint.TAINTED_FLAME, AtmosphericTaint.TOXIC_CAUSTIC, AtmosphericTaint.TOXIC_POISON,
+            AtmosphericTaint.TOXIC_FLAME
+    };
+
     private static final Fog[] FOG = {
             Fog.FOG_NONE, Fog.FOG_LIGHT, Fog.FOG_HEAVY
     };
@@ -237,8 +257,55 @@ public final class PlanetaryConditionsMapper {
         conditions.setWeather(toWeather(terrain.getWeatherConditions()));
         conditions.setWindDirection(toWindDirection(terrain.getWindDirection()));
         conditions.setWind(toWind(terrain.getWindStrength()));
+        conditions.setWindMin(toWind(terrain.getMinWindStrength()));
         conditions.setWindMax(toWind(terrain.getMaxWindStrength()));
+        conditions.setBlowingSand(terrain.hasBlowingSand() ? BlowingSand.BLOWING_SAND : BlowingSand.BLOWING_SAND_NONE);
+        conditions.setAtmosphericTaint(toAtmosphericTaint(terrain.getAtmosphericTaint()));
         return conditions;
+    }
+
+    public static AtmosphericTaint toAtmosphericTaint(int code) {
+        return lookup(TAINT, code, AtmosphericTaint.BREATHABLE);
+    }
+
+    /** Whether a light code is a night (full moon, moonless or pitch black); glare and solar flare are day. */
+    public static boolean isNight(int light) {
+        return light == L_FULL_MOON || light == L_MOONLESS || light == L_PITCH_BLACK;
+    }
+
+    /**
+     * Makes rolled battle conditions consistent the way MegaMek's own conditions dialog does: storms
+     * that bring their own wind (gusting rain: strong gale; snow flurries, ice storm, lightning storm:
+     * moderate gale) fix the wind and stop it shifting in strength; a blizzard is heavy snow in at least
+     * a strong gale; the wind stays within the terrain's minimum and maximum; and without enough air
+     * (vacuum or trace atmosphere) there is no weather, wind, fog, blowing sand or taint.
+     */
+    public static void applyWeatherRules(AdvancedTerrain terrain) {
+        if (terrain.getAtmosphere() <= ATMO_TRACE) {
+            terrain.setWeatherConditions(WE_NONE);
+            terrain.setWindStrength(WI_NONE);
+            terrain.setFog(FOG_NONE);
+            terrain.setBlowingSand(false);
+            terrain.setAtmosphericTaint(TAINT_BREATHABLE);
+            terrain.setShiftingWindDirection(false);
+            terrain.setShiftingWindStrength(false);
+            return;
+        }
+
+        int min = Math.max(WI_NONE, Math.min(terrain.getMinWindStrength(), WI_SIZE - 1));
+        int max = Math.max(min, Math.min(terrain.getMaxWindStrength(), WI_SIZE - 1));
+        terrain.setWindStrength(Math.max(min, Math.min(terrain.getWindStrength(), max)));
+
+        int stormWind = switch (terrain.getWeatherConditions()) {
+            case WE_GUSTING_RAIN -> WI_STRONG_GALE;
+            case WE_SNOW_FLURRIES, WE_ICE_STORM, WE_LIGHTNING_STORM -> WI_MOD_GALE;
+            default -> -1;
+        };
+        if (stormWind >= 0) {
+            terrain.setWindStrength(stormWind);
+            terrain.setShiftingWindStrength(false);
+            terrain.setMaxWindStrength(Math.max(terrain.getMaxWindStrength(), stormWind));
+        }
     }
 
     /** Display names of all atmosphere codes, in code order (former PlanetaryConditions.atmoNames). */

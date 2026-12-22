@@ -68,6 +68,13 @@ import mekwars.common.util.BinWriter;
 public class DataFetchClient {
     private static final MMLogger LOGGER = MMLogger.create(DataFetchClient.class);
 
+    /**
+     * Local cache of the campaign data (binary). The name carries the layout version: when the layout
+     * changes (v2 added the newer map generator and weather settings), an old cache is simply not found
+     * and the client fetches everything again instead of misreading it.
+     */
+    static final String CACHE_FILE = "/campaigndata-v2.dat";
+
 
     private String hostAddr;
     private String cacheDir;
@@ -585,7 +592,7 @@ public class DataFetchClient {
      * Transfer the data from cache.
      */
     public CampaignData getCacheData(String cachePath) throws IOException {
-        BinReader in = new BinReader(new FileReader(cachePath + "/data.dat"));
+        BinReader in = new BinReader(new FileReader(cachePath + CACHE_FILE));
         CampaignData data = new CampaignData(in);
         in.close();
         this.data = data;
@@ -758,7 +765,7 @@ public class DataFetchClient {
             }
         }
         try {
-            BinWriter binOut = new BinWriter(new PrintWriter(new FileWriter(cacheDir + "/data.dat")));
+            BinWriter binOut = new BinWriter(new PrintWriter(new FileWriter(cacheDir + CACHE_FILE)));
             data.binOut(binOut);
             binOut.close();
         } catch (Exception ex) {

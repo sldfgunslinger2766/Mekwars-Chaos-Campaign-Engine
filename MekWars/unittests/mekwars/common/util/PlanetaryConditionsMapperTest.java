@@ -29,12 +29,17 @@
 package mekwars.common.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import megamek.common.planetaryConditions.Atmosphere;
+import megamek.common.planetaryConditions.AtmosphericTaint;
+import megamek.common.planetaryConditions.PlanetaryConditions;
 import megamek.common.planetaryConditions.Fog;
 import megamek.common.planetaryConditions.Light;
 import megamek.common.planetaryConditions.Weather;
 import megamek.common.planetaryConditions.Wind;
+import mekwars.common.AdvancedTerrain;
 import org.junit.jupiter.api.Test;
 
 class PlanetaryConditionsMapperTest {
@@ -72,5 +77,86 @@ class PlanetaryConditionsMapperTest {
         assertEquals(Wind.CALM, PlanetaryConditionsMapper.toWind(0));
         assertEquals(Atmosphere.STANDARD, PlanetaryConditionsMapper.toAtmosphere(PlanetaryConditionsMapper.ATMO_STANDARD));
         assertEquals(Fog.FOG_NONE, PlanetaryConditionsMapper.toFog(PlanetaryConditionsMapper.FOG_NONE));
+    }
+
+    @Test
+    void glareAndSolarFlareAreDaylight() {
+        assertEquals(Light.GLARE, PlanetaryConditionsMapper.toLight(PlanetaryConditionsMapper.L_GLARE));
+        assertEquals(Light.SOLAR_FLARE, PlanetaryConditionsMapper.toLight(PlanetaryConditionsMapper.L_SOLAR_FLARE));
+        assertFalse(PlanetaryConditionsMapper.isNight(PlanetaryConditionsMapper.L_GLARE));
+        assertFalse(PlanetaryConditionsMapper.isNight(PlanetaryConditionsMapper.L_SOLAR_FLARE));
+        assertFalse(PlanetaryConditionsMapper.isNight(PlanetaryConditionsMapper.L_DUSK));
+        assertTrue(PlanetaryConditionsMapper.isNight(PlanetaryConditionsMapper.L_MOONLESS));
+    }
+
+    @Test
+    void stormsBringTheirOwnWind() {
+        AdvancedTerrain terrain = new AdvancedTerrain();
+        terrain.setWeatherConditions(PlanetaryConditionsMapper.WE_GUSTING_RAIN);
+        terrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_LIGHT_GALE);
+        terrain.setShiftingWindStrength(true);
+
+        PlanetaryConditionsMapper.applyWeatherRules(terrain);
+
+        assertEquals(PlanetaryConditionsMapper.WI_STRONG_GALE, terrain.getWindStrength());
+        assertEquals(PlanetaryConditionsMapper.WI_STRONG_GALE, terrain.getMaxWindStrength());
+        assertFalse(terrain.hasShifitingWindStrength());
+
+        terrain.setWeatherConditions(PlanetaryConditionsMapper.WE_LIGHTNING_STORM);
+        PlanetaryConditionsMapper.applyWeatherRules(terrain);
+        assertEquals(PlanetaryConditionsMapper.WI_MOD_GALE, terrain.getWindStrength());
+    }
+
+    @Test
+    void windStaysWithinTheTerrainLimits() {
+        AdvancedTerrain terrain = new AdvancedTerrain();
+        terrain.setMinWindStrength(PlanetaryConditionsMapper.WI_LIGHT_GALE);
+        terrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_STRONG_GALE);
+
+        terrain.setWindStrength(PlanetaryConditionsMapper.WI_NONE);
+        PlanetaryConditionsMapper.applyWeatherRules(terrain);
+        assertEquals(PlanetaryConditionsMapper.WI_LIGHT_GALE, terrain.getWindStrength());
+
+        terrain.setWindStrength(PlanetaryConditionsMapper.WI_TORNADO_F4);
+        PlanetaryConditionsMapper.applyWeatherRules(terrain);
+        assertEquals(PlanetaryConditionsMapper.WI_STRONG_GALE, terrain.getWindStrength());
+    }
+
+    @Test
+    void nothingBlowsInAVacuum() {
+        AdvancedTerrain terrain = new AdvancedTerrain();
+        terrain.setAtmosphere(PlanetaryConditionsMapper.ATMO_VACUUM);
+        terrain.setWeatherConditions(PlanetaryConditionsMapper.WE_SNOW_FLURRIES);
+        terrain.setWindStrength(PlanetaryConditionsMapper.WI_STORM);
+        terrain.setBlowingSand(true);
+        terrain.setAtmosphericTaint(PlanetaryConditionsMapper.TAINT_TOXIC_FLAME);
+        terrain.setShiftingWindDirection(true);
+
+        PlanetaryConditionsMapper.applyWeatherRules(terrain);
+
+        assertEquals(PlanetaryConditionsMapper.WE_NONE, terrain.getWeatherConditions());
+        assertEquals(PlanetaryConditionsMapper.WI_NONE, terrain.getWindStrength());
+        assertFalse(terrain.hasBlowingSand());
+        assertEquals(PlanetaryConditionsMapper.TAINT_BREATHABLE, terrain.getAtmosphericTaint());
+        assertFalse(terrain.hasShifitingWindDirection());
+    }
+
+    @Test
+    void newConditionsReachMegaMek() {
+        AdvancedTerrain terrain = new AdvancedTerrain();
+        terrain.setLightConditions(PlanetaryConditionsMapper.L_SOLAR_FLARE);
+        terrain.setWeatherConditions(PlanetaryConditionsMapper.WE_SNOW_FLURRIES);
+        terrain.setBlowingSand(true);
+        terrain.setAtmosphericTaint(PlanetaryConditionsMapper.TAINT_TAINTED_CAUSTIC);
+        terrain.setMinWindStrength(PlanetaryConditionsMapper.WI_LIGHT_GALE);
+
+        PlanetaryConditions conditions = PlanetaryConditionsMapper.toPlanetaryConditions(terrain);
+
+        assertEquals(Light.SOLAR_FLARE, conditions.getLight());
+        assertEquals(Weather.SNOW_FLURRIES, conditions.getWeather());
+        assertTrue(conditions.isBlowingSand());
+        assertEquals(AtmosphericTaint.TAINTED_CAUSTIC, conditions.getAtmosphericTaint());
+        assertEquals(Wind.LIGHT_GALE, conditions.getWindMin());
+        assertTrue(conditions.getWindDirection().isRandomWindDirection());
     }
 }

@@ -260,6 +260,7 @@ class MMDataImportersTest {
         assertFalse(border.homeWorld());
 
         assertEquals("Snowy Cold", planets.get("Tharkad").advancedTerrain());
+        assertEquals("Arctic", planets.get("Tharkad").terrain());
         assertEquals("Moon void", planets.get("Taurus").advancedTerrain());
     }
 

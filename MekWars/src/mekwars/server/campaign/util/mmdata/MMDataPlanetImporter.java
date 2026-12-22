@@ -225,10 +225,10 @@ public final class MMDataPlanetImporter {
             return new String[] { "Plains", "Moon void" };
         }
         if (temperature != null && temperature <= -10) {
-            return new String[] { "Plains", "Snowy Cold" };
+            return new String[] { "Arctic", "Snowy Cold" };
         }
         if (temperature != null && temperature < 5) {
-            return new String[] { "Plains", "temperate winter" };
+            return new String[] { "Tundra", "temperate winter" };
         }
         boolean dry = water != null && water < 20;
         if (temperature != null && temperature >= 35) {

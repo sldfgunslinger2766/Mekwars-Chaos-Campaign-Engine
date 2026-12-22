@@ -124,6 +124,31 @@ final public class PlanetEnvironment{
     private int PlantedFieldMaxSpots = 0;
     private int PlantedFieldMinHexes = 0;
     private int PlantedFieldMaxHexes = 0;
+
+    // Newer MegaMek map generator settings (jungle, foliage, snow, tundra and ultra densities).
+    // All default to 0 (off), which is also what older saves and terrain.xml files load as.
+    private int ForestUltraProb = 0;
+    private int JungleMinSpots = 0;
+    private int JungleMaxSpots = 0;
+    private int JungleMinHexes = 0;
+    private int JungleMaxHexes = 0;
+    private int JungleHeavyProb = 0;
+    private int JungleUltraProb = 0;
+    private int FoliageMinSpots = 0;
+    private int FoliageMaxSpots = 0;
+    private int FoliageMinHexes = 0;
+    private int FoliageMaxHexes = 0;
+    private int FoliageHeavyProb = 0;
+    private int RoughUltraProb = 0;
+    private int RubbleUltraProb = 0;
+    private int SnowMinSpots = 0;
+    private int SnowMaxSpots = 0;
+    private int SnowMinHexes = 0;
+    private int SnowMaxHexes = 0;
+    private int TundraMinSpots = 0;
+    private int TundraMaxSpots = 0;
+    private int TundraMinHexes = 0;
+    private int TundraMaxHexes = 0;
     
     //Buildings
     private int MinBuildings = 0;
@@ -237,7 +262,7 @@ final public class PlanetEnvironment{
         if (ST.hasMoreTokens())
             probDrought = Integer.parseInt(ST.nextToken());
         if (ST.hasMoreTokens())
-            Theme = ST.nextToken();
+            Theme = ST.nextToken().trim();
         if (ST.hasMoreTokens())
             IceMinSpots = Integer.parseInt(ST.nextToken());
         if (ST.hasMoreTokens())
@@ -333,6 +358,7 @@ final public class PlanetEnvironment{
         	PlantedFieldMinHexes = Integer.parseInt(ST.nextToken());
         if ( ST.hasMoreElements() )
         	PlantedFieldMaxHexes = Integer.parseInt(ST.nextToken());
+        readMapGeneratorExtras(ST);
     }
 
     public PlanetEnvironment(StringTokenizer ST) {
@@ -395,7 +421,7 @@ final public class PlanetEnvironment{
         if (ST.hasMoreTokens())
             probDrought = Integer.parseInt(ST.nextToken());
         if (ST.hasMoreTokens())
-            Theme = ST.nextToken();
+            Theme = ST.nextToken().trim();
         if (ST.hasMoreTokens())
             IceMinSpots = Integer.parseInt(ST.nextToken());
         if (ST.hasMoreTokens())
@@ -491,6 +517,7 @@ final public class PlanetEnvironment{
         	PlantedFieldMinHexes = Integer.parseInt(ST.nextToken());
         if ( ST.hasMoreElements() )
         	PlantedFieldMaxHexes = Integer.parseInt(ST.nextToken());
+        readMapGeneratorExtras(ST);
     }
     
 
@@ -727,7 +754,8 @@ final public class PlanetEnvironment{
         result += probFreeze + "$";
         result += probFlood + "$";
         result += probDrought + "$";
-        result += Theme + "$";
+        // never an empty token: StringTokenizer skips those and every later field would shift by one
+        result += (Theme.isBlank() ? " " : Theme) + "$";
         result += IceMinSpots + "$";
         result += IceMaxSpots + "$";
         result += IceMinHexes + "$";
@@ -785,6 +813,7 @@ final public class PlanetEnvironment{
         result += PlantedFieldMaxSpots + "$";
         result += PlantedFieldMinHexes + "$";
         result += PlantedFieldMaxHexes + "$";
+        result += mapGeneratorExtras();
 
 
         return result;
@@ -839,7 +868,8 @@ final public class PlanetEnvironment{
         result += probFreeze + "$";
         result += probFlood + "$";
         result += probDrought + "$";
-        result += Theme + "$";
+        // never an empty token: StringTokenizer skips those and every later field would shift by one
+        result += (Theme.isBlank() ? " " : Theme) + "$";
         result += IceMinSpots + "$";
         result += IceMaxSpots + "$";
         result += IceMinHexes + "$";
@@ -890,9 +920,266 @@ final public class PlanetEnvironment{
         result += PlantedFieldMaxSpots + "$";
         result += PlantedFieldMinHexes + "$";
         result += PlantedFieldMaxHexes + "$";
+        result += mapGeneratorExtras();
         
         return result;
     }
+
+    /** Reads the newer map generator settings; strings from older versions simply end before them. */
+    private void readMapGeneratorExtras(StringTokenizer ST) {
+        if (ST.hasMoreElements()) {
+            ForestUltraProb = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            JungleMinSpots = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            JungleMaxSpots = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            JungleMinHexes = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            JungleMaxHexes = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            JungleHeavyProb = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            JungleUltraProb = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            FoliageMinSpots = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            FoliageMaxSpots = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            FoliageMinHexes = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            FoliageMaxHexes = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            FoliageHeavyProb = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            RoughUltraProb = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            RubbleUltraProb = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            SnowMinSpots = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            SnowMaxSpots = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            SnowMinHexes = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            SnowMaxHexes = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            TundraMinSpots = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            TundraMaxSpots = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            TundraMinHexes = Integer.parseInt(ST.nextToken());
+        }
+        if (ST.hasMoreElements()) {
+            TundraMaxHexes = Integer.parseInt(ST.nextToken());
+        }
+    }
+
+    /** The newer map generator settings, $-separated, for the end of the string form. */
+    private String mapGeneratorExtras() {
+        StringBuilder result = new StringBuilder();
+        for (int value : new int[] {ForestUltraProb, JungleMinSpots, JungleMaxSpots, JungleMinHexes, JungleMaxHexes, JungleHeavyProb, JungleUltraProb, FoliageMinSpots, FoliageMaxSpots, FoliageMinHexes, FoliageMaxHexes, FoliageHeavyProb, RoughUltraProb, RubbleUltraProb, SnowMinSpots, SnowMaxSpots, SnowMinHexes, SnowMaxHexes, TundraMinSpots, TundraMaxSpots, TundraMinHexes, TundraMaxHexes}) {
+            result.append(value).append('$');
+        }
+        return result.toString();
+    }
+
+    public int getForestUltraProb() {
+        return ForestUltraProb;
+    }
+
+    public void setForestUltraProb(int forestUltraProb) {
+        ForestUltraProb = forestUltraProb;
+    }
+
+    public int getJungleMinSpots() {
+        return JungleMinSpots;
+    }
+
+    public void setJungleMinSpots(int jungleMinSpots) {
+        JungleMinSpots = jungleMinSpots;
+    }
+
+    public int getJungleMaxSpots() {
+        return JungleMaxSpots;
+    }
+
+    public void setJungleMaxSpots(int jungleMaxSpots) {
+        JungleMaxSpots = jungleMaxSpots;
+    }
+
+    public int getJungleMinHexes() {
+        return JungleMinHexes;
+    }
+
+    public void setJungleMinHexes(int jungleMinHexes) {
+        JungleMinHexes = jungleMinHexes;
+    }
+
+    public int getJungleMaxHexes() {
+        return JungleMaxHexes;
+    }
+
+    public void setJungleMaxHexes(int jungleMaxHexes) {
+        JungleMaxHexes = jungleMaxHexes;
+    }
+
+    public int getJungleHeavyProb() {
+        return JungleHeavyProb;
+    }
+
+    public void setJungleHeavyProb(int jungleHeavyProb) {
+        JungleHeavyProb = jungleHeavyProb;
+    }
+
+    public int getJungleUltraProb() {
+        return JungleUltraProb;
+    }
+
+    public void setJungleUltraProb(int jungleUltraProb) {
+        JungleUltraProb = jungleUltraProb;
+    }
+
+    public int getFoliageMinSpots() {
+        return FoliageMinSpots;
+    }
+
+    public void setFoliageMinSpots(int foliageMinSpots) {
+        FoliageMinSpots = foliageMinSpots;
+    }
+
+    public int getFoliageMaxSpots() {
+        return FoliageMaxSpots;
+    }
+
+    public void setFoliageMaxSpots(int foliageMaxSpots) {
+        FoliageMaxSpots = foliageMaxSpots;
+    }
+
+    public int getFoliageMinHexes() {
+        return FoliageMinHexes;
+    }
+
+    public void setFoliageMinHexes(int foliageMinHexes) {
+        FoliageMinHexes = foliageMinHexes;
+    }
+
+    public int getFoliageMaxHexes() {
+        return FoliageMaxHexes;
+    }
+
+    public void setFoliageMaxHexes(int foliageMaxHexes) {
+        FoliageMaxHexes = foliageMaxHexes;
+    }
+
+    public int getFoliageHeavyProb() {
+        return FoliageHeavyProb;
+    }
+
+    public void setFoliageHeavyProb(int foliageHeavyProb) {
+        FoliageHeavyProb = foliageHeavyProb;
+    }
+
+    public int getRoughUltraProb() {
+        return RoughUltraProb;
+    }
+
+    public void setRoughUltraProb(int roughUltraProb) {
+        RoughUltraProb = roughUltraProb;
+    }
+
+    public int getRubbleUltraProb() {
+        return RubbleUltraProb;
+    }
+
+    public void setRubbleUltraProb(int rubbleUltraProb) {
+        RubbleUltraProb = rubbleUltraProb;
+    }
+
+    public int getSnowMinSpots() {
+        return SnowMinSpots;
+    }
+
+    public void setSnowMinSpots(int snowMinSpots) {
+        SnowMinSpots = snowMinSpots;
+    }
+
+    public int getSnowMaxSpots() {
+        return SnowMaxSpots;
+    }
+
+    public void setSnowMaxSpots(int snowMaxSpots) {
+        SnowMaxSpots = snowMaxSpots;
+    }
+
+    public int getSnowMinHexes() {
+        return SnowMinHexes;
+    }
+
+    public void setSnowMinHexes(int snowMinHexes) {
+        SnowMinHexes = snowMinHexes;
+    }
+
+    public int getSnowMaxHexes() {
+        return SnowMaxHexes;
+    }
+
+    public void setSnowMaxHexes(int snowMaxHexes) {
+        SnowMaxHexes = snowMaxHexes;
+    }
+
+    public int getTundraMinSpots() {
+        return TundraMinSpots;
+    }
+
+    public void setTundraMinSpots(int tundraMinSpots) {
+        TundraMinSpots = tundraMinSpots;
+    }
+
+    public int getTundraMaxSpots() {
+        return TundraMaxSpots;
+    }
+
+    public void setTundraMaxSpots(int tundraMaxSpots) {
+        TundraMaxSpots = tundraMaxSpots;
+    }
+
+    public int getTundraMinHexes() {
+        return TundraMinHexes;
+    }
+
+    public void setTundraMinHexes(int tundraMinHexes) {
+        TundraMinHexes = tundraMinHexes;
+    }
+
+    public int getTundraMaxHexes() {
+        return TundraMaxHexes;
+    }
+
+    public void setTundraMaxHexes(int tundraMaxHexes) {
+        TundraMaxHexes = tundraMaxHexes;
+    }
+
     //Getter and Setter
     public int getWaterMinSpots() {
         return WaterMinSpots;
@@ -1431,6 +1718,28 @@ final public class PlanetEnvironment{
         out.println(ySize,"ySize");
         out.println(xBoardSize,"xBoardSize");
         out.println(yBoardSize,"yBoardSize");
+        out.println(ForestUltraProb, "ForestUltraProb");
+        out.println(JungleMinSpots, "JungleMinSpots");
+        out.println(JungleMaxSpots, "JungleMaxSpots");
+        out.println(JungleMinHexes, "JungleMinHexes");
+        out.println(JungleMaxHexes, "JungleMaxHexes");
+        out.println(JungleHeavyProb, "JungleHeavyProb");
+        out.println(JungleUltraProb, "JungleUltraProb");
+        out.println(FoliageMinSpots, "FoliageMinSpots");
+        out.println(FoliageMaxSpots, "FoliageMaxSpots");
+        out.println(FoliageMinHexes, "FoliageMinHexes");
+        out.println(FoliageMaxHexes, "FoliageMaxHexes");
+        out.println(FoliageHeavyProb, "FoliageHeavyProb");
+        out.println(RoughUltraProb, "RoughUltraProb");
+        out.println(RubbleUltraProb, "RubbleUltraProb");
+        out.println(SnowMinSpots, "SnowMinSpots");
+        out.println(SnowMaxSpots, "SnowMaxSpots");
+        out.println(SnowMinHexes, "SnowMinHexes");
+        out.println(SnowMaxHexes, "SnowMaxHexes");
+        out.println(TundraMinSpots, "TundraMinSpots");
+        out.println(TundraMaxSpots, "TundraMaxSpots");
+        out.println(TundraMinHexes, "TundraMinHexes");
+        out.println(TundraMaxHexes, "TundraMaxHexes");
         
     }
     
@@ -1528,6 +1837,28 @@ final public class PlanetEnvironment{
         ySize =in.readInt("ySize");
         xBoardSize = in.readInt("xBoardSize");
         yBoardSize = in.readInt("yBoardSize");
+        ForestUltraProb = in.readInt("ForestUltraProb");
+        JungleMinSpots = in.readInt("JungleMinSpots");
+        JungleMaxSpots = in.readInt("JungleMaxSpots");
+        JungleMinHexes = in.readInt("JungleMinHexes");
+        JungleMaxHexes = in.readInt("JungleMaxHexes");
+        JungleHeavyProb = in.readInt("JungleHeavyProb");
+        JungleUltraProb = in.readInt("JungleUltraProb");
+        FoliageMinSpots = in.readInt("FoliageMinSpots");
+        FoliageMaxSpots = in.readInt("FoliageMaxSpots");
+        FoliageMinHexes = in.readInt("FoliageMinHexes");
+        FoliageMaxHexes = in.readInt("FoliageMaxHexes");
+        FoliageHeavyProb = in.readInt("FoliageHeavyProb");
+        RoughUltraProb = in.readInt("RoughUltraProb");
+        RubbleUltraProb = in.readInt("RubbleUltraProb");
+        SnowMinSpots = in.readInt("SnowMinSpots");
+        SnowMaxSpots = in.readInt("SnowMaxSpots");
+        SnowMinHexes = in.readInt("SnowMinHexes");
+        SnowMaxHexes = in.readInt("SnowMaxHexes");
+        TundraMinSpots = in.readInt("TundraMinSpots");
+        TundraMaxSpots = in.readInt("TundraMaxSpots");
+        TundraMinHexes = in.readInt("TundraMinHexes");
+        TundraMaxHexes = in.readInt("TundraMaxHexes");
         
     }
     

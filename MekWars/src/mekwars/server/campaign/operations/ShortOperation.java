@@ -1149,6 +1149,10 @@ public class ShortOperation implements Comparable<Object> {
             		tempToSet = CampaignMain.cm.getRandomNumber(tempdiff) + lowTemp;
             	}
 
+            	boolean blizzard = false;
+            	// the strongest wind advterr.xml allows; the wind chances below can only lower it
+            	int configuredMaxWind = aTerrain.getMaxWindStrength();
+
             	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getDuskChance()) {
             		tempToSet -= Math.abs(aTerrain.getNightTempMod()) / 2;
             		intelTimeFrame = PlanetaryConditionsMapper.L_DUSK;
@@ -1166,8 +1170,14 @@ public class ShortOperation implements Comparable<Object> {
             		intelTimeFrame = PlanetaryConditionsMapper.L_PITCH_BLACK;
             		aTerrain.setLightConditions(PlanetaryConditionsMapper.L_PITCH_BLACK);
             	}
-            	// else normal daylight conditions
-            	else {
+            	// daylight: plain, or with glare or a solar flare
+            	else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getGlareChance()) {
+            		intelTimeFrame = PlanetaryConditionsMapper.L_GLARE;
+            		aTerrain.setLightConditions(PlanetaryConditionsMapper.L_GLARE);
+            	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getSolarFlareChance()) {
+            		intelTimeFrame = PlanetaryConditionsMapper.L_SOLAR_FLARE;
+            		aTerrain.setLightConditions(PlanetaryConditionsMapper.L_SOLAR_FLARE);
+            	} else {
             		intelTimeFrame = PlanetaryConditionsMapper.L_DAY;
             	}
 
@@ -1193,6 +1203,16 @@ public class ShortOperation implements Comparable<Object> {
             		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_LIGHT_HAIL);
             	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getHeavyHailChance()) {
             		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_HEAVY_HAIL);
+            	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getGustingRainChance()) {
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_GUSTING_RAIN);
+            	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getSnowFlurriesChance()) {
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_SNOW_FLURRIES);
+            	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getLightningStormChance()) {
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_LIGHTNING_STORM);
+            	} else if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getBlizzardChance()) {
+            		// MegaMek has no blizzard: heavy snow driven by at least a strong gale
+            		aTerrain.setWeatherConditions(PlanetaryConditionsMapper.WE_HEAVY_SNOW);
+            		blizzard = true;
             	}
 
             	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getLightWindsChance()) {
@@ -1213,28 +1233,28 @@ public class ShortOperation implements Comparable<Object> {
 
             	if (aTerrain.getLightWindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_LIGHT_GALE);
+            		aTerrain.setMaxWindStrength(Math.min(configuredMaxWind, PlanetaryConditionsMapper.WI_LIGHT_GALE));
             	}
 
             	if (aTerrain.getModerateWindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_MOD_GALE);
+            		aTerrain.setMaxWindStrength(Math.min(configuredMaxWind, PlanetaryConditionsMapper.WI_MOD_GALE));
             	}
             	if (aTerrain.getStrongWindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_STRONG_GALE);
+            		aTerrain.setMaxWindStrength(Math.min(configuredMaxWind, PlanetaryConditionsMapper.WI_STRONG_GALE));
             	}
             	if (aTerrain.getStormWindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_STORM);
+            		aTerrain.setMaxWindStrength(Math.min(configuredMaxWind, PlanetaryConditionsMapper.WI_STORM));
             	}
             	if (aTerrain.getTornadoF13WindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_TORNADO_F13);
+            		aTerrain.setMaxWindStrength(Math.min(configuredMaxWind, PlanetaryConditionsMapper.WI_TORNADO_F13));
             	}
             	if (aTerrain.getTornadoF4WindsChance() > 0) {
             		wind = true;
-            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_TORNADO_F4);
+            		aTerrain.setMaxWindStrength(Math.min(configuredMaxWind, PlanetaryConditionsMapper.WI_TORNADO_F4));
             	}
 
             	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getLightFogChance()) {
@@ -1254,22 +1274,26 @@ public class ShortOperation implements Comparable<Object> {
             	} else if (CampaignMain.cm.getMegaMekClient().getGame().getOptions().booleanOption("tacops_start_fire") && !wind) {
             		aTerrain.setShiftingWindDirection(true);
             		aTerrain.setShiftingWindStrength(true);
-            		aTerrain.setMaxWindStrength(PlanetaryConditionsMapper.WI_LIGHT_GALE);
+            		aTerrain.setMaxWindStrength(Math.min(configuredMaxWind, PlanetaryConditionsMapper.WI_LIGHT_GALE));
             	}
 
+            	if ((CampaignMain.cm.getRandomNumber(1000) + 1) <= aTerrain.getBlowingSandChance()) {
+            		aTerrain.setBlowingSand(true);
+            	}
 
+            	if (blizzard) {
+            		aTerrain.setWindStrength(Math.max(aTerrain.getWindStrength(), PlanetaryConditionsMapper.WI_STRONG_GALE));
+            		aTerrain.setMaxWindStrength(Math.max(aTerrain.getMaxWindStrength(), aTerrain.getWindStrength()));
+            	}
+
+            	// storms bring their own wind, min/max wind, nothing in a vacuum (as MegaMek's own dialog does)
+            	PlanetaryConditionsMapper.applyWeatherRules(aTerrain);
 
             	aTerrain.setTemperature(tempToSet);
 
             }
 
-            PlanetaryConditions pc = new PlanetaryConditions();
-
-            pc.setAtmosphere(PlanetaryConditionsMapper.toAtmosphere(aTerrain.getAtmosphere()));
-            pc.setFog(PlanetaryConditionsMapper.toFog(aTerrain.getFog()));
-            pc.setLight(PlanetaryConditionsMapper.toLight(aTerrain.getLightConditions()));
-            pc.setWind(PlanetaryConditionsMapper.toWind(aTerrain.getWindStrength()));
-            pc.setWeather(PlanetaryConditionsMapper.toWeather(aTerrain.getWeatherConditions()));
+            PlanetaryConditions pc = PlanetaryConditionsMapper.toPlanetaryConditions(aTerrain);
 
             intelWeather = aTerrain.getWeatherConditions();
             intelWind = aTerrain.getWindStrength();

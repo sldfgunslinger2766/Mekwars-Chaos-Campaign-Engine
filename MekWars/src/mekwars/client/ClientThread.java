@@ -34,6 +34,7 @@ import megamek.logging.MMLogger;
 import megamek.common.enums.GamePhase;
 import megamek.common.enums.Gender;
 import mekwars.common.util.PlanetaryConditionsMapper;
+import mekwars.common.util.MapGeneratorMapper;
 import java.awt.KeyboardFocusManager;
 import java.io.File;
 import java.util.ArrayList;
@@ -251,25 +252,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                     } else if (pe.getStaticMapName().toLowerCase().endsWith("generated")) {
                         PlanetEnvironment env = mwclient.getCurrentEnvironment();
                         /* Set the map-gen values */
-                        mySettings.setElevationParams(env.getHillyness(), env.getHillElevationRange(), env.getHillInvertProb());
-                        mySettings.setWaterParams(env.getWaterMinSpots(), env.getWaterMaxSpots(), env.getWaterMinHexes(), env.getWaterMaxHexes(), env.getWaterDeepProb());
-                        mySettings.setForestParams(env.getForestMinSpots(), env.getForestMaxSpots(), env.getForestMinHexes(), env.getForestMaxHexes(), env.getForestHeavyProb(), 0);
-                        mySettings.setRoughParams(env.getRoughMinSpots(), env.getRoughMaxSpots(), env.getRoughMinHexes(), env.getRoughMaxHexes(), 0);
-                        mySettings.setSwampParams(env.getSwampMinSpots(), env.getSwampMaxSpots(), env.getSwampMinHexes(), env.getSwampMaxHexes());
-                        mySettings.setPavementParams(env.getPavementMinSpots(), env.getPavementMaxSpots(), env.getPavementMinHexes(), env.getPavementMaxHexes());
-                        mySettings.setIceParams(env.getIceMinSpots(), env.getIceMaxSpots(), env.getIceMinHexes(), env.getIceMaxHexes());
-                        mySettings.setRubbleParams(env.getRubbleMinSpots(), env.getRubbleMaxSpots(), env.getRubbleMinHexes(), env.getRubbleMaxHexes(), 0);
-                        mySettings.setFortifiedParams(env.getFortifiedMinSpots(), env.getFortifiedMaxSpots(), env.getFortifiedMinHexes(), env.getFortifiedMaxHexes());
-                        mySettings.setSpecialFX(env.getFxMod(), env.getProbForestFire(), env.getProbFreeze(), env.getProbFlood(), env.getProbDrought());
-                        mySettings.setRiverParam(env.getRiverProb());
-                        mySettings.setCliffParam(env.getCliffProb());
-                        mySettings.setRoadParam(env.getRoadProb());
-                        mySettings.setCraterParam(env.getCraterProb(), env.getCraterMinNum(), env.getCraterMaxNum(), env.getCraterMinRadius(), env.getCraterMaxRadius());
-                        mySettings.setAlgorithmToUse(env.getAlgorithm());
-                        mySettings.setInvertNegativeTerrain(env.getInvertNegativeTerrain());
-                        mySettings.setMountainParams(env.getMountPeaks(), env.getMountWidthMin(), env.getMountWidthMax(), env.getMountHeightMin(), env.getMountHeightMax(), env.getMountStyle());
-                        mySettings.setSandParams(env.getSandMinSpots(), env.getSandMaxSpots(), env.getSandMinHexes(), env.getSandMaxHexes());
-                        mySettings.setPlantedFieldParams(env.getPlantedFieldMinSpots(), env.getPlantedFieldMaxSpots(), env.getPlantedFieldMinHexes(), env.getPlantedFieldMaxHexes());
+                        MapGeneratorMapper.apply(mySettings, env);
 
 
                         if (env.getTheme().length() > 1) {
@@ -315,7 +298,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                     // would keep the client from getting an update from the
                     // server before the
                     // entities where added to the game.
-                    nightGame = aTerrain.getLightConditions() > PlanetaryConditionsMapper.L_DUSK;
+                    nightGame = PlanetaryConditionsMapper.isNight(aTerrain.getLightConditions());
 
                     client.sendPlanetaryConditions(planetCondition);
 
@@ -330,25 +313,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                 } else {
                     PlanetEnvironment env = mwclient.getCurrentEnvironment();
                     /* Set the map-gen values */
-                    mySettings.setElevationParams(env.getHillyness(), env.getHillElevationRange(), env.getHillInvertProb());
-                    mySettings.setWaterParams(env.getWaterMinSpots(), env.getWaterMaxSpots(), env.getWaterMinHexes(), env.getWaterMaxHexes(), env.getWaterDeepProb());
-                    mySettings.setForestParams(env.getForestMinSpots(), env.getForestMaxSpots(), env.getForestMinHexes(), env.getForestMaxHexes(), env.getForestHeavyProb(), 0);
-                    mySettings.setRoughParams(env.getRoughMinSpots(), env.getRoughMaxSpots(), env.getRoughMinHexes(), env.getRoughMaxHexes(), 0);
-                    mySettings.setSwampParams(env.getSwampMinSpots(), env.getSwampMaxSpots(), env.getSwampMinHexes(), env.getSwampMaxHexes());
-                    mySettings.setPavementParams(env.getPavementMinSpots(), env.getPavementMaxSpots(), env.getPavementMinHexes(), env.getPavementMaxHexes());
-                    mySettings.setIceParams(env.getIceMinSpots(), env.getIceMaxSpots(), env.getIceMinHexes(), env.getIceMaxHexes());
-                    mySettings.setRubbleParams(env.getRubbleMinSpots(), env.getRubbleMaxSpots(), env.getRubbleMinHexes(), env.getRubbleMaxHexes(), 0);
-                    mySettings.setFortifiedParams(env.getFortifiedMinSpots(), env.getFortifiedMaxSpots(), env.getFortifiedMinHexes(), env.getFortifiedMaxHexes());
-                    mySettings.setSpecialFX(env.getFxMod(), env.getProbForestFire(), env.getProbFreeze(), env.getProbFlood(), env.getProbDrought());
-                    mySettings.setRiverParam(env.getRiverProb());
-                    mySettings.setCliffParam(env.getCliffProb());
-                    mySettings.setRoadParam(env.getRoadProb());
-                    mySettings.setCraterParam(env.getCraterProb(), env.getCraterMinNum(), env.getCraterMaxNum(), env.getCraterMinRadius(), env.getCraterMaxRadius());
-                    mySettings.setAlgorithmToUse(env.getAlgorithm());
-                    mySettings.setInvertNegativeTerrain(env.getInvertNegativeTerrain());
-                    mySettings.setMountainParams(env.getMountPeaks(), env.getMountWidthMin(), env.getMountWidthMax(), env.getMountHeightMin(), env.getMountHeightMax(), env.getMountStyle());
-                    mySettings.setSandParams(0, 0, 0, 0);
-                    mySettings.setPlantedFieldParams(0, 0, 0, 0);
+                    MapGeneratorMapper.apply(mySettings, env);
 
                     if (env.getTheme().length() > 1) {
                         mySettings.setTheme(env.getTheme());
@@ -383,7 +348,7 @@ public class ClientThread extends Thread implements CloseClientListener {
                         // would keep the client from getting an update from the
                         // server before the
                         // entities where added to the game.
-                        nightGame = aTerrain.getLightConditions() > PlanetaryConditionsMapper.L_DUSK;
+                        nightGame = PlanetaryConditionsMapper.isNight(aTerrain.getLightConditions());
 
                         client.sendPlanetaryConditions(planetCondition);
                         /*the mysettings and planetCondition object refs were

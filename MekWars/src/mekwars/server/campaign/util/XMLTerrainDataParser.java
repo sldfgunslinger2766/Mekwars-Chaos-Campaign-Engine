@@ -129,6 +129,30 @@ public class XMLTerrainDataParser implements XMLResponder {
     int PlantedFieldMaxSpots;
     int PlantedFieldMinHexes;
     int PlantedFieldMaxHexes;
+
+    // Newer MegaMek map generator settings
+    int ForestUltraProb;
+    int JungleMinSpots;
+    int JungleMaxSpots;
+    int JungleMinHexes;
+    int JungleMaxHexes;
+    int JungleHeavyProb;
+    int JungleUltraProb;
+    int FoliageMinSpots;
+    int FoliageMaxSpots;
+    int FoliageMinHexes;
+    int FoliageMaxHexes;
+    int FoliageHeavyProb;
+    int RoughUltraProb;
+    int RubbleUltraProb;
+    int SnowMinSpots;
+    int SnowMaxSpots;
+    int SnowMinHexes;
+    int SnowMaxHexes;
+    int TundraMinSpots;
+    int TundraMaxSpots;
+    int TundraMinHexes;
+    int TundraMaxHexes;
     
     // Fortified
     int FortifiedMinSpots;
@@ -309,6 +333,28 @@ public class XMLTerrainDataParser implements XMLResponder {
             PE.setPlantedFieldMaxSpots(PlantedFieldMaxSpots);
             PE.setPlantedFieldMinHexes(PlantedFieldMinHexes);
             PE.setPlantedFieldMaxHexes(PlantedFieldMaxHexes);
+            PE.setForestUltraProb(ForestUltraProb);
+            PE.setJungleMinSpots(JungleMinSpots);
+            PE.setJungleMaxSpots(JungleMaxSpots);
+            PE.setJungleMinHexes(JungleMinHexes);
+            PE.setJungleMaxHexes(JungleMaxHexes);
+            PE.setJungleHeavyProb(JungleHeavyProb);
+            PE.setJungleUltraProb(JungleUltraProb);
+            PE.setFoliageMinSpots(FoliageMinSpots);
+            PE.setFoliageMaxSpots(FoliageMaxSpots);
+            PE.setFoliageMinHexes(FoliageMinHexes);
+            PE.setFoliageMaxHexes(FoliageMaxHexes);
+            PE.setFoliageHeavyProb(FoliageHeavyProb);
+            PE.setRoughUltraProb(RoughUltraProb);
+            PE.setRubbleUltraProb(RubbleUltraProb);
+            PE.setSnowMinSpots(SnowMinSpots);
+            PE.setSnowMaxSpots(SnowMaxSpots);
+            PE.setSnowMinHexes(SnowMinHexes);
+            PE.setSnowMaxHexes(SnowMaxHexes);
+            PE.setTundraMinSpots(TundraMinSpots);
+            PE.setTundraMaxSpots(TundraMaxSpots);
+            PE.setTundraMinHexes(TundraMinHexes);
+            PE.setTundraMaxHexes(TundraMaxHexes);
             
             PE.setFortifiedMinSpots(FortifiedMinSpots);
             PE.setFortifiedMaxSpots(FortifiedMaxSpots);
@@ -437,6 +483,28 @@ public class XMLTerrainDataParser implements XMLResponder {
         PlantedFieldMaxSpots = 0;
         PlantedFieldMinHexes = 0;
         PlantedFieldMaxHexes = 0;
+        ForestUltraProb = 0;
+        JungleMinSpots = 0;
+        JungleMaxSpots = 0;
+        JungleMinHexes = 0;
+        JungleMaxHexes = 0;
+        JungleHeavyProb = 0;
+        JungleUltraProb = 0;
+        FoliageMinSpots = 0;
+        FoliageMaxSpots = 0;
+        FoliageMinHexes = 0;
+        FoliageMaxHexes = 0;
+        FoliageHeavyProb = 0;
+        RoughUltraProb = 0;
+        RubbleUltraProb = 0;
+        SnowMinSpots = 0;
+        SnowMaxSpots = 0;
+        SnowMinHexes = 0;
+        SnowMaxHexes = 0;
+        TundraMinSpots = 0;
+        TundraMaxSpots = 0;
+        TundraMinHexes = 0;
+        TundraMaxHexes = 0;
 
         // Fortified
         FortifiedMinSpots = 0;
@@ -593,6 +661,50 @@ public class XMLTerrainDataParser implements XMLResponder {
             PlantedFieldMinHexes = Integer.parseInt(charData);
         else if (lastElement.equalsIgnoreCase("PLANTEDFIELDMAXHEXES"))
             PlantedFieldMaxHexes = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("FORESTULTRAPROB"))
+            ForestUltraProb = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("JUNGLEMINSPOTS"))
+            JungleMinSpots = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("JUNGLEMAXSPOTS"))
+            JungleMaxSpots = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("JUNGLEMINHEXES"))
+            JungleMinHexes = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("JUNGLEMAXHEXES"))
+            JungleMaxHexes = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("JUNGLEHEAVYPROB"))
+            JungleHeavyProb = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("JUNGLEULTRAPROB"))
+            JungleUltraProb = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("FOLIAGEMINSPOTS"))
+            FoliageMinSpots = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("FOLIAGEMAXSPOTS"))
+            FoliageMaxSpots = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("FOLIAGEMINHEXES"))
+            FoliageMinHexes = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("FOLIAGEMAXHEXES"))
+            FoliageMaxHexes = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("FOLIAGEHEAVYPROB"))
+            FoliageHeavyProb = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("ROUGHULTRAPROB"))
+            RoughUltraProb = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("RUBBLEULTRAPROB"))
+            RubbleUltraProb = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("SNOWMINSPOTS"))
+            SnowMinSpots = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("SNOWMAXSPOTS"))
+            SnowMaxSpots = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("SNOWMINHEXES"))
+            SnowMinHexes = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("SNOWMAXHEXES"))
+            SnowMaxHexes = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("TUNDRAMINSPOTS"))
+            TundraMinSpots = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("TUNDRAMAXSPOTS"))
+            TundraMaxSpots = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("TUNDRAMINHEXES"))
+            TundraMinHexes = Integer.parseInt(charData);
+        else if (lastElement.equalsIgnoreCase("TUNDRAMAXHEXES"))
+            TundraMaxHexes = Integer.parseInt(charData);
         
         else if (lastElement.equalsIgnoreCase("FORTIFIEDMINSPOTS"))
             FortifiedMinSpots = Integer.parseInt(charData);

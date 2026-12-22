@@ -89,12 +89,27 @@ final public class AdvancedTerrain {
 
     private int emiChance = 0;
 
+    // Newer MegaMek conditions (chances in tenths of a percent, like the ones above)
+    private int gustingRainChance = 0;
+    private int snowFlurriesChance = 0;
+    private int lightningStormChance = 0;
+    private int blizzardChance = 0;
+    private int blowingSandChance = 0;
+    private int glareChance = 0;
+    private int solarFlareChance = 0;
+    /** Weakest wind a battle may have; shifting wind strength never drops below it. */
+    private int minWindStrength = PlanetaryConditionsMapper.WI_NONE;
+    /** AtmosphericTaint code, see PlanetaryConditionsMapper.TAINT_*. */
+    private int atmosphericTaint = PlanetaryConditionsMapper.TAINT_BREATHABLE;
+    /** Rolled for a battle: blowing sand. */
+    private boolean blowingSand = false;
+
     // MegaMek Planetary Conditions
     // set up the specific conditions
     private int lightConditions = PlanetaryConditionsMapper.L_DAY;
     private int weatherConditions = PlanetaryConditionsMapper.WE_NONE;
     private int windStrength = PlanetaryConditionsMapper.WI_NONE;
-    private int windDirection = PlanetaryConditionsMapper.WI_NONE;
+    private int windDirection = PlanetaryConditionsMapper.DIR_RANDOM; // advterr.xml windDir 0-5 fixes it
     private int maxWindStrength = PlanetaryConditionsMapper.WI_TORNADO_F4;
     private boolean shiftWindDirection = false;
     private boolean shiftWindStrength = false;
@@ -217,6 +232,15 @@ final public class AdvancedTerrain {
         moonlessChance = in.readInt("moonlessChance");
         pitchBlackChance = in.readInt("pitchBlackChance");
         emiChance = in.readInt("emiChance");
+        gustingRainChance = in.readInt("gustingRainChance");
+        snowFlurriesChance = in.readInt("snowFlurriesChance");
+        lightningStormChance = in.readInt("lightningStormChance");
+        blizzardChance = in.readInt("blizzardChance");
+        blowingSandChance = in.readInt("blowingSandChance");
+        glareChance = in.readInt("glareChance");
+        solarFlareChance = in.readInt("solarFlareChance");
+        minWindStrength = in.readInt("minWindStrength");
+        atmosphericTaint = in.readInt("atmosphericTaint");
     }
 
     public void binOut(BinWriter out) throws IOException {
@@ -254,6 +278,15 @@ final public class AdvancedTerrain {
         out.println(moonlessChance, "moonlessChance");
         out.println(pitchBlackChance, "pitchBlackChance");
         out.println(emiChance, "emiChance");
+        out.println(gustingRainChance, "gustingRainChance");
+        out.println(snowFlurriesChance, "snowFlurriesChance");
+        out.println(lightningStormChance, "lightningStormChance");
+        out.println(blizzardChance, "blizzardChance");
+        out.println(blowingSandChance, "blowingSandChance");
+        out.println(glareChance, "glareChance");
+        out.println(solarFlareChance, "solarFlareChance");
+        out.println(minWindStrength, "minWindStrength");
+        out.println(atmosphericTaint, "atmosphericTaint");
     }
 
     public AdvancedTerrain(String s) {
@@ -305,6 +338,18 @@ final public class AdvancedTerrain {
         setEMI(TokenReader.readBoolean(command));
         setTerrainAffected(TokenReader.readBoolean(command));
         setMaxWindStrength(TokenReader.readInt(command));
+
+        // Newer MegaMek conditions; strings from older versions end before them (readInt gives -1)
+        setGustingRainChance(Math.max(0, TokenReader.readInt(command)));
+        setSnowFlurriesChance(Math.max(0, TokenReader.readInt(command)));
+        setLightningStormChance(Math.max(0, TokenReader.readInt(command)));
+        setBlizzardChance(Math.max(0, TokenReader.readInt(command)));
+        setBlowingSandChance(Math.max(0, TokenReader.readInt(command)));
+        setGlareChance(Math.max(0, TokenReader.readInt(command)));
+        setSolarFlareChance(Math.max(0, TokenReader.readInt(command)));
+        setMinWindStrength(Math.max(0, TokenReader.readInt(command)));
+        setAtmosphericTaint(Math.max(0, TokenReader.readInt(command)));
+        setBlowingSand(TokenReader.readBoolean(command));
 
     }
 
@@ -595,6 +640,16 @@ final public class AdvancedTerrain {
         clone.setWeatherConditions(weatherConditions);
         clone.setWindDirection(windDirection);
         clone.setWindStrength(windStrength);
+        clone.setGustingRainChance(gustingRainChance);
+        clone.setSnowFlurriesChance(snowFlurriesChance);
+        clone.setLightningStormChance(lightningStormChance);
+        clone.setBlizzardChance(blizzardChance);
+        clone.setBlowingSandChance(blowingSandChance);
+        clone.setGlareChance(glareChance);
+        clone.setSolarFlareChance(solarFlareChance);
+        clone.setMinWindStrength(minWindStrength);
+        clone.setAtmosphericTaint(atmosphericTaint);
+        clone.setBlowingSand(blowingSand);
        
         return clone;
     }
@@ -673,6 +728,26 @@ final public class AdvancedTerrain {
         results.append(terrainAffected);
         results.append("$");
         results.append(maxWindStrength);
+        results.append("$");
+        results.append(gustingRainChance);
+        results.append("$");
+        results.append(snowFlurriesChance);
+        results.append("$");
+        results.append(lightningStormChance);
+        results.append("$");
+        results.append(blizzardChance);
+        results.append("$");
+        results.append(blowingSandChance);
+        results.append("$");
+        results.append(glareChance);
+        results.append("$");
+        results.append(solarFlareChance);
+        results.append("$");
+        results.append(minWindStrength);
+        results.append("$");
+        results.append(atmosphericTaint);
+        results.append("$");
+        results.append(blowingSand);
 
         return results.toString();
 
@@ -752,6 +827,86 @@ final public class AdvancedTerrain {
 
     public int getMaxWindStrength() {
         return maxWindStrength;
+    }
+
+    public int getGustingRainChance() {
+        return gustingRainChance;
+    }
+
+    public void setGustingRainChance(int value) {
+        gustingRainChance = value;
+    }
+
+    public int getSnowFlurriesChance() {
+        return snowFlurriesChance;
+    }
+
+    public void setSnowFlurriesChance(int value) {
+        snowFlurriesChance = value;
+    }
+
+    public int getLightningStormChance() {
+        return lightningStormChance;
+    }
+
+    public void setLightningStormChance(int value) {
+        lightningStormChance = value;
+    }
+
+    public int getBlizzardChance() {
+        return blizzardChance;
+    }
+
+    public void setBlizzardChance(int value) {
+        blizzardChance = value;
+    }
+
+    public int getBlowingSandChance() {
+        return blowingSandChance;
+    }
+
+    public void setBlowingSandChance(int value) {
+        blowingSandChance = value;
+    }
+
+    public int getGlareChance() {
+        return glareChance;
+    }
+
+    public void setGlareChance(int value) {
+        glareChance = value;
+    }
+
+    public int getSolarFlareChance() {
+        return solarFlareChance;
+    }
+
+    public void setSolarFlareChance(int value) {
+        solarFlareChance = value;
+    }
+
+    public int getMinWindStrength() {
+        return minWindStrength;
+    }
+
+    public void setMinWindStrength(int value) {
+        minWindStrength = value;
+    }
+
+    public int getAtmosphericTaint() {
+        return atmosphericTaint;
+    }
+
+    public void setAtmosphericTaint(int value) {
+        atmosphericTaint = value;
+    }
+
+    public boolean hasBlowingSand() {
+        return blowingSand;
+    }
+
+    public void setBlowingSand(boolean sand) {
+        blowingSand = sand;
     }
 
 	public int getId() {
@@ -942,6 +1097,38 @@ final public class AdvancedTerrain {
 			worstWeather = PlanetaryConditionsMapper.WE_DOWNPOUR;
 			worstWeatherProb = downPourChance ;
 		}	
+		if(gustingRainChance > 0) {
+			if(gustingRainChance > weatherProb ) {
+				likelyWeather = PlanetaryConditionsMapper.WE_GUSTING_RAIN;
+				weatherProb = gustingRainChance;
+			}
+			worstWeather = PlanetaryConditionsMapper.WE_GUSTING_RAIN;
+			worstWeatherProb = gustingRainChance;
+		}
+		if(snowFlurriesChance > 0) {
+			if(snowFlurriesChance > weatherProb ) {
+				likelyWeather = PlanetaryConditionsMapper.WE_SNOW_FLURRIES;
+				weatherProb = snowFlurriesChance;
+			}
+			worstWeather = PlanetaryConditionsMapper.WE_SNOW_FLURRIES;
+			worstWeatherProb = snowFlurriesChance;
+		}
+		if(blizzardChance > 0) {
+			if(blizzardChance > weatherProb ) {
+				likelyWeather = PlanetaryConditionsMapper.WE_HEAVY_SNOW;
+				weatherProb = blizzardChance;
+			}
+			worstWeather = PlanetaryConditionsMapper.WE_HEAVY_SNOW;
+			worstWeatherProb = blizzardChance;
+		}
+		if(lightningStormChance > 0) {
+			if(lightningStormChance > weatherProb ) {
+				likelyWeather = PlanetaryConditionsMapper.WE_LIGHTNING_STORM;
+				weatherProb = lightningStormChance;
+			}
+			worstWeather = PlanetaryConditionsMapper.WE_LIGHTNING_STORM;
+			worstWeatherProb = lightningStormChance;
+		}
 
 		results.append("Weather:");
 		if(weatherProb > 0) {
@@ -958,6 +1145,8 @@ final public class AdvancedTerrain {
 				results.append(" (sleet)");		
 			if(iceStormChance > 0)
 				results.append(" (ice storm)");		
+			if(blizzardChance > 0)
+				results.append(" (blizzard)");
 			results.append("<br>");									
 		} else {
 			results.append("100% Clear");			
@@ -1028,6 +1217,16 @@ final public class AdvancedTerrain {
 		if(lightFogChance > 0 || heavyFogChance > 0) {
 			results.append("Fog:");
 			results.append((float)Math.max(lightFogChance, heavyFogChance)/10);
+			results.append("% ");
+		}
+		if(blowingSandChance > 0) {
+			results.append(" Blowing sand:");
+			results.append((float)blowingSandChance/10);
+			results.append("% ");
+		}
+		if(glareChance > 0 || solarFlareChance > 0) {
+			results.append(" Glare/solar flare:");
+			results.append((float)Math.max(glareChance, solarFlareChance)/10);
 			results.append("% ");
 		}
 		results.append("<br>");						

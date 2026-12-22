@@ -100,14 +100,14 @@
       0<!--this is the integer representation of the winds, overides the chances-->
     </windStrength>
     <windDir>
-      0<!--this is the integer representation of the wind direction - sets initial direction-->
+      6<!--0-5 fixes the starting wind direction; 6 (the default) is random-->
     </windDir>
     <shiftingwindstrength>
       false<!--this will ovveride the normal way to determine this, which is by checking the wind chances and seeing if they are there, and then setting the max wind to the highest windspeed with a chance greater than 0-->
     </shiftingwindstrength>
     <shiftingWindDirection>true</shiftingWindDirection>
     <maxWindsStrength>
-      0<!--this will ovveride the normal way to determine this, which is by checking the wind chances and seeing if they are there, and then setting the max wind to the highest windspeed with a chance greater than 0-->
+      6<!--caps the strongest wind for this terrain (default 6: no cap); the wind chances can only lower it to the strongest wind with a chance above 0-->
     </maxWindsStrength>
 
     <!-- only one of these wind conditions will happen -->
@@ -130,6 +130,26 @@
     <fogChance>0</fogChance>
     <lightFogChance>0</lightFogChance>
     <heavyFogChance>0</heavyFogChance>
+
+    <!-- Newer MegaMek conditions (chances in tenths of a percent, like the ones above).
+         Gusting rain brings a strong gale; snow flurries, ice storms and lightning storms a moderate gale,
+         and none of them let the wind strength shift. A blizzard is heavy snow in at least a strong gale.
+         With a vacuum or trace atmosphere there is no weather, wind, fog, blowing sand or taint. -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <!-- daylight variants, rolled when the battle is not at dusk or night -->
+    <glareChance>0</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+    <!-- wind limits: the wind stays within these (0 calm, 1 light gale, 2 moderate gale, 3 strong gale, 4 storm,
+         5 tornado F1-F3, 6 tornado F4); shifting wind strength never leaves them either.
+         maxWindsStrength above also caps the strongest wind the wind chances can give. -->
+    <minWindStrength>0</minWindStrength>
+    <!-- windDir: 0-5 fixes the starting wind direction; leave it out (or 6) for a random direction -->
+    <!-- atmospheric taint: 0 breathable, 1 tainted caustic, 2 tainted poison, 3 tainted flame,
+         4 toxic caustic, 5 toxic poison, 6 toxic flame -->
+    <atmosphericTaint>0</atmosphericTaint>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>temperate</NAME>
@@ -188,6 +208,13 @@
     <!--75.6% perfect conditions-->
 
 
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>5</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>3</lightningStormChance>
+    <glareChance>10</glareChance>
+    <solarFlareChance>1</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>temperate winter</NAME>
@@ -240,6 +267,13 @@
     <heavyFogChance>0</heavyFogChance>
     <!--100% fogless-->
     <!--75.7% perfect conditions-->
+
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>15</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>20</glareChance>
+    <solarFlareChance>1</solarFlareChance>
 
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
@@ -298,6 +332,14 @@
     <heavyFogChance>0</heavyFogChance>
     <!--98.5% fogless-->
     <!--74.9% perfect conditions-->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>15</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>5</lightningStormChance>
+    <glareChance>10</glareChance>
+    <solarFlareChance>1</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>temperate winter Windy</NAME>
@@ -349,6 +391,14 @@
 
     <!--74% perfect conditions-->
 
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>30</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>20</glareChance>
+    <solarFlareChance>1</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Arid</NAME>
@@ -387,6 +437,13 @@
     <!--91.2% windless-->
 
     <!--74.8% perfect conditions-->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>2</lightningStormChance>
+    <glareChance>60</glareChance>
+    <solarFlareChance>2</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Arid Hot</NAME>
@@ -424,6 +481,13 @@
     <!--91.2% windless-->
 
     <!--74.8% perfect conditions-->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>2</lightningStormChance>
+    <glareChance>80</glareChance>
+    <solarFlareChance>2</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Arid Cold</NAME>
@@ -461,6 +525,13 @@
     <strongWindsChance>10</strongWindsChance>
     <!--91.2% windless-->
     <!--74.8% perfect conditions-->
+
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>10</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>40</glareChance>
+    <solarFlareChance>2</solarFlareChance>
 
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
@@ -500,6 +571,14 @@
 
     <!--72.9% perfect conditions-->
 
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>3</lightningStormChance>
+    <glareChance>60</glareChance>
+    <solarFlareChance>2</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Arid Hot Windy </NAME>
@@ -535,6 +614,14 @@
     <strongWindsChance>15</strongWindsChance>
     <!--88.9% windless-->
     <!--72.9% perfect conditions-->
+
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>3</lightningStormChance>
+    <glareChance>80</glareChance>
+    <solarFlareChance>2</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
 
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
@@ -575,6 +662,14 @@
     <!--88.9% windless-->
     <!--72.9% perfect conditions-->
 
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>20</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>40</glareChance>
+    <solarFlareChance>2</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Tropical Monsoon</NAME>
@@ -614,6 +709,14 @@
     <stormWindsChance>10</stormWindsChance>
     <!-- 85.8% windless -->
     <!-- 55.9% perfect conditions -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>40</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>30</lightningStormChance>
+    <glareChance>5</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Tropical Monsoon Hot</NAME>
@@ -652,6 +755,14 @@
     <stormWindsChance>10</stormWindsChance>
     <!-- 85.8% windless -->
     <!-- 55.9% perfect conditions -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>40</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>35</lightningStormChance>
+    <glareChance>10</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Tropical</NAME>
@@ -690,6 +801,13 @@
     <strongWindsChance>7</strongWindsChance>
     <!-- 96% windless -->
     <!-- 75% perfect conditions -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>10</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>15</lightningStormChance>
+    <glareChance>20</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Tropical Hot</NAME>
@@ -728,6 +846,13 @@
     <strongWindsChance>7</strongWindsChance>
     <!-- 96% windless -->
     <!-- 75% perfect conditions -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>10</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>20</lightningStormChance>
+    <glareChance>30</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Moon Thin</NAME>
@@ -755,6 +880,13 @@
     <blowingsandchance>50</blowingsandchance>
     <emiChance>10</emiChance>
     <!-- 84.6% perfect weather -->
+
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>30</glareChance>
+    <solarFlareChance>20</solarFlareChance>
 
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
@@ -784,6 +916,13 @@
     <emiChance>50</emiChance>
     <!-- 84.6% perfect weather -->
 
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>30</glareChance>
+    <solarFlareChance>20</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Moon void</NAME>
@@ -811,6 +950,13 @@
     <emiChance>60</emiChance>
     <!-- 84.6% perfect weather -->
 
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>30</glareChance>
+    <solarFlareChance>20</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>asteroid Thin</NAME>
@@ -837,6 +983,13 @@
     <emiChance>10</emiChance>
     <!-- 84.6% perfect weather -->
 
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>30</glareChance>
+    <solarFlareChance>20</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>asteroid trace</NAME>
@@ -862,6 +1015,13 @@
     <blowingsandchance>10</blowingsandchance>
     <emiChance>50</emiChance>
     <!-- 84.6% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>30</glareChance>
+    <solarFlareChance>20</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Asteroid void</NAME>
@@ -886,6 +1046,13 @@
     <!--90% day-->
     <emiChance>60</emiChance>
     <!-- 84.6% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>30</glareChance>
+    <solarFlareChance>20</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Snowy</NAME>
@@ -926,6 +1093,13 @@
     <strongWindsChance>4</strongWindsChance>
     <!-- 94% windless -->
     <!-- 75% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>30</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>40</glareChance>
+    <solarFlareChance>1</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Snowy Cold</NAME>
@@ -965,6 +1139,13 @@
     <strongWindsChance>4</strongWindsChance>
     <!-- 94% windless -->
     <!-- 75% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>40</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>40</glareChance>
+    <solarFlareChance>1</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Snowy Cold Windy</NAME>
@@ -1005,6 +1186,14 @@
     <strongWindsChance>15</strongWindsChance>
     <!--88.9% windless-->
     <!-- 70.8% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>60</snowFlurriesChance>
+    <lightningStormChance>0</lightningStormChance>
+    <glareChance>40</glareChance>
+    <solarFlareChance>1</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Volcanic Ash</NAME>
@@ -1041,6 +1230,13 @@
     <lightFogChance>50</lightFogChance>
     <heavyFogChance>50</heavyFogChance>
     <!-- 74.8% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>40</lightningStormChance>
+    <glareChance>0</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Volcanic Ash Windy</NAME>
@@ -1077,6 +1273,14 @@
     <lightFogChance>10</lightFogChance>
     <heavyFogChance>10</heavyFogChance>
     <!-- 75.6% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>50</lightningStormChance>
+    <glareChance>0</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
 
   <ADVANCEDTERRAIN>
@@ -1114,6 +1318,13 @@
     <lightFogChance>50</lightFogChance>
     <heavyFogChance>50</heavyFogChance>
     <!-- 74.8% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>40</lightningStormChance>
+    <glareChance>0</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+
   </ADVANCEDTERRAIN>
 
   <ADVANCEDTERRAIN>
@@ -1153,6 +1364,14 @@
     <fogChance>0</fogChance>
     <lightFogChance>0</lightFogChance>
     <!-- 75.6% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>50</lightningStormChance>
+    <glareChance>0</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
 
   <ADVANCEDTERRAIN>
@@ -1194,6 +1413,13 @@
     <lightFogChance>50</lightFogChance>
     <heavyFogChance>50</heavyFogChance>
     <!-- 74.8% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>40</lightningStormChance>
+    <glareChance>0</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+
   </ADVANCEDTERRAIN>
   <ADVANCEDTERRAIN>
     <NAME>Volcanic Ash Cold Windy</NAME>
@@ -1232,6 +1458,14 @@
     <lightFogChance>10</lightFogChance>
     <heavyFogChance>10</heavyFogChance>
     <!-- 75.6% perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>50</lightningStormChance>
+    <glareChance>0</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+    <shiftingWindStrength>true</shiftingWindStrength>
+
   </ADVANCEDTERRAIN>
 
   <ADVANCEDTERRAIN>
@@ -1273,5 +1507,12 @@
 
     <emiChance>99</emiChance>
     <!-- 74.35 perfect weather -->
+    <!-- Newer MegaMek conditions (see allparams) -->
+    <gustingRainChance>0</gustingRainChance>
+    <snowFlurriesChance>0</snowFlurriesChance>
+    <lightningStormChance>5</lightningStormChance>
+    <glareChance>0</glareChance>
+    <solarFlareChance>0</solarFlareChance>
+
   </ADVANCEDTERRAIN>
 </DOCUMENT>
