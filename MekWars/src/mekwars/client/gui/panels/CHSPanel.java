@@ -66,7 +66,6 @@ import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SpringLayout;
-import javax.swing.border.LineBorder;
 
 import mekwars.client.MWClient;
 import mekwars.client.campaign.CCampaign;
@@ -82,6 +81,7 @@ import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
 import megamek.common.units.CrewType;
 import megamek.common.units.Entity;
 import megamek.common.units.Infantry;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /**
  * SHouse Status Panel
@@ -106,8 +106,8 @@ public class CHSPanel extends JPanel {
     private JPanel pnlBtns = new JPanel();
     private JPanel hsButtonSpringPanel = new JPanel();
 
-    private JButton buyNewButton = new JButton();
-    private JButton buyUsedButton = new JButton();
+    private JButton buyNewButton = new MWButton();
+    private JButton buyUsedButton = new MWButton();
     private JLabel lblInfo = new JLabel();
     private BuyPopupListener myPopup = null;
 
@@ -130,7 +130,7 @@ public class CHSPanel extends JPanel {
         mainPane.setEditable(false);
         mainPane.addHyperlinkListener(new MMNetHyperLinkListener(mwclient, this));
         scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollPane.setViewportBorder(new LineBorder(new Color(0, 0, 0)));
+        scrollPane.setViewportBorder(MekHQLook.lineBorder());
         scrollPane.setViewportView(mainPane);
         gridBagConstraints = new GridBagConstraints();
         gridBagConstraints.gridx = 0;

@@ -60,6 +60,10 @@ import javax.swing.SwingConstants;
 import mekwars.client.MWClient;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.utilities.MekHQLook;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
+import mekwars.client.gui.utilities.ScrollableTabs;
 
 public final class ConfigurationDialog implements ActionListener {
 
@@ -73,9 +77,9 @@ public final class ConfigurationDialog implements ActionListener {
     private final static String windowName = "MekWars Configuration";
 
     // BUTTONS
-    private final JButton okayButton = new JButton("OK");
-    private final JButton cancelButton = new JButton("Cancel");
-    private final JButton camoButton = new JButton("Select Camo");
+    private final JButton okayButton = new MWButton("OK");
+    private final JButton cancelButton = new MWButton("Cancel");
+    private final JButton camoButton = new MWButton("Select Camo");
 
     // TEXT FIELDS
     // tab names
@@ -276,7 +280,7 @@ public final class ConfigurationDialog implements ActionListener {
     private JDialog dialog;
     private JOptionPane pane;
 
-    JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+    JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 
     public ConfigurationDialog(MWClient c) {
 
@@ -567,7 +571,7 @@ public final class ConfigurationDialog implements ActionListener {
         JLabel dedicatedServiceHeader = new JLabel("<HTML><body><CENTER><b>" + "Warning: Do not set or change the options<br>" + "below unless you want to use this client as<br>" + "a dedicated host. Options above are general<br>" + "and may be set any time.</b></CENTER></body></HTML>");
         dedicatedServiceHeader.setForeground(Color.RED);
         dedicatedServiceHeader.setAlignmentX(Component.CENTER_ALIGNMENT);
-        dedicatedServiceHeader.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Color.BLACK, 1), BorderFactory.createEmptyBorder(4, 5, 4, 5)));
+        dedicatedServiceHeader.setBorder(BorderFactory.createCompoundBorder(MekHQLook.subtleBorder(), BorderFactory.createEmptyBorder(4, 5, 4, 5)));
         hostPanelWrapper.add(dedicatedServiceHeader);
         hostPanelWrapper.add(new JLabel("\n"));
 
@@ -1134,13 +1138,13 @@ public final class ConfigurationDialog implements ActionListener {
         JPanel panel = new JPanel();
         JLabel warning = new JLabel();
         warning.setText("Please don't check these unless you know what you are doing.");
-        panel.setBorder(BorderFactory.createTitledBorder("WARNING!!!"));
+        panel.setBorder(MekHQLook.panelBorder("WARNING!!!"));
         panel.add(warning);
         devPanel.add(panel);
 
         panel = new JPanel();
         panel.setLayout(new SpringLayout());
-        panel.setBorder(BorderFactory.createTitledBorder("Test Options"));
+        panel.setBorder(MekHQLook.panelBorder("Test Options"));
         panel.add(new JLabel("Test Build Table Viewer", SwingConstants.TRAILING));
         panel.add(testBuildTableBox);
 
@@ -1155,13 +1159,13 @@ public final class ConfigurationDialog implements ActionListener {
         panel = new JPanel();
         warning = new JLabel();
         warning.setText("The place lazy devs cram in their options!");
-        panel.setBorder(BorderFactory.createTitledBorder("Miscellaneous Options"));
+        panel.setBorder(MekHQLook.panelBorder("Miscellaneous Options"));
         panel.add(warning);
         miscPanel.add(panel);
 
         panel = new JPanel();
         panel.setLayout(new SpringLayout());
-        panel.setBorder(BorderFactory.createTitledBorder("Hangar"));
+        panel.setBorder(MekHQLook.panelBorder("Hangar"));
         panel.add(new JLabel("Expanded Unit Tool Tips", SwingConstants.TRAILING));
         panel.add(expandedUnitToolTipBox);
 
@@ -1440,7 +1444,10 @@ public final class ConfigurationDialog implements ActionListener {
 
         // Show the dialog and get the user's input
         dialog.setModal(true);
+        // Scroll bars for tabs taller than the screen.
+        ScrollableTabs.wrapTabs(ConfigPane);
         dialog.pack();
+        ScrollableTabs.fitToScreen(dialog);
         // Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
 
         // Determine the new location of the window

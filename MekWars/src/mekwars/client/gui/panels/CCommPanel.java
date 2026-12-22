@@ -72,7 +72,6 @@ import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
-import javax.swing.border.LineBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.HyperlinkEvent;
@@ -82,6 +81,7 @@ import javax.swing.text.html.HTMLEditorKit;
 
 import mekwars.client.MWClient;
 import mekwars.common.util.StringUtils;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
 
 /**
  * This is a tabbed multi-channet Communications Panel using Swing to manage the
@@ -145,7 +145,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
 
     MWClient mwclient;
 
-    JTabbedPane CommTPane = new JTabbedPane(SwingConstants.BOTTOM);
+    JTabbedPane CommTPane = new MWTabbedPane(SwingConstants.BOTTOM);
     MyHTMLEditorKit kit = new MyHTMLEditorKit();
     JPanel MChannelPanel = new JPanel();
     CSelectTabAction MChannelSelect = null;
@@ -242,7 +242,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         HMailEPane.addMouseListener(this);
         HMailEPane.setName(Integer.toString(CHANNEL_HMAIL));
         HMailSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        HMailSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+        HMailSPane.setViewportBorder(MekHQLook.lineBorder());
         HMailSPane.setViewportView(HMailEPane);
         HMailPanel.setLayout(new BorderLayout());
         HMailPanel.add(HMailSPane, BorderLayout.CENTER);
@@ -273,7 +273,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         RPGChannelEPane.setName(Integer.toString(CHANNEL_RPG));
 
         RPGChannelSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        RPGChannelSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+        RPGChannelSPane.setViewportBorder(MekHQLook.lineBorder());
         RPGChannelSPane.setViewportView(RPGChannelEPane);
         RPGChannelPanel.setLayout(new BorderLayout());
         RPGChannelPanel.add(RPGChannelSPane, BorderLayout.CENTER);
@@ -314,7 +314,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
             PMailEPane.addMouseListener(this);
             PMailEPane.setName(Integer.toString(CHANNEL_PMAIL));
             PMailSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-            PMailSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+            PMailSPane.setViewportBorder(MekHQLook.lineBorder());
             PMailSPane.setViewportView(PMailEPane);
             PMailPanel.setLayout(new BorderLayout());
             PMailPanel.add(PMailSPane, BorderLayout.CENTER);
@@ -345,7 +345,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         PLogEPane.addMouseListener(this);
         PLogEPane.setName(Integer.toString(CHANNEL_PLOG));
         PLogSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        PLogSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+        PLogSPane.setViewportBorder(MekHQLook.lineBorder());
         PLogSPane.setViewportView(PLogEPane);
         PLogPanel.setLayout(new BorderLayout());
         PLogPanel.add(PLogSPane, BorderLayout.CENTER);
@@ -374,7 +374,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         SLogEPane.addMouseListener(this);
         SLogEPane.setName(Integer.toString(CHANNEL_SLOG));
         SLogSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        SLogSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+        SLogSPane.setViewportBorder(MekHQLook.lineBorder());
         SLogSPane.setViewportView(SLogEPane);
         SLogPanel.setLayout(new BorderLayout());
         SLogPanel.add(SLogSPane, BorderLayout.CENTER);
@@ -404,7 +404,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         MiscChannelEPane.addMouseListener(this);
         MiscChannelEPane.setName(Integer.toString(CHANNEL_MISC));
         MiscChannelSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        MiscChannelSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+        MiscChannelSPane.setViewportBorder(MekHQLook.lineBorder());
         MiscChannelSPane.setViewportView(MiscChannelEPane);
         MiscChannelPanel.setLayout(new BorderLayout());
         MiscChannelPanel.add(MiscChannelSPane, BorderLayout.CENTER);
@@ -435,7 +435,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         ModMailEPane.addMouseListener(this);
         ModMailEPane.setName(Integer.toString(CHANNEL_MOD));
         ModMailSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        ModMailSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+        ModMailSPane.setViewportBorder(MekHQLook.lineBorder());
         ModMailSPane.setViewportView(ModMailEPane);
         ModMailPanel.setLayout(new BorderLayout());
         ModMailPanel.add(ModMailSPane, BorderLayout.CENTER);
@@ -447,7 +447,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         ErrorLogEPane.addMouseListener(this);
         ErrorLogEPane.setName(Integer.toString(CHANNEL_ERROR));
         ErrorLogSPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        ErrorLogSPane.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+        ErrorLogSPane.setViewportBorder(MekHQLook.lineBorder());
         ErrorLogSPane.setViewportView(ErrorLogEPane);
         ErrorLogPanel.setLayout(new BorderLayout());
         ErrorLogPanel.add(ErrorLogSPane, BorderLayout.CENTER);
@@ -548,8 +548,8 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
 
         for (int pos = 0; pos < CommTPane.getTabCount(); pos++) {
             // System.err.println("Tab: "+CommTPane.getTitleAt(pos));
-            if (CommTPane.getComponent(pos) instanceof JPanel) {
-                panel = (JPanel) CommTPane.getComponent(pos);
+            if (CommTPane.getComponentAt(pos) instanceof JPanel) {
+                panel = (JPanel) CommTPane.getComponentAt(pos);
                 // System.err.println("Panel Name: "+panel.getName());
                 // System.err.println("Find: "+tabName);
                 if (panel != null && panel.getName() != null && panel.getName().equals("Mail Tab " + tabName))
@@ -565,8 +565,8 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
 
         for (int pos = 0; pos < CommTPane.getTabCount(); pos++) {
             // System.err.println("Tab: "+CommTPane.getTitleAt(pos));
-            if (CommTPane.getComponent(pos) instanceof JPanel) {
-                panel = (JPanel) CommTPane.getComponent(pos);
+            if (CommTPane.getComponentAt(pos) instanceof JPanel) {
+                panel = (JPanel) CommTPane.getComponentAt(pos);
                 // System.err.println("Panel Name: "+panel.getName());
                 // System.err.println("Find: "+tabName);
                 if (panel != null && panel.getName() != null && panel.getName().startsWith("Mail Tab "))
@@ -585,8 +585,8 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         for (count = 1; count <= maxTabs; count++) {
             found = false;
             for (int pos = 0; pos < CommTPane.getTabCount(); pos++) {
-                if (CommTPane.getComponent(pos) instanceof JPanel) {
-                    panel = (JPanel) CommTPane.getComponent(pos);
+                if (CommTPane.getComponentAt(pos) instanceof JPanel) {
+                    panel = (JPanel) CommTPane.getComponentAt(pos);
                     if (panel != null && panel.getName() != null && panel.getName().startsWith("Mail Tab ")) {
                         String tabText = CommTPane.getTitleAt(pos).trim();
                         if (tabText.startsWith("*"))
@@ -618,7 +618,7 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
         newETab.addHyperlinkListener(chatHLL);
         newETab.setEditorKit(kit);
         newSTab.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        newSTab.setViewportBorder(new LineBorder(MekHQLook.borderColor()));
+        newSTab.setViewportBorder(MekHQLook.lineBorder());
         newSTab.setViewportView(newETab);
         newPanel.setLayout(new BorderLayout());
         newPanel.add(newSTab, BorderLayout.CENTER);
@@ -661,8 +661,8 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
                 return false;
             }
         }
-        if (!s.startsWith(MWClient.GUI_PREFIX) && mwclient.getConfig().isParam("USEMULTIPLEPM") && ((JPanel) CommTPane.getComponent(CommTPane.getSelectedIndex())).getName() != null && ((JPanel) CommTPane.getComponent(CommTPane.getSelectedIndex())).getName().startsWith("Mail Tab ")) {
-            JPanel panel = ((JPanel) CommTPane.getComponent(CommTPane.getSelectedIndex()));
+        if (!s.startsWith(MWClient.GUI_PREFIX) && mwclient.getConfig().isParam("USEMULTIPLEPM") && ((JPanel) CommTPane.getComponentAt(CommTPane.getSelectedIndex())).getName() != null && ((JPanel) CommTPane.getComponentAt(CommTPane.getSelectedIndex())).getName().startsWith("Mail Tab ")) {
+            JPanel panel = ((JPanel) CommTPane.getComponentAt(CommTPane.getSelectedIndex()));
             String mailTab = "Mail Tab ";
             String receiver = panel.getName().substring(mailTab.length()).trim();
             if (receiver != null && !receiver.equals("")) {
@@ -691,9 +691,9 @@ public class CCommPanel extends JPanel implements ChangeListener, ComponentListe
                     chatField.setText(s);
                     return false;
                 }
-            } else if (mwclient.getConfig().isParam("USEMULTIPLEPM") && ((JPanel) CommTPane.getComponent(CommTPane.getSelectedIndex())).getName() != null && ((JPanel) CommTPane.getComponent(CommTPane.getSelectedIndex())).getName().startsWith("Mail Tab ")) {
+            } else if (mwclient.getConfig().isParam("USEMULTIPLEPM") && ((JPanel) CommTPane.getComponentAt(CommTPane.getSelectedIndex())).getName() != null && ((JPanel) CommTPane.getComponentAt(CommTPane.getSelectedIndex())).getName().startsWith("Mail Tab ")) {
                 s += "|mail";
-                JPanel panel = ((JPanel) CommTPane.getComponent(CommTPane.getSelectedIndex()));
+                JPanel panel = ((JPanel) CommTPane.getComponentAt(CommTPane.getSelectedIndex()));
                 String mailTab = "Mail Tab ";
                 String receiver = panel.getName().substring(mailTab.length()).trim();
                 if (receiver != null && !receiver.equals(""))

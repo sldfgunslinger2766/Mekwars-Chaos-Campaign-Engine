@@ -66,6 +66,7 @@ import mekwars.admin.dialog.serverConfigDialogs.ArtilleryPanel;
 import mekwars.admin.dialog.serverConfigDialogs.AutoProdPanel;
 import mekwars.admin.dialog.serverConfigDialogs.BattleValuePanel;
 import mekwars.admin.dialog.serverConfigDialogs.BlackMarketPanel;
+import mekwars.admin.dialog.serverConfigDialogs.ButtonColorsPanel;
 import mekwars.admin.dialog.serverConfigDialogs.ChristmasPanel;
 import mekwars.admin.dialog.serverConfigDialogs.CombatPanel;
 import mekwars.admin.dialog.serverConfigDialogs.DefectionPanel;
@@ -79,6 +80,7 @@ import mekwars.admin.dialog.serverConfigDialogs.InfluencePanel;
 import mekwars.admin.dialog.serverConfigDialogs.LinksPanel;
 import mekwars.admin.dialog.serverConfigDialogs.LossCompensationPanel;
 import mekwars.admin.dialog.serverConfigDialogs.MiniCampaignPanel;
+import mekwars.admin.dialog.serverConfigDialogs.MMDataIntegrationPanel;
 import mekwars.admin.dialog.serverConfigDialogs.MiscOptionsPanel;
 import mekwars.admin.dialog.serverConfigDialogs.NewbieHousePanel;
 import mekwars.admin.dialog.serverConfigDialogs.NoPlayPanel;
@@ -100,7 +102,11 @@ import mekwars.admin.dialog.serverConfigDialogs.UnitResearchPanel;
 import mekwars.admin.dialog.serverConfigDialogs.UnitsCardPanel;
 import mekwars.admin.dialog.serverConfigDialogs.UnitsPanel;
 import mekwars.admin.dialog.serverConfigDialogs.VotingPanel;
+import mekwars.admin.dialog.serverConfigDialogs.WarchestOptionsPanel;
 import mekwars.client.MWClient;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
+import mekwars.client.gui.utilities.ScrollableTabs;
 
 public final class ServerConfigurationDialog implements ActionListener {
     private static final MMLogger LOGGER = MMLogger.create(ServerConfigurationDialog.class);
@@ -110,13 +116,13 @@ public final class ServerConfigurationDialog implements ActionListener {
     private final static String cancelCommand = "cancel";
     private final static String windowName = "MekWars Server Configuration";
 
-    private final JButton okayButton = new JButton("OK");
-    private final JButton cancelButton = new JButton("Cancel");
+    private final JButton okayButton = new MWButton("OK");
+    private final JButton cancelButton = new MWButton("Cancel");
 
     private JDialog dialog;
     private JOptionPane pane;
 
-    JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+    JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 
     MWClient mwclient = null;
 
@@ -196,6 +202,9 @@ public final class ServerConfigurationDialog implements ActionListener {
         FreebuildPanel freebuildPanel = new FreebuildPanel(mwclient); // @salient
         MiniCampaignPanel miniCampaignPanel = new MiniCampaignPanel(mwclient); // @salient
         TrackerPanel trackerPanel = new TrackerPanel(mwclient.getserverConfigs("TrackerUUID"));
+        ButtonColorsPanel buttonColorsPanel = new ButtonColorsPanel(); // MekHQ-style button colors
+        MMDataIntegrationPanel mmDataIntegrationPanel = new MMDataIntegrationPanel(); // options to come
+        WarchestOptionsPanel warchestOptionsPanel = new WarchestOptionsPanel(); // options to come
 
         // Set the actions to generate
         okayButton.setActionCommand(okayCommand);
@@ -214,6 +223,7 @@ public final class ServerConfigurationDialog implements ActionListener {
         ConfigPane.addTab("Advanced Repairs", null, advancedRepairPanel, "For all your Unit Care needs");
         ConfigPane.addTab("Autoproduction", null, autoProdPanel, "Set type and details of factory autoproduction");
         ConfigPane.addTab("Black Market", null, blackMarketPanel, "Black Market access controls");
+        ConfigPane.addTab("Button Colors", null, buttonColorsPanel, "Colors of the client buttons by role");
         ConfigPane.addTab("BV Options", null, battleValuePanel, "Battle Value");
         ConfigPane.addTab("Christmas Units", null, christmasPanel, "Merry Christmas!");
         ConfigPane.addTab("Combat", null, combatPanel, "Combat");
@@ -231,6 +241,7 @@ public final class ServerConfigurationDialog implements ActionListener {
         ConfigPane.addTab("Loss Compensation", null, lossCompensationPanel, "Extra Payments for salvaged/destroyed units.");
         ConfigPane.addTab("Mini Campaigns", null, miniCampaignPanel, "Mini Campaigns"); //@salient
         ConfigPane.addTab("Misc Options", null, miscOptionsPanel, "Misc Stuff");
+        ConfigPane.addTab("MM-Data Integration", null, mmDataIntegrationPanel, "MegaMek mm-data integration");
         ConfigPane.addTab("No Play", null, noPlayPanel, "Personal Blacklist/Exclusion options");
         ConfigPane.addTab("Payout Mods", null, payoutModPanel, "Modifications to ops payout");
         ConfigPane.addTab("Pilots", null, pilotsPanel, "Pilot Options");
@@ -245,6 +256,7 @@ public final class ServerConfigurationDialog implements ActionListener {
         ConfigPane.addTab("Tech Research", null, technologyResearchPanel, "Technology Research Configuration");
         ConfigPane.addTab("Tracker", null, trackerPanel, "Comstar HPGNet - enabling inter-server communiation and activity tracking");
         ConfigPane.addTab("Voting", null, votingPanel, "Voting Stuff");
+        ConfigPane.addTab("Warchest Options", null, warchestOptionsPanel, "Warchest options");
         ConfigPane.addTab("Unit Limits", null, unitLimitsPanel, "Limits to unit ownership based on unit weightclass");
         ConfigPane.addTab("Unit Research", null, unitResearchPanel, "Unit Research Configuration");
         ConfigPane.addTab("Units", null, unitsPanel, "Consolidated Unit Information");
@@ -264,8 +276,13 @@ public final class ServerConfigurationDialog implements ActionListener {
         // load any changes someone else might have made.
         mwclient.getServerConfigData();
 
-        for (int pos = ConfigPane.getComponentCount() - 1; pos >= 0; pos--) {
-            JPanel panel = (JPanel) ConfigPane.getComponent(pos);
+        // Scroll bars for tabs taller than the screen.
+        ScrollableTabs.wrapTabs(ConfigPane);
+        for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
+            JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
+            if (panel == null) {
+                continue;
+            }
             findAndPopulateTextAndCheckBoxes(panel);
 
         }
@@ -274,12 +291,16 @@ public final class ServerConfigurationDialog implements ActionListener {
         dialog.setLocationRelativeTo(mwclient.getMainFrame());
         dialog.setModal(true);
         dialog.pack();
+        ScrollableTabs.fitToScreen(dialog);
         dialog.setVisible(true);
 
         if (pane.getValue() == okayButton) {
 
-            for (int pos = ConfigPane.getComponentCount() - 1; pos >= 0; pos--) {
-                JPanel panel = (JPanel) ConfigPane.getComponent(pos);
+            for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
+                JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
+                if (panel == null) {
+                    continue;
+                }
                 findAndSaveConfigs(panel);
             }
             mwclient.sendChat(MWClient.CAMPAIGN_PREFIX + "c AdminSaveServerConfigs");
@@ -379,7 +400,14 @@ public final class ServerConfigurationDialog implements ActionListener {
 
             } else if (field instanceof JScrollPane) {
             	JScrollPane pane = (JScrollPane) field;
-            	JTextArea area = (JTextArea)pane.getViewport().getView();
+            	if (pane.getViewport().getView() instanceof JPanel inner) {
+            	    findAndPopulateTextAndCheckBoxes(inner);
+            	    continue;
+            	}
+            	if (!(pane.getViewport().getView() instanceof JTextArea)) {
+            	    continue;
+            	}
+            	JTextArea area = (JTextArea) pane.getViewport().getView();
             	key = area.getName();
             	if(key == null) {
             		continue;
@@ -463,7 +491,14 @@ public final class ServerConfigurationDialog implements ActionListener {
                 }
             } else if (field instanceof JScrollPane) {
             	JScrollPane pane = (JScrollPane) field;
-            	JTextArea area = (JTextArea)pane.getViewport().getView();
+            	if (pane.getViewport().getView() instanceof JPanel inner) {
+            	    findAndSaveConfigs(inner);
+            	    continue;
+            	}
+            	if (!(pane.getViewport().getView() instanceof JTextArea)) {
+            	    continue;
+            	}
+            	JTextArea area = (JTextArea) pane.getViewport().getView();
             	value = area.getText();
             	key = area.getName();
             	if (!mwclient.getserverConfigs(key).equalsIgnoreCase(value)) {

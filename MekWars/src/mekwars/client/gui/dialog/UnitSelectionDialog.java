@@ -53,6 +53,7 @@ import mekwars.common.util.SpringLayoutHelper;
 //swing imports
 //mekwars imports
 import megamek.common.units.Infantry;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /*
  * Dialog, based on HouseNameDialog, which allows players
@@ -76,8 +77,8 @@ public class UnitSelectionDialog extends JDialog implements ActionListener {
 	private JComboBox possibleUnits = new JComboBox();
 	
 	//buttons
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");	
+	private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");	
 	private final String okayCommand = "Okay";
 	
 	//label

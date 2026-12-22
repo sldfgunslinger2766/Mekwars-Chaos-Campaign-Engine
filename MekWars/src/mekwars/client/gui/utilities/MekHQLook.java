@@ -29,14 +29,22 @@
 package mekwars.client.gui.utilities;
 
 import java.awt.Color;
+import java.awt.event.ContainerAdapter;
+import java.awt.event.ContainerEvent;
 
+import javax.swing.BorderFactory;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
 import javax.swing.ToolTipManager;
 import javax.swing.UIManager;
+import javax.swing.border.Border;
+import javax.swing.border.LineBorder;
 
 import megamek.SuiteConstants;
 import megamek.client.ui.util.FontRenderingDefaults;
 import megameklab.MegaMekLab;
 import mekhq.MekHQ;
+import mekhq.gui.baseComponents.roundedComponents.RoundedLineBorder;
 import mekhq.utilities.ReportingUtilities;
 import mekwars.common.util.StringUtils;
 
@@ -66,6 +74,10 @@ import mekwars.common.util.StringUtils;
  */
 public final class MekHQLook {
 
+    private static final int MENU_SELECTION_ARC = 8;
+    private static final int MENU_GAP = 2;
+    private static final int MENU_PADDING = 4;
+
     private MekHQLook() {
     }
 
@@ -86,6 +98,7 @@ public final class MekHQLook {
         MegaMekLab.getMMLPreferences().loadFromFile(SuiteConstants.MML_PREFERENCES_FILE);
         MekHQ.getMHQPreferences().loadFromFile(SuiteConstants.MHQ_PREFERENCES_FILE);
         applyTooltipSettings();
+        applyTabAndMenuDefaults();
     }
 
     /**
@@ -215,5 +228,62 @@ public final class MekHQLook {
         float brightness = hsb[2] * (darkBrightness / Math.max(lightBrightness, 0.01f));
         brightness = Math.max(0.12f, Math.min(0.6f, brightness));
         return Color.getHSBColor(hsb[0], hsb[1], brightness);
+    }
+
+    /**
+     * MekHQ's rounded panel border with a bold title, for panels that had a titled, etched or
+     * line border.
+     *
+     * @param title the panel title
+     */
+    public static Border panelBorder(String title) {
+        return RoundedLineBorder.createRoundedLineBorder(title);
+    }
+
+    /** MekHQ's thin, quiet rounded panel border, for inner and secondary panels. */
+    public static Border subtleBorder() {
+        return RoundedLineBorder.createSubtleRoundedLineBorder();
+    }
+
+    /** A plain line in the theme's border color, for scroll pane viewports. */
+    public static Border lineBorder() {
+        return new LineBorder(borderColor());
+    }
+
+    /**
+     * Menu bar defaults for the MekHQ look: rounded menu bar highlights. (Tabs get their rounded
+     * borders from MWTabbedPane.) UIManager.put values stay
+     * in place when the theme changes, so this runs once at startup.
+     */
+    public static void applyTabAndMenuDefaults() {
+        UIManager.put("MenuBar.selectionArc", MENU_SELECTION_ARC);
+    }
+
+    /**
+     * Gives every top-level menu in the bar (File, Campaign, Host, ...) MekHQ's subtle rounded
+     * border, including menus added later (the mod, admin and operations menus come and go).
+     */
+    public static void styleMenuBar(JMenuBar menuBar) {
+        for (int index = 0; index < menuBar.getMenuCount(); index++) {
+            styleTopMenu(menuBar.getMenu(index));
+        }
+        menuBar.addContainerListener(new ContainerAdapter() {
+            @Override
+            public void componentAdded(ContainerEvent event) {
+                if (event.getChild() instanceof JMenu menu) {
+                    styleTopMenu(menu);
+                }
+            }
+        });
+    }
+
+    private static void styleTopMenu(JMenu menu) {
+        if (menu == null) {
+            return;
+        }
+        menu.setBorder(BorderFactory.createCompoundBorder(
+              BorderFactory.createEmptyBorder(MENU_GAP, MENU_GAP, MENU_GAP, MENU_GAP),
+              BorderFactory.createCompoundBorder(RoundedLineBorder.createSubtleRoundedLineBorder(),
+                    BorderFactory.createEmptyBorder(0, MENU_PADDING, 0, MENU_PADDING))));
     }
 }

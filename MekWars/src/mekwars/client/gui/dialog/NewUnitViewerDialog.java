@@ -88,6 +88,7 @@ import megamek.client.ui.entityreadout.EntityReadout;
 import megamek.common.TechConstants;
 import megamek.common.units.UnitType;
 import megamek.common.loaders.EntityLoadingException;
+import mekwars.client.gui.baseComponents.MWButton;
 
 	public class NewUnitViewerDialog extends JDialog implements Runnable,
 	    KeyListener, ActionListener {
@@ -206,12 +207,12 @@ import megamek.common.loaders.EntityLoadingException;
 	        comboUnitType = new JComboBox<String>();
 	        txtFilter = new JTextField();
 
-	        btnSelect = new JButton();
-	        btnSelectClose = new JButton();
-	        btnClose = new JButton();
-	        btnShowBV = new JButton();
-	        btnAdvSearch = new JButton();
-	        btnResetSearch = new JButton();
+	        btnSelect = new MWButton();
+	        btnSelectClose = new MWButton();
+	        btnClose = new MWButton();
+	        btnShowBV = new MWButton();
+	        btnAdvSearch = new MWButton();
+	        btnResetSearch = new MWButton();
 
 	        lblType = new JLabel("Type");
 	        lblWeight = new JLabel("Weight Class");

@@ -57,6 +57,7 @@ import javax.swing.event.CaretListener;
 import mekwars.client.MWClient;
 import mekwars.common.Terrain;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
 //util imports
 //swing imports
 //mekwars imports
@@ -91,8 +92,8 @@ public class TerrainSelectionDialog extends JDialog implements ActionListener {
 	private JList<String> matchingCommandList;
 	private JScrollPane scrollPane;//holds the JList
 	private JTextField nameField;//input field
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");	
+	private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");	
 	private final String okayCommand = "Okay";
 
 	private Object[] commandName = null;

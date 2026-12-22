@@ -38,6 +38,7 @@ import javax.swing.SpringLayout;
 import javax.swing.SwingConstants;
 
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * A JPanel for scheduled tasks.  In this panel, admins can set the frequency with which tasks will execute.
@@ -54,7 +55,7 @@ public class SchedulerPanel extends JPanel {
 		JPanel activityPanel;
 		
 		factionsPanel = new JPanel(new SpringLayout());
-		factionsPanel.setBorder(BorderFactory.createTitledBorder("Factions"));
+		factionsPanel.setBorder(MekHQLook.panelBorder("Factions"));
 		//factionsPanel.setLayout(new SpringLayout());
 		
 		tf = new JTextField(5);
@@ -66,7 +67,7 @@ public class SchedulerPanel extends JPanel {
 		tf.setEnabled(false); // Not Yet Implemented
 		
 		activityPanel = new JPanel(new SpringLayout());
-		activityPanel.setBorder(BorderFactory.createTitledBorder("Player Activity"));
+		activityPanel.setBorder(MekHQLook.panelBorder("Player Activity"));
 
 		tf = new JTextField(5);
 		tf.setName("Scheduler_PlayerActivity_flu");

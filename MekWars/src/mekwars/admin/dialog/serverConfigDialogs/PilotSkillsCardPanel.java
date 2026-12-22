@@ -45,6 +45,8 @@ import javax.swing.SwingConstants;
 import mekwars.client.MWClient;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * @author jtighe
@@ -1317,14 +1319,14 @@ public class PilotSkillsCardPanel extends JPanel {
         
         setLayout(new VerticalLayout());
         
-        JButton skillsButton = new JButton("Skill Chances");
+        JButton skillsButton = new MWButton("Skill Chances");
         skillsButton.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		cl.first(bottomPanel);
         	}
         });
         
-        JButton otherButton = new JButton("Other");
+        JButton otherButton = new MWButton("Other");
         otherButton.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		cl.last(bottomPanel);
@@ -1333,7 +1335,7 @@ public class PilotSkillsCardPanel extends JPanel {
         
         topPanel.add(skillsButton);
         topPanel.add(otherButton);
-        topPanel.setBorder(BorderFactory.createEtchedBorder());
+        topPanel.setBorder(MekHQLook.subtleBorder());
 
         //mainSpring.add(skillGrid);
         //mainSpring.add(bannedWSWeaponsSpring);

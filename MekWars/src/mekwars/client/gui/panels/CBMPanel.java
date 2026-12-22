@@ -63,6 +63,7 @@ import mekwars.client.gui.dialog.SellUnitDialog;
 import mekwars.common.util.SpringLayoutHelper;
 import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
 import megamek.common.units.Entity;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /**
  * Black Market Panel
@@ -84,11 +85,11 @@ public class CBMPanel extends JPanel {
     private JTable tblMarket = new JTable();
     private JScrollPane spMarket = new JScrollPane();
 
-    private JButton btnShowMek = new JButton();
-    private JButton btnRecallBid = new JButton();
-    private JButton btnRecallUnit = new JButton();
-    private JButton btnSellUnit = new JButton();
-    private JButton btnBid = new JButton();
+    private JButton btnShowMek = new MWButton();
+    private JButton btnRecallBid = new MWButton();
+    private JButton btnRecallUnit = new MWButton();
+    private JButton btnSellUnit = new MWButton();
+    private JButton btnBid = new MWButton();
 
     private JPanel pnlBuy = new JPanel();
     private JPanel pnlBuyBtns = new JPanel();

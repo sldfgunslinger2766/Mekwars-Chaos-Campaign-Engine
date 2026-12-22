@@ -53,6 +53,7 @@ import javax.swing.event.ChangeListener;
 
 import mekwars.client.MWClient;
 import mekwars.common.BMEquipment;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
 
 /**
  * Main panel
@@ -70,7 +71,7 @@ public class CMainPanel extends JPanel implements ChangeListener, ComponentListe
 	JSplitPane SideSPane;
 	CPlayerPanel PlayerPanel;
 	CUserListPanel UserListPanel;
-	JTabbedPane MainTPane = new JTabbedPane(SwingConstants.BOTTOM);
+	JTabbedPane MainTPane = new MWTabbedPane(SwingConstants.BOTTOM);
 	CCommPanel CommPanel;
 	CSelectTabAction CommSelect;
 	CHQPanel HQPanel = null;
@@ -246,7 +247,7 @@ public class CMainPanel extends JPanel implements ChangeListener, ComponentListe
 
 		if ( mwclient.getConfig().isParam("BMETABVISIBLE") && Boolean.parseBoolean(mwclient.getserverConfigs("UsePartsBlackMarket")) )
 		{
-			BMETabbed = new JTabbedPane(SwingConstants.BOTTOM);
+			BMETabbed = new MWTabbedPane(SwingConstants.BOTTOM);
 			BMETabbed.addTab("Ammo", new CBMPartsPanel(mwclient,BMEquipment.PART_AMMO));
 			BMETabbed.addTab("Armor", new CBMPartsPanel(mwclient,BMEquipment.PART_ARMOR));
 			BMETabbed.addTab("Weapons", new CBMPartsPanel(mwclient,BMEquipment.PART_WEAPON));
@@ -537,7 +538,7 @@ public class CMainPanel extends JPanel implements ChangeListener, ComponentListe
         if ( mwclient.getConfig().isParam("BMETABVISIBLE") && Boolean.parseBoolean(mwclient.getserverConfigs("UsePartsBlackMarket")) )
         {
             if ( BMETabbed == null ){
-            	BMETabbed = new JTabbedPane(SwingConstants.BOTTOM);
+            	BMETabbed = new MWTabbedPane(SwingConstants.BOTTOM);
     			BMETabbed.addTab("Ammo", new CBMPartsPanel(mwclient,BMEquipment.PART_AMMO));
     			BMETabbed.addTab("Armor", new CBMPartsPanel(mwclient,BMEquipment.PART_ARMOR));
     			BMETabbed.addTab("Weapons", new CBMPartsPanel(mwclient,BMEquipment.PART_WEAPON));

@@ -36,6 +36,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import mekwars.common.VerticalLayout;
+import mekwars.client.gui.utilities.MekHQLook;
 
 public class DiscordAndDjangoPanel extends JPanel 
 {
@@ -70,7 +71,7 @@ public class DiscordAndDjangoPanel extends JPanel
 
 		panel0.add(new JLabel(desc));
 
-		panel1.setBorder(BorderFactory.createTitledBorder("Discord Webhooks"));
+		panel1.setBorder(MekHQLook.panelBorder("Discord Webhooks"));
 		
         baseCheckBox = new JCheckBox("Enable Discord Webhooks");
         baseCheckBox.setName("DiscordEnable");
@@ -84,7 +85,7 @@ public class DiscordAndDjangoPanel extends JPanel
         panel1.add(baseTextField);
         
 		panel2.setLayout(new VerticalLayout(5, VerticalLayout.CENTER, VerticalLayout.TOP));
-		panel2.setBorder(BorderFactory.createTitledBorder("Discord Bot Options"));
+		panel2.setBorder(MekHQLook.panelBorder("Discord Bot Options"));
 		
 		baseCheckBox = new JCheckBox("Enable Player Data Capture (JSON)");
 		baseCheckBox.setToolTipText("<HTML>This allows the saving of player data to a JSON file for the discord bot to read from</HTML>");
@@ -109,7 +110,7 @@ public class DiscordAndDjangoPanel extends JPanel
 		panel2.add(panel2a);
 		panel2.add(panel2b);
         
-        panel3.setBorder(BorderFactory.createTitledBorder("DJANGO Battle Board Options"));
+        panel3.setBorder(MekHQLook.panelBorder("DJANGO Battle Board Options"));
         panel3.setLayout(new VerticalLayout(5, VerticalLayout.CENTER, VerticalLayout.TOP));
         
         panel3.add(new JLabel(desc2));

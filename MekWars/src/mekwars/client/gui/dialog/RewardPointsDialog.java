@@ -60,6 +60,8 @@ import mekwars.common.Unit;
 import mekwars.common.UnitFactory;
 import mekwars.common.util.SpringLayoutHelper;
 import mekwars.common.util.UnitUtils;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
 
 
 public final class RewardPointsDialog implements ActionListener, KeyListener{
@@ -84,8 +86,8 @@ public final class RewardPointsDialog implements ActionListener, KeyListener{
 
 
 	//BUTTONS
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");
+	private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");
 
 	//TEXT FIELDS
 	//tab names
@@ -120,7 +122,7 @@ public final class RewardPointsDialog implements ActionListener, KeyListener{
 	private JDialog dialog;
 	private JOptionPane pane;
 
-	JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+	JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 
 	public RewardPointsDialog(MWClient c) {
 

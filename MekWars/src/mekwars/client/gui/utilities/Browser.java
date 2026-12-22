@@ -62,6 +62,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import mekwars.client.gui.baseComponents.MWButton;
 
 
 /**
@@ -827,8 +828,8 @@ public class Browser {
         if (dialogPanel == null){
             commandLinesArea = new JTextArea("", 8, 40);
             JScrollPane scrollpane = new JScrollPane(commandLinesArea);
-            resetButton = new JButton(labels.getString("dialog.reset"));
-            browseButton = new JButton(labels.getString("dialog.browse"));
+            resetButton = new MWButton(labels.getString("dialog.reset"));
+            browseButton = new MWButton(labels.getString("dialog.browse"));
             commandLinesLabel = new JLabel(labels.getString("dialog.commandLines"));
             description = new JTextArea(labels.getString("dialog.description"));
             description.setEditable(false);
@@ -1026,7 +1027,7 @@ public class Browser {
             getContentPane().add(getDialogPanel(this), BorderLayout.CENTER);
 
             JPanel panel = new JPanel(new FlowLayout());
-            okButton = new JButton(labels.getString("dialog.ok"));
+            okButton = new MWButton(labels.getString("dialog.ok"));
             okButton.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e){
                     pressed_OK = true;
@@ -1034,7 +1035,7 @@ public class Browser {
                 }
             });
             panel.add(okButton);
-            cancelButton = new JButton(labels.getString("dialog.cancel"));
+            cancelButton = new MWButton(labels.getString("dialog.cancel"));
             cancelButton.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e){
                     pressed_OK = false;

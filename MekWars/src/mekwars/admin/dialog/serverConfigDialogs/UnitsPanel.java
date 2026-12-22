@@ -49,6 +49,7 @@ import mekwars.client.MWClient;
 import mekwars.common.Unit;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.utilities.MekHQLook;
 
 public class UnitsPanel extends JPanel {
 
@@ -123,7 +124,7 @@ public class UnitsPanel extends JPanel {
 		
 		SpringLayoutHelper.setupSpringGrid(costGrid, 5);
 		leftPanel.add(costGrid);
-		leftPanel.setBorder(BorderFactory.createTitledBorder("Unit Costs"));
+		leftPanel.setBorder(MekHQLook.panelBorder("Unit Costs"));
 		
 		// Right Panel Setup - checkboxes and such		
 		rightPanel.setLayout(new VerticalLayout(5, VerticalLayout.LEFT, VerticalLayout.TOP));
@@ -156,11 +157,11 @@ public class UnitsPanel extends JPanel {
         unitUsePanel.add(baseCheckBox);
 
         SpringLayoutHelper.setupSpringGrid(unitUsePanel, 5);
-        unitUsePanel.setBorder(BorderFactory.createTitledBorder("Unit Use"));
+        unitUsePanel.setBorder(MekHQLook.panelBorder("Unit Use"));
         
         // Commanders
         JPanel commandersPanel = new JPanel(new SpringLayout());
-        commandersPanel.setBorder(BorderFactory.createTitledBorder("Unit Commanders"));
+        commandersPanel.setBorder(MekHQLook.panelBorder("Unit Commanders"));
         
         baseCheckBox = new JCheckBox("Allow Mek Commanders");
         baseCheckBox.setToolTipText("<html>Allow meks to be set as unit commanders<br>for the kill all unit commanders operation victory condition</html>");
@@ -234,10 +235,10 @@ public class UnitsPanel extends JPanel {
         miscCheckBoxPanel.add(baseCheckBox);
             
         SpringLayoutHelper.setupSpringGrid(miscCheckBoxPanel, 5);
-        miscCheckBoxPanel.setBorder(BorderFactory.createTitledBorder("Unit Options"));
+        miscCheckBoxPanel.setBorder(MekHQLook.panelBorder("Unit Options"));
         
         JPanel weightPanel = new JPanel();
-        weightPanel.setBorder(BorderFactory.createTitledBorder("Factory Weight Names"));
+        weightPanel.setBorder(MekHQLook.panelBorder("Factory Weight Names"));
         weightPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
         for (int i = Unit.LIGHT; i <= Unit.ASSAULT; i++) {
         	baseTextField = new JTextField(5);
@@ -249,7 +250,7 @@ public class UnitsPanel extends JPanel {
         
         
         JPanel typesPanel = new JPanel(new SpringLayout());
-        typesPanel.setBorder(BorderFactory.createTitledBorder("Factory Type Names"));
+        typesPanel.setBorder(MekHQLook.panelBorder("Factory Type Names"));
         
         for (int i = Unit.MEK; i < Unit.MAXBUILD; i++) {
             baseTextField = new JTextField(5);
@@ -262,7 +263,7 @@ public class UnitsPanel extends JPanel {
         SpringLayoutHelper.setupSpringGrid(typesPanel, 6);
         
         JPanel miscPanel = new JPanel(new SpringLayout());
-        miscPanel.setBorder(BorderFactory.createTitledBorder("Miscellaneous"));
+        miscPanel.setBorder(MekHQLook.panelBorder("Miscellaneous"));
         
         baseTextField = new JTextField(5);
         miscPanel.add(new JLabel("NonOrig Money Multi:", SwingConstants.TRAILING));

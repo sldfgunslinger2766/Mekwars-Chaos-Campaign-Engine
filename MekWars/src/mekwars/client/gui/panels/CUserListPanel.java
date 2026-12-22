@@ -72,7 +72,6 @@ import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
 import javax.swing.ListCellRenderer;
-import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicButtonUI;
 
 //import com.sun.jndi.toolkit.url.Uri;
@@ -81,6 +80,7 @@ import mekwars.client.CUser;
 import mekwars.client.MWClient;
 import mekwars.common.campaign.clientutils.IClientConfig;
 import mekwars.common.util.StringUtils;
+import mekwars.client.gui.baseComponents.MWButton;
 
 
 //admin import. har!
@@ -121,12 +121,12 @@ public class CUserListPanel extends JPanel implements ActionListener{
 	JPanel countPanel = new JPanel();
 	JLabel CountLabel = new JLabel();
 	JLabel LinksLabel = new JLabel();
-	JButton ActivityButton = new JButton();
+	JButton ActivityButton = new MWButton();
 	//@ Salient new buttons for discord/facebook/www
-	JButton LinkButton = new JButton();
-	JButton LinkButton1 = new JButton();
-	JButton LinkButton2 = new JButton();
-	JButton LinkButton3 = new JButton();
+	JButton LinkButton = new MWButton();
+	JButton LinkButton1 = new MWButton();
+	JButton LinkButton2 = new MWButton();
+	JButton LinkButton3 = new MWButton();
 	JPanel linksPanel = new JPanel();
 	JPanel bottomPanel = new JPanel();
 
@@ -159,7 +159,7 @@ public class CUserListPanel extends JPanel implements ActionListener{
 		UserListSP.setPreferredSize(new Dimension(180, 380));
 		UserListSP.setMinimumSize(new Dimension(180, 100));
 		UserListSP.setMaximumSize(new Dimension(180, 2000));
-		UserListSP.setBorder(new LineBorder(MekHQLook.borderColor()));
+		UserListSP.setBorder(MekHQLook.subtleBorder());
 		UserListSP.setViewportView(UserList);
 		add(UserListSP, BorderLayout.CENTER);
 

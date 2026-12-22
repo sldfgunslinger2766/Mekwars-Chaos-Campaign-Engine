@@ -53,6 +53,8 @@ import mekwars.client.MWClient;
 import mekwars.common.Unit;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.utilities.MekHQLook;
 
 public class UnitsCardPanel extends JPanel {
 
@@ -119,7 +121,7 @@ public class UnitsCardPanel extends JPanel {
 		
 		SpringLayoutHelper.setupSpringGrid(costGrid, 5);
 		leftPanel1.add(costGrid);
-		leftPanel1.setBorder(BorderFactory.createTitledBorder("Unit Costs"));
+		leftPanel1.setBorder(MekHQLook.panelBorder("Unit Costs"));
 		
 		
 		costGrid = new JPanel(new SpringLayout());
@@ -158,7 +160,7 @@ public class UnitsCardPanel extends JPanel {
 		
 		SpringLayoutHelper.setupSpringGrid(costGrid, 4);
 		rightPanel1.add(costGrid);
-		rightPanel1.setBorder(BorderFactory.createTitledBorder("Unit Costs"));
+		rightPanel1.setBorder(MekHQLook.panelBorder("Unit Costs"));
 		
 		firstCard.add(leftPanel1);
 		firstCard.add(rightPanel1);
@@ -195,11 +197,11 @@ public class UnitsCardPanel extends JPanel {
         unitUsePanel.add(baseCheckBox);
 
         SpringLayoutHelper.setupSpringGrid(unitUsePanel, 5);
-        unitUsePanel.setBorder(BorderFactory.createTitledBorder("Unit Use"));
+        unitUsePanel.setBorder(MekHQLook.panelBorder("Unit Use"));
         
         // Commanders
         JPanel commandersPanel = new JPanel(new SpringLayout());
-        commandersPanel.setBorder(BorderFactory.createTitledBorder("Unit Commanders"));
+        commandersPanel.setBorder(MekHQLook.panelBorder("Unit Commanders"));
         
         baseCheckBox = new JCheckBox("Allow Mek Commanders");
         baseCheckBox.setToolTipText("<html>Allow meks to be set as unit commanders<br>for the kill all unit commanders operation victory condition</html>");
@@ -268,10 +270,10 @@ public class UnitsCardPanel extends JPanel {
         miscCheckBoxPanel.add(baseCheckBox);
             
         SpringLayoutHelper.setupSpringGrid(miscCheckBoxPanel, 4);
-        miscCheckBoxPanel.setBorder(BorderFactory.createTitledBorder("Unit Options"));
+        miscCheckBoxPanel.setBorder(MekHQLook.panelBorder("Unit Options"));
         
         JPanel weightPanel = new JPanel();
-        weightPanel.setBorder(BorderFactory.createTitledBorder("Factory Weight Names"));
+        weightPanel.setBorder(MekHQLook.panelBorder("Factory Weight Names"));
         weightPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
         for (int i = Unit.LIGHT; i <= Unit.ASSAULT; i++) {
         	baseTextField = new JTextField(5);
@@ -283,7 +285,7 @@ public class UnitsCardPanel extends JPanel {
         
         
         JPanel typesPanel = new JPanel(new SpringLayout());
-        typesPanel.setBorder(BorderFactory.createTitledBorder("Factory Type Names"));
+        typesPanel.setBorder(MekHQLook.panelBorder("Factory Type Names"));
         
         for (int i = Unit.MEK; i < Unit.MAXBUILD; i++) {
             baseTextField = new JTextField(5);
@@ -296,7 +298,7 @@ public class UnitsCardPanel extends JPanel {
         SpringLayoutHelper.setupSpringGrid(typesPanel, 6);
         
         JPanel miscPanel = new JPanel(new SpringLayout());
-        miscPanel.setBorder(BorderFactory.createTitledBorder("Miscellaneous"));
+        miscPanel.setBorder(MekHQLook.panelBorder("Miscellaneous"));
         
         baseTextField = new JTextField(5);
         miscPanel.add(new JLabel("NonOrig Money Multi:", SwingConstants.TRAILING));
@@ -350,14 +352,14 @@ public class UnitsCardPanel extends JPanel {
         final JPanel topPanel = new JPanel();
         final JPanel bottomPanel = new JPanel();
         bottomPanel.setLayout(cl);
-        JButton costsButton = new JButton("Unit Costs");
+        JButton costsButton = new MWButton("Unit Costs");
         costsButton.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		cl.first(bottomPanel);
         	}
         });
         
-        JButton otherButton = new JButton("Other");
+        JButton otherButton = new MWButton("Other");
         otherButton.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		cl.last(bottomPanel);
@@ -366,7 +368,7 @@ public class UnitsCardPanel extends JPanel {
         
         topPanel.add(costsButton);
         topPanel.add(otherButton);
-        topPanel.setBorder(BorderFactory.createEtchedBorder());
+        topPanel.setBorder(MekHQLook.subtleBorder());
                 
         bottomPanel.add(firstCard, "1");
         bottomPanel.add(secondCard, "2");

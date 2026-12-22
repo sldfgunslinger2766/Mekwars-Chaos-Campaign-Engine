@@ -61,6 +61,9 @@ import megamek.common.units.Mek;
 import megamek.common.equipment.MiscType;
 import megamek.common.TechConstants;
 import megamek.common.equipment.WeaponType;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
+import mekwars.client.gui.utilities.ScrollableTabs;
 
 public final class ComponentDisplayDialog extends JDialog implements ActionListener {
     private static final MMLogger LOGGER = MMLogger.create(ComponentDisplayDialog.class);
@@ -81,8 +84,8 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
     private String windowName = "Component Display Dialog";
 
     // BUTTONS
-    private final JButton okayButton = new JButton("Ok");
-    private final JButton cancelButton = new JButton("Close");
+    private final JButton okayButton = new MWButton("Ok");
+    private final JButton cancelButton = new MWButton("Close");
 
     // STOCK DIALOUG AND PANE
     private JDialog dialog;
@@ -92,7 +95,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
     private int displayType = 0;
     
     // Text boxes
-    JTabbedPane ConfigPane = new JTabbedPane();
+    JTabbedPane ConfigPane = new MWTabbedPane();
 
     public ComponentDisplayDialog(MWClient c, int type) {
     	
@@ -117,7 +120,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
         okayButton.setToolTipText("Save");
         cancelButton.setToolTipText("Exit without saving changes");
 
-        ConfigPane = new JTabbedPane();
+        ConfigPane = new MWTabbedPane();
 
         // Pull data from the server.
         mwclient.getBlackMarketSettings();
@@ -138,8 +141,13 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
             windowName += " (Misc)";
         }
 
-        for (int pos = ConfigPane.getComponentCount() - 1; pos >= 0; pos--) {
-            JPanel panel = (JPanel) ConfigPane.getComponent(pos);
+        // Scroll bars for tabs taller than the screen.
+        ScrollableTabs.wrapTabs(ConfigPane);
+        for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
+            JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
+            if (panel == null) {
+                continue;
+            }
             findAndPopulateTextAndCheckBoxes(panel);
 
         }
@@ -169,6 +177,7 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
         // Show the dialog and get the user's input
         dialog.setModal(true);
         dialog.pack();
+        ScrollableTabs.fitToScreen(dialog);
         dialog.setVisible(true);
     }
 
@@ -176,8 +185,11 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
         String command = e.getActionCommand();
 
         if (command.equals(okayCommand)) {
-            for (int pos = ConfigPane.getComponentCount() - 1; pos >= 0; pos--) {
-                JPanel panel = (JPanel) ConfigPane.getComponent(pos);
+            for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
+                JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
+                if (panel == null) {
+                    continue;
+                }
                 findAndSaveConfigs(panel);
             }
 

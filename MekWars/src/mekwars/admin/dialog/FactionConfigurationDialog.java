@@ -59,12 +59,15 @@ import javax.swing.JTabbedPane;
 import javax.swing.JTextField;
 import javax.swing.SpringLayout;
 import javax.swing.SwingConstants;
-import javax.swing.border.EtchedBorder;
 
 import mekwars.client.MWClient;
 import mekwars.common.Unit;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.utilities.MekHQLook;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
+import mekwars.client.gui.utilities.ScrollableTabs;
 
 public final class FactionConfigurationDialog implements ActionListener {
     private static final MMLogger LOGGER = MMLogger.create(FactionConfigurationDialog.class);
@@ -77,15 +80,15 @@ public final class FactionConfigurationDialog implements ActionListener {
 	private JTextField baseTextField = new JTextField(5);
     private JCheckBox  BaseCheckBox = new JCheckBox();
 
-    private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");
+    private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");
 
 	private JDialog dialog;
 	private JOptionPane pane;
 
 	private String houseName = "";
 
-	JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+	JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 
     MWClient mwclient = null;
 	/**
@@ -227,7 +230,7 @@ public final class FactionConfigurationDialog implements ActionListener {
 
         SpringLayoutHelper.setupSpringGrid(influenceSpring2, 2);
 
-//        influenceSpring3.setBorder(BorderFactory.createTitledBorder("REPOD"));
+//        influenceSpring3.setBorder(MekHQLook.panelBorder("REPOD"));
 //
 //		baseTextField = new JTextField(5); //@salient
 //		influenceSpring3.add(new JLabel("Repod Cost:", SwingConstants.TRAILING));
@@ -3563,7 +3566,7 @@ public final class FactionConfigurationDialog implements ActionListener {
         autoProdType.add(apTypeNew);
 
         JPanel selectionPanel = new JPanel();
-        selectionPanel.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
+        selectionPanel.setBorder(MekHQLook.subtleBorder());
         selectionPanel.add(apTypeClassic);
         selectionPanel.add(apTypeNew);
 
@@ -3581,7 +3584,7 @@ public final class FactionConfigurationDialog implements ActionListener {
 
         // Classic Menu
         JPanel apClassicPanel = new JPanel();
-        apClassicPanel.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
+        apClassicPanel.setBorder(MekHQLook.subtleBorder());
         apClassicPanel.setLayout(new BoxLayout(apClassicPanel, BoxLayout.Y_AXIS));
         JLabel l = new JLabel("Classic AP");
         apClassicPanel.add(l);
@@ -3629,7 +3632,7 @@ public final class FactionConfigurationDialog implements ActionListener {
         // New AP
         JPanel apNewPanel = new JPanel();
         apNewPanel.setLayout(new VerticalLayout());
-        apNewPanel.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
+        apNewPanel.setBorder(MekHQLook.subtleBorder());
         apNewPanel.add(new JLabel("New Autoproduction Model"));
 
         JPanel apNewBoxPanel = new JPanel();
@@ -3908,7 +3911,7 @@ public final class FactionConfigurationDialog implements ActionListener {
 
 		SpringLayoutHelper.setupSpringGrid(freeBuildSpring1, 2);
 		
-		fbdPanel3.setBorder(BorderFactory.createTitledBorder("Misc Options"));
+		fbdPanel3.setBorder(MekHQLook.panelBorder("Misc Options"));
 		fbdPanel3.setLayout(new VerticalLayout(5, VerticalLayout.CENTER, VerticalLayout.TOP));
 
 		BaseCheckBox = new JCheckBox("Enforce token usage before going Active");
@@ -3991,7 +3994,7 @@ public final class FactionConfigurationDialog implements ActionListener {
         ulTopPanel.setBorder(BorderFactory.createEmptyBorder(0,5,0,5));
         ulBottomPanel.setBorder(BorderFactory.createEmptyBorder(0,5,0,5));
 
-        uLimitsPanel.setBorder(BorderFactory.createEtchedBorder());
+        uLimitsPanel.setBorder(MekHQLook.subtleBorder());
         uLimitsPanel.setLayout(new VerticalLayout());
         uLimitsPanel.add(ulTopPanel);
         uLimitsPanel.add(ulBottomPanel);
@@ -4035,7 +4038,7 @@ public final class FactionConfigurationDialog implements ActionListener {
         ulActionsPanel.setLayout(new VerticalLayout());
         ulActionsPanel.add(ulAPTop);
         ulActionsPanel.add(ulAPBottom);
-        ulActionsPanel.setBorder(BorderFactory.createEtchedBorder());
+        ulActionsPanel.setBorder(MekHQLook.subtleBorder());
 
         JPanel limitsPanel = new JPanel();
         limitsPanel.setLayout(new VerticalLayout());
@@ -4184,7 +4187,7 @@ public final class FactionConfigurationDialog implements ActionListener {
 
         JPanel bmLimitsBox = new JPanel();
         bmLimitsBox.setLayout(new BoxLayout(bmLimitsBox, BoxLayout.Y_AXIS));
-        bmLimitsBox.setBorder(BorderFactory.createEtchedBorder());
+        bmLimitsBox.setBorder(MekHQLook.subtleBorder());
         bmLimitsPanel.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
         JPanel titlePanel = new JPanel();
         titlePanel.add(new JLabel("Black Market Limits"));
@@ -4242,8 +4245,13 @@ public final class FactionConfigurationDialog implements ActionListener {
 		dialog.getRootPane().setDefaultButton(cancelButton);
 
 
-        for ( int pos = ConfigPane.getComponentCount()-1; pos >= 0; pos-- ){
-            JPanel panel = (JPanel) ConfigPane.getComponent(pos);
+        // Scroll bars for tabs taller than the screen.
+        ScrollableTabs.wrapTabs(ConfigPane);
+        for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
+            JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
+            if (panel == null) {
+                continue;
+            }
             findAndPopulateTextAndCheckBoxes(panel);
 
         }
@@ -4253,13 +4261,17 @@ public final class FactionConfigurationDialog implements ActionListener {
 		dialog.setLocationRelativeTo(mwclient.getMainFrame());
 		dialog.setModal(true);
 		dialog.pack();
+		ScrollableTabs.fitToScreen(dialog);
 		dialog.setVisible(true);
 
 		if (pane.getValue() == okayButton)
 		{
 
-            for ( int pos = ConfigPane.getComponentCount()-1; pos >= 0; pos-- ){
-                JPanel panel = (JPanel) ConfigPane.getComponent(pos);
+            for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
+                JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
+                if (panel == null) {
+                    continue;
+                }
                 findAndSaveConfigs(panel);
             }
             mwclient.sendChat(MWClient.CAMPAIGN_PREFIX+ "c AdminSaveFactionConfigs#"+houseName);

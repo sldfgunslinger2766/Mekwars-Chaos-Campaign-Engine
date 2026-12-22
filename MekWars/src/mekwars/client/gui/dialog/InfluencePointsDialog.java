@@ -60,6 +60,8 @@ import mekwars.common.Planet;
 //import common.Unit;
 import mekwars.common.UnitFactory;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
 //import common.util.UnitUtils;
 
 
@@ -85,8 +87,8 @@ public final class InfluencePointsDialog implements ActionListener, KeyListener{
 
 
 	//BUTTONS
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");
+	private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");
 
 	//TEXT FIELDS
 	//tab names
@@ -122,7 +124,7 @@ public final class InfluencePointsDialog implements ActionListener, KeyListener{
 	private JOptionPane pane;
 //	private int fluToRepod;
 
-	JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+	JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 
 	public InfluencePointsDialog(MWClient c) {
 

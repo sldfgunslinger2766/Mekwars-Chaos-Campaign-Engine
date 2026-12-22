@@ -66,6 +66,7 @@ import mekwars.common.util.UnitUtils;
 import megamek.common.units.Entity;
 import megamek.common.Player;
 import megamek.common.icons.Camouflage;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /*
  * 
@@ -92,8 +93,8 @@ public class CamoSelectionDialog extends JDialog implements ListSelectionListene
     private Entity newEntity;
     private String originalCamo = "";
     private MWClient mwclient;
-    private final JButton okayButton = new JButton("OK");
-    private final JButton cancelButton = new JButton("Cancel");
+    private final JButton okayButton = new MWButton("OK");
+    private final JButton cancelButton = new MWButton("Cancel");
     private final String okayCommand = "Okay";
 
     // CONSTRUCTOR

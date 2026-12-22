@@ -46,6 +46,7 @@ import javax.swing.SwingConstants;
 
 import mekwars.client.MWClient;
 import mekwars.common.util.StringUtils;
+import mekwars.client.gui.baseComponents.MWButton;
 
 public final class RegisterNameDialog implements ActionListener {
 
@@ -56,8 +57,8 @@ public final class RegisterNameDialog implements ActionListener {
     private final JPasswordField passwordField1 = new JPasswordField();
     private final JPasswordField passwordField2 = new JPasswordField();
 
-    private final JButton okayButton = new JButton("OK");
-    private final JButton cancelButton = new JButton("Cancel");
+    private final JButton okayButton = new MWButton("OK");
+    private final JButton cancelButton = new MWButton("Cancel");
 
     private JDialog dialog;
     private JOptionPane pane;

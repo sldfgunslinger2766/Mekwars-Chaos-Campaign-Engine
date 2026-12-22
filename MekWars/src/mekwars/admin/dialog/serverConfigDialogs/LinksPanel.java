@@ -39,6 +39,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import mekwars.common.VerticalLayout;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * 
@@ -81,7 +82,7 @@ public class LinksPanel extends JPanel {
 
 		panel0.add(new JLabel(description));
 
-		panel1.setBorder(BorderFactory.createTitledBorder("Link Area Options"));
+		panel1.setBorder(MekHQLook.panelBorder("Link Area Options"));
 		
 		baseCheckBox = new JCheckBox("Enable Link Area");
 		baseCheckBox.setToolTipText("<HTML>Must be enabled if you wish to use this feature.</HTML>");
@@ -110,7 +111,7 @@ public class LinksPanel extends JPanel {
 		panel2.setLayout(new FlowLayout(FlowLayout.CENTER));
 		panel2a.setLayout(new GridLayout(3,1,0,5));
 		panel2b.setLayout(new GridLayout(3,1));
-		panel2.setBorder(BorderFactory.createTitledBorder("Icon Location and File Names (Size 30x30 or less)"));
+		panel2.setBorder(MekHQLook.panelBorder("Icon Location and File Names (Size 30x30 or less)"));
 
 		baseLabel = new JLabel("Link1 Icon:");
 		baseLabel.setHorizontalAlignment(JLabel.RIGHT);
@@ -142,7 +143,7 @@ public class LinksPanel extends JPanel {
 		panel3.setLayout(new FlowLayout(FlowLayout.CENTER));
 		panel3a.setLayout(new GridLayout(3,1,0,5));
 		panel3b.setLayout(new GridLayout(3,1));
-		panel3.setBorder(BorderFactory.createTitledBorder("Set URL destination for buttons"));
+		panel3.setBorder(MekHQLook.panelBorder("Set URL destination for buttons"));
 
 		baseLabel = new JLabel("Link1 URL:");
 		baseLabel.setHorizontalAlignment(JLabel.RIGHT);
@@ -174,7 +175,7 @@ public class LinksPanel extends JPanel {
 		panel4.setLayout(new FlowLayout(FlowLayout.CENTER));
 		panel4a.setLayout(new GridLayout(1,1,0,5));
 		panel4b.setLayout(new GridLayout(1,1));
-		panel4.setBorder(BorderFactory.createTitledBorder("Rules Panel"));
+		panel4.setBorder(MekHQLook.panelBorder("Rules Panel"));
 
 		baseLabel = new JLabel("Rules Location:");
 		baseLabel.setHorizontalAlignment(JLabel.RIGHT);

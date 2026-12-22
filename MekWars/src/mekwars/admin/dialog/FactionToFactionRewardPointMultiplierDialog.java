@@ -53,6 +53,7 @@ import javax.swing.SpringLayout;
 import mekwars.client.MWClient;
 import mekwars.common.House;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
 
 public final class FactionToFactionRewardPointMultiplierDialog implements ActionListener, KeyListener{
 	
@@ -62,8 +63,8 @@ public final class FactionToFactionRewardPointMultiplierDialog implements Action
 	
 	private JTextField multiplierText = new JTextField(5);
     
-    private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");
+    private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");
 	
 	private JDialog dialog;
 	private JOptionPane pane;

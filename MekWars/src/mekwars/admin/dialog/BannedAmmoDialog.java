@@ -50,6 +50,8 @@ import javax.swing.SpringLayout;
 import mekwars.client.MWClient;
 import mekwars.common.House;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
 
 public final class BannedAmmoDialog implements ActionListener{
     private static final MMLogger LOGGER = MMLogger.create(BannedAmmoDialog.class);
@@ -66,14 +68,14 @@ public final class BannedAmmoDialog implements ActionListener{
     private ArrayList<JCheckBox> cBoxArrayList = new ArrayList<JCheckBox>();
     
 	//BUTTONS
-	private final JButton okayButton = new JButton("Save");
-	private final JButton cancelButton = new JButton("Close");	
+	private final JButton okayButton = new MWButton("Save");
+	private final JButton cancelButton = new MWButton("Close");	
 	
 	//STOCK DIALOUG AND PANE
 	private JDialog dialog;
 	private JOptionPane pane;
 	
-	JTabbedPane ConfigPane = new JTabbedPane();
+	JTabbedPane ConfigPane = new MWTabbedPane();
 	
 	public BannedAmmoDialog(MWClient c, House house) {
 		

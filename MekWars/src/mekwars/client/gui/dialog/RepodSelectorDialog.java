@@ -83,6 +83,7 @@ import megamek.common.loaders.MekSummary;
 import megamek.common.loaders.MekSummaryCache;
 import megamek.client.ui.entityreadout.EntityReadout;
 import megamek.common.loaders.EntityLoadingException;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /*
  * Allows a user to sort through a list of MechSummaries and select one
@@ -118,9 +119,9 @@ public class RepodSelectorDialog extends JFrame implements ActionListener, KeyLi
     JScrollPane leftScrollPane = null;
     JScrollPane rightScrollPane = null;
 
-    private JButton bRepod = new JButton("Repod");
-    private JButton bCancel = new JButton("Close");
-    private JButton bRandom = new JButton("Random");
+    private JButton bRepod = new MWButton("Repod");
+    private JButton bCancel = new MWButton("Close");
+    private JButton bRandom = new MWButton("Random");
     private JTextPane mechViewLeft = null;
     private JTextPane mechViewRight = null;
 

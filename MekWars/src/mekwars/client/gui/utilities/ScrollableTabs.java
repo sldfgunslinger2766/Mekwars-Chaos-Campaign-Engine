@@ -1,0 +1,113 @@
+/*
+ * MekWars - Copyright (C) 2004-2026
+ *
+ * This file is part of MekWars.
+ *
+ * MekWars is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License (GPL),
+ * version 3 or (at your option) any later version,
+ * as published by the Free Software Foundation.
+ *
+ * MekWars is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty
+ * of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * A copy of the GPL should have been included with this project;
+ * if not, see <https://www.gnu.org/licenses/>.
+ *
+ * MechWarrior, BattleMech, `Mech and AeroTech are registered trademarks
+ * of The Topps Company, Inc. All Rights Reserved.
+ *
+ * Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of
+ * InMediaRes Productions, LLC.
+ *
+ * MechWarrior Copyright Microsoft Corporation. MekWars is not endorsed by
+ * or affiliated with Microsoft.
+ */
+
+package mekwars.client.gui.utilities;
+
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.GraphicsConfiguration;
+import java.awt.Insets;
+import java.awt.Rectangle;
+import java.awt.Toolkit;
+import java.awt.Window;
+
+import javax.swing.BorderFactory;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
+
+/**
+ * Scroll bars for tabbed option dialogs: every tab's panel goes in a scroll pane, so options that
+ * do not fit on the screen can still be reached, and the dialog is kept within the screen.
+ *
+ * <p>The option dialogs walk their tabs' panels to fill in and save settings; use
+ * {@link #panelAt} for that, which looks inside the scroll pane.</p>
+ */
+public final class ScrollableTabs {
+
+    /** Scroll speed in pixels per mouse wheel notch / arrow click. */
+    private static final int SCROLL_UNIT = 16;
+    /** Share of the screen a dialog may take. */
+    private static final double SCREEN_SHARE = 0.9;
+
+    private ScrollableTabs() {
+    }
+
+    /** Puts every tab's content in a scroll pane (tabs already in one are left alone). */
+    public static void wrapTabs(JTabbedPane tabs) {
+        for (int index = 0; index < tabs.getTabCount(); index++) {
+            Component content = tabs.getComponentAt(index);
+            if ((content != null) && !(content instanceof JScrollPane)) {
+                tabs.setComponentAt(index, scroll(content));
+            }
+        }
+    }
+
+    /** A scroll pane for one panel: no extra border, a sensible scroll speed. */
+    public static JScrollPane scroll(Component content) {
+        JScrollPane scrollPane = new JScrollPane(content);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        scrollPane.getVerticalScrollBar().setUnitIncrement(SCROLL_UNIT);
+        scrollPane.getHorizontalScrollBar().setUnitIncrement(SCROLL_UNIT);
+        return scrollPane;
+    }
+
+    /** The panel of a tab, inside its scroll pane if it has one; null if the tab is not a panel. */
+    public static JPanel panelAt(JTabbedPane tabs, int index) {
+        Component content = tabs.getComponentAt(index);
+        if (content instanceof JScrollPane scrollPane) {
+            content = scrollPane.getViewport().getView();
+        }
+        return (content instanceof JPanel panel) ? panel : null;
+    }
+
+    /** Shrinks a window that is taller or wider than the screen and keeps it on the screen. */
+    public static void fitToScreen(Window window) {
+        Rectangle screen = usableScreen(window);
+        Dimension size = window.getSize();
+        int maxWidth = (int) (screen.width * SCREEN_SHARE);
+        int maxHeight = (int) (screen.height * SCREEN_SHARE);
+        if ((size.width > maxWidth) || (size.height > maxHeight)) {
+            window.setSize(Math.min(size.width, maxWidth), Math.min(size.height, maxHeight));
+            window.setLocation(screen.x + ((screen.width - window.getWidth()) / 2),
+                  screen.y + ((screen.height - window.getHeight()) / 2));
+        }
+    }
+
+    private static Rectangle usableScreen(Window window) {
+        GraphicsConfiguration configuration = window.getGraphicsConfiguration();
+        if (configuration == null) {
+            Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+            return new Rectangle(0, 0, screen.width, screen.height);
+        }
+        Rectangle bounds = configuration.getBounds();
+        Insets insets = Toolkit.getDefaultToolkit().getScreenInsets(configuration);
+        return new Rectangle(bounds.x + insets.left, bounds.y + insets.top,
+              bounds.width - insets.left - insets.right, bounds.height - insets.top - insets.bottom);
+    }
+}

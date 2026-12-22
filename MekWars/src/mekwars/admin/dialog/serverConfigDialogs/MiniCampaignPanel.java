@@ -40,6 +40,7 @@ import javax.swing.SwingConstants;
 import mekwars.client.MWClient;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  *
@@ -84,11 +85,11 @@ public class MiniCampaignPanel extends JPanel
 	        String rpName = mwclient.getserverConfigs("RPShortName").toUpperCase();
 	        String cbName = mwclient.getserverConfigs("MoneyShortName").toUpperCase();
 
-	        panel0.setBorder(BorderFactory.createTitledBorder("Mini Campaign"));
+	        panel0.setBorder(MekHQLook.panelBorder("Mini Campaign"));
 	        
 	        panel0.add(new JLabel(description));
 		
-			panel4.setBorder(BorderFactory.createTitledBorder("Options"));
+			panel4.setBorder(MekHQLook.panelBorder("Options"));
 			panel4.setLayout(new VerticalLayout(5, VerticalLayout.CENTER, VerticalLayout.TOP));
 			
 			baseCheckBox = new JCheckBox("Enable Mini Campaigns");
@@ -96,7 +97,7 @@ public class MiniCampaignPanel extends JPanel
 			baseCheckBox.setName("Enable_MiniCampaign");
 			panel4a.add(baseCheckBox);
 			
-			panel4b.setBorder(BorderFactory.createTitledBorder("Restock Triggers (what causes the mini campaign to end)"));
+			panel4b.setBorder(MekHQLook.panelBorder("Restock Triggers (what causes the mini campaign to end)"));
 			
 			baseTextField = new JTextField(5);
 			panel4b.add(new JLabel("% Hangar BV", SwingConstants.TRAILING));
@@ -116,7 +117,7 @@ public class MiniCampaignPanel extends JPanel
 			baseTextField.setName("Unit_HangarRestock");
 			panel4b.add(baseTextField);
 			
-			panel4c.setBorder(BorderFactory.createTitledBorder("Currency Injection (provided during restock)"));
+			panel4c.setBorder(MekHQLook.panelBorder("Currency Injection (provided during restock)"));
 			
 			baseTextField = new JTextField(5);
 			panel4c.add(new JLabel(cbName, SwingConstants.TRAILING));
@@ -142,7 +143,7 @@ public class MiniCampaignPanel extends JPanel
 			baseTextField.setName("RestockMT_Injection");
 			panel4c.add(baseTextField);
 			
-			panel4d.setBorder(BorderFactory.createTitledBorder("Required Currency Usage % (to start next MC cycle)"));
+			panel4d.setBorder(MekHQLook.panelBorder("Required Currency Usage % (to start next MC cycle)"));
 			
 			baseTextField = new JTextField(5);
 			panel4d.add(new JLabel(cbName, SwingConstants.TRAILING));
@@ -168,7 +169,7 @@ public class MiniCampaignPanel extends JPanel
 			baseTextField.setName("RestockMT_LeewayPercentage");
 			panel4d.add(baseTextField);
 			
-			panel4e.setBorder(BorderFactory.createTitledBorder("Rewards (added at start of restock phase)"));
+			panel4e.setBorder(MekHQLook.panelBorder("Rewards (added at start of restock phase)"));
 			panel4e.setLayout(new SpringLayout());
 			
 			String rewardsTooltip = "<HTML>(0 to disable) Can be set to a negative number to penalize.<br>"
@@ -220,7 +221,7 @@ public class MiniCampaignPanel extends JPanel
 			
 			SpringLayoutHelper.setupSpringGrid(panel4e, 8);
 			
-			panel4f.setBorder(BorderFactory.createTitledBorder("Miscellaneous"));
+			panel4f.setBorder(MekHQLook.panelBorder("Miscellaneous"));
 			panel4f.setLayout(new SpringLayout());
 			
 			baseCheckBox = new JCheckBox("Enforce Unit Limit");
@@ -245,7 +246,7 @@ public class MiniCampaignPanel extends JPanel
 			
 			SpringLayoutHelper.setupSpringGrid(panel4f, 3);
 					
-			panel5.setBorder(BorderFactory.createTitledBorder("Unit Locking"));
+			panel5.setBorder(MekHQLook.panelBorder("Unit Locking"));
 			panel5.setLayout(new VerticalLayout(5, VerticalLayout.CENTER, VerticalLayout.TOP));
 			
 			baseCheckBox = new JCheckBox("Enable Unit Locking");

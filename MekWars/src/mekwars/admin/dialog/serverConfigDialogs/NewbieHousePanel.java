@@ -40,6 +40,7 @@ import javax.swing.SwingConstants;
 
 import mekwars.common.Unit;
 import mekwars.common.VerticalLayout;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * @author Spork
@@ -68,7 +69,7 @@ public class NewbieHousePanel extends JPanel {
 		JPanel middlePanel = new JPanel();
 
 		topPanel.setLayout(new GridLayout(0,5));
-		topPanel.setBorder(BorderFactory.createTitledBorder("Starting Units"));
+		topPanel.setBorder(MekHQLook.panelBorder("Starting Units"));
 		topPanel.add(new JLabel(" "));
 		topPanel.add(new JLabel("Light"));
 		topPanel.add(new JLabel("Medium"));
@@ -85,7 +86,7 @@ public class NewbieHousePanel extends JPanel {
 			}
 		}
 
-		middlePanel.setBorder(BorderFactory.createTitledBorder("Hangar Reset"));
+		middlePanel.setBorder(MekHQLook.panelBorder("Hangar Reset"));
 
 		baseTextField = new JTextField(5);
         middlePanel.add(new JLabel("Units to Reset:", SwingConstants.TRAILING));

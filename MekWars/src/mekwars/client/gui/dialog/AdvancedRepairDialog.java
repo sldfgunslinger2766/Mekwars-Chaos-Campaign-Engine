@@ -83,6 +83,8 @@ import megamek.common.equipment.Mounted;
 import megamek.common.units.ProtoMek;
 import megamek.common.units.Tank;
 import megamek.common.TechConstants;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
 
 public class AdvancedRepairDialog extends JFrame implements ActionListener, MouseListener, KeyListener, ChangeListener {
 
@@ -116,8 +118,8 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
     private boolean salvage = false;
     // BUTTONS
 
-    private final JButton okayButton = new JButton("Repair");
-    private final JButton cancelButton = new JButton("Close");
+    private final JButton okayButton = new MWButton("Repair");
+    private final JButton cancelButton = new MWButton("Close");
 
     // STOCK DIALOUG AND PANE
     // private JDialog dialog;
@@ -137,7 +139,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
 
     private JComboBox<String> techComboBox = new JComboBox<String>();
 
-    JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+    JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 
     int year;
 
@@ -188,7 +190,7 @@ public class AdvancedRepairDialog extends JFrame implements ActionListener, Mous
         cancelButton.setMnemonic(KeyEvent.VK_ESCAPE);
         cancelButton.setToolTipText("Close the repair dialog");
 
-        ConfigPane = new JTabbedPane();
+        ConfigPane = new MWTabbedPane();
         ConfigPane.addMouseListener(this);
 
         // CREATE THE PANELS

@@ -58,6 +58,9 @@ import mekwars.client.campaign.CUnit;
 import mekwars.common.House;
 import mekwars.common.SubFaction;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
+import mekwars.client.gui.utilities.ScrollableTabs;
 
 public final class SubFactionConfigurationDialog implements ActionListener {
     private static final MMLogger LOGGER = MMLogger.create(SubFactionConfigurationDialog.class);
@@ -70,8 +73,8 @@ public final class SubFactionConfigurationDialog implements ActionListener {
 	private JTextField baseTextField = new JTextField(5);
     private JCheckBox  BaseCheckBox = new JCheckBox();
     
-    private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");
+    private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");
 	
 	private JDialog dialog;
 	private JOptionPane pane;
@@ -83,7 +86,7 @@ public final class SubFactionConfigurationDialog implements ActionListener {
 
 	private Hashtable<String, String> configChanges = new Hashtable<String, String>();
 	
-	JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+	JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 	
     MWClient mwclient = null;
 	/**
@@ -212,8 +215,13 @@ public final class SubFactionConfigurationDialog implements ActionListener {
 		dialog.getRootPane().setDefaultButton(cancelButton);
 		
 		
-        for ( int pos = ConfigPane.getComponentCount()-1; pos >= 0; pos-- ){
-            JPanel panel = (JPanel) ConfigPane.getComponent(pos);
+        // Scroll bars for tabs taller than the screen.
+        ScrollableTabs.wrapTabs(ConfigPane);
+        for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
+            JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
+            if (panel == null) {
+                continue;
+            }
             findAndPopulateTextAndCheckBoxes(panel);
             
         }
@@ -223,13 +231,17 @@ public final class SubFactionConfigurationDialog implements ActionListener {
         dialog.setLocationRelativeTo(mwclient.getMainFrame());
 		dialog.setModal(true);
 		dialog.pack();
+		ScrollableTabs.fitToScreen(dialog);
 		dialog.setVisible(true);
 		
 		if (pane.getValue() == okayButton)
 		{
             
-            for ( int pos = ConfigPane.getComponentCount()-1; pos >= 0; pos-- ){
-                JPanel panel = (JPanel) ConfigPane.getComponent(pos);
+            for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
+                JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
+                if (panel == null) {
+                    continue;
+                }
                 findAndSaveConfigs(panel);
             }
             

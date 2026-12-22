@@ -53,6 +53,7 @@ import javax.swing.table.DefaultTableModel;
 import mekwars.client.MWClient;
 import mekwars.common.VerticalLayout;
 import mekwars.common.flags.PlayerFlags;
+import mekwars.client.gui.baseComponents.MWButton;
 
 public class DefaultPlayerFlagListDialog extends JDialog implements ActionListener {
 
@@ -64,7 +65,7 @@ public class DefaultPlayerFlagListDialog extends JDialog implements ActionListen
 	private MWClient mwclient;
 	private PlayerFlags flags = new PlayerFlags();
 	private JScrollPane scrollPane;
-	private JButton addButton = new JButton("Add");
+	private JButton addButton = new MWButton("Add");
 	private Vector<String> pendingFlags = new Vector<String>();
 	private Vector<String> flagNames = new Vector<String>();
 	private Vector<String> deletedFlags = new Vector<String>();
@@ -93,12 +94,12 @@ public class DefaultPlayerFlagListDialog extends JDialog implements ActionListen
 		JPanel bottomPanel = new JPanel();
 		bottomPanel.add(addButton);
 		
-		JButton saveButton = new JButton("Save");
+		JButton saveButton = new MWButton("Save");
 		saveButton.setActionCommand("Save");
 		saveButton.addActionListener(this);
 		bottomPanel.add(saveButton);
 		
-		JButton cancelButton = new JButton("Cancel");
+		JButton cancelButton = new MWButton("Cancel");
 		cancelButton.setActionCommand("Cancel");
 		cancelButton.addActionListener(this);
 		bottomPanel.add(cancelButton);

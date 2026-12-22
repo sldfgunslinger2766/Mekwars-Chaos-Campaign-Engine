@@ -49,7 +49,6 @@ import javax.swing.JEditorPane;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.border.LineBorder;
 import javax.swing.text.html.HTMLEditorKit;
 
 import mekwars.client.MWClient;
@@ -204,7 +203,7 @@ public class CPlayerPanel extends JScrollPane {
             setMaximumSize(new Dimension(140, height + 40));
         }
 
-        setBorder(new LineBorder(MekHQLook.borderColor()));
+        setBorder(MekHQLook.subtleBorder());
         setViewportView(PlayerPanel);
 
         Thread clockT = new TThread(this);

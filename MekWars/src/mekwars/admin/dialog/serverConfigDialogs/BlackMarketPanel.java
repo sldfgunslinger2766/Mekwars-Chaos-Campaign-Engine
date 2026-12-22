@@ -46,6 +46,7 @@ import mekwars.client.MWClient;
 import mekwars.common.Unit;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * @author jtighe
@@ -72,8 +73,8 @@ public class BlackMarketPanel extends JPanel {
         JPanel bmCBoxSpring = new JPanel(new SpringLayout());
         JPanel bmTextSpring = new JPanel(new SpringLayout());
 
-        bmCBoxSpring.setBorder(BorderFactory.createEtchedBorder());
-        bmTextSpring.setBorder(BorderFactory.createEtchedBorder());
+        bmCBoxSpring.setBorder(MekHQLook.subtleBorder());
+        bmTextSpring.setBorder(MekHQLook.subtleBorder());
         
         // small text spring
         baseTextField = new JTextField(10);
@@ -230,7 +231,7 @@ public class BlackMarketPanel extends JPanel {
         SpringLayoutHelper.setupSpringGrid(bmCBoxSpring, 5);
 
         JPanel bmButtonSpring = new JPanel(new SpringLayout());
-        bmButtonSpring.setBorder(BorderFactory.createEtchedBorder());
+        bmButtonSpring.setBorder(MekHQLook.subtleBorder());
         
         ButtonGroup auctionTypes = new ButtonGroup();
 
@@ -254,7 +255,7 @@ public class BlackMarketPanel extends JPanel {
 
         JPanel BMWeightPanel = new JPanel();
         BMWeightPanel.setLayout(new BoxLayout(BMWeightPanel, BoxLayout.Y_AXIS));
-        BMWeightPanel.setBorder(BorderFactory.createEtchedBorder());
+        BMWeightPanel.setBorder(MekHQLook.subtleBorder());
         
         BaseCheckBox = new JCheckBox("Use BM Weighting Tables");
         BaseCheckBox.setName("UseBMWeightingTables");
@@ -285,7 +286,7 @@ public class BlackMarketPanel extends JPanel {
         BMWeightPanel.add(MekWeightPanel);
         
         JPanel BMBayLimitPanel = new JPanel();
-        BMBayLimitPanel.setBorder(BorderFactory.createEtchedBorder());
+        BMBayLimitPanel.setBorder(MekHQLook.subtleBorder());
         baseTextField = new JTextField(5);
         baseTextField.setName("MaximumNegativeBaysFromBM");
         baseTextField.setToolTipText("-1 to disable check for negative bays.");
@@ -295,7 +296,7 @@ public class BlackMarketPanel extends JPanel {
         JPanel BMPriceModPanel = new JPanel();
         JPanel BMPMPanel = new JPanel();
         BMPMPanel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
-        BMPriceModPanel.setBorder(BorderFactory.createEtchedBorder());
+        BMPriceModPanel.setBorder(MekHQLook.subtleBorder());
         BMPMPanel.setLayout(new GridLayout(7,5));
         BMPMPanel.add(new JLabel(" "));
         BMPMPanel.add(new JLabel("Light"));

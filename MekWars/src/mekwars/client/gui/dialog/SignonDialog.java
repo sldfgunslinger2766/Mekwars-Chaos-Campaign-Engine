@@ -45,6 +45,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import mekwars.client.MWClient;
+import mekwars.client.gui.baseComponents.MWButton;
 
 public final class SignonDialog implements ActionListener {
 	
@@ -63,8 +64,8 @@ public final class SignonDialog implements ActionListener {
 	private final JTextField chatPortField = new JTextField();
 	private final JTextField dataPortField = new JTextField();
 	
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");
+	private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");
 	
 	private JDialog dialog;
 	private JOptionPane pane;

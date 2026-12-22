@@ -55,6 +55,7 @@ import mekwars.client.gui.baseComponents.WholeNumberField;
 import mekwars.common.Unit;
 import mekwars.common.util.SpringLayoutHelper;
 import megamek.common.units.Infantry;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /*
  * 
@@ -71,8 +72,8 @@ public class SellUnitDialog extends JDialog implements ActionListener {
     private static final long serialVersionUID = 7292249744702852873L;
     //IVARS
 	private MWClient mwclient;
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");	
+	private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");	
 	private final String okayCommand = "Okay";
 	
 	//text fields ...

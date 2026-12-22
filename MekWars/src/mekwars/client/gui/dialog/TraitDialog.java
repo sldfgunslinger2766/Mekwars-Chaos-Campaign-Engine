@@ -61,6 +61,8 @@ import mekwars.client.MWClient;
 import mekwars.common.House;
 import mekwars.common.campaign.pilot.skills.PilotSkill;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
 
 public final class TraitDialog implements ActionListener, KeyListener{
     private static final MMLogger LOGGER = MMLogger.create(TraitDialog.class);
@@ -80,9 +82,9 @@ public final class TraitDialog implements ActionListener, KeyListener{
 	private final static String delimiter = "*";
 	
 	//BUTTONS
-	private final JButton okayButton = new JButton("Add");
-	private final JButton cancelButton = new JButton("Close");	
-	private final JButton removeButton = new JButton("Remove");	
+	private final JButton okayButton = new MWButton("Add");
+	private final JButton cancelButton = new MWButton("Close");	
+	private final JButton removeButton = new MWButton("Remove");	
 	
 	//TEXT FIELDS
 	//tab names
@@ -134,7 +136,7 @@ public final class TraitDialog implements ActionListener, KeyListener{
 	private JDialog dialog;
 	private JOptionPane pane;
 	
-	JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+	JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 	
 	public TraitDialog(MWClient c,boolean player) {
 		

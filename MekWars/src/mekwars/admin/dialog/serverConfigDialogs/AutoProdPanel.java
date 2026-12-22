@@ -40,11 +40,11 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.border.EtchedBorder;
 
 import mekwars.client.MWClient;
 import mekwars.common.Unit;
 import mekwars.common.VerticalLayout;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * @author Spork
@@ -83,7 +83,7 @@ public class AutoProdPanel extends JPanel {
 
         
         JPanel selectionPanel = new JPanel();
-        selectionPanel.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
+        selectionPanel.setBorder(MekHQLook.subtleBorder());
         selectionPanel.add(apTypeClassic);
         selectionPanel.add(apTypeNew);
         
@@ -101,7 +101,7 @@ public class AutoProdPanel extends JPanel {
         
         // Classic Menu
         JPanel apClassicPanel = new JPanel();
-        apClassicPanel.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
+        apClassicPanel.setBorder(MekHQLook.subtleBorder());
         apClassicPanel.setLayout(new BoxLayout(apClassicPanel, BoxLayout.Y_AXIS));
         JLabel l = new JLabel("Classic AP");
         apClassicPanel.add(l);
@@ -149,7 +149,7 @@ public class AutoProdPanel extends JPanel {
         // New AP
         JPanel apNewPanel = new JPanel();
         apNewPanel.setLayout(new VerticalLayout());
-        apNewPanel.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
+        apNewPanel.setBorder(MekHQLook.subtleBorder());
         apNewPanel.add(new JLabel("New Autoproduction Model"));
         
         JPanel apNewBoxPanel = new JPanel();
@@ -197,7 +197,7 @@ public class AutoProdPanel extends JPanel {
         apBottomPanel.add(apNewPanel);
         
         JPanel checkBoxPanel = new JPanel();
-        checkBoxPanel.setBorder(BorderFactory.createEtchedBorder());
+        checkBoxPanel.setBorder(MekHQLook.subtleBorder());
         checkBoxPanel.add(new JLabel("Scrap Oldest Units First:", SwingConstants.TRAILING));
         BaseCheckBox = new JCheckBox();
         BaseCheckBox.setName("ScrapOldestUnitsFirst");

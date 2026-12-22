@@ -34,6 +34,7 @@ package mekwars.client.gui;
 import mekwars.client.gui.menus.AttackMenu;
 import mekwars.client.gui.panels.CMainPanel;
 import mekwars.client.gui.utilities.Browser;
+import mekwars.client.gui.utilities.MekHQLook;
 
 import megamek.logging.MMLogger;
 import megamek.SuiteConstants;
@@ -299,6 +300,7 @@ public class CMainFrame extends JFrame {
             LOGGER.error("", e);
         }
         setJMenuBar(jMenuBar1);
+        MekHQLook.styleMenuBar(jMenuBar1);
         enableMenu();
         repaint();
         contentPane.add(MainPanel, BorderLayout.CENTER);

@@ -59,6 +59,7 @@ import mekwars.client.MWClient;
 import mekwars.client.gui.panels.InnerStellarMap;
 import mekwars.common.Planet;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
 //util imports
 //swing imports
 //MekWars imports
@@ -87,8 +88,8 @@ public class PlanetSearchDialog extends JDialog implements ActionListener {
 	private JList<String> matchingPlanetsList;
 	private JScrollPane scrollPane;//holds the JList
 	private JTextField nameField;//input field
-	private final JButton okayButton = new JButton("OK");
-	private final JButton cancelButton = new JButton("Cancel");	
+	private final JButton okayButton = new MWButton("OK");
+	private final JButton cancelButton = new MWButton("Cancel");	
 	private final String okayCommand = "Okay";
 	
 	//constructor

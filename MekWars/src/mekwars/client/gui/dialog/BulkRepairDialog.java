@@ -66,6 +66,7 @@ import megamek.common.units.Entity;
 import megamek.common.units.Mek;
 import megamek.common.equipment.Mounted;
 import megamek.common.equipment.WeaponType;
+import mekwars.client.gui.baseComponents.MWButton;
 
 public class BulkRepairDialog extends JFrame implements ActionListener, KeyListener, ChangeListener {
 
@@ -92,8 +93,8 @@ public class BulkRepairDialog extends JFrame implements ActionListener, KeyListe
 
     // BUTTONS
 
-    private final JButton okayButton = new JButton("Start Repairs");
-    private final JButton cancelButton = new JButton("Close");
+    private final JButton okayButton = new MWButton("Start Repairs");
+    private final JButton cancelButton = new MWButton("Close");
 
     // STOCK DIALOUG AND PANE
     // private JDialog dialog;

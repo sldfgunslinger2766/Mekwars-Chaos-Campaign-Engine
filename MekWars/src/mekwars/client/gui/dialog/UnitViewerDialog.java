@@ -101,6 +101,7 @@ import megamek.common.TechConstants;
 import megamek.common.units.UnitType;
 import megamek.common.equipment.WeaponType;
 import megamek.common.loaders.EntityLoadingException;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /*
  * Allows a user to sort through a list of MechSummaries and select one
@@ -157,8 +158,8 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
     JScrollPane rightScrollPane = null;
     JScrollPane fluffScrollPane = null;
 
-    private JButton bCancel = new JButton("Close");
-    private JButton bSelect = new JButton("Select");
+    private JButton bCancel = new MWButton("Close");
+    private JButton bSelect = new MWButton("Select");
 
     private JTextPane mechViewLeft = null;
     private JTextPane mechViewRight = null;
@@ -175,7 +176,7 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
     private boolean viewFluff = false;
 
     private JPanel m_pOpenAdvanced = new JPanel();
-    private JButton m_bToggleAdvanced = new JButton("< Show Advanced Search >");
+    private JButton m_bToggleAdvanced = new MWButton("< Show Advanced Search >");
     private JPanel m_pSouthParams = new JPanel();
 
     private JComboBox<String> m_cWalk = new JComboBox<String>();
@@ -190,8 +191,8 @@ public class UnitViewerDialog extends JFrame implements ActionListener, KeyListe
     private JComboBox<String> m_cWeapons2 = new JComboBox<String>();
     private JCheckBox m_chkEquipment = new JCheckBox();
     private JComboBox<String> m_cEquipment = new JComboBox<String>();
-    private JButton m_bSearch = new JButton("Search");
-    private JButton m_bReset = new JButton("Reset");
+    private JButton m_bSearch = new MWButton("Search");
+    private JButton m_bReset = new MWButton("Reset");
     private JLabel m_lCount = new JLabel();
 
     private int m_count;

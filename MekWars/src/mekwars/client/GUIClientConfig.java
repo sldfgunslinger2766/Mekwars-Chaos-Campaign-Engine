@@ -395,9 +395,10 @@ public class GUIClientConfig implements IClientConfig {
         defaults.setProperty("ENABLESPLASHSCREEN", "true");
 
         // Window Locations
-        defaults.setProperty("WINDOWSTATE", "0");
-        defaults.setProperty("WINDOWHEIGHT", "100");
-        defaults.setProperty("WINDOWWIDTH", "100");
+        // A new client opens maximized (Frame.MAXIMIZED_BOTH); the size is used when un-maximized.
+        defaults.setProperty("WINDOWSTATE", "6");
+        defaults.setProperty("WINDOWHEIGHT", "800");
+        defaults.setProperty("WINDOWWIDTH", "1280");
         defaults.setProperty("WINDOWLEFT", "0");
         defaults.setProperty("WINDOWTOP", "0");
 

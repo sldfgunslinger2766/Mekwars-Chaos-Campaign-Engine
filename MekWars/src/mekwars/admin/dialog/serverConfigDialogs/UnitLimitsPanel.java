@@ -40,6 +40,7 @@ import javax.swing.JTextField;
 
 import mekwars.common.Unit;
 import mekwars.common.VerticalLayout;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * @author Spork
@@ -81,7 +82,7 @@ public class UnitLimitsPanel extends JPanel {
         ulTopPanel.setBorder(BorderFactory.createEmptyBorder(0,5,0,5));
         ulBottomPanel.setBorder(BorderFactory.createEmptyBorder(0,5,0,5));
         
-        uLimitsPanel.setBorder(BorderFactory.createEtchedBorder());
+        uLimitsPanel.setBorder(MekHQLook.subtleBorder());
         uLimitsPanel.setLayout(new VerticalLayout());
         uLimitsPanel.add(ulTopPanel);
         uLimitsPanel.add(ulBottomPanel);
@@ -125,7 +126,7 @@ public class UnitLimitsPanel extends JPanel {
         ulActionsPanel.setLayout(new VerticalLayout());
         ulActionsPanel.add(ulAPTop);
         ulActionsPanel.add(ulAPBottom);
-        ulActionsPanel.setBorder(BorderFactory.createEtchedBorder());
+        ulActionsPanel.setBorder(MekHQLook.subtleBorder());
         
         JPanel limitsPanel = new JPanel();
         limitsPanel.setLayout(new VerticalLayout());
@@ -274,7 +275,7 @@ public class UnitLimitsPanel extends JPanel {
         
         JPanel bmLimitsBox = new JPanel();
         bmLimitsBox.setLayout(new BoxLayout(bmLimitsBox, BoxLayout.Y_AXIS));
-        bmLimitsBox.setBorder(BorderFactory.createEtchedBorder());
+        bmLimitsBox.setBorder(MekHQLook.subtleBorder());
         bmLimitsPanel.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
         JPanel titlePanel = new JPanel();
         titlePanel.add(new JLabel("Black Market Limits"));

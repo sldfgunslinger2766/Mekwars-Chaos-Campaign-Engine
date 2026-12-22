@@ -71,6 +71,7 @@ import mekwars.client.campaign.CUnit;
 import mekwars.common.Unit;
 import mekwars.common.util.SpringLayoutHelper;
 import megamek.common.units.Infantry;
+import mekwars.client.gui.baseComponents.MWButton;
 
 
 /* 
@@ -93,8 +94,8 @@ public class ArmyViewerDialog extends JDialog implements ActionListener, ListSel
 	private JScrollPane listScrollPane = null;
 	private JScrollPane leftScrollPane = null;
 	
-	private JButton bCancel = new JButton("Close");
-	private JButton bSelect = new JButton("Select");
+	private JButton bCancel = new MWButton("Close");
+	private JButton bSelect = new MWButton("Select");
 	
 	private JTextArea armyView = null;
 	

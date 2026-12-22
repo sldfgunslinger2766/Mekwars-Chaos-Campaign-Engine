@@ -71,10 +71,10 @@ public abstract class MWAbstractButtonDialog extends AbstractButtonDialog {
     @Override
     protected JPanel createButtonPanel() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        okButton = new JButton("OK");
+        okButton = new MWButton("OK");
         okButton.setName("okButton");
         okButton.addActionListener(this::okButtonActionPerformed);
-        JButton cancelButton = new JButton("Cancel");
+        JButton cancelButton = new MWButton("Cancel");
         cancelButton.setName("cancelButton");
         cancelButton.addActionListener(this::cancelActionPerformed);
         panel.add(okButton);

@@ -105,6 +105,8 @@ import megamek.common.units.EntityListFile;
 import megamek.common.loaders.MekFileParser;
 import megamek.common.loaders.MekSummary;
 import megamek.common.loaders.MekSummaryCache;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.utilities.MekHQLook;
 
 public class SolFreeBuildDialog extends JFrame implements ItemListener {
     private static final MMLogger LOGGER = MMLogger.create(SolFreeBuildDialog.class);
@@ -135,9 +137,9 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
     JTable generalTable = new JTable();
     JScrollPane generalScrollPane = new JScrollPane();
 
-    JButton closeButton = new JButton("Close");
-    JButton refreshButton = new JButton("Reload Data");
-    JButton createButton = new JButton("Create (ALT+C)");
+    JButton closeButton = new MWButton("Close");
+    JButton refreshButton = new MWButton("Reload Data");
+    JButton createButton = new MWButton("Create (ALT+C)");
 
     // model and whatnot for refreshing
     TableViewerModel tvModel;
@@ -355,7 +357,7 @@ public class SolFreeBuildDialog extends JFrame implements ItemListener {
         // add the table to the scroll pane
         generalScrollPane.setToolTipText("Click on column header to sort.");
         generalScrollPane.setViewportView(generalTable);
-        generalScrollPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0), BorderFactory.createLineBorder(Color.BLACK, 1)));
+        generalScrollPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0), MekHQLook.subtleBorder()));
 
         // make a box layout to hold the combos and table
         JPanel boxPanel = new JPanel();

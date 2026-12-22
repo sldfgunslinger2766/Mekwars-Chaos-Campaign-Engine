@@ -46,6 +46,7 @@ import javax.swing.SwingConstants;
 import mekwars.client.MWClient;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.utilities.MekHQLook;
 
 public class FactionPanel extends JPanel {
 
@@ -278,7 +279,7 @@ public class FactionPanel extends JPanel {
         JPanel subFactionSpring0 = new JPanel();
         JPanel subFactionSpring = new JPanel(new SpringLayout());
         
-        subFactionMain.setBorder(BorderFactory.createTitledBorder("SubFaction Options"));
+        subFactionMain.setBorder(MekHQLook.panelBorder("SubFaction Options"));
 
         baseTextField = new JTextField(5);
         subFactionSpring0.add(new JLabel("Days Between Promotions:", SwingConstants.TRAILING));

@@ -37,6 +37,8 @@ package mekwars.server.campaign;
 import megamek.logging.MMLogger;
 import java.util.Properties;
 
+import mekwars.common.util.ButtonColorDefaults;
+
 
 /**
  * @author Torren Oct 22, 2004 Loads the default settings for the server config If any configs are added please add them to this function as well as
@@ -1489,7 +1491,10 @@ public class DefaultServerOptions {
         //Discord Integration
         defaults.setProperty("DiscordWebHookAddress", "");
         defaults.setProperty("DiscordEnable", "false");
-        
+
+        // MekHQ-style button colors (Server Configuration, Button Colors)
+        ButtonColorDefaults.addTo(defaults);
+
         // New OpsManager - use at your own risk!
         defaults.setProperty("UseNewOpManager", "false");
     }

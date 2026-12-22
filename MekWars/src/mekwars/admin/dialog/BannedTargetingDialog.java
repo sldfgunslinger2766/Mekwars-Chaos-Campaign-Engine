@@ -45,6 +45,7 @@ import mekwars.common.campaign.targetsystems.TargetSystem;
 import mekwars.common.campaign.targetsystems.TargetTypeNotImplementedException;
 import mekwars.common.campaign.targetsystems.TargetTypeOutOfBoundsException;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
 
 public class BannedTargetingDialog implements ActionListener {
 
@@ -55,8 +56,8 @@ public class BannedTargetingDialog implements ActionListener {
 	private final static String cancelCommand = "Close";
 
 	private String windowName = "Server Banned Target System Editor";	
-	private final JButton okayButton = new JButton("Save");
-	private final JButton cancelButton = new JButton("Close");	
+	private final JButton okayButton = new MWButton("Save");
+	private final JButton cancelButton = new MWButton("Close");	
 	private JOptionPane pane;
 	
 	private HashMap<Integer, JCheckBox> newBans = new HashMap<Integer, JCheckBox>();

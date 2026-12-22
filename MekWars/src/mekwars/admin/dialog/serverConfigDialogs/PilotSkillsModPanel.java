@@ -39,6 +39,7 @@ import javax.swing.SwingConstants;
 import mekwars.client.MWClient;
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * @author jtighe
@@ -209,7 +210,7 @@ public class PilotSkillsModPanel extends JPanel {
         add(SkillModSpring);
         add(GunneryModPanel);
         
-        setBorder(BorderFactory.createTitledBorder("BV Mods"));
+        setBorder(MekHQLook.panelBorder("BV Mods"));
 	}
 
 }

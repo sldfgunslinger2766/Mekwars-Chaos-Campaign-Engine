@@ -39,6 +39,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import mekwars.common.VerticalLayout;
+import mekwars.client.gui.utilities.MekHQLook;
 
 public class PayoutModPanel extends JPanel {
 
@@ -115,7 +116,7 @@ public class PayoutModPanel extends JPanel {
     	panel.add(new JLabel("Max ELO:"));
     	panel.add(baseTextField);
 
-    	panel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(), typeName));
+    	panel.setBorder(MekHQLook.panelBorder(typeName));
     	
     	maxWidth = Math.max(maxWidth, panel.getPreferredSize().width);
     	
@@ -132,7 +133,7 @@ public class PayoutModPanel extends JPanel {
         JPanel expPanel = setUpPanel(new JPanel(), TYPE_EXP);
         
         JPanel upperPanel = new JPanel();
-        upperPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(), "Options"));
+        upperPanel.setBorder(MekHQLook.panelBorder("Options"));
         upperPanel.setLayout(new VerticalLayout());
                 
         baseCheckBox = new JCheckBox("Modify Op Payout for ELO Difference?");
@@ -155,7 +156,7 @@ public class PayoutModPanel extends JPanel {
         
         // Exp Mod panel
         JPanel expModPanel = new JPanel();
-        expModPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createRaisedBevelBorder(), "Experience Mod"));
+        expModPanel.setBorder(MekHQLook.panelBorder("Experience Mod"));
         baseCheckBox = new JCheckBox("Experience Affects Land Exchange");
         baseCheckBox.setName("ModifyLandExchangeByExp");
         baseCheckBox.setToolTipText("<html>If checked, land exchange will be reduced until players meet an experience threshold<br />Formula used is:<br /><p align='center'><b>Math.min(1, ( (<i>base</i> + exp) / <i>maximum</i> ))</b></p></html>");

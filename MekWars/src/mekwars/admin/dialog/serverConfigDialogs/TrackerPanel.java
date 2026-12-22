@@ -36,10 +36,10 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SpringLayout;
 import javax.swing.SwingConstants;
-import javax.swing.border.BevelBorder;
 
 import mekwars.common.VerticalLayout;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * 
@@ -71,7 +71,7 @@ public class TrackerPanel extends JPanel {
 		JPanel detailsPanel = new JPanel();
 		
 		descPanel.add(new JLabel(description));
-		descPanel.setBorder(BorderFactory.createBevelBorder(BevelBorder.RAISED));
+		descPanel.setBorder(MekHQLook.subtleBorder());
 		
 		uuidPanel.setLayout(new VerticalLayout());
 		uuidPanel.add(new JLabel(" "));

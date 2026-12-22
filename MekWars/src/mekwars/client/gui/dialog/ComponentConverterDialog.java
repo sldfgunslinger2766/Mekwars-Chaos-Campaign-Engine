@@ -58,6 +58,7 @@ import mekwars.common.House;
 import mekwars.common.Unit;
 import mekwars.common.util.ComponentToCritsConverter;
 import megamek.common.TechConstants;
+import mekwars.client.gui.baseComponents.MWButton;
 
 public final class ComponentConverterDialog implements ActionListener {
 
@@ -79,9 +80,9 @@ public final class ComponentConverterDialog implements ActionListener {
     protected JComboBox typeCombo;
     protected JComboBox factionCombo;
 
-    private final JButton okayButton = new JButton("OK");
-    private final JButton cancelButton = new JButton("Cancel");
-    private final JButton modeButton = new JButton("Advanced");
+    private final JButton okayButton = new MWButton("OK");
+    private final JButton cancelButton = new MWButton("Cancel");
+    private final JButton modeButton = new MWButton("Advanced");
     private boolean isAdvanced = false;
 
     private int basicWeight = Unit.LIGHT;

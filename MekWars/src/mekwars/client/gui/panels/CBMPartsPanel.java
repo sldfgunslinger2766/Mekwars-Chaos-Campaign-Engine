@@ -55,6 +55,7 @@ import mekwars.client.MWClient;
 import mekwars.client.campaign.CCampaign;
 import mekwars.common.BMEquipment;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /**
  * Black Market Parts Panel
@@ -75,7 +76,7 @@ public class CBMPartsPanel extends JPanel {
 	private JTable tblMarket = new JTable();
 	private JScrollPane spMarket = new JScrollPane();
 
-	private JButton btnBuy = new JButton("Buy");
+	private JButton btnBuy = new MWButton("Buy");
 
 	private JPanel pnlBuyBtns = new JPanel();
 	private JPanel pnlBuy = new JPanel();

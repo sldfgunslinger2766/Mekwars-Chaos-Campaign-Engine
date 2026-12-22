@@ -68,6 +68,10 @@ import mekwars.common.Planet;
 import mekwars.common.Terrain;
 import mekwars.common.UnitFactory;
 import mekwars.common.util.SpringLayoutHelper;
+import mekwars.client.gui.baseComponents.MWButton;
+import mekwars.client.gui.utilities.MekHQLook;
+import mekwars.client.gui.baseComponents.MWTabbedPane;
+import mekwars.client.gui.utilities.ScrollableTabs;
 
 public final class PlanetEditorDialog implements ActionListener, KeyListener {
     private static final MMLogger LOGGER = MMLogger.create(PlanetEditorDialog.class);
@@ -106,18 +110,18 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
     private final static String windowName = "Vertigo's Planet Editor";
 
     // BUTTONS
-    private final JButton okayButton = new JButton("Save");
-    private final JButton cancelButton = new JButton("Close");
-    private final JButton refreshButton = new JButton("Refresh");
-    private final JButton addOwnerButton = new JButton("Add Owner");
-    private final JButton removeOwnerButton = new JButton("Remove Owner");
-    private final JButton resetOwnersButton = new JButton("Reset All Owners");
-    private final JButton addFactory = new JButton("Add Factory");
-    private final JButton removeFactory = new JButton("Remove Factory");
-    private final JButton removeAllFactories = new JButton("Remove All");
-    private final JButton addTerrain = new JButton("Add Terrain");
-    private final JButton removeTerrain = new JButton("Remove Terrain");
-    private final JButton removeAllTerrains = new JButton("Remove All");
+    private final JButton okayButton = new MWButton("Save");
+    private final JButton cancelButton = new MWButton("Close");
+    private final JButton refreshButton = new MWButton("Refresh");
+    private final JButton addOwnerButton = new MWButton("Add Owner");
+    private final JButton removeOwnerButton = new MWButton("Remove Owner");
+    private final JButton resetOwnersButton = new MWButton("Reset All Owners");
+    private final JButton addFactory = new MWButton("Add Factory");
+    private final JButton removeFactory = new MWButton("Remove Factory");
+    private final JButton removeAllFactories = new MWButton("Remove All");
+    private final JButton addTerrain = new MWButton("Add Terrain");
+    private final JButton removeTerrain = new MWButton("Remove Terrain");
+    private final JButton removeAllTerrains = new MWButton("Remove All");
 
     // TEXT FIELDS
     // tab names
@@ -182,7 +186,7 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
     private JPanel planetProduction;
     private JPanel planetTerrain;
     private JPanel planetAdvancedTerrain;
-    private JTabbedPane ConfigPane = new JTabbedPane(SwingConstants.TOP);
+    private JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
     private String[] factoryTypes = { "All", "Mek", "Vee", "Mek & Vee", "Inf", "Mek & Inf", "Vee & Inf", "Mek & Inf & Vee", "Proto", "Mek & Proto", "Vee & Proto", "Mek & Vee & Proto", "Inf & Proto", "Mek & Inf & Proto", "Vee & Inf & Proto", "Mek & Vee & Inf & Proto", "BA", "Mek & BA", "Vee & BA", "Mek & Vee & BA", "Inf & BA", "Mek & Inf & BA", "Vee & Inf & BA", "Mek & Vee & Inf & BA", "Proto & BA", "Mek & Proto & BA", "Vee & Proto & BA", "Mek & Vee & Proto & BA", "Inf & Proto & BA", "Mek & Inf & Proto & BA", "Vee & Inf & Proto & BA", "Mek & Vee & Inf & Proto & BA", "VTOL", "Aero" };
 
     private String[] factorySizes = { "Light", "Medium", "Heavy", "Assault" };
@@ -256,7 +260,10 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
 
         // Show the dialog and get the user's input
         dialog.setModal(true);
+        // Scroll bars for tabs taller than the screen.
+        ScrollableTabs.wrapTabs(ConfigPane);
         dialog.pack();
+        ScrollableTabs.fitToScreen(dialog);
         dialog.setLocationRelativeTo(c.getMainFrame());
         dialog.setVisible(true);
 
@@ -557,7 +564,7 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
         planetInfo.add(panel4);
         planetInfo.add(panel5);
         planetInfo.add(buttonPanel);
-        planetInfo.setBorder(BorderFactory.createLineBorder(Color.black));
+        planetInfo.setBorder(MekHQLook.subtleBorder());
         planetInfo.repaint();
     }
 
@@ -566,7 +573,7 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
         Dimension textFieldSize = new Dimension(35, 22);
         Dimension comboBoxSize = new Dimension(150, 22);
 
-        planetProduction.setBorder(BorderFactory.createLineBorder(Color.black));
+        planetProduction.setBorder(MekHQLook.subtleBorder());
         planetProduction.setLayout(new BoxLayout(planetProduction, BoxLayout.Y_AXIS));
 
         JPanel panel1 = new JPanel(new SpringLayout());
@@ -650,7 +657,7 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
 
     private void loadPlanetTerrain() {
         planetTerrain = new JPanel();
-        planetTerrain.setBorder(BorderFactory.createLineBorder(Color.black));
+        planetTerrain.setBorder(MekHQLook.subtleBorder());
         planetTerrain.setLayout(new BoxLayout(planetTerrain, BoxLayout.Y_AXIS));
 
         JPanel panel1 = new JPanel();
@@ -727,7 +734,7 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
 
         planetAdvancedTerrain = new JPanel();
 
-        planetAdvancedTerrain.setBorder(BorderFactory.createLineBorder(Color.black));
+        planetAdvancedTerrain.setBorder(MekHQLook.subtleBorder());
         /*
          * Format the Reward Points panel. Spring layout.
          */
@@ -761,7 +768,7 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
         this.planets.add(new JLabel("Planet:", JLabel.TRAILING));
         this.planets.add(planetNames);
 
-        this.planets.setBorder(BorderFactory.createLineBorder(Color.black));
+        this.planets.setBorder(MekHQLook.subtleBorder());
     }
 
     private void loadPlanetInfoData() {

@@ -43,6 +43,7 @@ import megamek.SuiteConstants;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FileDialog;
+import java.awt.Frame;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -172,6 +173,7 @@ import megamek.common.options.IBasicOption;
 import megamek.common.preference.ClientPreferences;
 import megamek.common.preference.PreferenceManager;
 import megamek.server.Server;
+import mekwars.client.gui.baseComponents.MWButton;
 
 
 public final class MWClient extends GameHost implements IClient, IGameHost {
@@ -647,13 +649,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
             Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
             Dimension frameSize = MainFrame.getSize();
 
-            MainFrame.setExtendedState(Integer
-                    .parseInt(getConfigParam("WINDOWSTATE")));
-            MainFrame.setSize(Integer.parseInt(getConfigParam("WINDOWWIDTH")),
-                    Integer.parseInt(getConfigParam("WINDOWHEIGHT")));
-            MainFrame.setLocation(
-                    Integer.parseInt(getConfigParam("WINDOWLEFT")),
-                    Integer.parseInt(getConfigParam("WINDOWTOP")));
+            restoreMainFrameBounds(screenSize);
             // check for unacceptable dimensions
             if (frameSize.height > screenSize.height) {
                 frameSize.height = screenSize.height;
@@ -2007,6 +2003,38 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
         return allOps;
     }
 
+    /**
+     * Restores the main window from WINDOWSTATE/WIDTH/HEIGHT/LEFT/TOP. A new client (and one whose
+     * saved size is too small to use) opens maximized; a window that was minimized when the client
+     * closed comes back maximized or normal, never minimized. The state is applied after the size
+     * and location, which would otherwise undo it.
+     */
+    private void restoreMainFrameBounds(Dimension screenSize) {
+        int width = intConfigParam("WINDOWWIDTH", 1280);
+        int height = intConfigParam("WINDOWHEIGHT", 800);
+        int state = intConfigParam("WINDOWSTATE", Frame.MAXIMIZED_BOTH) & ~Frame.ICONIFIED;
+        if ((width < 400) || (height < 300)) {
+            width = Math.min(1280, screenSize.width);
+            height = Math.min(800, screenSize.height);
+            state = Frame.MAXIMIZED_BOTH;
+        }
+        width = Math.min(width, screenSize.width);
+        height = Math.min(height, screenSize.height);
+        int left = Math.max(0, Math.min(intConfigParam("WINDOWLEFT", 0), screenSize.width - width));
+        int top = Math.max(0, Math.min(intConfigParam("WINDOWTOP", 0), screenSize.height - height));
+        MainFrame.setSize(width, height);
+        MainFrame.setLocation(left, top);
+        MainFrame.setExtendedState(state);
+    }
+
+    private int intConfigParam(String key, int fallback) {
+        try {
+            return Integer.parseInt(getConfigParam(key).trim());
+        } catch (RuntimeException ex) {
+            return fallback;
+        }
+    }
+
     /*
      * Rewritten in order to allow ConfigPage to reset the skin on the fly.
      *
@@ -2097,7 +2125,7 @@ public final class MWClient extends GameHost implements IClient, IGameHost {
             gridBagConstraints.weighty = 0;
             JPanel panel = new JPanel();
             panel.setLayout(new FlowLayout(FlowLayout.CENTER));
-            JButton okButton = new JButton("OK");
+            JButton okButton = new MWButton("OK");
             panel.add(okButton);
             contentPane.add(panel, gridBagConstraints);
 

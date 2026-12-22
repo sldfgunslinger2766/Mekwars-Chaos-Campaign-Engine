@@ -89,6 +89,7 @@ import megamek.common.units.ProtoMek;
 import megamek.common.units.Tank;
 import megamek.common.TechConstants;
 import megamek.common.equipment.WeaponType;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /**
  * A dialog that a player can use to customize his mek before battle.
@@ -117,8 +118,8 @@ public class CustomUnitDialog extends JDialog implements ActionListener {
     private JScrollPane scrollPane;
 
     private JPanel panButtons = new JPanel();
-    private JButton butOkay = new JButton("Okay");
-    private JButton butCancel = new JButton("Cancel");
+    private JButton butOkay = new MWButton("Okay");
+    private JButton butCancel = new MWButton("Cancel");
 
     private Vector<MunitionChoicePanel> m_vMunitions = new Vector<MunitionChoicePanel>(1, 1);
     private JPanel panMunitions = new JPanel();

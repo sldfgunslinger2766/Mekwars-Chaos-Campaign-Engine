@@ -101,6 +101,7 @@ import megamek.client.ui.dialogs.unitDisplay.UnitDisplayPanel;
 import megamek.common.units.Entity;
 import megamek.common.units.Infantry;
 import megamek.common.units.Mek;
+import mekwars.client.gui.baseComponents.MWButton;
 
 /**
  * Headquarters Panel
@@ -194,16 +195,16 @@ public class CHQPanel extends JPanel {
         spMeks = new JScrollPane();
         tblMeks = new JTable();
         pnlMeksBtns = new JPanel();
-        btnAddLance = new JButton();
-        btnRemoveAllArmies = new JButton();
-        setCamoButton = new JButton();
-        newbieResetUnitsButton = new JButton();
-        repairAllUnitsButton = new JButton();
-        reloadAllUnitsButton = new JButton();
+        btnAddLance = new MWButton();
+        btnRemoveAllArmies = new MWButton();
+        setCamoButton = new MWButton();
+        newbieResetUnitsButton = new MWButton();
+        repairAllUnitsButton = new MWButton();
+        reloadAllUnitsButton = new MWButton();
         //@Salient (mwosux@gmail.com) added for SolFreeBuild option
-        solFreeBuildButton = new JButton();
+        solFreeBuildButton = new MWButton();
         // pnlMekIcon = new MechInfo(mwclient);
-        // btnShowMek = new JButton();
+        // btnShowMek = new MWButton();
 
         setLayout(new GridBagLayout());
 

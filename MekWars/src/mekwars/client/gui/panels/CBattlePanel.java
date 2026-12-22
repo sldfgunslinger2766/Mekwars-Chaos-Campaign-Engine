@@ -56,6 +56,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 
 import mekwars.client.MWClient;
 import mekwars.common.MMGame;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  * The panel where all currently active battles are shown
@@ -121,7 +122,7 @@ public class CBattlePanel extends JPanel {
 		battleScrollPane = new JScrollPane(BattleTable);
 		battleScrollPane.add(BattleTable, null);
 		battleScrollPane.setPreferredSize(new Dimension(640,190));
-		battleScrollPane.setBorder(BorderFactory.createLineBorder(Color.black));
+		battleScrollPane.setBorder(MekHQLook.subtleBorder());
 		battleScrollPane.getViewport().add(BattleTable, null);
 		add(battleScrollPane, BorderLayout.NORTH);
 	}

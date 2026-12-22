@@ -38,6 +38,7 @@ import javax.swing.SwingConstants;
 
 import mekwars.client.MWClient;
 import mekwars.common.VerticalLayout;
+import mekwars.client.gui.utilities.MekHQLook;
 
 /**
  *
@@ -71,11 +72,11 @@ public class FreebuildPanel extends JPanel {
 //	        String rpName = mwclient.getserverConfigs("RPShortName");
 //	        String cbName = mwclient.getserverConfigs("MoneyShortName");
 
-	        panel0.setBorder(BorderFactory.createTitledBorder("Free Build"));
+	        panel0.setBorder(MekHQLook.panelBorder("Free Build"));
 	        
 	        panel0.add(new JLabel(description));
 
-			panel1.setBorder(BorderFactory.createTitledBorder("SOL Free Build"));
+			panel1.setBorder(MekHQLook.panelBorder("SOL Free Build"));
 
 			baseCheckBox = new JCheckBox("Allow Sol Free Build");
 			baseCheckBox.setToolTipText("<HTML>Allows new players to create their own units based<br> on the build table of your choice, starting units should be set to 0</HTML>");
@@ -99,7 +100,7 @@ public class FreebuildPanel extends JPanel {
 			baseTextField.setName("FreeBuild_Limit");
 			panel1.add(baseTextField);
 
-			panel2.setBorder(BorderFactory.createTitledBorder("Post Defection Free Build"));
+			panel2.setBorder(MekHQLook.panelBorder("Post Defection Free Build"));
 
 			baseCheckBox = new JCheckBox("Allow Free Build Post Defection");
 			baseCheckBox.setToolTipText("<HTML>Set this if you want players to be able to build free units after defection. Uses house table.</HTML>");
@@ -111,7 +112,7 @@ public class FreebuildPanel extends JPanel {
 			baseCheckBox.setName("FreeBuild_LimitPostDefOnly");
 			panel2.add(baseCheckBox);
 			
-			panel3.setBorder(BorderFactory.createTitledBorder("Misc Options"));
+			panel3.setBorder(MekHQLook.panelBorder("Misc Options"));
 			panel3.setLayout(new VerticalLayout(5, VerticalLayout.CENTER, VerticalLayout.TOP));
 
 			baseCheckBox = new JCheckBox("Enforce token usage before going Active");
