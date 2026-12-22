@@ -31,6 +31,7 @@ package mekwars.client.gui.utilities;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,6 +64,9 @@ class ScrollableTabsTest {
             assertEquals("Tab " + index, tabs.getTitleAt(index));
             assertInstanceOf(JScrollPane.class, tabs.getComponentAt(index));
             assertSame(panels.get(index), ScrollableTabs.panelAt(tabs, index));
+            // A tabbed pane hides the panels of the tabs not selected; the tabbed pane now shows and
+            // hides the scroll panes, so the panels inside them must be visible.
+            assertTrue(panels.get(index).isVisible(), "panel of tab " + index + " is hidden");
         }
     }
 

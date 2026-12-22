@@ -67,6 +67,9 @@ public final class ScrollableTabs {
                 // scroll pane removes it from the tabbed pane, and a tabbed pane drops the whole
                 // tab when its content is removed. Replacing it keeps the tab.
                 tabs.setComponentAt(index, new JPanel());
+                // The tabbed pane hid the content of every tab not selected. It shows and hides
+                // the scroll pane from now on, so the content inside must be visible.
+                content.setVisible(true);
                 tabs.setComponentAt(index, scroll(content));
             }
         }
