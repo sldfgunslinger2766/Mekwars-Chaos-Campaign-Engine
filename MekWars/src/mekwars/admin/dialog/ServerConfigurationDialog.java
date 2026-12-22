@@ -66,6 +66,7 @@ import mekwars.admin.dialog.serverConfigDialogs.ArtilleryPanel;
 import mekwars.admin.dialog.serverConfigDialogs.AutoProdPanel;
 import mekwars.admin.dialog.serverConfigDialogs.BattleValuePanel;
 import mekwars.admin.dialog.serverConfigDialogs.BlackMarketPanel;
+import mekwars.admin.dialog.serverConfigDialogs.BotIntegrationPanel;
 import mekwars.admin.dialog.serverConfigDialogs.ButtonColorsPanel;
 import mekwars.admin.dialog.serverConfigDialogs.ChristmasPanel;
 import mekwars.admin.dialog.serverConfigDialogs.CombatPanel;
@@ -203,6 +204,7 @@ public final class ServerConfigurationDialog implements ActionListener {
         MiniCampaignPanel miniCampaignPanel = new MiniCampaignPanel(mwclient); // @salient
         TrackerPanel trackerPanel = new TrackerPanel(mwclient.getserverConfigs("TrackerUUID"));
         ButtonColorsPanel buttonColorsPanel = new ButtonColorsPanel(); // MekHQ-style button colors
+        BotIntegrationPanel botIntegrationPanel = new BotIntegrationPanel(); // options to come
         MMDataIntegrationPanel mmDataIntegrationPanel = new MMDataIntegrationPanel(); // options to come
         WarchestOptionsPanel warchestOptionsPanel = new WarchestOptionsPanel(); // options to come
 
@@ -223,6 +225,7 @@ public final class ServerConfigurationDialog implements ActionListener {
         ConfigPane.addTab("Advanced Repairs", null, advancedRepairPanel, "For all your Unit Care needs");
         ConfigPane.addTab("Autoproduction", null, autoProdPanel, "Set type and details of factory autoproduction");
         ConfigPane.addTab("Black Market", null, blackMarketPanel, "Black Market access controls");
+        ConfigPane.addTab("Bot Integration", null, botIntegrationPanel, "Bot integration");
         ConfigPane.addTab("Button Colors", null, buttonColorsPanel, "Colors of the client buttons by role");
         ConfigPane.addTab("BV Options", null, battleValuePanel, "Battle Value");
         ConfigPane.addTab("Christmas Units", null, christmasPanel, "Merry Christmas!");

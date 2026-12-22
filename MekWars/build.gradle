@@ -148,6 +148,10 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.8.2'
     implementation 'com.google.guava:guava:24.0-jre'
 
+    // MM-Data Integration reads the mm-data universe YAML (MegaMek already ships this jar,
+    // but only as its own implementation dependency)
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.21.7'
+
     // Admin
     implementation 'org.jdatepicker:jdatepicker:1.3.4'
 
@@ -339,6 +343,26 @@ def megamekStagedData = { CopySpec spec, String root, List<String> dataExcludes 
 }
 def megamekLooseData = "${mmDir}/megamek"
 
+// mm-data's canon universe data - factions, planetary systems, eras, ranks, currencies, faction
+// diplomacy, markets and the rest of data/universe - as MekHQ ships it: the loose files plus the
+// canon and connector planetary systems packed by mm-data's canonSystemZip and connectorSystemZip
+// tasks (canon_systems.zip, connector_systems.zip) instead of their thousands of loose files.
+// MegaMek's staged data carries only part of data/universe (eras, ranks, commands, factions).
+// Both dists get it: the server for the campaign, the client because it runs MekHQ's code.
+def mmDataStaging = "${mmDataDir}/build/staging"
+def mmDataUniverse = { CopySpec spec ->
+    spec.from("${mmDataDir}/data/universe") {
+        into 'data/universe'
+        exclude 'planetary_systems/canon_systems/**', 'planetary_systems/connector_systems/**'
+    }
+    spec.from("${mmDataStaging}/universe/planetary_systems") {
+        into 'data/universe/planetary_systems'
+        include 'canon_systems.zip', 'connector_systems.zip'
+    }
+}
+def mmDataUniverseTasks = [gradle.includedBuild('mm-data').task(':canonSystemZip'),
+                           gradle.includedBuild('mm-data').task(':connectorSystemZip')]
+
 // The client's unit and hex images packed into image atlases plus data/images/imgFileAtlasMap.yml,
 // as MegaMek ships them, made with MegaMek's own CreateImageAtlases. MegaMek's build has the same
 // steps (copyFiles, createImageAtlases, deleteAtlasedImages) but they are not safe to run twice in a
@@ -436,6 +460,7 @@ distributions {
             from(tasks.named('serverL4jIni'))
             // The server needs unit files, boards and the rest, but not MegaMek's art and sound.
             megamekStagedData(delegate, megamekLooseData, ['images/**', 'sounds/**', 'fonts/**', 'mekfiles/unit_files.zip'])
+            mmDataUniverse(delegate)
             unitCacheFiles(delegate)
             from('server-dist') {
                 // Libraries come from the build; the old launcher scripts are replaced by
@@ -468,6 +493,7 @@ distributions {
             // Unit and hex images come atlased from clientImageAtlases, not loose from MegaMek's data.
             megamekStagedData(delegate, megamekLooseData,
                     ['mekfiles/unit_files.zip', 'images/units/**', 'images/hexes/**', 'images/imgFileAtlasMap.yml'])
+            mmDataUniverse(delegate)
             from(tasks.named('clientImageAtlases'))
             unitCacheFiles(delegate)
             from('client-dist') {
@@ -490,10 +516,14 @@ distributions {
     }
 }
 
-// The staged MegaMek data is produced by the MegaMek build; plain directory copies carry no task
-// dependency, so add it to every task that assembles a distribution.
+// The staged MegaMek data is produced by the MegaMek build and the planetary system zips by the
+// mm-data build; plain directory copies carry no task dependency, so add them to every task that
+// assembles a distribution.
 ['installServerDist', 'serverDistTar', 'installClientDist', 'clientDistTar'].each { name ->
-    tasks.named(name) { dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles') }
+    tasks.named(name) {
+        dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles')
+        dependsOn mmDataUniverseTasks
+    }
 }
 
 ['installServerDist', 'installClientDist'].each { name ->

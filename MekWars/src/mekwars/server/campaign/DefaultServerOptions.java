@@ -1492,6 +1492,11 @@ public class DefaultServerOptions {
         defaults.setProperty("DiscordWebHookAddress", "");
         defaults.setProperty("DiscordEnable", "false");
 
+        // MM-Data Integration (Server Configuration, MM-Data Integration): off = edit the XML by hand
+        defaults.setProperty("MMData_IntegrateFactions", "false");
+        defaults.setProperty("MMData_IntegratePlanets", "false");
+        defaults.setProperty("MMData_Year", "3025");
+
         // MekHQ-style button colors (Server Configuration, Button Colors)
         ButtonColorDefaults.addTo(defaults);
 

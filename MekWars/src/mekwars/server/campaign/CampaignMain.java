@@ -164,6 +164,7 @@ import mekwars.server.campaign.util.Statistics;
 import mekwars.server.campaign.util.WhoToHTML;
 import mekwars.server.campaign.util.XMLAdvancedTerrainDataParser;
 import mekwars.server.campaign.util.XMLFactionDataParser;
+import mekwars.server.campaign.util.mmdata.MMDataIntegration;
 import mekwars.server.campaign.util.XMLPlanetDataParser;
 import mekwars.server.campaign.util.XMLTerrainDataParser;
 import mekwars.server.campaign.util.scheduler.MWScheduler;
@@ -1486,6 +1487,7 @@ public final class CampaignMain implements Serializable {
         Commands.put("ADMINRESETPLAYER", new AdminResetPlayerCommand());
         Commands.put("ADMINRESTARTTRACKERTHREAD", new AdminRestartTrackerThreadCommand());
         Commands.put("ADMINRETURNPLANETSTOORIGINALOWNERS", new AdminReturnPlanetsToOriginalOwnersCommand());
+        Commands.put("ADMINIMPORTMMDATA", new AdminImportMMDataCommand());
         Commands.put("ADMINSAVE", new AdminSaveCommand());
         Commands.put("ADMINSAVEBLACKMARKETCONFIGS", new AdminSaveBlackMarketConfigsCommand());
         Commands.put("ADMINSAVECOMMANDLEVELS", new AdminSaveCommandLevelsCommand());
@@ -1871,6 +1873,9 @@ public final class CampaignMain implements Serializable {
             	}
             }
         }
+
+        // MM-Data Integration: refresh factions.xml / planets.xml from data/universe if enabled
+        MMDataIntegration.runEnabled(this);
 
         // Is the server data already there? (config files)? if not, create one
         if (data.getAllPlanets().size() > 0 && data.getAllHouses().size() > 0) {
