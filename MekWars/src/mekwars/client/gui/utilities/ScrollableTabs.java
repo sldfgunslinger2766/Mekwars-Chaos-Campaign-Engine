@@ -63,6 +63,10 @@ public final class ScrollableTabs {
         for (int index = 0; index < tabs.getTabCount(); index++) {
             Component content = tabs.getComponentAt(index);
             if ((content != null) && !(content instanceof JScrollPane)) {
+                // Detach the content from the tab first: putting a tab's content straight into a
+                // scroll pane removes it from the tabbed pane, and a tabbed pane drops the whole
+                // tab when its content is removed. Replacing it keeps the tab.
+                tabs.setComponentAt(index, new JPanel());
                 tabs.setComponentAt(index, scroll(content));
             }
         }
