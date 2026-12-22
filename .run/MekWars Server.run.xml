@@ -1,14 +1,18 @@
 <component name="ProjectRunConfigurationManager">
-  <!-- Runs from the installed distribution, so the working directory holds data/ and mmconf/.
-       Build it first with: gradlew :MekWars:installServerDist (or the runServer/runClient tasks). -->
-  <configuration default="false" name="MekWars Server" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="mekwars.server.MWServ" />
-    <module name="MekWarsRoot.MekWars.main" />
-    <option name="INCLUDE_PROVIDED_SCOPE" value="true" />
+  <!-- Runs MekWarsServer.jar from the installed distribution, so the working directory holds data/
+       and mmconf/ and the server loads the distribution's own copy of MegaMek.jar. refreshServerInstall
+       runs first: it updates the changed jars and keeps the campaign, data and settings (it installs
+       the distribution if there is none; data file changes need installServerDist). Running on the module classpath
+       instead loaded MegaMek.jar from the MegaMek build output, which the next build (launching the
+       client, for one) rewrote under the running server: NoClassDefFoundError on the first class it
+       had not loaded yet, e.g. MekSummaryCache on enroll. -->
+  <configuration default="false" name="MekWars Server" type="JarApplication">
+    <option name="JAR_PATH" value="$PROJECT_DIR$/MekWars/build/install/MekWarsServer/MekWarsServer.jar" />
     <option name="VM_PARAMETERS" value="-Xmx4096m --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED -Dsun.awt.disablegrab=true -Dsun.java2d.font.scaler=jdk -XX:-UseBASE64Intrinsics" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/MekWars/build/install/MekWarsServer" />
+    <option name="ALTERNATIVE_JRE_PATH" />
     <method v="2">
-      <option name="Make" enabled="true" />
+      <option name="Gradle.BeforeRunTask" enabled="true" tasks=":MekWars:refreshServerInstall" externalProjectPath="$PROJECT_DIR$" vmOptions="" scriptParameters="" />
     </method>
   </configuration>
 </component>

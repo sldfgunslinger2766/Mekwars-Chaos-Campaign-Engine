@@ -1,4 +1,4 @@
-import java.time.LocalDateTime
+import java.time.LocalDate
 
 // MekWars build, set up like the MegaMek, MekHQ and MegaMekLab builds (root project
 // MekWarsRoot, this MekWars subproject, MegaMek and mm-data as included builds).
@@ -31,6 +31,21 @@ tasks.withType(AbstractArchiveTask).configureEach {
     preserveFileTimestamps = true
     reproducibleFileOrder = true
 }
+
+// The MegaMek, MegaMekLab and MekHQ jars stamp the build time into their manifests (Build-Date),
+// so every build rewrites them. Leave that out of classpath fingerprints, or every task with the
+// runtime classpath as an input (unitCache, clientImageAtlases, tests) reruns on every build.
+normalization {
+    runtimeClasspath {
+        metaInf {
+            ignoreAttribute 'Build-Date'
+        }
+    }
+}
+
+// The MekWars jars' Build-Date: the day, not the moment, so an unchanged jar is up to date
+// within a day and its .exe and distribution are not rebuilt with it.
+ext.mekwarsBuildDate = LocalDate.now().atStartOfDay().toString()
 
 java {
     toolchain {
@@ -179,14 +194,41 @@ tasks.named('installDist') { enabled = false }
 // MegaMek.jar, which sits next to the MekWars jars (MegaMek expects its data/ and mmconf/
 // in the working directory, so MekWars programs run from the distribution folder).
 FileCollection runtimeLibs() {
-    return sourceSets.main.runtimeClasspath.filter { it.name.endsWith('.jar') && it.name != 'MegaMek.jar' }
+    return sourceSets.main.runtimeClasspath.filter { it.name.endsWith('.jar') && !(it.name in SUITE_JARS) }
 }
 FileCollection megamekJar() {
-    return sourceSets.main.runtimeClasspath.filter { it.name == 'MegaMek.jar' }
+    return suiteJar('MegaMek.jar')
 }
 // The client's lib/: runtimeLibs() plus MegaMekLab.jar, MekHQ.jar and their libraries.
 FileCollection clientRuntimeLibs() {
-    return configurations.clientRuntimeClasspath.filter { it.name.endsWith('.jar') && it.name != 'MegaMek.jar' }
+    return configurations.clientRuntimeClasspath.filter { it.name.endsWith('.jar') && !(it.name in SUITE_JARS) } +
+            suiteJar('MegaMekLab.jar') + suiteJar('MekHQ.jar')
+}
+
+// MegaMek.jar, MegaMekLab.jar and MekHQ.jar as the distributions ship them: copies staged by
+// suiteJars. Their builds stamp the build time into the manifest, so they are rewritten on every
+// build even when nothing in them changed. suiteJars compares them with that stamp ignored (the
+// classpath normalization above) and is up to date when only the stamp differs, so the staged
+// copies, and the installed distributions copied from them, are only replaced when the code
+// changes. Running programs never have a jar replaced under them by an unrelated build.
+ext.SUITE_JARS = ['MegaMek.jar', 'MegaMekLab.jar', 'MekHQ.jar']
+def suiteJarDir = layout.buildDirectory.dir('suitejars')
+tasks.register('suiteJars') {
+    description = 'Stages MegaMek.jar, MegaMekLab.jar and MekHQ.jar for the distributions.'
+    def sources = configurations.clientRuntimeClasspath.filter { it.name in SUITE_JARS }
+    inputs.files(sources).withPropertyName('suiteJars').withNormalizer(ClasspathNormalizer)
+    outputs.dir(suiteJarDir)
+    doLast {
+        project.sync {
+            from sources
+            into suiteJarDir
+        }
+    }
+}
+FileCollection suiteJar(String name) {
+    return files(layout.buildDirectory.file("suitejars/${name}")) {
+        builtBy 'suiteJars'
+    }
 }
 
 // Defines a jar cut from the compiled classes by package.
@@ -203,7 +245,7 @@ def mekwarsJar(String taskName, String fileName, String mainClassName, List<Stri
             exclude excludePatterns
         }
         def libs = jarLibs ?: runtimeLibs()
-        inputs.files(libs)
+        inputs.files(libs).withNormalizer(ClasspathNormalizer)
         manifest {
             if (mainClassName != null) {
                 attributes 'Main-Class': mainClassName
@@ -214,7 +256,7 @@ def mekwarsJar(String taskName, String fileName, String mainClassName, List<Stri
             }
             attributes 'Implementation-Title': fileName - '.jar'
             attributes 'Implementation-Version': project.version
-            attributes 'Build-Date': LocalDateTime.now()
+            attributes 'Build-Date': project.mekwarsBuildDate
         }
     }
 }
@@ -376,6 +418,7 @@ tasks.register('clientImageAtlases', JavaExec) {
     dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles')
     atlasSourceDirs.each { inputs.dir("${megamekLooseData}/${it}").withPropertyName(it.replace('/', '_')) }
     inputs.files(sourceSets.main.runtimeClasspath).withPropertyName('megamekClasspath')
+            .withNormalizer(ClasspathNormalizer)
     outputs.dir(clientAtlasDir)
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'megamek.utilities.CreateImageAtlases'
@@ -413,7 +456,7 @@ tasks.register('unitCache', JavaExec) {
     description = 'Builds data/mekfiles/units.cache for the distributions.'
     dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles')
     inputs.dir(file(unitFilesZip).parentFile).withPropertyName('unitFiles')
-    inputs.files(sourceSets.main.runtimeClasspath)
+    inputs.files(sourceSets.main.runtimeClasspath).withNormalizer(ClasspathNormalizer)
     outputs.dir(unitCacheDir)
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'mekwars.common.util.UnitCacheBuilder'
@@ -528,8 +571,81 @@ distributions {
 
 ['installServerDist', 'installClientDist'].each { name ->
     tasks.named(name) {
+        // MegaMek re-reads every unit (about a minute, on the first unit lookup) unless units.cache
+        // is newer than unit_files.zip. The copy gives both the time of copying, so set them apart
+        // here: the zip a minute back, the cache now. setLastModified fails quietly on Windows
+        // while another process (a virus scanner, say) has the new file open, so check and retry.
         doLast {
-            destinationDir.with { new File(it, 'data/mekfiles/units.cache').setLastModified(System.currentTimeMillis()) }
+            File mekfiles = new File(destinationDir, 'data/mekfiles')
+            File zip = new File(mekfiles, 'unit_files.zip')
+            File cache = new File(mekfiles, 'units.cache')
+            long now = System.currentTimeMillis()
+            for (int attempt = 0; attempt < 10; attempt++) {
+                zip.setLastModified(now - 60_000)
+                cache.setLastModified(now)
+                if (cache.lastModified() > zip.lastModified()) {
+                    return
+                }
+                sleep(500)
+            }
+            logger.warn("Could not make ${cache} newer than ${zip}; MegaMek will re-read all units on first use.")
+        }
+    }
+}
+
+// The install tasks are Syncs: they delete whatever the distribution does not contain. Keep what
+// the programs write there at run time, so reinstalling does not wipe the server's campaign
+// (players, factions, planets) or the client's settings and server data. Files the distribution
+// ships, data/campaignconfig.txt for one, are still replaced by the distribution's copy.
+tasks.named('installServerDist', Sync) {
+    preserve {
+        include 'campaign/**', 'logs/**'
+    }
+}
+tasks.named('installClientDist', Sync) {
+    preserve {
+        include 'data/mwconfig.txt', 'data/mwconfig.txt.bak', 'data/servers/**', 'logs/**',
+                'mmconf/clientsettings.xml'
+    }
+}
+
+// refreshServerInstall / refreshClientInstall: what the IntelliJ run configurations run before
+// launching. They bring the program jars (MekWars, MegaMek, MegaMekLab, MekHQ and the libraries)
+// of an installed distribution up to date and leave everything else there alone: data,
+// configuration, the campaign. Only jars whose content changed are replaced, so launching one
+// program does not rewrite the jars of another one running from the same folder. A distribution
+// that is not installed yet is installed in full. Changes to the distribution's data files
+// (data/, mmconf/) need a full installServerDist / installClientDist.
+[server: [jars: serverJars, libs: { runtimeLibs() }],
+ client: [jars: clientJars, libs: { clientRuntimeLibs() }]].each { kind, spec ->
+    String name = kind.capitalize()
+    File installDir = layout.buildDirectory.dir("install/MekWars${name}").get().asFile
+    FileCollection topJars = files(spec.jars.collect { tasks.named(it) }) + megamekJar()
+    FileCollection libJars = topJars + spec.libs()
+    tasks.register("refresh${name}Install") {
+        group = 'mekwars'
+        description = "Updates the jars of the installed ${kind} distribution, keeping its data and settings."
+        dependsOn libJars
+        boolean installed = new File(installDir, "MekWars${name}.jar").exists()
+        if (!installed) {
+            dependsOn "install${name}Dist"
+        }
+        doLast {
+            int updated = 0
+            [[topJars, installDir], [libJars, new File(installDir, 'lib')]].each { FileCollection jars, File dir ->
+                dir.mkdirs()
+                jars.files.each { File source ->
+                    File target = new File(dir, source.name)
+                    if (!target.exists() || target.length() != source.length()
+                            || java.nio.file.Files.mismatch(source.toPath(), target.toPath()) != -1L) {
+                        java.nio.file.Files.copy(source.toPath(), target.toPath(),
+                                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                        updated++
+                    }
+                }
+            }
+            logger.lifecycle(updated == 0 ? "MekWars${name}: jars up to date."
+                    : "MekWars${name}: ${updated} jar(s) updated.")
         }
     }
 }
