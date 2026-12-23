@@ -40,6 +40,8 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 
 import javax.swing.BorderFactory;
@@ -278,7 +280,8 @@ public final class ConfigurationDialog implements ActionListener {
 
     // STOCK DIALOUG AND PANE
     private JDialog dialog;
-    private JOptionPane pane;
+    /** Set when the dialog is closed with OK. */
+    private boolean saveRequested = false;
 
     JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 
@@ -1184,18 +1187,17 @@ public final class ConfigurationDialog implements ActionListener {
         ConfigPane.addTab("Developer Options", null, devPanel, "Developer Options");
 
 
-        // Create the panel that will hold the entire UI
-        JPanel mainConfigPanel = new JPanel();
-
-        // Set the user's options
-        Object[] options = { okayButton, cancelButton };
-
-        // Create the pane containing the buttons
-        pane = new JOptionPane(ConfigPane, JOptionPane.PLAIN_MESSAGE, JOptionPane.DEFAULT_OPTION, null, options, uNameField);
-
         // Create the main dialog and set the default button
-        dialog = pane.createDialog(mainConfigPanel, windowName);
+        dialog = ScrollableTabs.resizableDialog(mwclient.getMainFrame(), windowName, ConfigPane, okayButton,
+              cancelButton);
         dialog.getRootPane().setDefaultButton(okayButton);
+        // The user name field has the focus when the dialog opens.
+        dialog.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent event) {
+                uNameField.requestFocusInWindow();
+            }
+        });
 
         showHexinHQBox.setSelected(mwclient.getConfig().isParam("UNITHEX"));
         darkenMapBox.setSelected(mwclient.getConfig().isParam("DARKERMAP"));
@@ -1442,22 +1444,14 @@ public final class ConfigurationDialog implements ActionListener {
         testBuildTableBox.setSelected(mwclient.getConfig().isParam("USETESTBUILDTABLEVIEWER"));
         expandedUnitToolTipBox.setSelected(mwclient.getConfig().isParam("EXPANDEDUNITTOOLTIP"));
 
-        // Show the dialog and get the user's input
-        dialog.setModal(true);
         // Scroll bars for tabs taller than the screen.
         ScrollableTabs.wrapTabs(ConfigPane);
-        dialog.pack();
-        ScrollableTabs.fitToScreen(dialog);
-        // Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+        ScrollableTabs.showVerticalScrollBars(ConfigPane);
 
-        // Determine the new location of the window
-        // int h = dialog.getSize().height;
-        // int y = (dim.height - h) / 2;
+        // Show the dialog and get the user's input
+        ScrollableTabs.show(dialog, mwclient.getMainFrame());
 
-        dialog.setLocationRelativeTo(mwclient.getMainFrame());
-        dialog.setVisible(true);
-
-        if (pane.getValue() == okayButton) {
+        if (saveRequested) {
 
             mwclient.getConfig().setParam("UNITHEX", Boolean.toString(showHexinHQBox.isSelected()));
             mwclient.getConfig().setParam("STATUSINTRAYICON", Boolean.toString(useStatusForIconBox.isSelected()));
@@ -1783,10 +1777,10 @@ public final class ConfigurationDialog implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String command = e.getActionCommand();
         if (command.equals(okayCommand)) {
-            pane.setValue(okayButton);
+            saveRequested = true;
             dialog.dispose();
         } else if (command.equals(cancelCommand)) {
-            pane.setValue(cancelButton);
+            saveRequested = false;
             dialog.dispose();
         } else if (command.equals(camoCommand)) {
             CamoSelectionDialog camoDialog = new CamoSelectionDialog(mwclient.getMainFrame(), mwclient);

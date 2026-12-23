@@ -152,33 +152,15 @@ public final class ComponentDisplayDialog extends JDialog implements ActionListe
 
         }
 
-        // Set the user's options
-        Object[] options = { okayButton, cancelButton };
-
-        Dimension dim = new Dimension(100, 200);
-
-        ConfigPane.setMaximumSize(dim);
-
-        // Create the pane containing the buttons
-        pane = new JOptionPane(ConfigPane, JOptionPane.PLAIN_MESSAGE, JOptionPane.DEFAULT_OPTION, null, options, null);
-
-        pane.setMaximumSize(dim);
-        MasterPanel.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-        MasterPanel.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
-
-        MasterPanel.setMaximumSize(dim);
+        ScrollableTabs.showVerticalScrollBars(ConfigPane);
 
         // Create the main dialog and set the default button
-        dialog = pane.createDialog(MasterPanel, windowName);
+        dialog = ScrollableTabs.resizableDialog(mwclient.getMainFrame(), windowName, ConfigPane, okayButton,
+              cancelButton);
         dialog.getRootPane().setDefaultButton(cancelButton);
 
-        dialog.setMaximumSize(dim);
-        dialog.setLocationRelativeTo(mwclient.getMainFrame());
         // Show the dialog and get the user's input
-        dialog.setModal(true);
-        dialog.pack();
-        ScrollableTabs.fitToScreen(dialog);
-        dialog.setVisible(true);
+        ScrollableTabs.show(dialog, mwclient.getMainFrame());
     }
 
     public void actionPerformed(ActionEvent e) {

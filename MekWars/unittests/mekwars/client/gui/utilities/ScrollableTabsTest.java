@@ -32,14 +32,24 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
+import java.awt.BorderLayout;
+import java.awt.Container;
+import java.awt.Dialog;
+import java.awt.GraphicsEnvironment;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
+import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
+import javax.swing.ScrollPaneConstants;
+import javax.swing.WindowConstants;
 
 import org.junit.jupiter.api.Test;
 
@@ -84,5 +94,41 @@ class ScrollableTabsTest {
         assertSame(alreadyScrolling, tabs.getComponentAt(0));
         assertInstanceOf(JScrollPane.class, tabs.getComponentAt(1));
         assertInstanceOf(JPanel.class, ScrollableTabs.panelAt(tabs, 1));
+    }
+
+    @Test
+    void showVerticalScrollBarsShowsThemOnEveryScrollingTab() {
+        JTabbedPane tabs = new JTabbedPane();
+        tabs.addTab("One", new JPanel());
+        tabs.addTab("Two", new JPanel());
+        ScrollableTabs.wrapTabs(tabs);
+
+        ScrollableTabs.showVerticalScrollBars(tabs);
+
+        for (int index = 0; index < tabs.getTabCount(); index++) {
+            JScrollPane scrollPane = (JScrollPane) tabs.getComponentAt(index);
+            assertEquals(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS, scrollPane.getVerticalScrollBarPolicy());
+        }
+    }
+
+    @Test
+    void resizableDialogHoldsTheContentAndTheButtons() {
+        assumeFalse(GraphicsEnvironment.isHeadless(), "needs a display");
+        JTabbedPane tabs = new JTabbedPane();
+        JButton okay = new JButton("OK");
+        JButton cancel = new JButton("Cancel");
+
+        JDialog dialog = ScrollableTabs.resizableDialog(null, "Options", tabs, okay, cancel);
+        try {
+            assertTrue(dialog.isResizable());
+            assertEquals(Dialog.ModalityType.APPLICATION_MODAL, dialog.getModalityType());
+            assertEquals(WindowConstants.DISPOSE_ON_CLOSE, dialog.getDefaultCloseOperation());
+            BorderLayout layout = (BorderLayout) dialog.getContentPane().getLayout();
+            assertSame(tabs, layout.getLayoutComponent(BorderLayout.CENTER));
+            Container buttons = (Container) layout.getLayoutComponent(BorderLayout.SOUTH);
+            assertEquals(List.of(okay, cancel), Arrays.asList(buttons.getComponents()));
+        } finally {
+            dialog.dispose();
+        }
     }
 }

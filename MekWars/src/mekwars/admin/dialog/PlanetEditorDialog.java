@@ -248,24 +248,17 @@ public final class PlanetEditorDialog implements ActionListener, KeyListener {
         ConfigPane.addTab("Terrain", terrainPanel);
         masterPanel.add(ConfigPane);
 
-        // Set the user's options
-        Object[] options = { refreshButton, okayButton, cancelButton };
-
-        // Create the pane containing the buttons
-        pane = new JOptionPane(masterPanel, JOptionPane.PLAIN_MESSAGE, JOptionPane.DEFAULT_OPTION, null, options, null);
-
         // Create the main dialog and set the default button
-        dialog = pane.createDialog(masterPanel, windowName);
+        dialog = ScrollableTabs.resizableDialog(c.getMainFrame(), windowName, masterPanel, refreshButton, okayButton,
+              cancelButton);
         dialog.getRootPane().setDefaultButton(cancelButton);
 
-        // Show the dialog and get the user's input
-        dialog.setModal(true);
         // Scroll bars for tabs taller than the screen.
         ScrollableTabs.wrapTabs(ConfigPane);
-        dialog.pack();
-        ScrollableTabs.fitToScreen(dialog);
-        dialog.setLocationRelativeTo(c.getMainFrame());
-        dialog.setVisible(true);
+        ScrollableTabs.showVerticalScrollBars(ConfigPane);
+
+        // Show the dialog and get the user's input
+        ScrollableTabs.show(dialog, c.getMainFrame());
 
     }
 

@@ -28,9 +28,12 @@
 
 package mekwars.client.gui.utilities;
 
+import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
+import java.awt.Dialog;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GraphicsConfiguration;
 import java.awt.Insets;
 import java.awt.Rectangle;
@@ -38,9 +41,13 @@ import java.awt.Toolkit;
 import java.awt.Window;
 
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
+import javax.swing.ScrollPaneConstants;
+import javax.swing.WindowConstants;
 
 /**
  * Scroll bars for tabbed option dialogs: every tab's panel goes in a scroll pane, so options that
@@ -92,6 +99,49 @@ public final class ScrollableTabs {
             content = scrollPane.getViewport().getView();
         }
         return (content instanceof JPanel panel) ? panel : null;
+    }
+
+    /**
+     * A modal dialog for tabbed options that can be resized: the content fills the dialog and
+     * follows its size, the buttons sit in a row at the bottom right. Closing the window disposes
+     * of it.
+     *
+     * <p>Used instead of an option pane's dialog, which keeps its message at the preferred size:
+     * it could not be resized, and a message taller than the screen was cut off.</p>
+     */
+    public static JDialog resizableDialog(Window owner, String title, Component content, JButton... buttons) {
+        JDialog dialog = new JDialog(owner, title, Dialog.ModalityType.APPLICATION_MODAL);
+        dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        dialog.setResizable(true);
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        for (JButton button : buttons) {
+            buttonPanel.add(button);
+        }
+        Container contentPane = dialog.getContentPane();
+        contentPane.setLayout(new BorderLayout());
+        contentPane.add(content, BorderLayout.CENTER);
+        contentPane.add(buttonPanel, BorderLayout.SOUTH);
+        return dialog;
+    }
+
+    /** Every tab that is in a scroll pane shows its vertical scroll bar, needed or not. */
+    public static void showVerticalScrollBars(JTabbedPane tabs) {
+        for (int index = 0; index < tabs.getTabCount(); index++) {
+            if (tabs.getComponentAt(index) instanceof JScrollPane scrollPane) {
+                scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+            }
+        }
+    }
+
+    /**
+     * Sizes a dialog to its content, centers it on a component and keeps it on the screen, then
+     * shows it; for a modal dialog this returns once it is closed.
+     */
+    public static void show(JDialog dialog, Component relativeTo) {
+        dialog.pack();
+        dialog.setLocationRelativeTo(relativeTo);
+        fitToScreen(dialog);
+        dialog.setVisible(true);
     }
 
     /**

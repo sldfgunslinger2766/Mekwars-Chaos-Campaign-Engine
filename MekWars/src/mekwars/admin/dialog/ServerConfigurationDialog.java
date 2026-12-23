@@ -49,7 +49,6 @@ import java.util.Date;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
@@ -121,7 +120,8 @@ public final class ServerConfigurationDialog implements ActionListener {
     private final JButton cancelButton = new MWButton("Cancel");
 
     private JDialog dialog;
-    private JOptionPane pane;
+    /** Set when the dialog is closed with OK. */
+    private boolean saveRequested = false;
 
     JTabbedPane ConfigPane = new MWTabbedPane(SwingConstants.TOP);
 
@@ -263,17 +263,9 @@ public final class ServerConfigurationDialog implements ActionListener {
         ConfigPane.addTab("Unit Limits", null, unitLimitsPanel, "Limits to unit ownership based on unit weightclass");
         ConfigPane.addTab("Unit Research", null, unitResearchPanel, "Unit Research Configuration");
         ConfigPane.addTab("Units", null, unitsPanel, "Consolidated Unit Information");
-        // Create the panel that will hold the entire UI
-        JPanel mainConfigPanel = new JPanel();
-
-        // Set the user's options
-        Object[] options = { okayButton, cancelButton };
-
-        // Create the pane containing the buttons
-        pane = new JOptionPane(ConfigPane, JOptionPane.PLAIN_MESSAGE, JOptionPane.DEFAULT_OPTION, null, options, null);
-
         // Create the main dialog and set the default button
-        dialog = pane.createDialog(mainConfigPanel, windowName);
+        dialog = ScrollableTabs.resizableDialog(mwclient.getMainFrame(), windowName, ConfigPane, okayButton,
+              cancelButton);
         dialog.getRootPane().setDefaultButton(cancelButton);
 
         // load any changes someone else might have made.
@@ -289,15 +281,12 @@ public final class ServerConfigurationDialog implements ActionListener {
             findAndPopulateTextAndCheckBoxes(panel);
 
         }
+        ScrollableTabs.showVerticalScrollBars(ConfigPane);
 
         // Show the dialog and get the user's input
-        dialog.setLocationRelativeTo(mwclient.getMainFrame());
-        dialog.setModal(true);
-        dialog.pack();
-        ScrollableTabs.fitToScreen(dialog);
-        dialog.setVisible(true);
+        ScrollableTabs.show(dialog, mwclient.getMainFrame());
 
-        if (pane.getValue() == okayButton) {
+        if (saveRequested) {
 
             for (int pos = ConfigPane.getTabCount() - 1; pos >= 0; pos--) {
                 JPanel panel = ScrollableTabs.panelAt(ConfigPane, pos);
@@ -515,10 +504,10 @@ public final class ServerConfigurationDialog implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String command = e.getActionCommand();
         if (command.equals(okayCommand)) {
-            pane.setValue(okayButton);
+            saveRequested = true;
             dialog.dispose();
         } else if (command.equals(cancelCommand)) {
-            pane.setValue(cancelButton);
+            saveRequested = false;
             dialog.dispose();
         }
     }
