@@ -31,7 +31,6 @@ package mekwars.server.campaign;
 
 import megamek.logging.MMLogger;
 import mekwars.common.util.AuditLog;
-import megamek.common.Configuration;
 import megamek.SuiteConstants;
 import java.io.BufferedReader;
 import java.io.File;
@@ -296,14 +295,11 @@ public final class CampaignMain implements Serializable {
         }
 
         /*
-         * clear any cache'd unit files. these will be rebuilt later in the
-         * start process. clearing @ each start ensures that updates take hold
-         * properly.
+         * The unit list cache (data/mekfiles/units.cache) is kept: MegaMek re-reads any unit file
+         * newer than the cache by itself. Deleting it at every start, as was done here, made the
+         * first unit lookup after each start parse every unit again (about a minute).
+         * UpdateServerUnitsCache still rebuilds it on demand.
          */
-        File cache = new File(Configuration.unitsDir(), "units.cache");
-        if (cache.exists()) {
-            cache.delete();
-        }
 
         // Try to read the config file
         try {

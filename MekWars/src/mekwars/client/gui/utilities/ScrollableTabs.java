@@ -29,6 +29,7 @@
 package mekwars.client.gui.utilities;
 
 import java.awt.Component;
+import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.GraphicsConfiguration;
 import java.awt.Insets;
@@ -93,17 +94,51 @@ public final class ScrollableTabs {
         return (content instanceof JPanel panel) ? panel : null;
     }
 
-    /** Shrinks a window that is taller or wider than the screen and keeps it on the screen. */
+    /**
+     * Shrinks a packed window that is taller or wider than the screen and keeps it on the screen.
+     *
+     * <p>Shrinking the window alone is not enough: an option pane, for one, keeps its message at
+     * the preferred size and centers it, cutting off the tab rows at the top and the options at
+     * the bottom, and the scroll panes never get smaller than their panels, so they show no scroll
+     * bars. So the window's tabbed pane is made smaller by the overflow and the window packed
+     * again; the tab contents then get scroll bars.</p>
+     */
     public static void fitToScreen(Window window) {
         Rectangle screen = usableScreen(window);
-        Dimension size = window.getSize();
         int maxWidth = (int) (screen.width * SCREEN_SHARE);
         int maxHeight = (int) (screen.height * SCREEN_SHARE);
-        if ((size.width > maxWidth) || (size.height > maxHeight)) {
-            window.setSize(Math.min(size.width, maxWidth), Math.min(size.height, maxHeight));
-            window.setLocation(screen.x + ((screen.width - window.getWidth()) / 2),
-                  screen.y + ((screen.height - window.getHeight()) / 2));
+        Dimension size = window.getSize();
+        if ((size.width <= maxWidth) && (size.height <= maxHeight)) {
+            return;
         }
+        JTabbedPane tabs = findTabbedPane(window);
+        if (tabs != null) {
+            Dimension preferred = tabs.getPreferredSize();
+            int width = preferred.width - Math.max(0, size.width - maxWidth);
+            int height = preferred.height - Math.max(0, size.height - maxHeight);
+            tabs.setPreferredSize(new Dimension(Math.max(width, 1), Math.max(height, 1)));
+            window.pack();
+            size = window.getSize();
+        }
+        window.setSize(Math.min(size.width, maxWidth), Math.min(size.height, maxHeight));
+        window.setLocation(screen.x + ((screen.width - window.getWidth()) / 2),
+              screen.y + ((screen.height - window.getHeight()) / 2));
+    }
+
+    /** The first tabbed pane in a window's component tree, or null. */
+    private static JTabbedPane findTabbedPane(Container container) {
+        for (Component child : container.getComponents()) {
+            if (child instanceof JTabbedPane tabs) {
+                return tabs;
+            }
+            if (child instanceof Container inner) {
+                JTabbedPane found = findTabbedPane(inner);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 
     private static Rectangle usableScreen(Window window) {

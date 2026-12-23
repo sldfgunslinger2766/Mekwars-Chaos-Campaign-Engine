@@ -405,6 +405,10 @@ def mmDataUniverse = { CopySpec spec ->
 def mmDataUniverseTasks = [gradle.includedBuild('mm-data').task(':canonSystemZip'),
                            gradle.includedBuild('mm-data').task(':connectorSystemZip')]
 
+// MegaMek and the libraries without the MekWars classes: the classpath of the MegaMek tools below,
+// so that changing MekWars code does not rebuild the image atlases and the unit cache (a minute each).
+def megamekToolClasspath = sourceSets.main.runtimeClasspath - sourceSets.main.output
+
 // The client's unit and hex images packed into image atlases plus data/images/imgFileAtlasMap.yml,
 // as MegaMek ships them, made with MegaMek's own CreateImageAtlases. MegaMek's build has the same
 // steps (copyFiles, createImageAtlases, deleteAtlasedImages) but they are not safe to run twice in a
@@ -417,10 +421,8 @@ tasks.register('clientImageAtlases', JavaExec) {
     description = 'Packs the client unit and hex images into MegaMek image atlases.'
     dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles')
     atlasSourceDirs.each { inputs.dir("${megamekLooseData}/${it}").withPropertyName(it.replace('/', '_')) }
-    inputs.files(sourceSets.main.runtimeClasspath).withPropertyName('megamekClasspath')
-            .withNormalizer(ClasspathNormalizer)
     outputs.dir(clientAtlasDir)
-    classpath = sourceSets.main.runtimeClasspath
+    classpath = megamekToolClasspath
     mainClass = 'megamek.utilities.CreateImageAtlases'
     args = ['atlasedImages.txt']
     systemProperty 'log4j2.configurationFile', file('server-dist/mmconf/log4j2.xml').absolutePath
@@ -450,15 +452,23 @@ tasks.register('clientImageAtlases', JavaExec) {
 // both distributions so the first start reads the cache (a few seconds) rather than parsing every
 // unit (about a minute). MegaMek ignores the cache when unit_files.zip is newer than it, so the zip
 // is staged here first and the cache written after it, and both dists take the pair from here.
+// UnitCacheBuilder on its own, so the unit cache only depends on it and MegaMek.
+tasks.register('unitCacheTool', Sync) {
+    description = 'Copies UnitCacheBuilder out of the MekWars classes for the unitCache task.'
+    from(sourceSets.main.output.classesDirs) {
+        include 'mekwars/common/util/UnitCacheBuilder*.class'
+    }
+    into layout.buildDirectory.dir('unitcachetool')
+}
+
 def unitCacheDir = layout.buildDirectory.dir('unitcache')
 def unitFilesZip = "${megamekLooseData}/data/mekfiles/unit_files.zip"
 tasks.register('unitCache', JavaExec) {
     description = 'Builds data/mekfiles/units.cache for the distributions.'
     dependsOn gradle.includedBuild('megamek').task(':megamek:stageDataFiles')
     inputs.dir(file(unitFilesZip).parentFile).withPropertyName('unitFiles')
-    inputs.files(sourceSets.main.runtimeClasspath).withNormalizer(ClasspathNormalizer)
     outputs.dir(unitCacheDir)
-    classpath = sourceSets.main.runtimeClasspath
+    classpath = files(tasks.named('unitCacheTool')) + megamekToolClasspath
     mainClass = 'mekwars.common.util.UnitCacheBuilder'
     // Log as the dists do (into unitcache/logs, deleted afterwards) rather than log4j's fallback.
     systemProperty 'log4j2.configurationFile', file('server-dist/mmconf/log4j2.xml').absolutePath
@@ -666,9 +676,11 @@ assembleDist {
 }
 
 // Run from the installed distributions, so the working directory holds data/, mmconf/ and
-// lib/ exactly as in a release.
+// lib/ exactly as in a release. Like the IntelliJ run configurations, these only bring the jars
+// up to date first (refreshServerInstall / refreshClientInstall); data file changes need a full
+// installServerDist / installClientDist.
 tasks.named('run', JavaExec) {
-    dependsOn 'installServerDist'
+    dependsOn 'refreshServerInstall'
     workingDir = layout.buildDirectory.dir('install/MekWarsServer').get().asFile
     classpath = files(layout.buildDirectory.file('install/MekWarsServer/MekWarsServer.jar'))
     jvmArgs = mwJvmOptions
@@ -681,7 +693,7 @@ tasks.register('runServer') {
 tasks.register('runClient', JavaExec) {
     group = 'mekwars'
     description = 'Starts the MekWars client from build/install/MekWarsClient'
-    dependsOn 'installClientDist'
+    dependsOn 'refreshClientInstall'
     workingDir = layout.buildDirectory.dir('install/MekWarsClient').get().asFile
     classpath = files(layout.buildDirectory.file('install/MekWarsClient/MekWarsClient.jar'))
     mainClass = 'mekwars.client.MWClient'
